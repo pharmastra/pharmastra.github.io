@@ -6483,6 +6483,15 @@ function _bct2(it) {
       background: rgba(212, 175, 55, 0.22);
       color: #f2d784;
     }
+    /* Short landscape screens (phone held sideways): compact chrome, video spreads wide */
+    @media (orientation: landscape) and (max-height: 560px) {
+      #trailer-theater-modal { padding: 0.5rem; }
+      #trailer-theater-modal .trailer-modal-tab { padding: 0.25rem 0.55rem; font-size: 10px; }
+      #trailer-title-btn, #trailer-close-btn { padding: 0.25rem 0.7rem; font-size: 10px; }
+      #trailer-video-wrap.is-wide { width: min(96vw, calc((100dvh - 96px) * 16 / 9)); }
+      #trailer-video-wrap.is-vertical { height: calc(100dvh - 96px); }
+      #trailer-now-playing { display: none; }
+    }
   </style>
 
   <!-- 予告セレクトオーバーレイ（原曲名のみ・画面中央） -->
@@ -6528,7 +6537,7 @@ function _bct2(it) {
       </div>
 
       <!-- Now Playing Track Title -->
-      <div class="mt-3 text-center">
+      <div id="trailer-now-playing" class="mt-3 text-center">
         <div id="trailer-now-title" class="font-mincho text-sm sm:text-base tracking-[0.16em] text-[#f2d784]"></div>
       </div>
     </div>
