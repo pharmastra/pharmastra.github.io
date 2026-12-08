@@ -507,7 +507,7 @@
   <div class="cinema-vignette" aria-hidden="true"></div>
 
   <!-- ==================== CINEMATIC ENTRANCE GATE (OFFICIAL SITE SOUND CURTAIN) ==================== -->
-  <div id="entrance-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 bg-[#04060e]/95 backdrop-blur-md transition-all duration-700">
+  <div id="entrance-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 py-6 overflow-y-auto bg-[#04060e]/95 backdrop-blur-md transition-all duration-700">
     <div class="relative flex flex-col items-center text-center max-w-md">
       <!-- Spinning Astrolabe Emblem -->
       <div class="relative w-28 h-28 flex items-center justify-center mb-6">
@@ -545,36 +545,12 @@
         </button>
       </div>
 
-      <!-- 予告タブ & 3パターン原曲名セレクター -->
+      <!-- 予告ボタン（タップで画面中央の選択オーバーレイを開く） -->
       <div id="gate-trailer-wrap" class="mt-4 w-full flex flex-col items-center">
-        <button type="button" id="gate-trailer-tab" aria-expanded="false" aria-controls="gate-trailer-menu" class="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-amber-400/55 bg-[#0b1024]/85 text-xs tracking-[0.22em] text-[#f2d784] hover:bg-amber-500/20 hover:border-amber-300 transition shadow-[0_0_18px_rgba(212,175,55,0.16)]">
+        <button type="button" id="gate-trailer-tab" aria-haspopup="dialog" class="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-amber-400/55 bg-[#0b1024]/85 text-xs tracking-[0.22em] text-[#f2d784] hover:bg-amber-500/20 hover:border-amber-300 transition shadow-[0_0_18px_rgba(212,175,55,0.16)]">
           <span class="text-[10px]">▶</span>
           <span class="font-mincho text-sm tracking-[0.26em]">予告</span>
-          <span id="gate-trailer-chevron" class="text-[10px] text-amber-300/80 transition-transform duration-300">▾</span>
         </button>
-        <div id="gate-trailer-menu" class="hidden mt-3 w-full max-w-md flex flex-col gap-2 transition-all duration-300">
-          <button type="button" data-trailer-play="moonlight" class="trailer-song-btn group flex items-center justify-between px-4 py-2.5 rounded-sm border border-amber-400/35 bg-[#0a0f22]/90 hover:border-amber-300 hover:bg-amber-500/15 transition text-left">
-            <div>
-              <div class="font-mincho text-sm text-[#f5efe2] group-hover:text-[#f2d784] tracking-[0.12em]">ベートーヴェン《月光》第1楽章</div>
-              <div class="text-[10px] text-[#aba290] tracking-[0.14em] mt-0.5">横型・王道の劇場版予告編</div>
-            </div>
-            <span class="text-xs text-amber-300/80 group-hover:translate-x-0.5 transition">▶</span>
-          </button>
-          <button type="button" data-trailer-play="gymnopedie" class="trailer-song-btn group flex items-center justify-between px-4 py-2.5 rounded-sm border border-amber-400/35 bg-[#0a0f22]/90 hover:border-amber-300 hover:bg-amber-500/15 transition text-left">
-            <div>
-              <div class="font-mincho text-sm text-[#f5efe2] group-hover:text-[#f2d784] tracking-[0.12em]">サティ《ジムノペディ第1番》</div>
-              <div class="text-[10px] text-[#aba290] tracking-[0.14em] mt-0.5">縦型・情感の短編</div>
-            </div>
-            <span class="text-xs text-amber-300/80 group-hover:translate-x-0.5 transition">▶</span>
-          </button>
-          <button type="button" data-trailer-play="canon" class="trailer-song-btn group flex items-center justify-between px-4 py-2.5 rounded-sm border border-amber-400/35 bg-[#0a0f22]/90 hover:border-amber-300 hover:bg-amber-500/15 transition text-left">
-            <div>
-              <div class="font-mincho text-sm text-[#f5efe2] group-hover:text-[#f2d784] tracking-[0.12em]">パッヘルベル《カノン》</div>
-              <div class="text-[10px] text-[#aba290] tracking-[0.14em] mt-0.5">横型・四人の合奏編</div>
-            </div>
-            <span class="text-xs text-amber-300/80 group-hover:translate-x-0.5 transition">▶</span>
-          </button>
-        </div>
       </div>
     </div>
   </div>
@@ -651,7 +627,7 @@
       <div class="pt-1 pb-0.5 px-3 text-[10px] font-cinzel tracking-[0.26em] text-amber-400/75">TRIAL &amp; CHRONICLE</div>
       <button type="button" data-nav="trial" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#ede6d6] hover:bg-amber-500/10">TRIAL — 異端審問クイズ</button>
       <button type="button" data-nav="chronicle" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#ede6d6] hover:bg-amber-500/10">CHRONICLE — 星図・総合観測記録</button>
-      <button type="button" id="mobile-trailer-btn" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#f2d784] hover:bg-amber-500/15">▶ 予告 — 宇宙の映画風アニメーション（3パターン）</button>
+      <button type="button" id="mobile-trailer-btn" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#f2d784] hover:bg-amber-500/15">▶ 予告</button>
     </div>
   </header>
 
@@ -6483,12 +6459,12 @@ function _bct2(it) {
       0% { opacity: 0; transform: scale(0.86) translateY(14px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    @keyframes trailerMenuFade {
-      0% { opacity: 0; transform: translateY(-6px); }
-      100% { opacity: 1; transform: translateY(0); }
+    @keyframes trailerOverlayFade {
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    #gate-trailer-menu:not(.hidden) {
-      animation: trailerMenuFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    #trailer-select-overlay.open #trailer-select-card {
+      animation: trailerOverlayFade 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     #trailer-theater-modal.open #trailer-stage-box {
       animation: trailerZoomIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -6509,6 +6485,28 @@ function _bct2(it) {
     }
   </style>
 
+  <!-- 予告セレクトオーバーレイ（原曲名のみ・画面中央） -->
+  <div id="trailer-select-overlay" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[#02040b]/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="予告を選択">
+    <div id="trailer-select-card" class="relative w-full max-w-sm rounded-md border border-amber-400/40 bg-[#070b1c]/95 px-5 py-6 shadow-[0_0_50px_rgba(212,175,55,0.18)]">
+      <button type="button" id="trailer-select-close" aria-label="閉じる" class="absolute top-2.5 right-3 px-1.5 py-1 text-sm leading-none text-[#aba290] hover:text-[#f2d784] transition">✕</button>
+      <div class="mb-5 text-center font-mincho text-base tracking-[0.34em] text-[#f2d784]">予告</div>
+      <div class="flex flex-col gap-2">
+        <button type="button" data-trailer-play="moonlight" class="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-sm border border-amber-400/35 bg-[#0a0f22]/90 font-mincho text-sm tracking-[0.12em] text-[#f5efe2] hover:border-amber-300 hover:bg-amber-500/15 hover:text-[#f2d784] transition text-left">
+          <span>ベートーヴェン《月光》第1楽章</span>
+          <span class="text-[10px] text-amber-300/80 group-hover:translate-x-0.5 transition">▶</span>
+        </button>
+        <button type="button" data-trailer-play="gymnopedie" class="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-sm border border-amber-400/35 bg-[#0a0f22]/90 font-mincho text-sm tracking-[0.12em] text-[#f5efe2] hover:border-amber-300 hover:bg-amber-500/15 hover:text-[#f2d784] transition text-left">
+          <span>サティ《ジムノペディ第1番》</span>
+          <span class="text-[10px] text-amber-300/80 group-hover:translate-x-0.5 transition">▶</span>
+        </button>
+        <button type="button" data-trailer-play="canon" class="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-sm border border-amber-400/35 bg-[#0a0f22]/90 font-mincho text-sm tracking-[0.12em] text-[#f5efe2] hover:border-amber-300 hover:bg-amber-500/15 hover:text-[#f2d784] transition text-left">
+          <span>パッヘルベル《カノン》</span>
+          <span class="text-[10px] text-amber-300/80 group-hover:translate-x-0.5 transition">▶</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="trailer-theater-modal" class="hidden fixed inset-0 z-[70] flex flex-col items-center justify-center p-4 sm:p-6 bg-[#02040b]/94 backdrop-blur-lg" role="dialog" aria-modal="true" aria-label="予告アニメーション再生">
     <div id="trailer-stage-box" class="relative flex flex-col items-center w-full max-w-5xl">
       <!-- Top Bar: 3 Classical Track Tabs + Close -->
@@ -6526,10 +6524,9 @@ function _bct2(it) {
         <video id="trailer-video-el" class="w-full h-full object-contain bg-black" controls playsinline preload="metadata"></video>
       </div>
 
-      <!-- Subtle Track Info & Public Domain Credit -->
-      <div class="mt-3 text-center space-y-1">
+      <!-- Now Playing Track Title -->
+      <div class="mt-3 text-center">
         <div id="trailer-now-title" class="font-mincho text-sm sm:text-base tracking-[0.16em] text-[#f2d784]"></div>
-        <div id="trailer-now-credit" class="text-[10px] sm:text-[11px] text-[#aba290] tracking-[0.1em]"></div>
       </div>
     </div>
   </div>
@@ -6540,44 +6537,51 @@ function _bct2(it) {
         moonlight: {
           title: 'ベートーヴェン《月光》第1楽章',
           src: 'videos/01_moonlight_trailer_16x9.mp4',
-          orientation: 'wide',
-          credit: 'BGM: L. v. Beethoven — Piano Sonata No. 14 "Moonlight", 1st Mov. (Musopen / Public Domain)'
+          orientation: 'wide'
         },
         gymnopedie: {
           title: 'サティ《ジムノペディ第1番》',
           src: 'videos/02_gymnopedie_vertical_3x4.mp4',
-          orientation: 'vertical',
-          credit: 'BGM: Erik Satie — Gymnopédie No. 1 (CC0 / Public Domain)'
+          orientation: 'vertical'
         },
         canon: {
           title: 'パッヘルベル《カノン》',
           src: 'videos/03_canon_grand_16x9.mp4',
-          orientation: 'wide',
-          credit: 'BGM: Johann Pachelbel — Canon in D (U.S. Air Force Band / Public Domain)'
+          orientation: 'wide'
         }
       };
 
       const gateTab = document.getElementById('gate-trailer-tab');
-      const gateMenu = document.getElementById('gate-trailer-menu');
-      const gateChev = document.getElementById('gate-trailer-chevron');
+      const selectOverlay = document.getElementById('trailer-select-overlay');
+      const selectClose = document.getElementById('trailer-select-close');
       const modal = document.getElementById('trailer-theater-modal');
       const videoWrap = document.getElementById('trailer-video-wrap');
       const videoEl = document.getElementById('trailer-video-el');
       const titleEl = document.getElementById('trailer-now-title');
-      const creditEl = document.getElementById('trailer-now-credit');
       const closeBtn = document.getElementById('trailer-close-btn');
       const navBtn = document.getElementById('nav-trailer-btn');
       const mobBtn = document.getElementById('mobile-trailer-btn');
 
       if (!modal || !videoEl) return;
 
-      // Toggle 3 classical titles on title page
-      if (gateTab && gateMenu) {
-        gateTab.addEventListener('click', () => {
-          const isHidden = gateMenu.classList.contains('hidden');
-          gateMenu.classList.toggle('hidden', !isHidden);
-          gateTab.setAttribute('aria-expanded', String(isHidden));
-          if (gateChev) gateChev.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      // Open / close the centered trailer select overlay (title page)
+      function openTrailerSelect() {
+        if (!selectOverlay) return;
+        selectOverlay.classList.remove('hidden');
+        selectOverlay.classList.remove('open');
+        void selectOverlay.offsetWidth; // restart the fade-up animation
+        selectOverlay.classList.add('open');
+      }
+      function closeTrailerSelect() {
+        if (!selectOverlay) return;
+        selectOverlay.classList.remove('open');
+        selectOverlay.classList.add('hidden');
+      }
+      if (gateTab) gateTab.addEventListener('click', openTrailerSelect);
+      if (selectClose) selectClose.addEventListener('click', closeTrailerSelect);
+      if (selectOverlay) {
+        selectOverlay.addEventListener('click', (e) => {
+          if (e.target === selectOverlay) closeTrailerSelect();
         });
       }
 
@@ -6591,6 +6595,9 @@ function _bct2(it) {
         const mm = document.getElementById('mobile-menu');
         if (mm) mm.classList.add('hidden');
 
+        // Close the select overlay if it is open
+        closeTrailerSelect();
+
         // Set orientation class (wide 16:9 vs vertical 3:4)
         videoWrap.classList.toggle('is-wide', item.orientation === 'wide');
         videoWrap.classList.toggle('is-vertical', item.orientation === 'vertical');
@@ -6603,7 +6610,6 @@ function _bct2(it) {
         });
 
         titleEl.textContent = item.title;
-        creditEl.textContent = item.credit;
 
         // Show modal with cinema zoom-up animation
         modal.classList.remove('hidden');
@@ -6650,7 +6656,9 @@ function _bct2(it) {
         if (e.target === modal) closeTrailer();
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeTrailer();
+        if (e.key !== 'Escape') return;
+        if (!modal.classList.contains('hidden')) closeTrailer();
+        else if (selectOverlay && !selectOverlay.classList.contains('hidden')) closeTrailerSelect();
       });
     })();
   </script>
