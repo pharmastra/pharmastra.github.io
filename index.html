@@ -6487,7 +6487,7 @@ function _bct2(it) {
     @media (orientation: landscape) and (max-height: 560px) {
       #trailer-theater-modal { padding: 0.5rem; }
       #trailer-theater-modal .trailer-modal-tab { padding: 0.25rem 0.55rem; font-size: 10px; }
-      #trailer-title-btn, #trailer-close-btn { padding: 0.25rem 0.7rem; font-size: 10px; }
+      #trailer-title-btn { padding: 0.25rem 0.7rem; font-size: 10px; }
       #trailer-video-wrap.is-wide { width: min(96vw, calc((100dvh - 96px) * 16 / 9)); }
       #trailer-video-wrap.is-vertical { height: calc(100dvh - 96px); }
       #trailer-now-playing { display: none; }
@@ -6527,7 +6527,6 @@ function _bct2(it) {
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2">
           <button type="button" id="trailer-title-btn" class="px-3.5 py-1.5 rounded-full border border-amber-400/45 bg-[#0b1024]/90 text-xs tracking-[0.16em] text-[#f2d784] hover:bg-amber-500/20 transition">タイトルに戻る</button>
-          <button type="button" id="trailer-close-btn" class="px-3.5 py-1.5 rounded-full border border-amber-400/45 bg-[#0b1024]/90 text-xs tracking-[0.16em] text-[#f2d784] hover:bg-amber-500/20 transition">✕ 閉じる</button>
         </div>
       </div>
 
@@ -6570,7 +6569,6 @@ function _bct2(it) {
       const videoWrap = document.getElementById('trailer-video-wrap');
       const videoEl = document.getElementById('trailer-video-el');
       const titleEl = document.getElementById('trailer-now-title');
-      const closeBtn = document.getElementById('trailer-close-btn');
       const titleBtn = document.getElementById('trailer-title-btn');
       const navBtn = document.getElementById('nav-trailer-btn');
       const mobBtn = document.getElementById('mobile-trailer-btn');
@@ -6678,7 +6676,6 @@ function _bct2(it) {
       if (mobBtn) mobBtn.addEventListener('click', () => openTrailer('moonlight'));
 
       // Close handlers
-      if (closeBtn) closeBtn.addEventListener('click', closeTrailer);
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeTrailer();
       });
