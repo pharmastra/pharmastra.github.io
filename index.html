@@ -238,7 +238,7 @@
       pointer-events: none;
     }
 
-    .nav-link {
+    .nav-link { white-space: nowrap; flex-shrink: 0;
       position: relative;
       color: var(--parchment-muted);
       transition: color 0.2s ease;
@@ -591,21 +591,12 @@
           <button type="button" role="tab" id="mode-tab-mobile" data-layout-tab="mobile" aria-selected="false" class="px-2 sm:px-2.5 py-1 rounded-full text-[#aba290] hover:text-[#f2d784] transition">スマホ</button>
           <button type="button" role="tab" id="mode-tab-desktop" data-layout-tab="desktop" aria-selected="true" class="px-2 sm:px-2.5 py-1 rounded-full bg-amber-500/25 text-[#f2d784] font-medium transition">PC</button>
         </div>
-        <button type="button" id="header-bgm-btn" class="bgm-muted flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-amber-400/45 bg-amber-500/10 text-[11px] text-[#f2d784] hover:bg-amber-500/20 hover:border-amber-300 transition" aria-label="BGMの再生と停止を切り替え">
-          <span class="flex items-end gap-[2px] h-3" aria-hidden="true">
-            <span class="eq-bar"></span>
-            <span class="eq-bar"></span>
-            <span class="eq-bar"></span>
-            <span class="eq-bar"></span>
-          </span>
-          <span id="header-bgm-label" class="font-cinzel tracking-[0.14em]">BGM OFF</span>
-        </button>
         <button type="button" id="header-bgm-settings-btn" class="p-1.5 rounded-full border border-amber-500/35 bg-amber-500/10 text-[#aba290] hover:text-[#f2d784] hover:border-amber-400/70 transition" aria-label="BGM楽曲・音量設定" title="BGM楽曲・音量設定">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
         </button>
-        <button type="button" data-nav="chronicle" class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-[11px] text-amber-200 hover:border-amber-400/70 transition">
+        <button type="button" data-nav="chronicle" class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full whitespace-nowrap shrink-0 border border-amber-500/30 bg-amber-500/10 text-[11px] text-amber-200 hover:border-amber-400/70 transition">
           <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-          <span id="header-rank-title" class="text-[10px] text-amber-300/90 border-r border-amber-500/25 pr-2">I. 夜空を見上げる者</span>
+          <span id="header-rank-title" class="text-[10px] text-amber-300/90 border-r border-amber-500/25 pr-2 whitespace-nowrap">I. 夜空を見上げる者</span>
           <span>習得 <strong id="header-mastered-count">0</strong> / 1,477</span>
         </button>
         <button type="button" id="mobile-menu-btn" class="md:hidden p-2 rounded border border-amber-500/30 text-amber-200" aria-label="メニューを開く">
@@ -3821,7 +3812,7 @@ function _bct2(it) {
 
         bindUI() {
           const toggleFn = () => this.toggle();
-          document.getElementById('header-bgm-btn').addEventListener('click', toggleFn);
+          const hBgmBtn = document.getElementById('header-bgm-btn'); if (hBgmBtn) hBgmBtn.addEventListener('click', toggleFn);
           document.getElementById('dock-bgm-toggle').addEventListener('click', toggleFn);
           document.getElementById('dock-expand-btn').addEventListener('click', () => {
             document.getElementById('bgm-dock-panel').classList.toggle('hidden');
