@@ -2443,7 +2443,7 @@
               <img src="${ob.img}" alt="${escapeHtml(ob.name)}" class="w-full h-auto object-cover">
               <span class="lc-glow"></span>
               <span class="lc-book"><span class="lc-page"></span><img class="lc-cover" src="l/${ob.id}-c.webp" alt=""></span>
-              <span class="lc-tag">生涯の書　${window.SouLife ? window.SouLife.titles[ob.id] : ''}<small>${window.SouLife && window.SouLife.saved(ob.id) > 0 && window.SouLife.saved(ob.id) < 16 ? '続きから（' + (window.SouLife.saved(ob.id) + 1) + ' / 17）' : 'タップでひらく'}</small></span>
+              <span class="lc-tag">生涯の書　${window.SouLife ? window.SouLife.titles[ob.id] : ''}<small>${window.SouLife && window.SouLife.saved(ob.id) > 0 && window.SouLife.saved(ob.id) < 19 ? '続きから（' + (window.SouLife.saved(ob.id) + 1) + ' / 20）' : 'タップでひらく'}</small></span>
               <span class="lc-seal"><i class="a"></i><i class="b"></i><b>${ob.roman}</b></span>
               <div class="absolute inset-0 bg-gradient-to-t from-[#050710]/85 via-transparent to-transparent"></div>
               <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between">
@@ -6403,7 +6403,7 @@ function _bct2(it) {
     var TITLES = { astrea:'第1巻　楽譜を聴く者', leonhardt:'第2巻　受容体の向こう側', clara:'第3巻　明日を守る設計図', johannes:'第4巻　総の薬典' };
     var STAGES = ['日常','欲求','越境','試練','獲得','代償','帰還','変容'];
     var LIST = IDS.map(function(id){
-      var pages = []; for (var i = 0; i < 17; i++) pages.push('l/' + id + '-' + (i < 10 ? '0' : '') + i + '.webp');
+      var pages = []; for (var i = 0; i < 20; i++) pages.push('l/' + id + '-' + (i < 10 ? '0' : '') + i + '.webp');
       return { id: id, title: '観測者の生涯の書　' + TITLES[id] + '　' + NAMES[id], short: '生涯の書　' + NAMES[id], pages: pages };
     });
     function key(id){ return 'sou-life-' + id; }
@@ -6429,7 +6429,7 @@ function _bct2(it) {
 
     function openBook(idx, card){
       var id = IDS[idx], start = saved(id);
-      if (start >= 16) start = 0;
+      if (start >= 19) start = 0;
       var go = function(){
         if (card) card.classList.remove('opening');
         mr.classList.add('life');
