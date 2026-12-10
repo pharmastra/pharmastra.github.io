@@ -622,7 +622,7 @@
       <button type="button" data-nav="yomi" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">読。— 論点・知識・発想（必須・理論・実践 3冊）</button>
       <button type="button" data-nav="sho" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">書。— 5日間演習ノート（計算・公式・数値・書き分け 166項）</button>
       <button type="button" data-nav="koe" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">声。— 空・雨・傘で語る音読例文（全40話・7日間）</button>
-      <button type="button" data-nav="kiku" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">聴。— 天球音響書庫（青山龍星・四国めたん 全82音源）</button>
+      <button type="button" data-nav="kiku" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">聴。— 天球音響書庫（全82音源）</button>
       <button type="button" data-nav="manga" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">描。— 要点漫画書庫（全16冊・202頁）</button>
       <div class="pt-1 pb-0.5 px-3 text-[10px] font-cinzel tracking-[0.26em] text-amber-400/75">TRIAL &amp; CHRONICLE</div>
       <button type="button" data-nav="trial" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#ede6d6] hover:bg-amber-500/10">TRIAL — 異端審問クイズ</button>
@@ -1589,7 +1589,7 @@
     <!-- Footer -->
     <footer class="relative z-10 border-t border-amber-500/15 py-10 px-4 text-center text-[11px] text-[#aba290]/80 space-y-2 pb-20 sm:pb-10">
       <p class="font-mincho text-sm tracking-[0.3em] text-[#f2d784]">総。— 薬学の真理について —</p>
-      <p>六大聖典　総。（1,477問）／ 読。（3冊・1,477論点）／ 書。（5日間・166項目）／ 声。（全40話）／ 聴。（青山龍星・四国めたん 全82音源）／ 描。（全16冊・202頁）</p>
+      <p>六大聖典　総。（1,477問）／ 読。（3冊・1,477論点）／ 書。（5日間・166項目）／ 声。（全40話）／ 聴。（全82音源）／ 描。（全16冊・202頁）</p>
     </footer>
   </main>
 
@@ -6012,8 +6012,7 @@ function _bct2(it) {
     var TRACKS = [
       { id: 'jupiter', title: '木星（ホルスト）', label: 'I. 木星（ホルスト「惑星」より）', src: 'bgm/jupiter.mp3' },
       { id: 'clair', title: '月の光（ドビュッシー）', label: 'II. 月の光（ドビュッシー）', src: 'bgm/clair.mp3' },
-      { id: 'gymnopedie', title: 'ジムノペディ第1番（サティ）', label: 'III. ジムノペディ第1番（サティ）', src: 'bgm/gymnopedie.mp3' },
-      { id: 'twinkle', title: 'きらきら星', label: 'IV. きらきら星', src: 'bgm/twinkle.mp3' }
+      { id: 'gymnopedie', title: 'ジムノペディ第1番（サティ）', label: 'III. ジムノペディ第1番（サティ）', src: 'bgm/gymnopedie.mp3' }
     ];
     function patch(B){
       if (B.__musicBox) return; B.__musicBox = true;
