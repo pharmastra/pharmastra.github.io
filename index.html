@@ -878,9 +878,9 @@
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
         <div class="text-center mb-8">
           <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">THE SIX CANONS</p>
-          <h2 class="font-mincho text-2xl sm:text-3xl tracking-[0.22em] text-[#f5efe2] mt-2">六大聖典　読・解・書・声・聴・描</h2>
+          <h2 class="font-mincho text-2xl sm:text-3xl tracking-[0.22em] text-[#f5efe2] mt-2">六大聖典<span class="block mt-1">読・解・書・声・聴・描</span></h2>
           <p class="text-xs sm:text-sm text-[#aba290] mt-3 max-w-2xl mx-auto leading-relaxed">
-            論点をなぞる『読。』、正本『解。』、手を動かして刻む『書。』、症例を声に出して語る『声。』、耳から響かせる『聴。』、視覚で捉える『描。』のすべてをひとつの天球書庫に束ねました。
+            論点をなぞる『読。』、正本『解。』、手を動かして刻む『書。』、重点の正文を声に出して覚える『声。』、耳から響かせる『聴。』、視覚で捉える『描。』のすべてをひとつの天球書庫に束ねました。
           </p>
           <div class="w-24 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent mx-auto mt-4"></div>
         </div>
@@ -5389,7 +5389,7 @@ function _bct2(it) {
       const gate = document.getElementById('entrance-gate');
       const status = document.getElementById('gate-status');
       if (gate && status) {
-        const names = ['総', '読', '書', '声', '聴', '描'];
+        const names = ['読', '解', '書', '声', '聴', '描'];
         const pts = [[22, 30], [72, 14], [122, 34], [172, 12], [222, 30], [262, 16]];
         const path = 'M' + pts.map((p) => p.join(' ')).join(' L');
         const svg = '<svg class="gate-constellation" viewBox="0 0 284 66" aria-hidden="true">'
