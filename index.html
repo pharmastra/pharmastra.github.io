@@ -493,7 +493,6 @@
     }
     body[data-layout-mode="mobile"] #six-canons-grid,
     body[data-layout-mode="mobile"] #yomi-list,
-    body[data-layout-mode="mobile"] #sho-list,
     body[data-layout-mode="mobile"] #koe-list,
     body[data-layout-mode="mobile"] #chronicle-six-grid {
       grid-template-columns: minmax(0, 1fr) !important;
@@ -924,7 +923,7 @@
             </div>
             <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">空・雨・傘の症例語り</h3>
             <p class="text-xs text-amber-200/85 font-mincho mt-1">「その語りが、現場の答えを導く。」</p>
-            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">重点884文の音読と、実践40症例の空・雨・傘。暗唱マスク・正本『総。』直結・5日目総仕上げに対応。</p>
+            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">重点884文の音読と、実践40症例の空・雨・傘。暗唱マスク・正本『総。』直結に対応。</p>
           </button>
 
           <button type="button" data-nav="kiku" class="canon-card text-left rounded-sm p-5 group">
@@ -1474,16 +1473,6 @@
 
       <h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] text-center mb-5">空・雨・傘の40話　実践の症例を語って深める</h3>
 
-      <!-- Day Tabs -->
-      <div class="flex flex-wrap justify-center gap-2 mb-5" id="koe-day-tabs">
-        <button type="button" data-koe-day="0" class="koe-day-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border border-amber-400/70 bg-amber-500/20 text-[#f2d784]">全40話</button>
-        <button type="button" data-koe-day="1" class="koe-day-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">1日目（1〜10話）</button>
-        <button type="button" data-koe-day="2" class="koe-day-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">2日目（11〜20話）</button>
-        <button type="button" data-koe-day="3" class="koe-day-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">3日目（21〜30話）</button>
-        <button type="button" data-koe-day="4" class="koe-day-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">4日目（31〜40話）</button>
-        <button type="button" data-koe-day="5" class="koe-day-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">5日目（要復習暗唱）</button>
-      </div>
-
       <!-- Recall Controls -->
       <div class="rounded-sm border border-amber-500/25 bg-[#0b1022]/90 p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
@@ -1494,8 +1483,6 @@
         </div>
         <input id="koe-search-input" type="search" placeholder="症例名・薬物名・問題番号で絞り込み" class="flex-1 min-w-[200px] max-w-sm bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-1.5 text-xs text-[#ede6d6] placeholder-[#aba290]/60 focus:outline-none focus:border-amber-400">
       </div>
-
-      <div id="koe-day67-banner" class="hidden rounded-sm border border-amber-400/45 bg-amber-950/20 p-5 mb-6 space-y-2 text-xs sm:text-sm text-[#ede6d6] leading-relaxed"></div>
 
       <div id="koe-list" class="grid grid-cols-1 gap-5"></div>
     </section>
@@ -1560,7 +1547,7 @@
       <div class="rounded-sm border border-amber-400/40 bg-gradient-to-b from-[#0e142b]/95 to-[#070a18]/98 p-4 sm:p-6 mb-6 space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p id="kiku-now-meta" class="font-cinzel text-[11px] tracking-[0.22em] text-amber-300/85">青山龍星 ／ 第01話（1日目）</p>
+            <p id="kiku-now-meta" class="font-cinzel text-[11px] tracking-[0.22em] text-amber-300/85">青山龍星 ／ 第01話</p>
             <h3 id="kiku-now-title" class="font-mincho text-lg sm:text-2xl text-[#f5efe2] tracking-[0.1em] mt-1">脱水・腎機能低下とメトホルミン関連乳酸アシドーシス</h3>
             <p id="kiku-now-refs" class="text-[11px] text-[#aba290] mt-1"></p>
           </div>
@@ -1625,14 +1612,6 @@
 
       <!-- Track Filter & Playlist (Full + Ep 1..40) -->
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div class="flex flex-wrap gap-1.5" id="kiku-day-tabs">
-          <button type="button" data-kiku-day="ALL" class="kiku-day-btn px-3 py-1.5 rounded-sm text-xs border border-amber-400/70 bg-amber-500/20 text-[#f2d784]">全41トラック</button>
-          <button type="button" data-kiku-day="1" class="kiku-day-btn px-3 py-1.5 rounded-sm text-xs border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">1日目</button>
-          <button type="button" data-kiku-day="2" class="kiku-day-btn px-3 py-1.5 rounded-sm text-xs border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">2日目</button>
-          <button type="button" data-kiku-day="3" class="kiku-day-btn px-3 py-1.5 rounded-sm text-xs border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">3日目</button>
-          <button type="button" data-kiku-day="4" class="kiku-day-btn px-3 py-1.5 rounded-sm text-xs border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">4日目</button>
-          <button type="button" data-kiku-day="5" class="kiku-day-btn px-3 py-1.5 rounded-sm text-xs border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">5日目</button>
-        </div>
         <span id="kiku-heard-stats" class="text-xs text-[#aba290]">聴了 0 / 40話</span>
       </div>
 
@@ -2382,7 +2361,6 @@
         if (viewName === 'chronicle') renderChronicle();
         if (viewName === 'chronicle' && window.SixCanons) window.SixCanons.renderChronicleSummary();
         if (viewName === 'yomi' && window.SixCanons) window.SixCanons.renderYomi();
-        if (viewName === 'sho' && window.SixCanons) window.SixCanons.renderSho();
         if (viewName === 'koe' && window.SixCanons) window.SixCanons.renderKoe();
         if (viewName === 'kiku' && window.SixCanons) window.SixCanons.renderKiku();
       }
@@ -4538,22 +4516,14 @@ function _bct2(it) {
         yomiMask: false,
         yomiUnreadOnly: false,
         yomiPage: 1,
-        shoDay: 1,
-        shoCat: 'ALL',
-        shoQuery: '',
-        shoHideHow: false,
-        shoIncompleteOnly: false,
-        koeDay: '0',
         koeMask: 'none',
         koeQuery: '',
         kikuSpeaker: 'aoyama',
         kikuTrack: 1,
-        kikuDayFilter: 'ALL',
         localMp3Map: {},
         hostedAudioBase: { aoyama: null, metan: null },
         prog: {
           yomiRead: {},
-          shoCount: {},
           koeFlag: {},
           kikuHeard: {}
         }
@@ -4589,7 +4559,6 @@ function _bct2(it) {
             const p = JSON.parse(raw);
             if (p && typeof p === 'object') {
               st.prog.yomiRead = p.yomiRead || {};
-              st.prog.shoCount = p.shoCount || {};
               st.prog.koeFlag = p.koeFlag || {};
               st.prog.kikuHeard = p.kikuHeard || {};
             }
@@ -4669,15 +4638,15 @@ function _bct2(it) {
         if (!grid || !st.data) return;
         const souDone = window.SouCore ? window.SouCore.getMasteredCount() : 0;
         const yomiDone = Object.values(st.prog.yomiRead).filter(Boolean).length;
-        const shoItems = st.data.sho.items || [];
-        const shoDone = shoItems.filter((it) => (st.prog.shoCount[it.id] || 0) >= 3).length;
+        let shoDone = 0;
+        try { shoDone = Object.values(JSON.parse(localStorage.getItem('sou_sho_note_v1') || '{}')).filter(Boolean).length; } catch (_) {}
         const koeFlagged = Object.values(st.prog.koeFlag).filter(Boolean).length;
         const kikuDone = Object.values(st.prog.kikuHeard).filter(Boolean).length;
 
         const cards = [
           { nav: 'archive', kanji: '総。', label: '習得済み', val: `${souDone} / 1,725` },
           { nav: 'yomi', kanji: '読。', label: '読了済み', val: `${yomiDone} / 1,725` },
-          { nav: 'sho', kanji: '書。', label: '□□□完了', val: `${shoDone} / ${shoItems.length}` },
+          { nav: 'sho', kanji: '書。', label: '書いた章', val: `${shoDone} / 6章` },
           { nav: 'koe', kanji: '声。', label: '要復習印', val: `${koeFlagged} / 40話` },
           { nav: 'kiku', kanji: '聴。', label: '聴了済み', val: `${kikuDone} / 40話` },
           { nav: 'manga', kanji: '描。', label: '収録済', val: '16冊・202頁' }
@@ -4783,144 +4752,18 @@ function _bct2(it) {
       }
 
       // ---------- 書。 RENDER ----------
-      async function renderSho() {
-        await ensureLoaded();
-        if (!st.data) return;
-
-        document.querySelectorAll('.sho-day-btn').forEach((b) => {
-          const active = Number(b.dataset.shoDay) === st.shoDay;
-          b.className = 'sho-day-btn px-3.5 py-2 text-xs tracking-[0.12em] rounded-sm border transition ' +
-            (active ? 'border-amber-400/70 bg-amber-500/20 text-[#f2d784]' : 'border-amber-500/25 bg-[#0d1122]/80 text-[#aba290] hover:text-[#f2d784]');
-        });
-        document.querySelectorAll('.sho-cat-btn').forEach((b) => {
-          const active = b.dataset.shoCat === st.shoCat;
-          b.className = 'sho-cat-btn px-3 py-1 rounded-full text-xs border transition ' +
-            (active ? 'border-amber-400/65 bg-amber-500/20 text-[#f2d784]' : 'border-amber-500/25 bg-[#070b18] text-[#aba290] hover:text-[#f2d784]');
-        });
-
-        const allItems = st.data.sho.items || [];
-        const doneTotal = allItems.filter((it) => (st.prog.shoCount[it.id] || 0) >= 3).length;
-        const badge = document.getElementById('sho-mastery-badge');
-        if (badge) badge.textContent = `完了 ${doneTotal} / ${allItems.length}項目`;
-
-        const banner = document.getElementById('sho-day5-banner');
-        if (banner) {
-          if (st.shoDay === 5) {
-            banner.classList.remove('hidden');
-            banner.innerHTML = `<div class="font-mincho text-sm text-[#f2d784] mb-1">5日目　弱点総復習モード</div><p>${esc(st.data.sho.day5Note)}</p>`;
-          } else {
-            banner.classList.add('hidden');
-          }
-        }
-
-        const q = st.shoQuery.trim().toLowerCase();
-        const filtered = allItems.filter((it) => {
-          const cnt = st.prog.shoCount[it.id] || 0;
-          if (st.shoDay === 5) {
-            if (cnt >= 3) return false;
-          } else if (st.shoDay > 0 && it.day !== st.shoDay) {
-            return false;
-          }
-          if (st.shoCat !== 'ALL' && it.cat !== st.shoCat) return false;
-          if (st.shoIncompleteOnly && cnt >= 3) return false;
-          if (q) {
-            const hay = (it.code + ' ' + it.title + ' ' + it.formula + ' ' + it.example + ' ' + it.how + ' ' + it.text).toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-
-        const listEl = document.getElementById('sho-list');
-        if (!listEl) return;
-
-        if (!filtered.length) {
-          listEl.innerHTML = `<div class="col-span-full text-center py-12 text-xs text-emerald-300">${st.shoDay === 5 ? '全166項目の□□□が3つすべて埋まりました。試験本番へ向けて万全です。' : '該当する演習項目がありません。'}</div>`;
-          return;
-        }
-
-        listEl.innerHTML = filtered.map((it) => {
-          const cnt = st.prog.shoCount[it.id] || 0;
-          const boxes = '■'.repeat(cnt) + '□'.repeat(3 - cnt);
-          const isDone = cnt >= 3;
-          if (it.cat === '計算') {
-            return `
-              <article class="rounded-sm border ${isDone ? 'border-emerald-500/45 bg-[#0a1322]/90' : 'border-amber-500/25 bg-[#0b1022]/90'} p-4 sm:p-5 space-y-3">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <div class="flex items-center gap-2">
-                      <span class="px-2 py-0.5 rounded-sm bg-amber-500/20 border border-amber-400/50 text-[11px] font-bold text-[#f2d784]">${esc(it.code)}</span>
-                      <span class="text-[11px] text-[#aba290]">${it.day}日目 ／ 計算</span>
-                    </div>
-                    <h4 class="font-mincho text-sm sm:text-base text-[#f5efe2] mt-1.5">${esc(it.title)}</h4>
-                  </div>
-                  <button type="button" data-sho-stamp="${esc(it.id)}" class="sho-box-btn shrink-0 ${isDone ? 'done' : 'text-[#f2d784]'}" title="タップして刻印（0→1→2→3回）">${boxes}</button>
-                </div>
-                <div class="rounded-sm bg-[#060a16] border border-amber-500/20 p-3 text-xs text-amber-100 leading-relaxed">
-                  <span class="text-[10px] text-[#f2d784] font-bold mr-2">式</span>${esc(it.formula)}
-                </div>
-                <div class="text-xs text-[#ede6d6] leading-relaxed">
-                  <span class="text-[10px] text-sky-300 font-bold mr-2">代表の1問</span>${renderClickableRefs(it.example)}
-                </div>
-                <div class="koe-veil ${st.shoHideHow ? 'is-masked' : ''} rounded-sm bg-[#080d1e] border border-amber-500/15 p-3 text-xs text-[#ede6d6] leading-relaxed" data-toggle-veil="1">
-                  <div class="koe-veil-body"><span class="text-[10px] text-emerald-300 font-bold mr-2">解き方</span>${esc(it.how)}</div>
-                </div>
-                ${it.same && it.same !== 'なし' ? `<div class="text-[11px] text-[#aba290]">同じ型　${renderClickableRefs(it.same)}</div>` : ''}
-              </article>
-            `;
-          }
-          const catColor = it.cat === '公式・換算' ? 'text-amber-300 border-amber-400/40 bg-amber-500/10'
-            : it.cat === '数値' ? 'text-sky-300 border-sky-400/40 bg-sky-500/10'
-            : 'text-rose-300 border-rose-400/40 bg-rose-500/10';
-          return `
-            <article class="rounded-sm border ${isDone ? 'border-emerald-500/45 bg-[#0a1322]/90' : 'border-amber-500/25 bg-[#0b1022]/90'} p-4 flex items-start justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-sm border text-[10px] ${catColor}">${esc(it.cat)}</span>
-                  <span class="text-[10px] text-[#aba290]">${it.day}日目</span>
-                </div>
-                <p class="text-xs sm:text-[13px] text-[#ede6d6] leading-relaxed">${renderClickableRefs(it.text)}</p>
-              </div>
-              <button type="button" data-sho-stamp="${esc(it.id)}" class="sho-box-btn shrink-0 ${isDone ? 'done' : 'text-[#f2d784]'}" title="タップして刻印（0→1→2→3回）">${boxes}</button>
-            </article>
-          `;
-        }).join('');
-      }
-
-      // ---------- 声。 RENDER ----------
       async function renderKoe() {
         await ensureLoaded();
         if (!st.data) return;
 
-        document.querySelectorAll('.koe-day-btn').forEach((b) => {
-          const active = b.dataset.koeDay === st.koeDay;
-          b.className = 'koe-day-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border transition ' +
-            (active ? 'border-amber-400/70 bg-amber-500/20 text-[#f2d784]' : 'border-amber-500/25 bg-[#0d1122]/80 text-[#aba290] hover:text-[#f2d784]');
-        });
         document.querySelectorAll('.koe-mask-btn').forEach((b) => {
           const active = b.dataset.koeMask === st.koeMask;
           b.className = 'koe-mask-btn px-3 py-1.5 rounded-full text-xs border transition ' +
             (active ? 'border-amber-400/70 bg-amber-500/20 text-[#f2d784]' : 'border-amber-500/25 bg-[#070b18] text-[#aba290] hover:text-[#f2d784]');
         });
 
-        const banner = document.getElementById('koe-day67-banner');
-        if (banner) {
-          if (st.koeDay === '5') {
-            banner.classList.remove('hidden');
-            banner.innerHTML = `
-              <div><span class="font-mincho text-[#f2d784] mr-2">5日目</span>40本を通して読み、傘が出てこなかった話だけを繰り返す日。空と雨を読んだあと本文を伏せて傘を暗唱し、行動や入れ替えられやすい点が1つでも詰まった話に印を付ける。印を付けた話から先に暗唱し、最後に全体を1周通して空から傘までの流れを仕上げる。</div>
-            `;
-          } else {
-            banner.classList.add('hidden');
-          }
-        }
-
         const q = st.koeQuery.trim().toLowerCase();
-        const eps = (st.data.koe.episodes || []).filter((ep) => {
-          if (st.koeDay === '5') {
-            if (!st.prog.koeFlag[ep.num]) return false;
-          } else if (st.koeDay !== '0' && String(Math.ceil(ep.num / 10)) !== st.koeDay) {
-            return false;
-          }
+        const eps = (st.data.koe.episodes || []).slice().sort((a, b) => a.num - b.num).filter((ep) => {
           if (q) {
             const hay = (`第${ep.num}話 ${ep.title} ${ep.refs} ${ep.sora} ${ep.ame} ${ep.kasa}`).toLowerCase();
             if (!hay.includes(q)) return false;
@@ -4931,7 +4774,7 @@ function _bct2(it) {
         const listEl = document.getElementById('koe-list');
         if (!listEl) return;
         if (!eps.length) {
-          listEl.innerHTML = `<div class="text-center py-12 text-xs text-[#aba290]">${st.koeDay === '5' ? '要復習（☆印）のついた症例はまだありません。暗唱で詰まった話に☆を付けるとここに集約されます。' : '条件に一致する症例がありません。'}</div>`;
+          listEl.innerHTML = `<div class="text-center py-12 text-xs text-[#aba290]">条件に一致する症例がありません。</div>`;
           return;
         }
 
@@ -4946,7 +4789,7 @@ function _bct2(it) {
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="px-2 py-0.5 rounded-sm bg-amber-500/20 border border-amber-400/45 font-cinzel text-[11px] text-[#f2d784]">EP.${String(ep.num).padStart(2, '0')}</span>
-                    <span class="text-[11px] text-[#aba290]">${Math.ceil(ep.num / 10)}日目 ／ ${renderClickableRefs(ep.refs)}</span>
+                    <span class="text-[11px] text-[#aba290]">${renderClickableRefs(ep.refs)}</span>
                   </div>
                   <h3 class="font-mincho text-base sm:text-xl text-[#f5efe2] tracking-[0.08em] mt-1.5">${esc(ep.title)}</h3>
                 </div>
@@ -5023,7 +4866,7 @@ function _bct2(it) {
         const metaEl = document.getElementById('kiku-now-meta');
         const titleEl = document.getElementById('kiku-now-title');
         const refsEl = document.getElementById('kiku-now-refs');
-        if (metaEl) metaEl.textContent = isFull ? `${sp.name} ／ 全編連続再生（第01話〜第40話）` : `${sp.name} ／ 第${String(ep.num).padStart(2, '0')}話（${ep.day}日目）`;
+        if (metaEl) metaEl.textContent = isFull ? `${sp.name} ／ 全編連続再生（第01話〜第40話）` : `${sp.name} ／ 第${String(ep.num).padStart(2, '0')}話`;
         if (titleEl) titleEl.textContent = isFull ? `声。実践 全40話 通し音読（${sp.name}）` : ep.title;
         if (refsEl) refsEl.innerHTML = isFull ? '全40症例を1トラックに連結した連続聴取版です。' : renderClickableRefs(ep.refs);
 
@@ -5095,11 +4938,6 @@ function _bct2(it) {
               : 'border border-amber-500/25 bg-[#0b1022]/85 hover:border-amber-400/55');
         });
 
-        document.querySelectorAll('.kiku-day-btn').forEach((b) => {
-          const active = b.dataset.kikuDay === st.kikuDayFilter;
-          b.className = 'kiku-day-btn px-3 py-1.5 rounded-sm text-xs border transition ' +
-            (active ? 'border-amber-400/70 bg-amber-500/20 text-[#f2d784]' : 'border-amber-500/25 bg-[#0d1122]/80 text-[#aba290] hover:text-[#f2d784]');
-        });
 
         await updateKikuPlayer();
 
@@ -5112,7 +4950,7 @@ function _bct2(it) {
         const sp = st.data.kiku.speakers[st.kikuSpeaker];
         const rows = [];
 
-        if (st.kikuDayFilter === 'ALL') {
+        {
           const activeFull = st.kikuTrack === 0;
           rows.push(`
             <button type="button" data-kiku-track="0" class="md:col-span-2 text-left rounded-sm p-3.5 border transition flex items-center justify-between gap-3 ${activeFull ? 'border-amber-400 bg-amber-500/20' : 'border-amber-500/35 bg-[#10162f]/90 hover:border-amber-400/65'}">
@@ -5128,8 +4966,7 @@ function _bct2(it) {
           `);
         }
 
-        st.data.koe.episodes.forEach((ep) => {
-          if (st.kikuDayFilter !== 'ALL' && String(ep.day) !== st.kikuDayFilter) return;
+        st.data.koe.episodes.slice().sort((a, b) => a.num - b.num).forEach((ep) => {
           const active = st.kikuTrack === ep.num;
           const heard = !!st.prog.kikuHeard[ep.num];
           rows.push(`
@@ -5137,7 +4974,6 @@ function _bct2(it) {
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
                   <span class="font-cinzel text-[10px] text-[#f2d784]">第${String(ep.num).padStart(2, '0')}話</span>
-                  <span class="text-[10px] text-[#aba290]">${ep.day}日目</span>
                   ${heard ? '<span class="text-[10px] text-emerald-300">✓ 聴了</span>' : ''}
                 </div>
                 <div class="text-xs sm:text-[13px] text-[#f5efe2] truncate mt-0.5">${esc(ep.title)}</div>
@@ -5281,25 +5117,11 @@ function _bct2(it) {
             st.yomiPage++; renderYomi(); window.scrollTo({ top: 0, behavior: 'smooth' });
             return;
           }
-          const sDay = e.target.closest('.sho-day-btn');
-          if (sDay) { st.shoDay = Number(sDay.dataset.shoDay); renderSho(); return; }
-          const sCat = e.target.closest('.sho-cat-btn');
-          if (sCat) { st.shoCat = sCat.dataset.shoCat; renderSho(); return; }
-          const sStamp = e.target.closest('[data-sho-stamp]');
-          if (sStamp) {
-            const id = sStamp.dataset.shoStamp;
-            st.prog.shoCount[id] = ((st.prog.shoCount[id] || 0) + 1) % 4;
-            saveProg();
-            renderSho();
-            return;
-          }
           const veil = e.target.closest('[data-toggle-veil="1"]');
           if (veil && veil.classList.contains('is-masked')) {
             veil.classList.remove('is-masked');
             return;
           }
-          const kDay = e.target.closest('.koe-day-btn');
-          if (kDay) { st.koeDay = kDay.dataset.koeDay; renderKoe(); return; }
           const kMask = e.target.closest('.koe-mask-btn');
           if (kMask) { st.koeMask = kMask.dataset.koeMask; renderKoe(); return; }
           const kFlag = e.target.closest('[data-koe-flag]');
@@ -5319,8 +5141,6 @@ function _bct2(it) {
           }
           const spBtn = e.target.closest('.kiku-speaker-btn');
           if (spBtn) { st.kikuSpeaker = spBtn.dataset.kikuSpeaker; stopTTS(); renderKiku(); return; }
-          const kiDay = e.target.closest('.kiku-day-btn');
-          if (kiDay) { st.kikuDayFilter = kiDay.dataset.kikuDay; renderKiku(); return; }
           const kiTr = e.target.closest('[data-kiku-track]');
           if (kiTr) { st.kikuTrack = Number(kiTr.dataset.kikuTrack); stopTTS(); renderKiku(); return; }
         });
@@ -5343,23 +5163,6 @@ function _bct2(it) {
           yUnreadBtn.classList.toggle('text-[#f2d784]', st.yomiUnreadOnly);
           st.yomiPage = 1;
           renderYomi();
-        });
-
-        const sSearch = document.getElementById('sho-search-input');
-        if (sSearch) sSearch.addEventListener('input', (e) => { st.shoQuery = e.target.value; renderSho(); });
-        const sHideHow = document.getElementById('sho-hide-how-btn');
-        if (sHideHow) sHideHow.addEventListener('click', () => {
-          st.shoHideHow = !st.shoHideHow;
-          sHideHow.textContent = st.shoHideHow ? '解き方を隠す ON' : '解き方を隠す OFF';
-          sHideHow.classList.toggle('bg-amber-500/25', st.shoHideHow);
-          renderSho();
-        });
-        const sInc = document.getElementById('sho-incomplete-btn');
-        if (sInc) sInc.addEventListener('click', () => {
-          st.shoIncompleteOnly = !st.shoIncompleteOnly;
-          sInc.classList.toggle('border-amber-400', st.shoIncompleteOnly);
-          sInc.classList.toggle('text-[#f2d784]', st.shoIncompleteOnly);
-          renderSho();
         });
 
         const kSearch = document.getElementById('koe-search-input');
@@ -5450,7 +5253,7 @@ function _bct2(it) {
 
       loadProg();
       bindExtraEvents();
-      window.SixCanons = { renderYomi, renderSho, renderKoe, renderKiku, renderChronicleSummary, ensureLoaded };
+      window.SixCanons = { renderYomi, renderKoe, renderKiku, renderChronicleSummary, ensureLoaded };
     })();
   </script>
   <!-- ==================== 観測の演出（起動の扉・星が灯る・静穏モード・観測の続き） ==================== -->
