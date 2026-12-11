@@ -1170,9 +1170,17 @@
             <label for="trial-pool" class="block text-xs text-[#aba290] mb-1.5">抽出対象</label>
             <select id="trial-pool" class="w-full rounded-sm px-3 py-2.5 text-sm">
               <option value="all">全問からランダム</option>
-              <option value="kt10">確認試験 第10回タグ付き</option>
-              <option value="kt9">確認試験 第9回タグ付き</option>
-              <option value="kt_any">確認試験タグ付き（第1回〜第10回）</option>
+              <option value="kt_any">確認試験タグあり（828問）</option>
+              <option value="kt10">確認試験 第10回（25問）</option>
+              <option value="kt9">確認試験 第9回（24問）</option>
+              <option value="kt8">確認試験 第8回（102問）</option>
+              <option value="kt7">確認試験 第7回（86問）</option>
+              <option value="kt6">確認試験 第6回（142問）</option>
+              <option value="kt5">確認試験 第5回（59問）</option>
+              <option value="kt4">確認試験 第4回（108問）</option>
+              <option value="kt3">確認試験 第3回（105問）</option>
+              <option value="kt2">確認試験 第2回（87問）</option>
+              <option value="kt1">確認試験 第1回（109問）</option>
               <option value="focus">★ 重点マーク付きのみ</option>
               <option value="weak">未着手・要復習を優先</option>
               <option value="review">要復習（異端の疑い）のみ</option>
@@ -3308,8 +3316,8 @@ function _bct2(it) {
         return state.items.filter((it) => {
           if (area && it.area !== area) return false;
           if (subject && it.subject !== subject) return false;
-          if (pool === 'kt10' && !it.ktRounds.includes('10')) return false;
-          if (pool === 'kt9' && !it.ktRounds.includes('9')) return false;
+          const ktM = /^kt(\d+)$/.exec(pool);
+          if (ktM && !it.ktRounds.includes(ktM[1])) return false;
           if (pool === 'kt_any' && !it.kt.length) return false;
           if (pool === 'focus' && !it.focus) return false;
           if (pool === 'review' && getStatus(it.id) !== 'review') return false;
