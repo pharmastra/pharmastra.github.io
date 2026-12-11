@@ -509,13 +509,9 @@
   <!-- ==================== CINEMATIC ENTRANCE GATE (OFFICIAL SITE SOUND CURTAIN) ==================== -->
   <div id="entrance-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 py-6 overflow-y-auto transition-all duration-700">
     <div id="gate-cosmos" aria-hidden="true">
-      <div class="gc-layer gc-nebula-a" data-depth="5"></div>
-      <div class="gc-layer gc-nebula-b" data-depth="8"></div>
-      <div class="gc-layer gc-milkyway" data-depth="6"></div>
-      <div class="gc-layer" data-depth="4"><canvas class="gc-stars" data-n="240" data-r="0.8" data-a="0.45"></canvas></div>
-      <div class="gc-layer gc-planet" data-depth="10"></div>
-      <div class="gc-layer" data-depth="14"><canvas class="gc-stars" data-n="100" data-r="1.1" data-a="0.6"></canvas></div>
-      <div class="gc-layer" data-depth="26"><canvas class="gc-stars" data-n="24" data-r="1.8" data-a="0.26"></canvas></div>
+      <div class="gc-layer" data-depth="5"><img src="parallax/space_bg.webp" alt=""></div>
+      <div class="gc-layer" data-depth="11"><img src="parallax/space_mid.webp" alt=""></div>
+      <div class="gc-layer" data-depth="24"><img src="parallax/space_fg.webp" alt=""></div>
       <div class="gc-layer gc-shade" data-depth="0"></div>
     </div>
     <div class="relative z-10 flex flex-col items-center text-center max-w-md">
@@ -6457,7 +6453,7 @@ function _bct2(it) {
     #entrance-gate { background:radial-gradient(ellipse at 50% 30%, #101636 0%, #04060e 78%); backdrop-filter:none; -webkit-backdrop-filter:none; }
     #gate-cosmos { position:absolute; inset:0; overflow:hidden; pointer-events:none; perspective:900px; }
     .gc-layer { position:absolute; inset:-8%; will-change:transform; }
-    .gc-layer canvas { width:100%; height:100%; display:block; }
+    .gc-layer img { width:100%; height:100%; display:block; object-fit:cover; }
     .gc-nebula-a { background:
       radial-gradient(ellipse 62% 44% at 22% 26%, rgba(76,64,168,.26), transparent 70%),
       radial-gradient(ellipse 50% 38% at 82% 18%, rgba(28,110,140,.22), transparent 70%),
@@ -6850,35 +6846,6 @@ function _bct2(it) {
       const gate = document.getElementById('entrance-gate');
       const cosmos = document.getElementById('gate-cosmos');
       if (!gate || !cosmos) return;
-      cosmos.querySelectorAll('.gc-stars').forEach((cv) => {
-        const n = +cv.dataset.n, rMax = +cv.dataset.r, alpha = +cv.dataset.a;
-        const draw = () => {
-          cv.width = innerWidth * 1.16; cv.height = innerHeight * 1.16;
-          const ctx = cv.getContext('2d');
-          ctx.clearRect(0, 0, cv.width, cv.height);
-          for (let i = 0; i < n; i++) {
-            const x = Math.random() * cv.width, y = Math.random() * cv.height;
-            const r = 0.4 + Math.random() * rMax;
-            const warm = Math.random() < 0.22;
-            const g = ctx.createRadialGradient(x, y, 0, x, y, r * 4);
-            g.addColorStop(0, warm ? 'rgba(255,226,170,' + alpha + ')' : 'rgba(235,242,255,' + alpha + ')');
-            g.addColorStop(1, 'rgba(235,242,255,0)');
-            ctx.fillStyle = g;
-            ctx.beginPath(); ctx.arc(x, y, r * 4, 0, 7); ctx.fill();
-            if (r > rMax * 0.985) {
-              ctx.strokeStyle = 'rgba(240,246,255,' + (alpha * 0.55) + ')';
-              ctx.lineWidth = 0.7;
-              const s = r * 5;
-              ctx.beginPath();
-              ctx.moveTo(x - s, y); ctx.lineTo(x + s, y);
-              ctx.moveTo(x, y - s); ctx.lineTo(x, y + s);
-              ctx.stroke();
-            }
-          }
-        };
-        draw();
-        addEventListener('resize', draw);
-      });
       const layers = [...cosmos.querySelectorAll('.gc-layer')];
       let tx = 0, ty = 0, cx = 0, cy = 0, lastMove = 0;
       addEventListener('pointermove', (e) => {
