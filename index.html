@@ -6443,6 +6443,31 @@ function _bct2(it) {
   })();
   </script>
 
+  <style>
+    #parallax-wrap { width:min(92vw, 470px); margin:0 auto; }
+    #parallax-stage { position:relative; width:100%; aspect-ratio:538/720; max-height:72dvh; overflow:hidden; perspective:900px; touch-action:none; cursor:grab;
+      background:radial-gradient(ellipse at 50% 35%, #141b36 0%, #05060f 75%); font-family:"Hiragino Mincho ProN","Yu Mincho",serif; }
+    .px-layer { position:absolute; inset:-6%; will-change:transform; pointer-events:none; display:flex; align-items:center; justify-content:center; }
+    .px-layer img { width:100%; height:100%; object-fit:cover; transition:opacity .6s ease; }
+    .px-book { align-items:flex-start; padding-top:11%; }
+    .px-book div { font-size:13px; letter-spacing:.6em; text-indent:.6em; color:#cdbf9a; text-shadow:0 2px 14px #000; }
+    .px-name { align-items:flex-start; padding-top:17%; }
+    #px-name { font-size:clamp(38px,11vw,62px); letter-spacing:.22em; text-indent:.22em; font-weight:600; white-space:nowrap;
+      background:linear-gradient(180deg,#fff8e6,#cdb27c); -webkit-background-clip:text; background-clip:text; color:transparent;
+      filter:drop-shadow(0 3px 18px rgba(0,0,0,.9)); }
+    .px-line { align-items:flex-end; padding-bottom:25%; }
+    #px-line { font-size:clamp(14px,3.6vw,18px); letter-spacing:.1em; color:#f5efdd; text-align:center; padding:0 10%;
+      text-shadow:0 2px 12px #000,0 0 30px rgba(0,0,0,.95); }
+    .px-vignette { background:radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(2,3,10,.7) 100%); }
+    #parallax-ui { position:absolute; left:0; right:0; bottom:14px; display:flex; flex-direction:column; align-items:center; gap:9px; z-index:5;
+      font-family:"Hiragino Mincho ProN","Yu Mincho",serif; }
+    #parallax-hint { font-size:11px; letter-spacing:.3em; text-indent:.3em; color:rgba(232,228,216,.65); font-family:sans-serif; text-shadow:0 1px 8px #000; }
+    #parallax-btns { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
+    #parallax-btns button { font-family:inherit; font-size:11.5px; letter-spacing:.1em; white-space:nowrap; padding:7px 10px 7px calc(10px + .1em);
+      color:#e8e4d8; background:rgba(16,20,40,.55); border:1px solid rgba(205,191,154,.45); border-radius:999px; backdrop-filter:blur(6px); cursor:pointer; }
+    #parallax-btns button.on { background:rgba(205,191,154,.92); color:#141830; border-color:transparent; }
+  </style>
+
   <!-- ==================== 予告シアターモーダル（アップ再生） ==================== -->
   <style>
     @keyframes trailerZoomIn {
@@ -6502,6 +6527,10 @@ function _bct2(it) {
           <span>パッヘルベル《カノン》</span>
           <span class="text-[10px] text-amber-300/80 group-hover:translate-x-0.5 transition">▶</span>
         </button>
+        <button type="button" data-trailer-play="parallax" class="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-sm border border-amber-400/35 bg-[#0a0f22]/90 font-mincho text-sm tracking-[0.12em] text-[#f5efe2] hover:border-amber-300 hover:bg-amber-500/15 hover:text-[#f2d784] transition text-left">
+          <span>観測者の生涯の書（立体）</span>
+          <span class="text-[10px] text-amber-300/80 group-hover:translate-x-0.5 transition">▶</span>
+        </button>
       </div>
     </div>
   </div>
@@ -6514,6 +6543,7 @@ function _bct2(it) {
           <button type="button" role="tab" data-trailer-switch="moonlight" class="trailer-modal-tab px-3 py-1.5 rounded-full border border-amber-500/35 bg-[#0b1024]/85 text-[11px] sm:text-xs font-mincho tracking-[0.1em] text-[#ede6d6] hover:border-amber-300 transition">ベートーヴェン《月光》第1楽章</button>
           <button type="button" role="tab" data-trailer-switch="gymnopedie" class="trailer-modal-tab px-3 py-1.5 rounded-full border border-amber-500/35 bg-[#0b1024]/85 text-[11px] sm:text-xs font-mincho tracking-[0.1em] text-[#ede6d6] hover:border-amber-300 transition">サティ《ジムノペディ第1番》</button>
           <button type="button" role="tab" data-trailer-switch="canon" class="trailer-modal-tab px-3 py-1.5 rounded-full border border-amber-500/35 bg-[#0b1024]/85 text-[11px] sm:text-xs font-mincho tracking-[0.1em] text-[#ede6d6] hover:border-amber-300 transition">パッヘルベル《カノン》</button>
+          <button type="button" role="tab" data-trailer-switch="parallax" class="trailer-modal-tab px-3 py-1.5 rounded-full border border-amber-500/35 bg-[#0b1024]/85 text-[11px] sm:text-xs font-mincho tracking-[0.1em] text-[#ede6d6] hover:border-amber-300 transition">観測者の生涯の書（立体）</button>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2">
           <button type="button" id="trailer-title-btn" class="px-3.5 py-1.5 rounded-full border border-amber-400/45 bg-[#0b1024]/90 text-xs tracking-[0.16em] text-[#f2d784] hover:bg-amber-500/20 transition">タイトルに戻る</button>
@@ -6523,6 +6553,23 @@ function _bct2(it) {
       <!-- Cinema Video Stage (Zooms up smoothly) -->
       <div id="trailer-video-wrap" class="is-wide relative rounded-sm overflow-hidden border border-amber-400/55 bg-black shadow-[0_0_60px_rgba(212,175,55,0.22)] flex items-center justify-center">
         <video id="trailer-video-el" class="w-full h-full object-contain bg-black" controls playsinline preload="metadata"></video>
+      </div>
+
+      <!-- 立体パララックスステージ -->
+      <div id="parallax-wrap" class="hidden relative rounded-sm overflow-hidden border border-amber-400/55 bg-[#05060f] shadow-[0_0_60px_rgba(212,175,55,0.22)]">
+        <div id="parallax-stage">
+          <div class="px-layer" data-depth="7"><img id="px-bg" alt=""></div>
+          <div class="px-layer px-book" data-depth="13"><div>観測者の生涯の書</div></div>
+          <div class="px-layer px-name" data-depth="17"><div id="px-name"></div></div>
+          <div class="px-layer" data-depth="30"><img id="px-char" alt=""></div>
+          <div class="px-layer" data-depth="47"><img id="px-fg" alt=""></div>
+          <div class="px-layer px-line" data-depth="38"><div id="px-line"></div></div>
+          <div class="px-layer px-vignette" data-depth="0"></div>
+        </div>
+        <div id="parallax-ui">
+          <div id="parallax-hint">ドラッグ／マウスで奥行きが動きます</div>
+          <div id="parallax-btns"></div>
+        </div>
       </div>
 
       <!-- Now Playing Track Title -->
@@ -6549,6 +6596,11 @@ function _bct2(it) {
           title: 'パッヘルベル《カノン》',
           src: 'videos/03_canon_grand_16x9.mp4',
           orientation: 'wide'
+        },
+        parallax: {
+          title: '観測者の生涯の書（立体）',
+          src: null,
+          orientation: 'parallax'
         }
       };
 
@@ -6612,6 +6664,19 @@ function _bct2(it) {
 
         titleEl.textContent = item.title;
 
+        // 立体パララックス表示の切り替え
+        const pxWrap = document.getElementById('parallax-wrap');
+        if (key === 'parallax') {
+          videoEl.pause();
+          videoWrap.classList.add('hidden');
+          if (pxWrap) pxWrap.classList.remove('hidden');
+          if (window.SouParallax) window.SouParallax.start();
+        } else {
+          videoWrap.classList.remove('hidden');
+          if (pxWrap) pxWrap.classList.add('hidden');
+          if (window.SouParallax) window.SouParallax.stop();
+        }
+
         // Show modal with cinema zoom-up animation
         modal.classList.remove('hidden');
         modal.classList.remove('open');
@@ -6619,7 +6684,9 @@ function _bct2(it) {
         modal.classList.add('open');
 
         // Load and autoplay
-        if (videoEl.getAttribute('src') !== item.src) {
+        if (!item.src) {
+          // 立体パララックスは動画なし
+        } else if (videoEl.getAttribute('src') !== item.src) {
           videoEl.setAttribute('src', item.src);
           videoEl.load();
         } else {
@@ -6633,6 +6700,7 @@ function _bct2(it) {
 
       function closeTrailer() {
         videoEl.pause();
+        if (window.SouParallax) window.SouParallax.stop();
         modal.classList.remove('open');
         modal.classList.add('hidden');
       }
@@ -6674,6 +6742,69 @@ function _bct2(it) {
         if (!modal.classList.contains('hidden')) closeTrailer();
         else if (selectOverlay && !selectOverlay.classList.contains('hidden')) closeTrailerSelect();
       });
+    })();
+
+    // ===== 立体パララックス（観測者の生涯の書） =====
+    (function () {
+      const CHARS = [
+        { key: 'astrea',    name: 'アストレア',   line: '「文字になった思考は、いつか未来の人を動かすのよ」' },
+        { key: 'leonhardt', name: 'レオンハルト', line: '「俺は、理を継ぐ者として歩いていく」' },
+        { key: 'clara',     name: 'クララ',       line: '「もう古い処方をただ写すだけのあたしじゃない」' },
+        { key: 'johannes',  name: 'ヨハネス',     line: '「残る務めは、最後の1冊を仕上げることです」' }
+      ];
+      const stage = document.getElementById('parallax-stage');
+      if (!stage) return;
+      const bg = document.getElementById('px-bg');
+      const ch = document.getElementById('px-char');
+      const fg = document.getElementById('px-fg');
+      const nameEl = document.getElementById('px-name');
+      const lineEl = document.getElementById('px-line');
+      const btns = document.getElementById('parallax-btns');
+      const layers = [...stage.querySelectorAll('.px-layer')];
+      let shown = -1;
+      function show(i) {
+        if (i === shown) return;
+        shown = i;
+        const k = CHARS[i].key;
+        [bg, ch, fg].forEach((el) => { el.style.opacity = 0; });
+        setTimeout(() => {
+          bg.src = 'parallax/' + k + '_bg.webp';
+          ch.src = 'parallax/' + k + '_char.webp';
+          fg.src = 'parallax/' + k + '_fg.webp';
+          [bg, ch, fg].forEach((el) => { el.onload = () => { el.style.opacity = 1; }; });
+        }, 180);
+        nameEl.textContent = CHARS[i].name;
+        lineEl.textContent = CHARS[i].line;
+        [...btns.children].forEach((b, j) => b.classList.toggle('on', j === i));
+      }
+      CHARS.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = c.name;
+        b.addEventListener('click', () => show(i));
+        btns.appendChild(b);
+      });
+      let tx = 0, ty = 0, cx = 0, cy = 0, lastMove = 0, raf = null;
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        lastMove = performance.now();
+      });
+      function tick(t) {
+        if (t - lastMove > 2600) { tx = Math.sin(t * 0.00022) * 0.6; ty = Math.cos(t * 0.00017) * 0.42; }
+        cx += (tx - cx) * 0.055;
+        cy += (ty - cy) * 0.055;
+        for (const L of layers) {
+          const d = +L.dataset.depth;
+          L.style.transform = 'translate3d(' + (-cx * d) + 'px,' + (-cy * d * 0.6) + 'px,0) rotateY(' + (cx * d * 0.05) + 'deg) rotateX(' + (-cy * d * 0.032) + 'deg)';
+        }
+        raf = requestAnimationFrame(tick);
+      }
+      window.SouParallax = {
+        start() { show(shown < 0 ? 0 : shown); if (!raf) raf = requestAnimationFrame(tick); },
+        stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+      };
     })();
   </script>
 </body>
