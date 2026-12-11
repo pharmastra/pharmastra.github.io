@@ -1473,9 +1473,6 @@
         <h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">聴。　天球音響書庫</h2>
         <p class="font-mincho text-sm sm:text-base text-[#f2d784] tracking-[0.18em] mt-2">青山龍星・四国めたん　全40話＋全編（計82音源）</p>
         <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
-          <a href="https://drive.google.com/drive/folders/1-Gdju9XsjrJy4i5IjXT9tyfvsUiGJ_T1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm border border-amber-500/35 bg-[#0c1124]/90 text-[11px] text-[#f2d784] hover:bg-amber-500/15 transition">音声教材 聴。フォルダ ↗</a>
-          <a href="https://drive.google.com/drive/folders/1n7yIFE3TjqNCPhypEGTL0v-4FUct7ZYr" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm border border-indigo-400/40 bg-indigo-950/30 text-[11px] text-indigo-200 hover:bg-indigo-900/40 transition">青山龍星フォルダ（41音源）↗</a>
-          <a href="https://drive.google.com/drive/folders/1ImvfPDBYnX8Zy1Wm3wYIa6Zs1VbNj8Lc" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm border border-rose-400/40 bg-rose-950/30 text-[11px] text-rose-200 hover:bg-rose-900/40 transition">四国めたんフォルダ（41音源）↗</a>
           <a href="#kiku-jyuten-shelf" class="px-3 py-1.5 rounded-sm border border-amber-400/50 bg-amber-500/15 text-[11px] text-[#f2d784] hover:bg-amber-500/25 transition">★ 重点6冊の棚（青山龍星）↓</a>
         </div>
       </div>
@@ -1592,7 +1589,6 @@
             <p class="text-xs text-[#aba290] mt-1">話者：青山龍星　重点884問の6冊を冊ごとに聴取（audio/jyuten/ にMP3を置くと自動で直接再生）</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-[11px]">
-            <a href="https://drive.google.com/drive/folders/17G-pTgFHnVyLfbChL5HvqxxO5KPTiGvq" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-sm border border-amber-500/35 bg-[#0c1124]/90 text-[#f2d784] hover:bg-amber-500/15 transition">4_音声原稿フォルダ ↗</a>
             <div class="flex items-center gap-1.5">
               <span class="text-[#aba290]">再生速度</span>
               <select id="kiku-jyuten-rate" class="bg-[#0a1024] border border-amber-500/35 rounded px-2 py-1 text-[11px] text-[#f2d784]">
@@ -5028,15 +5024,8 @@ function _bct2(it) {
           }
         } else {
           if (localWrap) localWrap.classList.add('hidden');
-          if (driveWrap) driveWrap.classList.remove('hidden');
-          if (srcBadge) srcBadge.textContent = 'Google Drive 公式MP3';
-          if (iframe) {
-            const targetSrc = `https://drive.google.com/file/d/${fileId}/preview`;
-            if (iframe.getAttribute('data-current-src') !== targetSrc) {
-              iframe.src = targetSrc;
-              iframe.setAttribute('data-current-src', targetSrc);
-            }
-          }
+          if (driveWrap) driveWrap.classList.add('hidden');
+          if (srcBadge) srcBadge.textContent = '音声未収録';
         }
 
         const heardBtn = document.getElementById('kiku-mark-heard-btn');
@@ -5186,14 +5175,7 @@ function _bct2(it) {
           let playerHtml = '';
           if (hasNative) {
             playerHtml = `<audio class="jyuten-native-audio w-full h-9 mt-2" controls preload="none" src="${b.nativeUrl}" data-jyuten-id="${b.id}"></audio>`;
-          } else if (hasDrive) {
-            const openDrive = jyutenActiveDriveId === b.id;
-            playerHtml = openDrive
-              ? `<div class="mt-2 w-full overflow-hidden rounded-sm border border-amber-500/25 bg-black/50"><iframe src="https://drive.google.com/file/d/${b.driveId}/preview" class="w-full h-20 border-0" allow="autoplay" title="${esc(b.file)}"></iframe></div>`
-              : `<div class="mt-2 flex flex-wrap items-center gap-2">
-                   <button type="button" data-jyuten-drive="${b.id}" class="px-3 py-1.5 rounded-sm border border-amber-400/60 bg-amber-500/15 text-xs text-[#f2d784] hover:bg-amber-500/25 transition">▶ Google Driveで再生</button>
-                   <a href="https://drive.google.com/file/d/${b.driveId}/view" target="_blank" rel="noopener noreferrer" class="text-[11px] text-[#aba290] hover:text-[#f2d784] underline">別タブで開く ↗</a>
-                 </div>`;
+          } else if (false) {
           } else {
             playerHtml = `<p class="mt-2 text-[11px] text-[#aba290]/85">音声未収録（<code class="text-amber-300/80">audio/jyuten/${esc(b.file)}</code> を配置すると自動で再生できます）</p>`;
           }
