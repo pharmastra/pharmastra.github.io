@@ -6455,7 +6455,7 @@ function _bct2(it) {
     #px-name { font-size:clamp(38px,11vw,62px); letter-spacing:.22em; text-indent:.22em; font-weight:600; white-space:nowrap;
       background:linear-gradient(180deg,#fff8e6,#cdb27c); -webkit-background-clip:text; background-clip:text; color:transparent;
       filter:drop-shadow(0 3px 18px rgba(0,0,0,.9)); }
-    .px-line { align-items:flex-end; padding-bottom:25%; }
+    .px-line { align-items:flex-end; padding-bottom:29%; }
     #px-line { font-size:clamp(14px,3.6vw,18px); letter-spacing:.1em; color:#f5efdd; text-align:center; padding:0 10%;
       text-shadow:0 2px 12px #000,0 0 30px rgba(0,0,0,.95); }
     .px-vignette { background:radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(2,3,10,.7) 100%); }
@@ -6466,6 +6466,9 @@ function _bct2(it) {
     #parallax-btns button { font-family:inherit; font-size:11.5px; letter-spacing:.1em; white-space:nowrap; padding:7px 10px 7px calc(10px + .1em);
       color:#e8e4d8; background:rgba(16,20,40,.55); border:1px solid rgba(205,191,154,.45); border-radius:999px; backdrop-filter:blur(6px); cursor:pointer; }
     #parallax-btns button.on { background:rgba(205,191,154,.92); color:#141830; border-color:transparent; }
+    #parallax-open-book { font-family:inherit; font-size:14px; letter-spacing:.22em; text-indent:.22em; white-space:nowrap;
+      padding:10px 26px 10px calc(26px + .22em); color:#141830; background:linear-gradient(180deg,#f2d784,#cdb27c);
+      border:none; border-radius:999px; cursor:pointer; box-shadow:0 4px 22px rgba(212,175,55,.4); }
   </style>
 
   <!-- ==================== 予告シアターモーダル（アップ再生） ==================== -->
@@ -6528,7 +6531,7 @@ function _bct2(it) {
           <span class="text-[10px] text-amber-300/80 group-hover:translate-x-0.5 transition">▶</span>
         </button>
         <button type="button" data-trailer-play="parallax" class="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-sm border border-amber-400/35 bg-[#0a0f22]/90 font-mincho text-sm tracking-[0.12em] text-[#f5efe2] hover:border-amber-300 hover:bg-amber-500/15 hover:text-[#f2d784] transition text-left">
-          <span>観測者の生涯の書（立体）</span>
+          <span>観測者の生涯の書</span>
           <span class="text-[10px] text-amber-300/80 group-hover:translate-x-0.5 transition">▶</span>
         </button>
       </div>
@@ -6543,7 +6546,7 @@ function _bct2(it) {
           <button type="button" role="tab" data-trailer-switch="moonlight" class="trailer-modal-tab px-3 py-1.5 rounded-full border border-amber-500/35 bg-[#0b1024]/85 text-[11px] sm:text-xs font-mincho tracking-[0.1em] text-[#ede6d6] hover:border-amber-300 transition">ベートーヴェン《月光》第1楽章</button>
           <button type="button" role="tab" data-trailer-switch="gymnopedie" class="trailer-modal-tab px-3 py-1.5 rounded-full border border-amber-500/35 bg-[#0b1024]/85 text-[11px] sm:text-xs font-mincho tracking-[0.1em] text-[#ede6d6] hover:border-amber-300 transition">サティ《ジムノペディ第1番》</button>
           <button type="button" role="tab" data-trailer-switch="canon" class="trailer-modal-tab px-3 py-1.5 rounded-full border border-amber-500/35 bg-[#0b1024]/85 text-[11px] sm:text-xs font-mincho tracking-[0.1em] text-[#ede6d6] hover:border-amber-300 transition">パッヘルベル《カノン》</button>
-          <button type="button" role="tab" data-trailer-switch="parallax" class="trailer-modal-tab px-3 py-1.5 rounded-full border border-amber-500/35 bg-[#0b1024]/85 text-[11px] sm:text-xs font-mincho tracking-[0.1em] text-[#ede6d6] hover:border-amber-300 transition">観測者の生涯の書（立体）</button>
+          <button type="button" role="tab" data-trailer-switch="parallax" class="trailer-modal-tab px-3 py-1.5 rounded-full border border-amber-500/35 bg-[#0b1024]/85 text-[11px] sm:text-xs font-mincho tracking-[0.1em] text-[#ede6d6] hover:border-amber-300 transition">観測者の生涯の書</button>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2">
           <button type="button" id="trailer-title-btn" class="px-3.5 py-1.5 rounded-full border border-amber-400/45 bg-[#0b1024]/90 text-xs tracking-[0.16em] text-[#f2d784] hover:bg-amber-500/20 transition">タイトルに戻る</button>
@@ -6559,16 +6562,16 @@ function _bct2(it) {
       <div id="parallax-wrap" class="hidden relative rounded-sm overflow-hidden border border-amber-400/55 bg-[#05060f] shadow-[0_0_60px_rgba(212,175,55,0.22)]">
         <div id="parallax-stage">
           <div class="px-layer" data-depth="7"><img id="px-bg" alt=""></div>
-          <div class="px-layer px-book" data-depth="13"><div>観測者の生涯の書</div></div>
-          <div class="px-layer px-name" data-depth="17"><div id="px-name"></div></div>
           <div class="px-layer" data-depth="30"><img id="px-char" alt=""></div>
+          <div class="px-layer px-book" data-depth="34"><div>観測者の生涯の書</div></div>
+          <div class="px-layer px-name" data-depth="36"><div id="px-name"></div></div>
           <div class="px-layer" data-depth="47"><img id="px-fg" alt=""></div>
           <div class="px-layer px-line" data-depth="38"><div id="px-line"></div></div>
           <div class="px-layer px-vignette" data-depth="0"></div>
         </div>
         <div id="parallax-ui">
-          <div id="parallax-hint">ドラッグ／マウスで奥行きが動きます</div>
           <div id="parallax-btns"></div>
+          <button type="button" id="parallax-open-book"></button>
         </div>
       </div>
 
@@ -6598,7 +6601,7 @@ function _bct2(it) {
           orientation: 'wide'
         },
         parallax: {
-          title: '観測者の生涯の書（立体）',
+          title: '観測者の生涯の書',
           src: null,
           orientation: 'parallax'
         }
@@ -6718,6 +6721,7 @@ function _bct2(it) {
         window.scrollTo(0, 0);
       }
       if (titleBtn) titleBtn.addEventListener('click', backToTitle);
+      window.SouTrailerClose = closeTrailer;
 
       // Title page 3 song buttons
       document.querySelectorAll('[data-trailer-play]').forEach((btn) => {
@@ -6775,6 +6779,8 @@ function _bct2(it) {
         }, 180);
         nameEl.textContent = CHARS[i].name;
         lineEl.textContent = CHARS[i].line;
+        const ob = document.getElementById('parallax-open-book');
+        if (ob) ob.textContent = CHARS[i].name + 'の書をひらく';
         [...btns.children].forEach((b, j) => b.classList.toggle('on', j === i));
       }
       CHARS.forEach((c, i) => {
@@ -6801,6 +6807,12 @@ function _bct2(it) {
         }
         raf = requestAnimationFrame(tick);
       }
+      const openBtn = document.getElementById('parallax-open-book');
+      if (openBtn) openBtn.addEventListener('click', () => {
+        const k = CHARS[Math.max(0, shown)].key;
+        if (window.SouTrailerClose) window.SouTrailerClose();
+        if (window.SouLife) window.SouLife.open(k);
+      });
       window.SouParallax = {
         start() { show(shown < 0 ? 0 : shown); if (!raf) raf = requestAnimationFrame(tick); },
         stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
