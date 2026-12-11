@@ -507,8 +507,18 @@
   <div class="cinema-vignette" aria-hidden="true"></div>
 
   <!-- ==================== CINEMATIC ENTRANCE GATE (OFFICIAL SITE SOUND CURTAIN) ==================== -->
-  <div id="entrance-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 py-6 overflow-y-auto bg-[#04060e]/95 backdrop-blur-md transition-all duration-700">
-    <div class="relative flex flex-col items-center text-center max-w-md">
+  <div id="entrance-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 py-6 overflow-y-auto transition-all duration-700">
+    <div id="gate-cosmos" aria-hidden="true">
+      <div class="gc-layer gc-nebula-a" data-depth="5"></div>
+      <div class="gc-layer gc-nebula-b" data-depth="8"></div>
+      <div class="gc-layer gc-milkyway" data-depth="6"></div>
+      <div class="gc-layer" data-depth="4"><canvas class="gc-stars" data-n="420" data-r="1.1" data-a="0.75"></canvas></div>
+      <div class="gc-layer gc-planet" data-depth="10"></div>
+      <div class="gc-layer" data-depth="14"><canvas class="gc-stars" data-n="220" data-r="1.7" data-a="0.95"></canvas></div>
+      <div class="gc-layer" data-depth="26"><canvas class="gc-stars" data-n="46" data-r="2.6" data-a="0.34"></canvas></div>
+      <div class="gc-layer gc-shade" data-depth="0"></div>
+    </div>
+    <div class="relative z-10 flex flex-col items-center text-center max-w-md">
       <!-- Spinning Astrolabe Emblem -->
       <div class="relative w-28 h-28 flex items-center justify-center mb-6">
         <svg class="absolute inset-0 w-full h-full text-amber-300/70 spin-slow" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1">
@@ -6444,6 +6454,22 @@ function _bct2(it) {
   </script>
 
   <style>
+    #entrance-gate { background:radial-gradient(ellipse at 50% 30%, rgba(16,22,52,.72) 0%, rgba(4,6,16,.9) 78%); backdrop-filter:none; -webkit-backdrop-filter:none; }
+    #gate-cosmos { position:absolute; inset:0; overflow:hidden; pointer-events:none; perspective:900px; }
+    .gc-layer { position:absolute; inset:-8%; will-change:transform; }
+    .gc-layer canvas { width:100%; height:100%; display:block; }
+    .gc-nebula-a { background:
+      radial-gradient(ellipse 62% 44% at 22% 26%, rgba(76,64,168,.5), transparent 70%),
+      radial-gradient(ellipse 50% 38% at 82% 18%, rgba(28,110,140,.42), transparent 70%),
+      radial-gradient(ellipse 44% 34% at 68% 62%, rgba(150,84,140,.3), transparent 70%); filter:blur(6px); }
+    .gc-nebula-b { background:
+      radial-gradient(ellipse 40% 30% at 38% 72%, rgba(212,150,70,.22), transparent 70%),
+      radial-gradient(ellipse 34% 26% at 12% 58%, rgba(52,90,190,.34), transparent 70%); filter:blur(10px); }
+    .gc-milkyway { background:linear-gradient(115deg, transparent 34%, rgba(210,220,255,.10) 44%, rgba(240,240,255,.2) 50%, rgba(210,220,255,.10) 56%, transparent 66%); filter:blur(14px); }
+    .gc-planet { inset:auto -30% -58% -30%; height:78%; border-radius:50%;
+      background:radial-gradient(ellipse at 50% 0%, rgba(150,190,255,.5) 0%, rgba(70,100,190,.34) 26%, rgba(24,34,84,.55) 52%, rgba(6,8,26,.92) 78%);
+      box-shadow:0 -18px 90px rgba(130,170,255,.35), inset 0 14px 44px rgba(190,215,255,.4); }
+    .gc-shade { background:radial-gradient(ellipse at 50% 46%, transparent 46%, rgba(2,3,10,.62) 100%); }
     #parallax-wrap { width:min(92vw, 470px); margin:0 auto; }
     #parallax-stage { position:relative; width:100%; aspect-ratio:538/720; max-height:72dvh; overflow:hidden; perspective:900px; touch-action:none; cursor:grab;
       background:radial-gradient(ellipse at 50% 35%, #141b36 0%, #05060f 75%); font-family:"Hiragino Mincho ProN","Yu Mincho",serif; }
@@ -6817,6 +6843,62 @@ function _bct2(it) {
         start() { show(shown < 0 ? 0 : shown); if (!raf) raf = requestAnimationFrame(tick); },
         stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
       };
+    })();
+
+    // ===== トップ画面の宇宙パララックス =====
+    (function () {
+      const gate = document.getElementById('entrance-gate');
+      const cosmos = document.getElementById('gate-cosmos');
+      if (!gate || !cosmos) return;
+      cosmos.querySelectorAll('.gc-stars').forEach((cv) => {
+        const n = +cv.dataset.n, rMax = +cv.dataset.r, alpha = +cv.dataset.a;
+        const draw = () => {
+          cv.width = innerWidth * 1.16; cv.height = innerHeight * 1.16;
+          const ctx = cv.getContext('2d');
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          for (let i = 0; i < n; i++) {
+            const x = Math.random() * cv.width, y = Math.random() * cv.height;
+            const r = 0.4 + Math.random() * rMax;
+            const warm = Math.random() < 0.22;
+            const g = ctx.createRadialGradient(x, y, 0, x, y, r * 4);
+            g.addColorStop(0, warm ? 'rgba(255,226,170,' + alpha + ')' : 'rgba(235,242,255,' + alpha + ')');
+            g.addColorStop(1, 'rgba(235,242,255,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(x, y, r * 4, 0, 7); ctx.fill();
+            if (r > rMax * 0.94) {
+              ctx.strokeStyle = 'rgba(240,246,255,' + (alpha * 0.55) + ')';
+              ctx.lineWidth = 0.7;
+              const s = r * 7;
+              ctx.beginPath();
+              ctx.moveTo(x - s, y); ctx.lineTo(x + s, y);
+              ctx.moveTo(x, y - s); ctx.lineTo(x, y + s);
+              ctx.stroke();
+            }
+          }
+        };
+        draw();
+        addEventListener('resize', draw);
+      });
+      const layers = [...cosmos.querySelectorAll('.gc-layer')];
+      let tx = 0, ty = 0, cx = 0, cy = 0, lastMove = 0;
+      addEventListener('pointermove', (e) => {
+        tx = (e.clientX / innerWidth - 0.5) * 2;
+        ty = (e.clientY / innerHeight - 0.5) * 2;
+        lastMove = performance.now();
+      });
+      function tick(t) {
+        if (!gate.classList.contains('hidden') && !gate.classList.contains('gate-closing')) {
+          if (t - lastMove > 2600) { tx = Math.sin(t * 0.0002) * 0.55; ty = Math.cos(t * 0.00016) * 0.4; }
+          cx += (tx - cx) * 0.045;
+          cy += (ty - cy) * 0.045;
+          for (const L of layers) {
+            const d = +L.dataset.depth;
+            L.style.transform = 'translate3d(' + (-cx * d) + 'px,' + (-cy * d * 0.6) + 'px,0)';
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
     })();
   </script>
 </body>
