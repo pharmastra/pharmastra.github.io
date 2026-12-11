@@ -1038,7 +1038,7 @@
             </select>
           </div>
           <div>
-            <label for="filter-kt" class="block text-[11px] text-[#aba290] mb-1">確認試験タグ</label>
+            <label for="filter-kt" class="block text-[11px] text-[#aba290] mb-1">確認試験の関連問題</label>
             <select id="filter-kt" class="w-full rounded-sm px-3 py-2 text-xs sm:text-sm">
               <option value="">すべて（1,725問）</option>
               <option value="any">確認試験タグあり（828問）</option>
@@ -1167,24 +1167,29 @@
             </select>
           </div>
           <div>
-            <label for="trial-pool" class="block text-xs text-[#aba290] mb-1.5">抽出対象</label>
-            <select id="trial-pool" class="w-full rounded-sm px-3 py-2.5 text-sm">
-              <option value="all">全問からランダム</option>
-              <option value="kt_any">確認試験タグあり（828問）</option>
-              <option value="kt10">確認試験 第10回（25問）</option>
-              <option value="kt9">確認試験 第9回（24問）</option>
-              <option value="kt8">確認試験 第8回（102問）</option>
-              <option value="kt7">確認試験 第7回（86問）</option>
-              <option value="kt6">確認試験 第6回（142問）</option>
-              <option value="kt5">確認試験 第5回（59問）</option>
-              <option value="kt4">確認試験 第4回（108問）</option>
-              <option value="kt3">確認試験 第3回（105問）</option>
-              <option value="kt2">確認試験 第2回（87問）</option>
-              <option value="kt1">確認試験 第1回（109問）</option>
-              <option value="focus">★ 重点マーク付きのみ</option>
-              <option value="weak">未着手・要復習を優先</option>
-              <option value="review">要復習（異端の疑い）のみ</option>
-            </select>
+            <span class="block text-xs text-[#aba290] mb-1.5">抽出対象</span>
+            <div class="grid grid-cols-4 gap-1.5" role="tablist" aria-label="抽出対象">
+              <button type="button" data-pool-tab="all" class="trial-pool-btn rounded-sm px-1 py-2.5 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">全問</button>
+              <button type="button" data-pool-tab="focus" class="trial-pool-btn rounded-sm px-1 py-2.5 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">重点</button>
+              <button type="button" data-pool-tab="kt" class="trial-pool-btn rounded-sm px-1 py-2.5 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">確認試験</button>
+              <button type="button" data-pool-tab="review" class="trial-pool-btn rounded-sm px-1 py-2.5 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">復習</button>
+            </div>
+            <div id="trial-pool-kt" class="hidden grid-cols-5 gap-1.5 mt-1.5">
+              <button type="button" data-pool-kt="1" class="trial-pool-btn rounded-sm px-1 py-2 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">第1回</button>
+              <button type="button" data-pool-kt="2" class="trial-pool-btn rounded-sm px-1 py-2 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">第2回</button>
+              <button type="button" data-pool-kt="3" class="trial-pool-btn rounded-sm px-1 py-2 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">第3回</button>
+              <button type="button" data-pool-kt="4" class="trial-pool-btn rounded-sm px-1 py-2 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">第4回</button>
+              <button type="button" data-pool-kt="5" class="trial-pool-btn rounded-sm px-1 py-2 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">第5回</button>
+              <button type="button" data-pool-kt="6" class="trial-pool-btn rounded-sm px-1 py-2 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">第6回</button>
+              <button type="button" data-pool-kt="7" class="trial-pool-btn rounded-sm px-1 py-2 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">第7回</button>
+              <button type="button" data-pool-kt="8" class="trial-pool-btn rounded-sm px-1 py-2 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">第8回</button>
+              <button type="button" data-pool-kt="9" class="trial-pool-btn rounded-sm px-1 py-2 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">第9回</button>
+              <button type="button" data-pool-kt="10" class="trial-pool-btn rounded-sm px-1 py-2 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">第10回</button>
+            </div>
+            <div id="trial-pool-review" class="hidden grid-cols-2 gap-1.5 mt-1.5">
+              <button type="button" data-pool-review="weak" class="trial-pool-btn rounded-sm px-1 py-2 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">未着手・要復習</button>
+              <button type="button" data-pool-review="review" class="trial-pool-btn rounded-sm px-1 py-2 text-xs sm:text-sm border border-amber-500/25 text-[#ede6d6] whitespace-nowrap">要復習のみ</button>
+            </div>
           </div>
           <div>
             <label for="trial-count" class="block text-xs text-[#aba290] mb-1.5">出題数</label>
@@ -3307,10 +3312,41 @@ function _bct2(it) {
         return choices;
       }
 
+      let trialPoolTab = 'all';
+      let trialPoolKt = '1';
+      let trialPoolReview = 'weak';
+
+      function getTrialPoolValue() {
+        if (trialPoolTab === 'kt') return 'kt' + trialPoolKt;
+        if (trialPoolTab === 'review') return trialPoolReview;
+        return trialPoolTab;
+      }
+
+      function renderTrialPool() {
+        const mark = (btn, on) => {
+          btn.style.background = on ? 'linear-gradient(135deg, #d4af37, #b8860b)' : '';
+          btn.style.color = on ? '#14100a' : '';
+          btn.style.fontWeight = on ? '700' : '';
+          btn.style.borderColor = on ? '#d4af37' : '';
+        };
+        document.querySelectorAll('[data-pool-tab]').forEach((b) => mark(b, b.dataset.poolTab === trialPoolTab));
+        document.querySelectorAll('[data-pool-kt]').forEach((b) => mark(b, b.dataset.poolKt === trialPoolKt));
+        document.querySelectorAll('[data-pool-review]').forEach((b) => mark(b, b.dataset.poolReview === trialPoolReview));
+        const ktRow = document.getElementById('trial-pool-kt');
+        const rvRow = document.getElementById('trial-pool-review');
+        if (ktRow) { ktRow.classList.toggle('hidden', trialPoolTab !== 'kt'); ktRow.classList.toggle('grid', trialPoolTab === 'kt'); }
+        if (rvRow) { rvRow.classList.toggle('hidden', trialPoolTab !== 'review'); rvRow.classList.toggle('grid', trialPoolTab === 'review'); }
+      }
+
+      function setTrialPoolTab(tab) {
+        trialPoolTab = tab;
+        renderTrialPool();
+      }
+
       function getTrialCandidates() {
         const area = document.getElementById('trial-area').value;
         const subject = document.getElementById('trial-subject').value;
-        const pool = document.getElementById('trial-pool').value;
+        const pool = getTrialPoolValue();
         const mode = document.querySelector('input[name="trial-mode"]:checked').value;
 
         return state.items.filter((it) => {
@@ -3318,7 +3354,6 @@ function _bct2(it) {
           if (subject && it.subject !== subject) return false;
           const ktM = /^kt(\d+)$/.exec(pool);
           if (ktM && !it.ktRounds.includes(ktM[1])) return false;
-          if (pool === 'kt_any' && !it.kt.length) return false;
           if (pool === 'focus' && !it.focus) return false;
           if (pool === 'review' && getStatus(it.id) !== 'review') return false;
           if (pool === 'weak' && getStatus(it.id) === 'mastered') return false;
@@ -3342,7 +3377,7 @@ function _bct2(it) {
       function startTrialWithCustom(area, subject, count) {
         document.getElementById('trial-area').value = area || '';
         populateSubjectSelect('trial-subject', area || '', subject || '');
-        document.getElementById('trial-pool').value = 'all';
+        setTrialPoolTab('all');
         document.getElementById('trial-count').value = String(count || 5);
         switchView('trial');
         updateTrialPoolInfo();
@@ -4311,12 +4346,22 @@ function _bct2(it) {
           populateSubjectSelect('trial-subject', e.target.value, '');
           updateTrialPoolInfo();
         });
-        ['trial-subject', 'trial-pool'].forEach((id) => {
+        ['trial-subject'].forEach((id) => {
           document.getElementById(id).addEventListener('change', updateTrialPoolInfo);
         });
         document.querySelectorAll('input[name="trial-mode"]').forEach((r) => {
           r.addEventListener('change', updateTrialPoolInfo);
         });
+        document.querySelectorAll('[data-pool-tab]').forEach((b) => {
+          b.addEventListener('click', () => { setTrialPoolTab(b.dataset.poolTab); updateTrialPoolInfo(); });
+        });
+        document.querySelectorAll('[data-pool-kt]').forEach((b) => {
+          b.addEventListener('click', () => { trialPoolKt = b.dataset.poolKt; renderTrialPool(); updateTrialPoolInfo(); });
+        });
+        document.querySelectorAll('[data-pool-review]').forEach((b) => {
+          b.addEventListener('click', () => { trialPoolReview = b.dataset.poolReview; renderTrialPool(); updateTrialPoolInfo(); });
+        });
+        renderTrialPool();
         document.getElementById('trial-start-btn').addEventListener('click', startTrial);
         document.getElementById('trial-abort-btn').addEventListener('click', () => {
           state.trial.active = false;
