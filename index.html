@@ -3039,6 +3039,7 @@ function _bct2(it) {
             <section class="space-y-3 pt-2 border-t border-amber-500/15">
               <p class="story-act-label">ACT III　第三幕・答えを選ぶ</p>
               <p class="text-xs text-amber-300/90">${ans.length > 1 ? `正答を${ans.length}つ選んで「決定」を押してください。` : '正答だと思う選択肢をタップしてください。'}</p>
+              ${choiceFigHtml(it)}
               <div class="space-y-2">
                 ${c.texts.map((text, idx) => {
                   const n = idx + 1;
