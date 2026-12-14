@@ -610,7 +610,7 @@
       <button type="button" data-nav="archive" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">解。— 問題解説（全3,450問・重点1,725問）</button>
       <button type="button" data-nav="kiku" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">聴。— 音声教材（884文＋40話＋暗記の歌）</button>
       <button type="button" data-nav="sho" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">書。— 正文化ドリル・白紙再現・重点1日ノート</button>
-      <button type="button" data-nav="trial" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">遊。— 正誤スプリント・通し演習・異端審問</button>
+      <button type="button" data-nav="trial" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">遊。— 正誤スプリント・通し演習・異端審問・自作ゲーム</button>
       <button type="button" data-nav="manga" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">描。— 要点漫画書庫（全16冊・202頁）</button>
       <div class="pt-1 pb-0.5 px-3 text-[10px] font-cinzel tracking-[0.26em] text-amber-400/75">CHRONICLE</div>
       <button type="button" data-nav="chronicle" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#ede6d6] hover:bg-amber-500/10">CHRONICLE — 星図・科目別正答率</button>
@@ -1223,6 +1223,7 @@
         <button type="button" data-asobi-tab="sprint" class="asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-400/70 bg-amber-500/20 text-[#f2d784]">60秒・正誤スプリント</button>
         <button type="button" data-asobi-tab="mock" class="asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">本番通し演習</button>
         <button type="button" data-asobi-tab="inquisition" class="asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">異端審問・確認試験</button>
+        <button type="button" data-asobi-tab="games" class="asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">自作ゲーム書庫</button>
       </div>
 
       <!-- Panel A: 60秒 正誤スプリント -->
@@ -1313,6 +1314,48 @@
             </div>
           </div>
           <div id="mock-result-box" class="hidden space-y-4"></div>
+        </div>
+      </div>
+
+
+      <!-- Panel D: 自作ゲーム書庫 -->
+      <div id="asobi-panel-games" class="hidden space-y-5">
+        <div class="orb-frame p-6 space-y-4">
+          <h3 class="font-mincho text-lg text-[#f2d784]">自作学習ゲーム書庫</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="block p-4 rounded-sm border border-amber-500/25 bg-[#0b1022]/90">
+              <span class="font-mincho text-sm text-[#f2d784]">総括廻戦</span>
+              <p class="text-[11px] text-[#aba290] mt-1.5">呪術廻戦キャラ×薬学総括II 多幕ノベル学習ゲーム</p>
+            </div>
+            <div class="block p-4 rounded-sm border border-amber-500/25 bg-[#0b1022]/90">
+              <span class="font-mincho text-sm text-[#f2d784]">第9廻戦（完結版）</span>
+              <p class="text-[11px] text-[#aba290] mt-1.5">全10章283問 実務・衛生・法規 呪術廻戦版</p>
+            </div>
+            <div class="block p-4 rounded-sm border border-amber-500/25 bg-[#0b1022]/90">
+              <span class="font-mincho text-sm text-[#f2d784]">第9の事件簿（コナン版）</span>
+              <p class="text-[11px] text-[#aba290] mt-1.5">名探偵コナン主要24名 全10章31話283問</p>
+            </div>
+            <div class="block p-4 rounded-sm border border-amber-500/25 bg-[#0b1022]/90">
+              <span class="font-mincho text-sm text-[#f2d784]">動態廻戦（免疫のひみつ道具）</span>
+              <p class="text-[11px] text-[#aba290] mt-1.5">ドラえもん16名 サイトカイン全24問</p>
+            </div>
+            <div class="block p-4 rounded-sm border border-amber-500/25 bg-[#0b1022]/90">
+              <span class="font-mincho text-sm text-[#f2d784]">五千語の迷宮</span>
+              <p class="text-[11px] text-[#aba290] mt-1.5">用語の解像度5,715語 遊戯王DM推理ノベル</p>
+            </div>
+            <div class="block p-4 rounded-sm border border-amber-500/25 bg-[#0b1022]/90">
+              <span class="font-mincho text-sm text-[#f2d784]">処方箋の解読者</span>
+              <p class="text-[11px] text-[#aba290] mt-1.5">医薬品811種 処方箋の誤りを見抜く推理ノベル</p>
+            </div>
+            <div class="block p-4 rounded-sm border border-amber-500/25 bg-[#0b1022]/90">
+              <span class="font-mincho text-sm text-[#f2d784]">数値の境界線</span>
+              <p class="text-[11px] text-[#aba290] mt-1.5">検査値・基準値・期間 サッカーVAR＆PK判定ゲーム</p>
+            </div>
+            <div class="block p-4 rounded-sm border border-amber-500/25 bg-[#0b1022]/90">
+              <span class="font-mincho text-sm text-[#f2d784]">感染の侵入者</span>
+              <p class="text-[11px] text-[#aba290] mt-1.5">微生物学 全22ミッション潜入形式ゲーム</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1910,7 +1953,7 @@
     <!-- Footer -->
     <footer class="relative z-10 border-t border-amber-500/15 py-10 px-4 text-center text-[11px] text-[#aba290]/80 space-y-2 pb-20 sm:pb-10">
       <p class="font-mincho text-sm tracking-[0.3em] text-[#f2d784]">薬。— 知の軌道について —</p>
-      <p>六大聖典　読。（音読例文＋空・雨・傘＋論点）／ 解。（3,450問・重点1,725問）／ 聴。（音声教材＋暗記の歌）／ 書。（正文化・白紙・1日ノート）／ 遊。（スプリント・通し演習・異端審問）／ 描。（全16冊・202頁）</p>
+      <p>六大聖典　読。（音読例文＋空・雨・傘＋論点）／ 解。（3,450問・重点1,725問）／ 聴。（音声教材＋暗記の歌）／ 書。（正文化・白紙・1日ノート）／ 遊。（スプリント・通し演習・自作ゲーム）／ 描。（全16冊・202頁）</p>
     </footer>
   </main>
 
