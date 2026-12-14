@@ -532,7 +532,12 @@
       </p>
 
 
-      <div id="gate-actions" class="mt-6 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto opacity-0 pointer-events-none transition-opacity duration-500">
+      <label class="mt-4 inline-flex items-center gap-2 text-[11px] text-[#aba290] cursor-pointer select-none">
+        <input type="checkbox" id="gate-skip-toggle" class="w-3.5 h-3.5 accent-amber-500">
+        <span>次回から演出を飛ばして「今日の分」を開く</span>
+      </label>
+
+      <div id="gate-actions" class="mt-5 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto opacity-0 pointer-events-none transition-opacity duration-500">
         <button type="button" id="gate-enter-sound" class="btn-gold w-full sm:w-auto px-7 py-3 rounded-sm font-mincho text-sm tracking-[0.18em] flex items-center justify-center gap-2">
           <span>♪</span>
           <span>BGMありで観測を始める</span>
@@ -573,11 +578,10 @@
         <button type="button" data-nav="top" class="nav-link active py-1 font-cinzel">TOP</button>
         <button type="button" data-nav="yomi" class="nav-link py-1 font-mincho text-[13px]">読。</button>
         <button type="button" data-nav="archive" class="nav-link py-1 font-mincho text-[13px]">解。</button>
-        <button type="button" data-nav="sho" class="nav-link py-1 font-mincho text-[13px]">書。</button>
-        <button type="button" data-nav="koe" class="nav-link py-1 font-mincho text-[13px]">声。</button>
         <button type="button" data-nav="kiku" class="nav-link py-1 font-mincho text-[13px]">聴。</button>
+        <button type="button" data-nav="sho" class="nav-link py-1 font-mincho text-[13px]">書。</button>
+        <button type="button" data-nav="trial" class="nav-link py-1 font-mincho text-[13px]">遊。</button>
         <button type="button" data-nav="manga" class="nav-link py-1 font-mincho text-[13px]">描。</button>
-        <button type="button" data-nav="trial" class="nav-link py-1 font-cinzel">TRIAL</button>
         <button type="button" data-nav="chronicle" class="nav-link py-1 font-cinzel">LOG</button>
         <button type="button" id="nav-trailer-btn" class="nav-link py-1 font-mincho text-[13px] text-[#f2d784]">予告</button>
       </nav>
@@ -600,17 +604,16 @@
 
     <!-- Mobile Drawer -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-amber-500/20 bg-[#070a16]/95 px-4 py-3 space-y-1.5 max-h-[75vh] overflow-y-auto">
-      <button type="button" data-nav="top" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#ede6d6] hover:bg-amber-500/10">TOP — 天球観測所</button>
+      <button type="button" data-nav="top" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#ede6d6] hover:bg-amber-500/10">TOP — 今日の分・天球観測所</button>
       <div class="pt-1 pb-0.5 px-3 text-[10px] font-cinzel tracking-[0.26em] text-amber-400/75">THE SIX CANONS — 六大聖典</div>
-      <button type="button" data-nav="yomi" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">読。— 論点・知識・発想の理解（全3冊）</button>
-      <button type="button" data-nav="archive" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">解。— 天球書庫（全3,450問・物語と資料）</button>
-      <button type="button" data-nav="sho" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">書。— 書いて覚える 重点1日ノート</button>
-      <button type="button" data-nav="koe" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">声。— 重点884文＋空・雨・傘の40話</button>
-      <button type="button" data-nav="kiku" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">聴。— 重点884文＋空・雨・傘40話の音声化</button>
-      <button type="button" data-nav="manga" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">描。— 要点漫画書庫（全16冊）</button>
-      <div class="pt-1 pb-0.5 px-3 text-[10px] font-cinzel tracking-[0.26em] text-amber-400/75">TRIAL &amp; CHRONICLE</div>
-      <button type="button" data-nav="trial" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#ede6d6] hover:bg-amber-500/10">TRIAL — 異端審問クイズ</button>
-      <button type="button" data-nav="chronicle" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#ede6d6] hover:bg-amber-500/10">CHRONICLE — 星図・総合観測記録</button>
+      <button type="button" data-nav="yomi" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">読。— 音読例文（884文＋空・雨・傘）＆論点赤シート</button>
+      <button type="button" data-nav="archive" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">解。— 問題解説（全3,450問・重点1,725問）</button>
+      <button type="button" data-nav="kiku" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">聴。— 音声教材（884文＋40話＋暗記の歌）</button>
+      <button type="button" data-nav="sho" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">書。— 正文化ドリル・白紙再現・重点1日ノート</button>
+      <button type="button" data-nav="trial" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">遊。— 正誤スプリント・通し演習・異端審問・自作ゲーム</button>
+      <button type="button" data-nav="manga" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">描。— 要点漫画書庫（全16冊・202頁）</button>
+      <div class="pt-1 pb-0.5 px-3 text-[10px] font-cinzel tracking-[0.26em] text-amber-400/75">CHRONICLE</div>
+      <button type="button" data-nav="chronicle" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#ede6d6] hover:bg-amber-500/10">CHRONICLE — 星図・科目別正答率</button>
       <button type="button" id="mobile-trailer-btn" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#f2d784] hover:bg-amber-500/15">▶ 予告</button>
     </div>
   </header>
@@ -689,7 +692,7 @@
               要点漫画を読む
             </button>
             <button type="button" id="cta-open-trial" class="btn-ghost px-6 py-3 rounded-sm font-mincho text-sm sm:text-base tracking-[0.18em]">
-              異端審問に挑む
+              遊。で定着を試す
             </button>
             <button type="button" id="cta-open-focus" class="btn-ghost px-5 py-3 rounded-sm text-xs sm:text-sm tracking-[0.14em] text-amber-200/95 border-amber-500/40">
               ★ 重点1,725問へ
@@ -707,6 +710,71 @@
       </div>
 
 
+
+      <!-- 2.5 TODAY'S ORBIT & LOCATION SWITCH -->
+      <div id="today-orbit-wrap" class="max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-8">
+        <div class="glass-panel gold-corners rounded-sm p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-cinzel text-[10px] tracking-[0.32em] text-amber-400/85">TODAY'S ORBIT — 今日の分</p>
+              <h2 class="font-mincho text-xl sm:text-2xl tracking-[0.18em] text-[#f5efe2] mt-0.5">重点1,725問　本日の周回</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="today-30min-btn" class="px-3.5 py-1.5 rounded-full text-xs border border-amber-400/50 bg-amber-500/15 text-[#f2d784] hover:bg-amber-500/25 transition">30分だけ（復習20問＋スプリント）</button>
+              <label class="inline-flex items-center gap-1.5 text-[11px] text-[#aba290] cursor-pointer px-2 py-1">
+                <input type="checkbox" id="home-skip-gate-toggle" class="w-3.5 h-3.5 accent-amber-500">
+                <span>起動演出をスキップ</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-4 rounded-sm bg-[#0b1022]/90 border border-amber-500/25 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-[#aba290]">今日の新規目安（重点）</div>
+                <div class="font-cinzel text-2xl text-[#f2d784] mt-0.5"><span id="today-new-num">80</span> <span class="text-xs font-sans text-[#aba290]">問</span></div>
+                <div class="text-[10px] text-[#aba290] mt-0.5" id="today-unseen-sub">未着手 1,725問</div>
+              </div>
+              <button type="button" id="today-start-new-btn" class="btn-gold px-3.5 py-2 rounded-sm text-xs shrink-0">新規を始める</button>
+            </div>
+
+            <div class="p-4 rounded-sm bg-[#0b1022]/90 border border-red-500/30 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-[#aba290]">今日戻ってくる復習</div>
+                <div class="font-cinzel text-2xl text-red-300 mt-0.5"><span id="today-due-num">0</span> <span class="text-xs font-sans text-[#aba290]">問</span></div>
+                <div class="text-[10px] text-[#aba290] mt-0.5" id="today-review-sub">間隔反復（1・3・7日）</div>
+              </div>
+              <button type="button" id="today-start-due-btn" class="px-3.5 py-2 rounded-sm text-xs border border-red-400/50 bg-red-950/40 text-red-200 hover:bg-red-900/50 transition shrink-0">復習へ</button>
+            </div>
+
+            <div class="p-4 rounded-sm bg-[#0b1022]/90 border border-emerald-500/30 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-[#aba290]">重点 卒業済み（2回連続正解）</div>
+                <div class="font-cinzel text-2xl text-emerald-300 mt-0.5"><span id="today-grad-num">0</span> <span class="text-xs font-sans text-[#aba290]">/ 1,725</span></div>
+                <div class="text-[10px] text-[#aba290] mt-0.5" id="today-once-sub">1回正解 0問</div>
+              </div>
+              <button type="button" data-nav="chronicle" class="px-3.5 py-2 rounded-sm text-xs border border-emerald-500/40 text-emerald-200 hover:bg-emerald-900/30 transition shrink-0">星図を見る</button>
+            </div>
+          </div>
+
+          <!-- Location Switch -->
+          <div class="pt-3 border-t border-amber-500/20 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs text-[#aba290] mr-1">今いる場所</span>
+              <button type="button" data-loc="home" class="loc-btn px-3 py-1.5 rounded-full text-xs border border-amber-500/30 bg-[#080c1a] text-[#ede6d6] hover:border-amber-400 transition">自宅・車</button>
+              <button type="button" data-loc="cafe" class="loc-btn px-3 py-1.5 rounded-full text-xs border border-amber-500/30 bg-[#080c1a] text-[#ede6d6] hover:border-amber-400 transition">カフェ</button>
+              <button type="button" data-loc="library" class="loc-btn px-3 py-1.5 rounded-full text-xs border border-amber-500/30 bg-[#080c1a] text-[#ede6d6] hover:border-amber-400 transition">図書館・自習室</button>
+              <button type="button" data-loc="gap" class="loc-btn px-3 py-1.5 rounded-full text-xs border border-amber-500/30 bg-[#080c1a] text-[#ede6d6] hover:border-amber-400 transition">スキマ数分</button>
+            </div>
+            <div id="loc-recommend-box" class="text-xs text-[#f2d784]">場所を選ぶと最適な聖典へ案内します</div>
+          </div>
+
+          <div class="text-[11px] text-[#aba290] flex flex-wrap items-center justify-between gap-2">
+            <span>※ 第107回〜第111回（1,725問）を3周して卒業させます。第102回〜第106回（1,725問）は周回対象外（『読。』の赤シート流し・『解。』の参照用）です。</span>
+            <span id="backup-nudge-badge" class="hidden text-amber-300 cursor-pointer underline" data-nav="chronicle">記録の書き出し（週1回目安）</span>
+          </div>
+        </div>
+      </div>
 
       <!-- 3. STORY / WORLDVIEW & FOUR PILLARS -->
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14">
@@ -874,76 +942,77 @@
       </div>
 
       
-      <!-- 6.5. THE SIX CANONS SHOWCASE (読・解・書・声・聴・描) -->
+      <!-- 6.5. THE SIX CANONS SHOWCASE (読・解・聴・書・遊・描) -->
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
         <div class="text-center mb-8">
           <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">THE SIX CANONS</p>
-          <h2 class="font-mincho text-2xl sm:text-3xl tracking-[0.22em] text-[#f5efe2] mt-2">六大聖典<span class="block mt-1">読・解・書・声・聴・描</span></h2>
+          <h2 class="font-mincho text-2xl sm:text-3xl tracking-[0.22em] text-[#f5efe2] mt-2">六大聖典<span class="block mt-1">読・解・聴・書・遊・描</span></h2>
           <p class="text-xs sm:text-sm text-[#aba290] mt-3 max-w-2xl mx-auto leading-relaxed">
-            論点をなぞる『読。』、正本『解。』、手を動かして刻む『書。』、重点の正文を声に出して覚える『声。』、耳から響かせる『聴。』、視覚で捉える『描。』のすべてをひとつの天球書庫に束ねました。
+            毎日開く『読。』『解。』『書。』を主軸に、移動中の『聴。』、スキマ演習と自作ゲームの『遊。』、苦手章の核心を掴む『描。』をひとつの天球書庫に束ねました。
           </p>
           <div class="w-24 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent mx-auto mt-4"></div>
         </div>
 
-        <div id="six-canons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <button type="button" data-nav="yomi" class="canon-card text-left rounded-sm p-5 group">
+        <p class="text-[11px] font-cinzel tracking-[0.26em] text-amber-300/85 mb-3">DAILY CORE — 毎日の主軸（読・解・書）</p>
+        <div id="six-canons-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <button type="button" data-nav="yomi" class="canon-card text-left rounded-sm p-6 group border-amber-400/45">
             <div class="flex items-start justify-between gap-3">
               <div class="canon-emblem w-12 h-12 rounded-full flex items-center justify-center font-mincho text-xl font-bold text-[#f2d784] shrink-0">読。</div>
-              <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">3冊・3,450論点</span>
+              <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">884文＋40話＋論点</span>
             </div>
-            <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">論点・知識・発想</h3>
-            <p class="text-xs text-amber-200/85 font-mincho mt-1">「その論点が、世界をひらく。」</p>
-            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">必須・理論・実践の最新3冊を全収録。太字の赤シート暗記マスクと正本『解。』直結に対応。</p>
+            <h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">音読例文・空雨傘・論点</h3>
+            <p class="text-xs text-amber-200/85 font-mincho mt-1">「声に出し、論点の芯を掴む。」</p>
+            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">単語帳DUO形式の重点884文＋空・雨・傘40話（暗唱マスク対応）と、全3,450問の論点赤シートを統合。</p>
           </button>
 
-          <button type="button" data-nav="archive" class="canon-card text-left rounded-sm p-5 group">
+          <button type="button" data-nav="archive" class="canon-card text-left rounded-sm p-6 group border-amber-400/45">
             <div class="flex items-start justify-between gap-3">
               <div class="canon-emblem w-12 h-12 rounded-full flex items-center justify-center font-mincho text-xl font-bold text-[#f2d784] shrink-0">解。</div>
-              <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">3,450問・35章</span>
+              <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">3,450問・重点1,725</span>
             </div>
-            <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">天球書庫（正本）</h3>
+            <h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">問題解説・天球書庫</h3>
             <p class="text-xs text-amber-200/85 font-mincho mt-1">「疑い、確かめ、その軌道を描け。」</p>
-            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">三千四百五十夜の物語モード・資料カード、原本図版246点、第1〜10回確認試験タグを収録。</p>
+            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">赤ペン・青ペン添削、選択肢正文化、物語884話、出題意図・定義・キャラ要点を収録。全柱と番号直結。</p>
           </button>
 
-          <button type="button" data-nav="sho" class="canon-card text-left rounded-sm p-5 group">
+          <button type="button" data-nav="sho" class="canon-card text-left rounded-sm p-6 group border-amber-400/45">
             <div class="flex items-start justify-between gap-3">
               <div class="canon-emblem w-12 h-12 rounded-full flex items-center justify-center font-mincho text-xl font-bold text-[#f2d784] shrink-0">書。</div>
-              <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">重点1日ノート</span>
+              <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">正文化・白紙・1日ノート</span>
             </div>
-            <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">書いて覚える 重点1日ノート</h3>
+            <h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">正文化ドリル＆重点ノート</h3>
             <p class="text-xs text-amber-200/85 font-mincho mt-1">「その一行が、記憶を刻む。」</p>
-            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">計算・構造式・覚える数値・似た薬の書き分けを、青ペンと無地のノートで1日で書き切る。</p>
+            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">誤り選択肢を正しく直す正文化ドリル、884文の白紙再現、重点1日ノートの3本立てで手を動かす。</p>
           </button>
+        </div>
 
-          <button type="button" data-nav="koe" class="canon-card text-left rounded-sm p-5 group">
-            <div class="flex items-start justify-between gap-3">
-              <div class="canon-emblem w-12 h-12 rounded-full flex items-center justify-center font-mincho text-xl font-bold text-[#f2d784] shrink-0">声。</div>
-              <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">重点884文＋40話</span>
-            </div>
-            <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">空・雨・傘の症例語り</h3>
-            <p class="text-xs text-amber-200/85 font-mincho mt-1">「その語りが、現場の答えを導く。」</p>
-            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">重点884文の音読と、実践40症例の空・雨・傘。暗唱マスク・正本『解。』直結に対応。</p>
-          </button>
-
+        <p class="text-[11px] font-cinzel tracking-[0.26em] text-amber-300/85 mb-3">SUPPORT &amp; PLAY — 移動・スキマ・視覚理解（聴・遊・描）</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <button type="button" data-nav="kiku" class="canon-card text-left rounded-sm p-5 group">
             <div class="flex items-start justify-between gap-3">
-              <div class="canon-emblem w-12 h-12 rounded-full flex items-center justify-center font-mincho text-xl font-bold text-[#f2d784] shrink-0">聴。</div>
-              <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">重点884文＋空・雨・傘40話の音声化</span>
+              <div class="canon-emblem w-11 h-11 rounded-full flex items-center justify-center font-mincho text-lg font-bold text-[#f2d784] shrink-0">聴。</div>
+              <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">音声・歌</span>
             </div>
-            <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">天球音響書庫</h3>
-            <p class="text-xs text-amber-200/85 font-mincho mt-1">「耳に宿る声が、思考を研ぎ澄ます。」</p>
-            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">青山龍星・四国めたんの全40話＋全編と、重点884問の6冊を完全収録。MP3の自動再生・連続読み上げに対応。</p>
+            <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-3 group-hover:text-[#f2d784] transition">音声教材・暗記の歌</h3>
+            <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">重点884文＋40話の音声、ロック画面操作、スリープタイマー、オルゴール重ね再生、関連テーマの歌。</p>
+          </button>
+
+          <button type="button" data-nav="trial" class="canon-card text-left rounded-sm p-5 group">
+            <div class="flex items-start justify-between gap-3">
+              <div class="canon-emblem w-11 h-11 rounded-full flex items-center justify-center font-mincho text-lg font-bold text-[#f2d784] shrink-0">遊。</div>
+              <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">スプリント・自作ゲーム</span>
+            </div>
+            <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-3 group-hover:text-[#f2d784] transition">学習ゲーム・通し演習</h3>
+            <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">60秒正誤スプリント、本番通し演習（足切り判定）、異端審問クイズ、総括廻戦など自作ゲーム書庫。</p>
           </button>
 
           <button type="button" data-nav="manga" class="canon-card text-left rounded-sm p-5 group">
             <div class="flex items-start justify-between gap-3">
-              <div class="canon-emblem w-12 h-12 rounded-full flex items-center justify-center font-mincho text-xl font-bold text-[#f2d784] shrink-0">描。</div>
+              <div class="canon-emblem w-11 h-11 rounded-full flex items-center justify-center font-mincho text-lg font-bold text-[#f2d784] shrink-0">描。</div>
               <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">全16冊・202頁</span>
             </div>
-            <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">要点漫画書庫</h3>
-            <p class="text-xs text-amber-200/85 font-mincho mt-1">「描かれた一頁が、核心を照らす。」</p>
-            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">四人の観測者のオリジナル4話と『描。』科目別・疾患別15冊の全202頁を、スマホ見開き・拡大対応で収録。</p>
+            <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-3 group-hover:text-[#f2d784] transition">要点漫画書庫</h3>
+            <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">四人の観測者4話＋科目別・疾患別15冊の全202頁。苦手な章の入口としていつでも開ける。</p>
           </button>
         </div>
       </div>
@@ -1144,10 +1213,133 @@
     <!-- ==================== VIEW 3: TRIAL (INQUISITION QUIZ) ==================== -->
     <section id="view-trial" class="view-section hidden max-w-4xl mx-auto px-4 sm:px-6 py-8 pb-24">
       <div class="mb-6">
-        <p class="font-cinzel text-[11px] tracking-[0.3em] text-amber-400/85">INQUISITION TRIAL</p>
-        <h2 class="font-mincho text-2xl sm:text-3xl tracking-[0.18em] text-[#f5efe2] mt-1">異端審問　知識検定</h2>
-        <p class="text-xs sm:text-sm text-[#aba290] mt-1.5">出題範囲と形式を選び、知識の軌道を試す。誤答した問いは自動で「要復習」に刻まれる。</p>
+        <p class="font-cinzel text-[11px] tracking-[0.3em] text-amber-400/85">CANON V — PLAY &amp; SIMULATION</p>
+        <h2 class="font-mincho text-2xl sm:text-3xl tracking-[0.18em] text-[#f5efe2] mt-1">遊。　学習ゲーム・演習</h2>
+        <p class="text-xs sm:text-sm text-[#aba290] mt-1.5">正誤スプリント・本番形式の通し演習・異端審問クイズ・自作学習ゲーム書庫をひとつに。</p>
       </div>
+
+      <!-- 遊。4-Tab Bar -->
+      <div class="flex flex-wrap gap-2 mb-6" id="asobi-tabs">
+        <button type="button" data-asobi-tab="sprint" class="asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-400/70 bg-amber-500/20 text-[#f2d784]">60秒・正誤スプリント</button>
+        <button type="button" data-asobi-tab="mock" class="asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">本番通し演習</button>
+        <button type="button" data-asobi-tab="inquisition" class="asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">異端審問・確認試験</button>
+        <button type="button" data-asobi-tab="games" class="asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">自作ゲーム書庫</button>
+      </div>
+
+      <!-- Panel A: 60秒 正誤スプリント -->
+      <div id="asobi-panel-sprint" class="space-y-4">
+        <div class="orb-frame p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-mincho text-lg text-[#f2d784]">60秒・選択肢正誤スプリント</h3>
+              <p class="text-xs text-[#aba290] mt-0.5">重点1,725問の選択肢を1肢ずつ○（正しい）／×（誤り）で即断。誤った肢の問題は自動で「要復習」へ入ります。</p>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-[#aba290]">自己ベスト</div>
+              <div class="font-cinzel text-xl text-[#f2d784]"><span id="sprint-best-score">0</span> <span class="text-xs">肢</span></div>
+            </div>
+          </div>
+          <div id="sprint-setup-box" class="flex flex-wrap items-center gap-3">
+            <select id="sprint-scope" class="bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6]">
+              <option value="focus">重点1,725問（107〜111回）</option>
+              <option value="review">要復習・未卒業を優先</option>
+              <option value="hisshu">必須のみ</option>
+              <option value="riron">理論のみ</option>
+              <option value="jissen">実践のみ</option>
+            </select>
+            <button type="button" id="sprint-start-btn" class="btn-gold px-6 py-2.5 rounded-sm font-mincho text-sm tracking-[0.14em]">60秒スプリント開始</button>
+          </div>
+          <div id="sprint-play-box" class="hidden space-y-4">
+            <div class="flex items-center justify-between text-xs border-b border-amber-500/20 pb-3">
+              <span class="font-cinzel text-lg text-[#f2d784]">残り <strong id="sprint-timer">60</strong> 秒</span>
+              <span class="text-[#ede6d6]">正解 <strong id="sprint-ok" class="text-emerald-300">0</strong> ／ 誤答 <strong id="sprint-ng" class="text-red-300">0</strong></span>
+            </div>
+            <div class="p-4 rounded-sm bg-[#0b1022] border border-amber-500/25 space-y-2.5">
+              <div id="sprint-q-meta" class="text-[11px] text-amber-300/85"></div>
+              <p id="sprint-q-stem" class="text-xs text-[#aba290] leading-relaxed"></p>
+              <div class="p-3 rounded-sm bg-[#101733] border border-amber-400/30 text-sm sm:text-base text-[#f5efe2] font-medium leading-relaxed" id="sprint-stmt"></div>
+            </div>
+            <div id="sprint-feedback" class="hidden p-3 rounded-sm text-xs leading-relaxed"></div>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" id="sprint-btn-true" class="py-3.5 rounded-sm border border-emerald-400/50 bg-emerald-950/35 text-emerald-200 font-mincho text-base hover:bg-emerald-900/50 transition">○　正しい</button>
+              <button type="button" id="sprint-btn-false" class="py-3.5 rounded-sm border border-red-400/50 bg-red-950/35 text-red-200 font-mincho text-base hover:bg-red-900/50 transition">×　誤り</button>
+            </div>
+          </div>
+          <div id="sprint-done-box" class="hidden p-4 rounded-sm bg-[#0b1022] border border-amber-400/40 space-y-3">
+            <div class="font-mincho text-lg text-[#f2d784]" id="sprint-done-title">タイムアップ</div>
+            <p class="text-xs text-[#ede6d6]" id="sprint-done-summary"></p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="sprint-retry-btn" class="btn-gold px-4 py-2 rounded-sm text-xs">もう一度挑む</button>
+              <button type="button" id="sprint-to-review-btn" class="btn-ghost px-4 py-2 rounded-sm text-xs">誤答した問題を解。で見る</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel B: 本番通し演習 -->
+      <div id="asobi-panel-mock" class="hidden space-y-4">
+        <div class="orb-frame p-6 space-y-4">
+          <div>
+            <h3 class="font-mincho text-lg text-[#f2d784]">本番形式 通し演習＆足切り判定</h3>
+            <p class="text-xs text-[#aba290] mt-0.5">回数と区分を選び、公式制限時間で解いて合格基準（必須 全体70%以上かつ各科目30%以上 等）を自動判定します。</p>
+          </div>
+          <div id="mock-setup-box" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label for="mock-exam-select" class="block text-xs text-[#aba290] mb-1">実施回</label>
+              <select id="mock-exam-select" class="w-full bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6]">
+                <option value="111">第111回</option><option value="110">第110回</option><option value="109">第109回</option><option value="108">第108回</option><option value="107">第107回</option>
+                <option value="106">第106回</option><option value="105">第105回</option><option value="104">第104回</option><option value="103">第103回</option><option value="102">第102回</option>
+              </select>
+            </div>
+            <div>
+              <label for="mock-area-select" class="block text-xs text-[#aba290] mb-1">区分</label>
+              <select id="mock-area-select" class="w-full bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6]">
+                <option value="必須">必須（90問・90分）</option>
+                <option value="理論">理論（105問・150分）</option>
+                <option value="実践">実践（150問・185分）</option>
+              </select>
+            </div>
+            <button type="button" id="mock-start-btn" class="btn-gold px-5 py-2.5 rounded-sm font-mincho text-xs tracking-[0.14em]">通し演習を開始</button>
+          </div>
+          <div id="mock-play-box" class="hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/20 pb-3 text-xs">
+              <span id="mock-progress-lbl" class="text-[#ede6d6]">問 1 / 90</span>
+              <span class="font-cinzel text-base text-[#f2d784]">残り時間 <strong id="mock-timer-lbl">90:00</strong></span>
+              <button type="button" id="mock-finish-btn" class="px-3 py-1 rounded-sm border border-amber-400/50 text-[#f2d784] text-xs hover:bg-amber-500/20">採点して終了</button>
+            </div>
+            <div id="mock-question-area" class="space-y-3"></div>
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" id="mock-prev-btn" class="btn-ghost px-4 py-2 rounded-sm text-xs">← 前の問題</button>
+              <button type="button" id="mock-next-btn" class="btn-gold px-4 py-2 rounded-sm text-xs">次の問題 →</button>
+            </div>
+          </div>
+          <div id="mock-result-box" class="hidden space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- Panel D: 自作ゲーム書庫 -->
+      <div id="asobi-panel-games" class="hidden space-y-5">
+        <div class="orb-frame p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-mincho text-lg text-[#f2d784]">自作学習ゲーム書庫</h3>
+              <p class="text-xs text-[#aba290] mt-0.5">オリジナル学習ゲーム集。ゲームのURLを追加登録して開けます。</p>
+            </div>
+          </div>
+          <div id="custom-games-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+          <div class="pt-4 border-t border-amber-500/20 space-y-2">
+            <div class="text-xs text-[#aba290]">手元のゲームURLを追加登録する（端末内保存）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="custom-game-title" type="text" placeholder="ゲーム名（例 総括廻戦）" class="bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6]">
+              <input id="custom-game-url" type="url" placeholder="https://... または相対パス" class="bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6]">
+              <button type="button" id="custom-game-add-btn" class="btn-gold px-4 py-2 rounded-sm text-xs">書庫に追加</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel C: 異端審問クイズ（既存） -->
+      <div id="asobi-panel-inquisition" class="hidden space-y-5">
 
       <!-- Setup Panel -->
       <div id="trial-setup" class="orb-frame p-6 sm:p-8 space-y-5">
@@ -1276,6 +1468,7 @@
           <button type="button" id="trial-review-wrong-btn" class="btn-ghost px-6 py-2.5 rounded-sm text-sm tracking-[0.14em] hidden">誤答を天球書庫で確認</button>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- ==================== VIEW 4: CHRONICLE (PROGRESS & BACKUP) ==================== -->
@@ -1319,6 +1512,10 @@
           <h3 class="font-mincho text-base tracking-[0.18em] text-[#f2d784]">領域別・実施回別 進捗</h3>
           <div id="chronicle-area-bars" class="space-y-3"></div>
           <div class="pt-3 border-t border-amber-500/15">
+            <div class="text-xs text-[#aba290] mb-2">重点1,725問（第107回〜第111回）の周回・卒業状況</div>
+            <div id="chronicle-focus-funnel" class="grid grid-cols-4 gap-2 text-center"></div>
+          </div>
+          <div class="pt-3 border-t border-amber-500/15">
             <div class="text-xs text-[#aba290] mb-2.5">実施回別（第102回〜第111回）</div>
             <div id="chronicle-exam-bars" class="grid grid-cols-5 gap-2 text-center"></div>
           </div>
@@ -1326,6 +1523,8 @@
       </div>
 
       <div class="glass-panel rounded-sm p-6">
+        <h3 class="font-mincho text-base tracking-[0.18em] text-[#f2d784] mb-4">科目別 習得率・要復習</h3>
+        <div id="chronicle-subject-bars" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6"></div>
         <h3 class="font-mincho text-base tracking-[0.18em] text-[#f2d784] mb-4">全35章 観測進捗</h3>
         <div id="chronicle-chapters" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
@@ -1347,18 +1546,68 @@
     </section>
 
     
-    <!-- ==================== VIEW: 読。 (READ — 1,725 POINTS) ==================== -->
+    <!-- ==================== VIEW: 読。 (READ — DUO + 空雨傘 + 論点赤シート) ==================== -->
     <section id="view-yomi" class="view-section hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      <div class="text-center mb-8">
-        <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">CANON II — ESSENTIAL / THEORY / PRACTICE</p>
-        <h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">読。　論点・知識・発想</h2>
-        <p id="yomi-motto" class="font-mincho text-sm sm:text-base text-[#f2d784] tracking-[0.18em] mt-2">その論点が、世界をひらく。</p>
-        <p class="text-xs text-[#aba290] mt-2 max-w-2xl mx-auto leading-relaxed">
-          太字は試験改変で入れ替えられやすい要語です。赤シート暗記をオンにすると太字が伏せられ、タップで1語ずつ確かめられます。
-        </p>
+      <div class="text-center mb-6">
+        <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">CANON I — READING &amp; RECITATION</p>
+        <h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">読。　音読例文・空雨傘・論点</h2>
+        <p id="yomi-motto" class="font-mincho text-sm sm:text-base text-[#f2d784] tracking-[0.18em] mt-2">声に出し、論点の芯を掴む。</p>
       </div>
 
-      <!-- Area Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mb-6" id="yomi-mode-tabs">
+        <button type="button" data-yomi-mode="ondoku" class="yomi-mode-btn px-5 py-2 text-xs sm:text-sm rounded-sm border border-amber-400/70 bg-amber-500/20 text-[#f2d784]">音読例文（884文＋空・雨・傘40話）</button>
+        <button type="button" data-yomi-mode="ronten" class="yomi-mode-btn px-5 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">論点赤シート（全3,450問）</button>
+      </div>
+
+      <div id="yomi-panel-ondoku">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 p-3 rounded-sm border border-amber-500/20 bg-[#0b1022]/85 text-xs text-[#aba290]">
+          <span>単語帳DUO形式の重点884文と実践40症例の空・雨・傘。朝と寝る前の音読に最適です。</span>
+          <button type="button" data-nav="kiku" class="px-3 py-1 rounded-sm border border-sky-400/45 bg-sky-950/35 text-[11px] text-sky-200 hover:bg-sky-900/40 transition">聴。で音声を聴く →</button>
+        </div>
+        <!-- 重点884文 -->
+      <div class="mb-10">
+        <h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] text-center">重点884文　1問1文で音読する</h3>
+        <div class="flex flex-wrap justify-center gap-2 mt-5">
+        <button type="button" data-j884-book="0" class="j884-book-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border transition">必須（250文）</button>
+        <button type="button" data-j884-book="1" class="j884-book-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border transition">理論①（211文）</button>
+        <button type="button" data-j884-book="2" class="j884-book-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border transition">理論②（88文）</button>
+        <button type="button" data-j884-book="3" class="j884-book-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border transition">実践①（133文）</button>
+        <button type="button" data-j884-book="4" class="j884-book-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border transition">実践②（88文）</button>
+        <button type="button" data-j884-book="5" class="j884-book-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border transition">実践③（114文）</button>
+        </div>
+        <div class="rounded-sm border border-amber-500/25 bg-[#0b1022]/90 p-4 mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] text-[#aba290] mr-1">暗唱マスク</span>
+            <button type="button" data-j884-mask="none" class="j884-mask-btn px-3 py-1.5 rounded-full text-xs border transition">全文表示</button>
+            <button type="button" data-j884-mask="hide" class="j884-mask-btn px-3 py-1.5 rounded-full text-xs border transition">例文を伏せる</button>
+          </div>
+          <button type="button" id="j884-to-kiku" data-nav="kiku" class="px-3.5 py-1.5 rounded-sm border border-sky-400/45 bg-sky-950/35 text-[11px] text-sky-200 hover:bg-sky-900/40 transition">聴。でこの冊の音声を聴く →</button>
+        </div>
+        <div id="j884-list" class="grid grid-cols-1 gap-2.5 mt-4"></div>
+      </div>
+
+      <h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] text-center mb-5">空・雨・傘の40話　実践の症例を語って深める</h3>
+
+      <!-- Recall Controls -->
+      <div class="rounded-sm border border-amber-500/25 bg-[#0b1022]/90 p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] text-[#aba290] mr-1">暗唱マスク</span>
+          <button type="button" data-koe-mask="none" class="koe-mask-btn px-3 py-1.5 rounded-full text-xs border border-amber-400/70 bg-amber-500/20 text-[#f2d784]">全文表示</button>
+          <button type="button" data-koe-mask="kasa" class="koe-mask-btn px-3 py-1.5 rounded-full text-xs border border-amber-500/25 bg-[#070b18] text-[#aba290]">傘を伏せる</button>
+          <button type="button" data-koe-mask="amekasa" class="koe-mask-btn px-3 py-1.5 rounded-full text-xs border border-amber-500/25 bg-[#070b18] text-[#aba290]">雨・傘を伏せる</button>
+        </div>
+        <input id="koe-search-input" type="search" placeholder="症例名・薬物名・問題番号で絞り込み" class="flex-1 min-w-[200px] max-w-sm bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-1.5 text-xs text-[#ede6d6] placeholder-[#aba290]/60 focus:outline-none focus:border-amber-400">
+      </div>
+
+      <div id="koe-list" class="grid grid-cols-1 gap-5"></div>
+    
+      </div>
+
+      <div id="yomi-panel-ronten" class="hidden">
+        <p class="text-xs text-[#aba290] mb-4 text-center max-w-2xl mx-auto leading-relaxed">
+          太字は試験改変で入れ替えられやすい要語です。第102回〜第106回は問題周回の対象外とし、赤シート暗記で流す用途を推奨します。
+        </p>
+        <!-- Area Tabs -->
       <div class="flex flex-wrap justify-center gap-2 mb-5" id="yomi-area-tabs">
         <button type="button" data-yomi-area="ALL" class="yomi-area-btn px-4 py-2 text-xs tracking-[0.14em] rounded-sm border border-amber-400/70 bg-amber-500/20 text-[#f2d784]">すべて（3,450）</button>
         <button type="button" data-yomi-area="必須" class="yomi-area-btn px-4 py-2 text-xs tracking-[0.14em] rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">必須編（900）</button>
@@ -1386,22 +1635,82 @@
       <div id="yomi-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
 
       <div id="yomi-pagination" class="flex items-center justify-center gap-3 mt-8"></div>
+    
+      </div>
     </section>
 
-    <!-- ==================== VIEW: 書。 (WRITE — 5-DAY PRACTICE) ==================== -->
+    <!-- ==================== VIEW: 書。 (WRITE — 正文化ドリル・白紙再現・重点1日ノート) ==================== -->
     <section id="view-sho" class="view-section hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      <div class="text-center mb-8">
-        <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">CANON III — HANDWRITING NOTE</p>
-        <h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">書。　書いて覚える 重点1日ノート</h2>
-        <p class="text-xs text-[#aba290] mt-3 max-w-2xl mx-auto leading-relaxed">
-          計算・構造式・覚える数値・似た薬の書き分けを、青ペンと無地のノートで1日で書き切る
+      <div class="text-center mb-6">
+        <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">CANON IV — OUTPUT &amp; HANDWRITING</p>
+        <h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">書。　正文化ドリル・白紙再現・ノート</h2>
+        <p class="text-xs text-[#aba290] mt-2 max-w-2xl mx-auto leading-relaxed">
+          誤りの選択肢を自分の手で正しい文に直す「正文化ドリル」、884文の「白紙再現」、青ペンで書く「重点1日ノート」の3つを切り替えられます。
         </p>
-        <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
-          <a href="sho/書_重点1日ノート.pdf" target="_blank" rel="noopener" class="btn-gold px-7 py-3 rounded-sm font-mincho text-sm tracking-[0.18em] inline-flex items-center justify-center gap-2">ノートを開く</a>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2 mb-6" id="sho-mode-tabs">
+        <button type="button" data-sho-tab="seibun" class="sho-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-400/70 bg-amber-500/20 text-[#f2d784]">正文化ドリル（記述）</button>
+        <button type="button" data-sho-tab="blank" class="sho-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">白紙再現（884文）</button>
+        <button type="button" data-sho-tab="note" class="sho-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">重点1日ノート</button>
+      </div>
+
+      <!-- Sho Tab 1: 正文化ドリル -->
+      <div id="sho-panel-seibun" class="max-w-3xl mx-auto space-y-4">
+        <div class="orb-frame p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <select id="sho-seibun-scope" class="bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-1.5 text-xs text-[#ede6d6]">
+              <option value="review">要復習・未卒業を優先（重点1,725問）</option>
+              <option value="focus">重点1,725問からランダム</option>
+            </select>
+            <button type="button" id="sho-seibun-next-q" class="btn-ghost px-3.5 py-1.5 rounded-sm text-xs">別の問題を出題</button>
+          </div>
+          <div id="sho-seibun-meta" class="text-xs text-amber-300/90"></div>
+          <div id="sho-seibun-stem" class="text-sm text-[#f5efe2] leading-relaxed bg-[#0b1022] p-4 rounded-sm border border-amber-500/20"></div>
+          <div id="sho-seibun-wrong-box" class="p-4 rounded-sm bg-red-950/20 border border-red-500/30 text-sm text-[#ede6d6] leading-relaxed"></div>
+          <div>
+            <label for="sho-seibun-input" class="block text-xs text-[#aba290] mb-1">紙に書く、またはここへ正文化を入力して確認</label>
+            <textarea id="sho-seibun-input" rows="2" placeholder="誤っている箇所を正しい表現に書き直してください..." class="w-full bg-[#070b18] border border-amber-500/25 rounded-sm p-3 text-xs sm:text-sm text-[#ede6d6] focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" id="sho-seibun-reveal" class="btn-gold px-5 py-2 rounded-sm text-xs">正文化・答えを見る</button>
+            <button type="button" id="sho-seibun-open-detail" class="btn-ghost px-3.5 py-2 rounded-sm text-xs">解。で全文を開く</button>
+          </div>
+          <div id="sho-seibun-answer" class="hidden p-4 rounded-sm bg-emerald-950/25 border border-emerald-500/35 space-y-2 text-xs sm:text-sm text-[#ede6d6]"></div>
+          <div id="sho-seibun-grade" class="hidden flex flex-wrap items-center gap-2 pt-2">
+            <span class="text-xs text-[#aba290] mr-1">自己採点</span>
+            <button type="button" data-sho-grade="ok" class="px-3.5 py-1.5 rounded-sm text-xs border border-emerald-400/50 bg-emerald-950/35 text-emerald-200 hover:bg-emerald-900/50">言えた（正解）</button>
+            <button type="button" data-sho-grade="partial" class="px-3.5 py-1.5 rounded-sm text-xs border border-amber-400/50 bg-amber-950/35 text-amber-200 hover:bg-amber-900/50">一部だけ（要復習）</button>
+            <button type="button" data-sho-grade="ng" class="px-3.5 py-1.5 rounded-sm text-xs border border-red-400/50 bg-red-950/35 text-red-200 hover:bg-red-900/50">言えない（要復習）</button>
+          </div>
         </div>
       </div>
 
-      <div class="rounded-sm border border-amber-500/25 bg-[#0b1022]/90 overflow-x-auto">
+      <!-- Sho Tab 2: 白紙再現 -->
+      <div id="sho-panel-blank" class="hidden max-w-3xl mx-auto space-y-4">
+        <div class="orb-frame p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs text-[#aba290]">重点884文の問題番号とテーマだけを見て、紙に要点を書き出してから本文で照合します。</div>
+            <button type="button" id="sho-blank-next-q" class="btn-ghost px-3.5 py-1.5 rounded-sm text-xs">次の文へ</button>
+          </div>
+          <div id="sho-blank-prompt" class="p-4 rounded-sm bg-[#0b1022] border border-amber-500/25 space-y-1.5"></div>
+          <button type="button" id="sho-blank-reveal" class="btn-gold px-5 py-2 rounded-sm text-xs">本文を開いて照合する</button>
+          <div id="sho-blank-answer" class="hidden p-4 rounded-sm bg-emerald-950/25 border border-emerald-500/35 text-sm text-[#ede6d6] leading-relaxed"></div>
+          <div id="sho-blank-grade" class="hidden flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-xs text-[#aba290] mr-1">再現度</span>
+            <button type="button" data-blank-grade="ok" class="px-3.5 py-1.5 rounded-sm text-xs border border-emerald-400/50 bg-emerald-950/35 text-emerald-200">書けた</button>
+            <button type="button" data-blank-grade="partial" class="px-3.5 py-1.5 rounded-sm text-xs border border-amber-400/50 bg-amber-950/35 text-amber-200">一部だけ</button>
+            <button type="button" data-blank-grade="ng" class="px-3.5 py-1.5 rounded-sm text-xs border border-red-400/50 bg-red-950/35 text-red-200">書けない</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sho Tab 3: 重点1日ノート（既存） -->
+      <div id="sho-panel-note" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="sho/書_重点1日ノート.pdf" target="_blank" rel="noopener" class="btn-gold px-7 py-3 rounded-sm font-mincho text-sm tracking-[0.18em] inline-flex items-center justify-center gap-2">ノートを開く（PDF）</a>
+        </div>
+        <div class="rounded-sm border border-amber-500/25 bg-[#0b1022]/90 overflow-x-auto">
         <table class="w-full text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-amber-500/25 text-left">
@@ -1451,60 +1760,11 @@
           </tbody>
         </table>
       </div>
+    
+      </div>
     </section>
 
-    <!-- ==================== VIEW: 声。 (VOICE — 40 CLINICAL CASES) ==================== -->
-    <section id="view-koe" class="view-section hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      <div class="text-center mb-8">
-        <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">CANON IV — CLINICAL STORYTELLING</p>
-        <h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">声。　重点884文＋空・雨・傘の40話</h2>
-        <p class="font-mincho text-sm sm:text-base text-[#f2d784] tracking-[0.18em] mt-2">その語りが、現場の答えを導く。</p>
-        <p class="text-xs text-[#aba290] mt-2 max-w-2xl mx-auto leading-relaxed">
-          重点884問を1問1文で音読し、実践の重要40症例は「空（事実）」「雨（解釈・機序）」「傘（行動・正誤の判断軸）」の3段で声に出して定着させます。
-        </p>
-        <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
-          <button type="button" data-nav="kiku" class="px-3.5 py-1.5 rounded-sm border border-sky-400/45 bg-sky-950/35 text-[11px] text-sky-200 hover:bg-sky-900/40 transition">聴。で音声を聴く（青山龍星・四国めたん）→</button>
-        </div>
-      </div>
-
-
-      <!-- 重点884文 -->
-      <div class="mb-10">
-        <h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] text-center">重点884文　1問1文で音読する</h3>
-        <div class="flex flex-wrap justify-center gap-2 mt-5">
-        <button type="button" data-j884-book="0" class="j884-book-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border transition">必須（250文）</button>
-        <button type="button" data-j884-book="1" class="j884-book-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border transition">理論①（211文）</button>
-        <button type="button" data-j884-book="2" class="j884-book-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border transition">理論②（88文）</button>
-        <button type="button" data-j884-book="3" class="j884-book-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border transition">実践①（133文）</button>
-        <button type="button" data-j884-book="4" class="j884-book-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border transition">実践②（88文）</button>
-        <button type="button" data-j884-book="5" class="j884-book-btn px-3.5 py-2 text-xs tracking-[0.1em] rounded-sm border transition">実践③（114文）</button>
-        </div>
-        <div class="rounded-sm border border-amber-500/25 bg-[#0b1022]/90 p-4 mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] text-[#aba290] mr-1">暗唱マスク</span>
-            <button type="button" data-j884-mask="none" class="j884-mask-btn px-3 py-1.5 rounded-full text-xs border transition">全文表示</button>
-            <button type="button" data-j884-mask="hide" class="j884-mask-btn px-3 py-1.5 rounded-full text-xs border transition">例文を伏せる</button>
-          </div>
-          <button type="button" id="j884-to-kiku" data-nav="kiku" class="px-3.5 py-1.5 rounded-sm border border-sky-400/45 bg-sky-950/35 text-[11px] text-sky-200 hover:bg-sky-900/40 transition">聴。でこの冊の音声を聴く →</button>
-        </div>
-        <div id="j884-list" class="grid grid-cols-1 gap-2.5 mt-4"></div>
-      </div>
-
-      <h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] text-center mb-5">空・雨・傘の40話　実践の症例を語って深める</h3>
-
-      <!-- Recall Controls -->
-      <div class="rounded-sm border border-amber-500/25 bg-[#0b1022]/90 p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-[11px] text-[#aba290] mr-1">暗唱マスク</span>
-          <button type="button" data-koe-mask="none" class="koe-mask-btn px-3 py-1.5 rounded-full text-xs border border-amber-400/70 bg-amber-500/20 text-[#f2d784]">全文表示</button>
-          <button type="button" data-koe-mask="kasa" class="koe-mask-btn px-3 py-1.5 rounded-full text-xs border border-amber-500/25 bg-[#070b18] text-[#aba290]">傘を伏せる</button>
-          <button type="button" data-koe-mask="amekasa" class="koe-mask-btn px-3 py-1.5 rounded-full text-xs border border-amber-500/25 bg-[#070b18] text-[#aba290]">雨・傘を伏せる</button>
-        </div>
-        <input id="koe-search-input" type="search" placeholder="症例名・薬物名・問題番号で絞り込み" class="flex-1 min-w-[200px] max-w-sm bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-1.5 text-xs text-[#ede6d6] placeholder-[#aba290]/60 focus:outline-none focus:border-amber-400">
-      </div>
-
-      <div id="koe-list" class="grid grid-cols-1 gap-5"></div>
-    </section>
+    <!-- view-koe integrated into view-yomi -->
 
     <!-- ==================== VIEW: 聴。 (LISTEN — AOYAMA & METAN AUDIO STUDIO) ==================== -->
     <section id="view-kiku" class="view-section hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
@@ -1523,7 +1783,18 @@
             <p class="text-xs text-[#aba290] mt-1">話者：青山龍星　重点884問を6冊に分けて収録。各冊の要点を、1問につき1文で読み上げます</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-[11px]">
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="kiku-orgel-toggle" class="px-2.5 py-1 rounded border border-amber-500/35 bg-[#0a1024] text-[11px] text-[#aba290] hover:text-[#f2d784] transition">オルゴール聴き流し OFF</button>
+              <div class="flex items-center gap-1">
+                <span class="text-[#aba290]">タイマー</span>
+                <select id="kiku-sleep-select" class="bg-[#0a1024] border border-amber-500/35 rounded px-2 py-1 text-[11px] text-[#f2d784]">
+                  <option value="0">OFF</option>
+                  <option value="15">15分</option>
+                  <option value="30">30分</option>
+                  <option value="60">60分</option>
+                </select>
+                <span id="kiku-sleep-rem" class="text-[10px] text-amber-300"></span>
+              </div>
               <span class="text-[#aba290]">再生速度</span>
               <select id="kiku-jyuten-rate" class="bg-[#0a1024] border border-amber-500/35 rounded px-2 py-1 text-[11px] text-[#f2d784]">
                 <option value="0.75">0.75x</option>
@@ -1636,12 +1907,32 @@
 
       <div id="kiku-playlist" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
 
+      <!-- 関連テーマの音楽（数値・分類暗記の歌 10曲枠） -->
+      <div class="mt-10 pt-8 border-t border-amber-500/25 space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p class="font-cinzel text-[10px] tracking-[0.3em] text-amber-400/85">MEMORY SONGS — UP TO 10 TRACKS</p>
+            <h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] mt-1">関連テーマの音楽（数値・分類 暗記の歌）</h3>
+            <p class="text-xs text-[#aba290] mt-1">基準値・半減期・ビタミン欠乏・代表薬など暗記特化の歌（最大10曲）。歌詞行をタップすると該当の問題を『解。』で開けます。</p>
+          </div>
+        </div>
+        <div id="kiku-songs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <div class="p-4 rounded-sm border border-amber-500/20 bg-[#0b1022]/85 space-y-2">
+          <div class="text-xs text-[#aba290]">自作の暗記ソングを追加（最大10曲・端末内保存）</div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input id="song-add-title" type="text" placeholder="曲名（例 腫瘍マーカーの歌）" class="bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-1.5 text-xs text-[#ede6d6]">
+            <input id="song-add-url" type="url" placeholder="MP3 URL" class="bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-1.5 text-xs text-[#ede6d6]">
+            <input id="song-add-ref" type="text" placeholder="関連問題（例 109-180）" class="bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-1.5 text-xs text-[#ede6d6]">
+            <button type="button" id="song-add-btn" class="btn-gold px-4 py-1.5 rounded-sm text-xs">曲を追加</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer class="relative z-10 border-t border-amber-500/15 py-10 px-4 text-center text-[11px] text-[#aba290]/80 space-y-2 pb-20 sm:pb-10">
       <p class="font-mincho text-sm tracking-[0.3em] text-[#f2d784]">薬。— 知の軌道について —</p>
-      <p>六大聖典　読。（3冊・3,450論点）／ 解。（3,450問）／ 書。（書いて覚える 重点1日ノート）／ 声。（重点884文＋40話）／ 聴。（重点884文＋空・雨・傘40話の音声化）／ 描。（全16冊・202頁）</p>
+      <p>六大聖典　読。（音読例文＋空・雨・傘＋論点）／ 解。（3,450問・重点1,725問）／ 聴。（音声教材＋暗記の歌）／ 書。（正文化・白紙・1日ノート）／ 遊。（スプリント・通し演習・自作ゲーム）／ 描。（全16冊・202頁）</p>
     </footer>
   </main>
 
@@ -1674,10 +1965,11 @@
       <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm leading-relaxed"></div>
 
       <div class="px-5 py-3.5 border-t border-amber-500/20 bg-[#0d1226] flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2" id="modal-status-btns">
-          <button type="button" data-set-status="unseen" class="px-3 py-1.5 rounded-sm text-xs border border-slate-600/60 text-slate-300 hover:border-slate-400 transition">未着手</button>
-          <button type="button" data-set-status="review" class="px-3 py-1.5 rounded-sm text-xs border border-red-500/45 text-red-200 hover:bg-red-900/40 transition">要復習</button>
-          <button type="button" data-set-status="mastered" class="px-3 py-1.5 rounded-sm text-xs border border-emerald-500/45 text-emerald-200 hover:bg-emerald-900/40 transition">習得済</button>
+        <div class="flex flex-wrap items-center gap-1.5" id="modal-status-btns">
+          <button type="button" data-set-status="unseen" class="px-2.5 py-1.5 rounded-sm text-xs border border-slate-600/60 text-slate-300 hover:border-slate-400 transition">未着手</button>
+          <button type="button" data-set-status="review" class="px-2.5 py-1.5 rounded-sm text-xs border border-red-500/45 text-red-200 hover:bg-red-900/40 transition">要復習</button>
+          <button type="button" data-set-status="once" class="px-2.5 py-1.5 rounded-sm text-xs border border-amber-500/45 text-amber-200 hover:bg-amber-900/40 transition">1回正解</button>
+          <button type="button" data-set-status="mastered" class="px-2.5 py-1.5 rounded-sm text-xs border border-emerald-500/45 text-emerald-200 hover:bg-emerald-900/40 transition">卒業</button>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" id="modal-prev-btn" class="btn-ghost px-3 py-1.5 rounded-sm text-xs">← 前の物語</button>
@@ -3259,22 +3551,30 @@ function _bct2(it) {
               <div class="text-sm">${choicesListHtml(it)}</div>
             </div>
 
-            <div>
-              <h4 class="text-xs tracking-[0.2em] text-amber-300/85 mb-2 font-medium">論点</h4>
-              <div class="p-4 rounded-sm bg-[#0e1326] border border-amber-500/15 text-sm text-[#dfd7c7] leading-relaxed whitespace-pre-line">${escapeHtml(it.ron || '記載なし')}</div>
+            ${it.exam < 107 ? '<div class="p-2.5 rounded-sm bg-slate-900/70 border border-slate-600/40 text-[11px] text-slate-300">※ 第102回〜第106回は重点周回の対象外（参照・赤シート流し用）です。</div>' : ''}
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="window.YakuBridge && window.YakuBridge.jumpFromQuestion(${it.id}, 'yomi')" class="px-3 py-1.5 rounded-sm text-xs border border-amber-500/35 bg-[#0e1326] text-amber-200 hover:border-amber-400 transition">読。で論点・音読を開く</button>
+              <button type="button" onclick="window.YakuBridge && window.YakuBridge.jumpFromQuestion(${it.id}, 'sho')" class="px-3 py-1.5 rounded-sm text-xs border border-amber-500/35 bg-[#0e1326] text-amber-200 hover:border-amber-400 transition">書。で正文化を書く</button>
+              <button type="button" onclick="window.YakuBridge && window.YakuBridge.jumpFromQuestion(${it.id}, 'manga')" class="px-3 py-1.5 rounded-sm text-xs border border-amber-500/35 bg-[#0e1326] text-amber-200 hover:border-amber-400 transition">描。で関連漫画を開く</button>
             </div>
 
             <div>
-              <h4 class="text-xs tracking-[0.2em] text-amber-300/85 mb-2 font-medium">必要な知識</h4>
-              <div class="p-4 rounded-sm bg-[#0e1326] border border-amber-500/15 space-y-1.5 text-sm">${formatLinesHtml(it.chi, false)}</div>
-            </div>
-
-            <div>
-              <h4 class="text-xs tracking-[0.2em] text-amber-300/85 mb-2 font-medium">覚え方</h4>
+              <h4 class="text-xs tracking-[0.2em] text-amber-300/85 mb-2 font-medium">覚え方（赤ペン・青ペン要点）</h4>
               <div class="red-veil ${redOn ? 'masked' : ''} p-4 rounded-sm bg-amber-500/10 border border-amber-400/35" data-toggle-veil="true">
                 <div class="veil-text text-sm text-[#f5efe2] leading-relaxed whitespace-pre-line">${escapeHtml(it.obo || '記載なし')}</div>
               </div>
             </div>
+
+            <details class="rounded-sm bg-[#0e1326] border border-amber-500/15 p-3.5">
+              <summary class="cursor-pointer text-xs tracking-[0.18em] text-amber-300/90 font-medium select-none">論点・出題意図を開く</summary>
+              <div class="mt-3 text-sm text-[#dfd7c7] leading-relaxed whitespace-pre-line">${escapeHtml(it.ron || '記載なし')}</div>
+            </details>
+
+            <details class="rounded-sm bg-[#0e1326] border border-amber-500/15 p-3.5">
+              <summary class="cursor-pointer text-xs tracking-[0.18em] text-amber-300/90 font-medium select-none">必要な知識・用語の定義を開く</summary>
+              <div class="mt-3 space-y-1.5 text-sm">${formatLinesHtml(it.chi, false)}</div>
+            </details>
           `;
         }
       }
@@ -4773,6 +5073,10 @@ function _bct2(it) {
           updateTrialPoolInfo();
           window.SouState = state;
           window.SouBGM = BGM;
+      window.__yakuGetItems = () => state.items;
+      window.__yakuGetChoices = () => state.choicesMap;
+      window.openDetailModal = openDetailModal;
+      window.updateHeaderStats = updateHeaderStats;
           window.SouOpen = (id) => openDetailModal(id);
           window.SouRenderObservers = renderObservers;
           window.SouImport = (obj) => { state.progress = obj; saveProgress(); updateHeaderStats(); renderChronicle(); };
@@ -7292,6 +7596,680 @@ function _bct2(it) {
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeZoom();
+      });
+    })();
+  </script>
+
+  <!-- ==================== YAKU V2 ENHANCEMENT ENGINE (6 CANONS + SRS + ASOBI + KIKU) ==================== -->
+  <script>
+    (function () {
+      'use strict';
+      const SRS_KEY = 'sou_orb_srs_v1';
+      const SKIP_GATE_KEY = 'yaku_skip_gate_v1';
+      const SPRINT_BEST_KEY = 'yaku_sprint_best_v1';
+      const GAMES_KEY = 'yaku_custom_games_v1';
+      const SONGS_KEY = 'yaku_custom_songs_v1';
+      const BACKUP_DATE_KEY = 'yaku_last_backup_ts_v1';
+
+      function todayStr(offsetDays) {
+        const d = new Date(Date.now() + (offsetDays || 0) * 86400000);
+        return d.toISOString().slice(0, 10);
+      }
+      function loadJson(k, def) {
+        try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (_) { return def; }
+      }
+      function saveJson(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+      }
+
+      // ---- 1. Entrance Gate Skip ----
+      const skipOn = localStorage.getItem(SKIP_GATE_KEY) === '1';
+      const gSkip = document.getElementById('gate-skip-toggle');
+      const hSkip = document.getElementById('home-skip-gate-toggle');
+      if (gSkip) gSkip.checked = skipOn;
+      if (hSkip) hSkip.checked = skipOn;
+      const syncSkip = (checked) => {
+        try { localStorage.setItem(SKIP_GATE_KEY, checked ? '1' : '0'); } catch (_) {}
+        if (gSkip) gSkip.checked = checked;
+        if (hSkip) hSkip.checked = checked;
+      };
+      if (gSkip) gSkip.addEventListener('change', (e) => syncSkip(e.target.checked));
+      if (hSkip) hSkip.addEventListener('change', (e) => syncSkip(e.target.checked));
+      if (skipOn) {
+        const gate = document.getElementById('entrance-gate');
+        if (gate) gate.classList.add('hidden');
+      }
+
+      // ---- 2. SRS & 4-Stage Graduation + Today's Orbit ----
+      function getSrs() { return loadJson(SRS_KEY, {}); }
+      function setSrs(srs) { saveJson(SRS_KEY, srs); }
+
+      function recordAnswerResult(id, isCorrect) {
+        const prog = loadJson('sou_orb_progress_v1', {});
+        const srs = getSrs();
+        const today = todayStr(0);
+        const rec = srs[id] || { streak: 0, wrongCount: 0, lastDate: '', nextDue: '' };
+        if (isCorrect) {
+          if (rec.streak >= 1 && rec.lastDate && rec.lastDate !== today) {
+            prog[id] = 'mastered';
+            rec.streak = 2;
+            rec.nextDue = '';
+          } else if (prog[id] === 'mastered') {
+            rec.streak = 2;
+          } else {
+            prog[id] = 'once';
+            rec.streak = Math.max(1, rec.streak);
+            rec.nextDue = todayStr(1);
+          }
+        } else {
+          prog[id] = 'review';
+          rec.streak = 0;
+          rec.wrongCount = (rec.wrongCount || 0) + 1;
+          const wait = rec.wrongCount === 1 ? 1 : rec.wrongCount === 2 ? 3 : 7;
+          rec.nextDue = todayStr(wait);
+        }
+        rec.lastDate = today;
+        srs[id] = rec;
+        saveJson('sou_orb_progress_v1', prog);
+        setSrs(srs);
+        if (typeof window.updateHeaderStats === 'function') window.updateHeaderStats();
+        refreshTodayOrbit();
+      }
+
+      function refreshTodayOrbit() {
+        const itemsEl = document.getElementById('today-new-num');
+        if (!itemsEl) return;
+        const prog = loadJson('sou_orb_progress_v1', {});
+        const srs = getSrs();
+        const today = todayStr(0);
+        // Count across 107-111 (1725 focus items)
+        let unseen = 0, due = 0, once = 0, grad = 0;
+        const allItems = (window.__yakuGetItems && window.__yakuGetItems()) || [];
+        const focusItems = allItems.filter((it) => it.exam >= 107);
+        for (const it of focusItems) {
+          const st = prog[it.id] || 'unseen';
+          const rec = srs[it.id];
+          if (st === 'mastered') grad++;
+          else if (st === 'once') {
+            once++;
+            if (!rec || !rec.nextDue || rec.nextDue <= today) due++;
+          } else if (st === 'review') {
+            if (!rec || !rec.nextDue || rec.nextDue <= today) due++;
+          } else {
+            unseen++;
+          }
+        }
+        document.getElementById('today-unseen-sub').textContent = `未着手 ${unseen.toLocaleString()}問`;
+        document.getElementById('today-due-num').textContent = String(due);
+        document.getElementById('today-grad-num').textContent = String(grad);
+        document.getElementById('today-once-sub').textContent = `1回正解 ${once.toLocaleString()}問`;
+
+        // Chronicle 1,725 focus funnel
+        const funnelEl = document.getElementById('chronicle-focus-funnel');
+        if (funnelEl && focusItems.length) {
+          const revOnly = focusItems.filter((it) => prog[it.id] === 'review').length;
+          funnelEl.innerHTML = [
+            { label: '重点対象', val: focusItems.length, cls: 'text-[#f2d784]' },
+            { label: '未着手', val: unseen, cls: 'text-[#aba290]' },
+            { label: '要復習・1回', val: revOnly + once, cls: 'text-red-300' },
+            { label: '卒業済', val: grad, cls: 'text-emerald-300' }
+          ].map((b) => `<div class="p-2 rounded-sm bg-[#0b0f20] border border-amber-500/15"><div class="text-[10px] text-[#aba290]">${b.label}</div><div class="font-cinzel text-sm ${b.cls} mt-0.5">${b.val}</div></div>`).join('');
+        }
+
+        // Chronicle Subject Bars
+        const subjEl = document.getElementById('chronicle-subject-bars');
+        if (subjEl && allItems.length) {
+          const bySubj = new Map();
+          for (const it of focusItems) {
+            if (!bySubj.has(it.subject)) bySubj.set(it.subject, { total: 0, m: 0, r: 0 });
+            const s = bySubj.get(it.subject);
+            s.total++;
+            if (prog[it.id] === 'mastered') s.m++;
+            else if (prog[it.id] === 'review') s.r++;
+          }
+          subjEl.innerHTML = Array.from(bySubj.entries()).map(([subj, v]) => {
+            const p = v.total ? Math.round((v.m / v.total) * 100) : 0;
+            return `<div class="p-3 rounded-sm bg-[#0b0f20] border border-amber-500/15">
+              <div class="flex justify-between text-xs"><span class="text-[#ede6d6] truncate">${subj}</span><span class="text-[#f2d784]">${p}%</span></div>
+              <div class="text-[10px] text-[#aba290] mt-0.5">卒業 ${v.m}/${v.total}　要復習 ${v.r}</div>
+              <div class="w-full h-1 bg-[#050710] rounded-full overflow-hidden mt-1.5"><div class="h-full bg-amber-400" style="width:${p}%"></div></div>
+            </div>`;
+          }).join('');
+        }
+
+        // Weekly backup nudge
+        const lastBk = parseInt(localStorage.getItem(BACKUP_DATE_KEY) || '0', 10);
+        const nudge = document.getElementById('backup-nudge-badge');
+        if (nudge && (!lastBk || Date.now() - lastBk > 7 * 86400000)) {
+          nudge.classList.remove('hidden');
+        }
+      }
+
+      const bkBtn = document.getElementById('btn-export-progress');
+      if (bkBtn) bkBtn.addEventListener('click', () => {
+        try { localStorage.setItem(BACKUP_DATE_KEY, String(Date.now())); } catch (_) {}
+        const nudge = document.getElementById('backup-nudge-badge');
+        if (nudge) nudge.classList.add('hidden');
+      });
+
+      // Location Switch
+      const LOC_INFO = {
+        home: { text: '自宅・車向け　移動中は「聴。」、朝夜は「読。」の音読例文が最適です。', nav: 'yomi' },
+        cafe: { text: 'カフェ向け　「解。」で赤ペン・青ペン精読、苦手章は「描。」で整理。', nav: 'archive' },
+        library: { text: '図書館・自習室向け　「書。」の正文化ドリルと「遊。」の通し演習が最適です。', nav: 'sho' },
+        gap: { text: 'スキマ数分向け　「遊。」の60秒・正誤スプリントで選択肢を高速回転。', nav: 'trial' }
+      };
+      document.querySelectorAll('.loc-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.loc-btn').forEach((x) => x.classList.remove('border-amber-400', 'bg-amber-500/20', 'text-[#f2d784]'));
+          b.classList.add('border-amber-400', 'bg-amber-500/20', 'text-[#f2d784]');
+          const info = LOC_INFO[b.dataset.loc];
+          const box = document.getElementById('loc-recommend-box');
+          if (box && info) {
+            box.innerHTML = `${info.text} <button type="button" class="underline ml-2 font-bold" onclick="document.querySelector('[data-nav=\\'${info.nav}\\']')?.click()">今すぐ開く →</button>`;
+          }
+        });
+      });
+
+      // Today's Orbit action buttons
+      const tNew = document.getElementById('today-start-new-btn');
+      if (tNew) tNew.addEventListener('click', () => {
+        const fFocus = document.getElementById('filter-focus');
+        const fStatus = document.getElementById('filter-status');
+        if (fFocus) { fFocus.checked = true; fFocus.dispatchEvent(new Event('change')); }
+        if (fStatus) { fStatus.value = 'unseen'; fStatus.dispatchEvent(new Event('change')); }
+        document.querySelector('[data-nav="archive"]')?.click();
+      });
+      const tDue = document.getElementById('today-start-due-btn');
+      if (tDue) tDue.addEventListener('click', () => {
+        const fFocus = document.getElementById('filter-focus');
+        const fStatus = document.getElementById('filter-status');
+        if (fFocus) { fFocus.checked = true; fFocus.dispatchEvent(new Event('change')); }
+        if (fStatus) { fStatus.value = 'review'; fStatus.dispatchEvent(new Event('change')); }
+        document.querySelector('[data-nav="archive"]')?.click();
+      });
+      const t30 = document.getElementById('today-30min-btn');
+      if (t30) t30.addEventListener('click', () => {
+        document.querySelector('[data-nav="trial"]')?.click();
+        setTimeout(() => document.querySelector('[data-asobi-tab="sprint"]')?.click(), 60);
+      });
+
+      // ---- 3. 読。 Mode Tabs & 声。 compatibility ----
+      function setYomiMode(mode) {
+        const isOndoku = mode !== 'ronten';
+        const pO = document.getElementById('yomi-panel-ondoku');
+        const pR = document.getElementById('yomi-panel-ronten');
+        if (pO) pO.classList.toggle('hidden', !isOndoku);
+        if (pR) pR.classList.toggle('hidden', isOndoku);
+        document.querySelectorAll('.yomi-mode-btn').forEach((b) => {
+          const on = (b.dataset.yomiMode === 'ondoku') === isOndoku;
+          b.className = on
+            ? 'yomi-mode-btn px-5 py-2 text-xs sm:text-sm rounded-sm border border-amber-400/70 bg-amber-500/20 text-[#f2d784]'
+            : 'yomi-mode-btn px-5 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]';
+        });
+      }
+      document.querySelectorAll('.yomi-mode-btn').forEach((b) => {
+        b.addEventListener('click', () => setYomiMode(b.dataset.yomiMode));
+      });
+      // Redirect legacy data-nav="koe" to yomi ondoku tab
+      document.querySelectorAll('[data-nav="koe"]').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelector('[data-nav="yomi"]')?.click();
+          setYomiMode('ondoku');
+        });
+      });
+
+      // ---- 4. 書。 Tabs (正文化ドリル / 白紙再現 / 重点1日ノート) ----
+      let shoCurrentItem = null;
+      let blankIdx = 0;
+
+      function setShoTab(tab) {
+        ['seibun', 'blank', 'note'].forEach((t) => {
+          const el = document.getElementById(`sho-panel-${t}`);
+          if (el) el.classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.sho-tab-btn').forEach((b) => {
+          const on = b.dataset.shoTab === tab;
+          b.className = on
+            ? 'sho-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-400/70 bg-amber-500/20 text-[#f2d784]'
+            : 'sho-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]';
+        });
+        if (tab === 'seibun' && !shoCurrentItem) pickSeibunQuestion();
+        if (tab === 'blank') renderBlankQuestion();
+      }
+      document.querySelectorAll('.sho-tab-btn').forEach((b) => b.addEventListener('click', () => setShoTab(b.dataset.shoTab)));
+
+      function pickSeibunQuestion(specificId) {
+        const items = (window.__yakuGetItems && window.__yakuGetItems()) || [];
+        const cmap = (window.__yakuGetChoices && window.__yakuGetChoices()) || new Map();
+        const prog = loadJson('sou_orb_progress_v1', {});
+        if (specificId) {
+          shoCurrentItem = items.find((x) => x.id === specificId) || null;
+        } else {
+          const scope = document.getElementById('sho-seibun-scope')?.value || 'review';
+          let pool = items.filter((it) => it.exam >= 107 && it.seibun && it.seibun.trim());
+          if (scope === 'review') {
+            const rev = pool.filter((it) => prog[it.id] === 'review' || prog[it.id] === 'once');
+            if (rev.length) pool = rev;
+          }
+          shoCurrentItem = pool[Math.floor(Math.random() * pool.length)] || null;
+        }
+        const metaEl = document.getElementById('sho-seibun-meta');
+        const stemEl = document.getElementById('sho-seibun-stem');
+        const wrongEl = document.getElementById('sho-seibun-wrong-box');
+        const ansEl = document.getElementById('sho-seibun-answer');
+        const gradeEl = document.getElementById('sho-seibun-grade');
+        const inpEl = document.getElementById('sho-seibun-input');
+        if (!shoCurrentItem) return;
+        const it = shoCurrentItem;
+        const ch = cmap.get(`${it.exam}-${it.qnum}`) || [];
+        const ansNums = String(it.ans || '').split(/[、,\s]+/).map((s) => parseInt(s, 10)).filter(Boolean);
+        let wrongIdx = ch.findIndex((c, idx) => !ansNums.includes(idx + 1) && c && c !== '（図）');
+        if (wrongIdx < 0) wrongIdx = 0;
+        if (metaEl) metaEl.textContent = `第${it.exam}回 ${it.area} 問${it.qnum}（${it.subject}）`;
+        if (stemEl) stemEl.textContent = it.qtext || '';
+        if (wrongEl) wrongEl.textContent = ch[wrongIdx] ? `誤りを含む選択肢 ${wrongIdx + 1}： ${ch[wrongIdx]}`.replace('：', '　') : '正文を確認して紙に書き出してください';
+        if (inpEl) inpEl.value = '';
+        if (ansEl) { ansEl.classList.add('hidden'); ansEl.textContent = it.seibun || ''; ansEl.style.whiteSpace = 'pre-line'; }
+        if (gradeEl) gradeEl.classList.add('hidden');
+      }
+
+      document.getElementById('sho-seibun-next-q')?.addEventListener('click', () => pickSeibunQuestion());
+      document.getElementById('sho-seibun-reveal')?.addEventListener('click', () => {
+        document.getElementById('sho-seibun-answer')?.classList.remove('hidden');
+        document.getElementById('sho-seibun-grade')?.classList.remove('hidden');
+      });
+      document.getElementById('sho-seibun-open-detail')?.addEventListener('click', () => {
+        if (shoCurrentItem && typeof window.openDetailModal === 'function') window.openDetailModal(shoCurrentItem.id);
+      });
+      document.querySelectorAll('[data-sho-grade]').forEach((b) => {
+        b.addEventListener('click', () => {
+          if (!shoCurrentItem) return;
+          recordAnswerResult(shoCurrentItem.id, b.dataset.shoGrade === 'ok');
+          pickSeibunQuestion();
+        });
+      });
+
+      function renderBlankQuestion() {
+        const promptEl = document.getElementById('sho-blank-prompt');
+        const ansEl = document.getElementById('sho-blank-answer');
+        const gradeEl = document.getElementById('sho-blank-grade');
+        const items = (window.__yakuGetItems && window.__yakuGetItems()) || [];
+        const pool = items.filter((it) => it.exam >= 107 && it.obo);
+        if (!pool.length || !promptEl) return;
+        const it = pool[blankIdx % pool.length];
+        promptEl.innerHTML = `<div class="text-xs text-amber-300">第${it.exam}回 ${it.area} 問${it.qnum}（${it.subject}）</div><div class="text-sm text-[#f5efe2] font-mincho mt-1">${it.qtext ? it.qtext.slice(0, 120) : ''}</div>`;
+        if (ansEl) { ansEl.classList.add('hidden'); ansEl.textContent = it.obo; ansEl.style.whiteSpace = 'pre-line'; }
+        if (gradeEl) gradeEl.classList.add('hidden');
+        promptEl.dataset.curId = String(it.id);
+      }
+      document.getElementById('sho-blank-next-q')?.addEventListener('click', () => { blankIdx++; renderBlankQuestion(); });
+      document.getElementById('sho-blank-reveal')?.addEventListener('click', () => {
+        document.getElementById('sho-blank-answer')?.classList.remove('hidden');
+        document.getElementById('sho-blank-grade')?.classList.remove('hidden');
+      });
+      document.querySelectorAll('[data-blank-grade]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const id = parseInt(document.getElementById('sho-blank-prompt')?.dataset.curId || '0', 10);
+          if (id) recordAnswerResult(id, b.dataset.blankGrade === 'ok');
+          blankIdx++;
+          renderBlankQuestion();
+        });
+      });
+
+      // ---- 5. 遊。 Tabs (Sprint / Mock / Inquisition / Custom Games) ----
+      function setAsobiTab(tab) {
+        ['sprint', 'mock', 'inquisition', 'games'].forEach((t) => {
+          const el = document.getElementById(`asobi-panel-${t}`);
+          if (el) el.classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.asobi-tab-btn').forEach((b) => {
+          const on = b.dataset.asobiTab === tab;
+          b.className = on
+            ? 'asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-400/70 bg-amber-500/20 text-[#f2d784]'
+            : 'asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]';
+        });
+        if (tab === 'games') renderCustomGames();
+      }
+      document.querySelectorAll('.asobi-tab-btn').forEach((b) => b.addEventListener('click', () => setAsobiTab(b.dataset.asobiTab)));
+
+      // Sprint Engine
+      let spState = { active: false, timer: null, sec: 60, ok: 0, ng: 0, pool: [], cur: null };
+      const bestEl = document.getElementById('sprint-best-score');
+      if (bestEl) bestEl.textContent = String(localStorage.getItem(SPRINT_BEST_KEY) || '0');
+
+      function buildSprintPool() {
+        const items = (window.__yakuGetItems && window.__yakuGetItems()) || [];
+        const cmap = (window.__yakuGetChoices && window.__yakuGetChoices()) || new Map();
+        const prog = loadJson('sou_orb_progress_v1', {});
+        const scope = document.getElementById('sprint-scope')?.value || 'focus';
+        let base = items.filter((it) => it.exam >= 107);
+        if (scope === 'review') {
+          const r = base.filter((it) => prog[it.id] !== 'mastered');
+          if (r.length) base = r;
+        } else if (scope === 'hisshu') base = base.filter((it) => it.area === '必須');
+        else if (scope === 'riron') base = base.filter((it) => it.area === '理論');
+        else if (scope === 'jissen') base = base.filter((it) => it.area === '実践');
+
+        const cards = [];
+        for (const it of base) {
+          if (/誤っている|誤った|適切でない|該当しない|正しくない/.test(it.qtext || '')) continue;
+          const ch = cmap.get(`${it.exam}-${it.qnum}`) || [];
+          const ansNums = String(it.ans || '').split(/[、,\s]+/).map((s) => parseInt(s, 10)).filter(Boolean);
+          if (ansNums.length !== 1) continue;
+          ch.forEach((txt, idx) => {
+            if (txt && txt !== '（図）' && txt.length >= 4) {
+              cards.push({ it, idx: idx + 1, txt, isTrue: ansNums[0] === idx + 1 });
+            }
+          });
+        }
+        return cards;
+      }
+
+      function nextSprintCard() {
+        if (!spState.pool.length) return;
+        const c = spState.pool[Math.floor(Math.random() * spState.pool.length)];
+        spState.cur = c;
+        document.getElementById('sprint-q-meta').textContent = `第${c.it.exam}回 ${c.it.area} 問${c.it.qnum}（${c.it.subject}） 選択肢${c.idx}`;
+        document.getElementById('sprint-q-stem').textContent = (c.it.qtext || '').slice(0, 140);
+        document.getElementById('sprint-stmt').textContent = c.txt;
+        const fb = document.getElementById('sprint-feedback');
+        if (fb) fb.classList.add('hidden');
+      }
+
+      function startSprint() {
+        spState.pool = buildSprintPool();
+        if (!spState.pool.length) return;
+        spState.active = true; spState.sec = 60; spState.ok = 0; spState.ng = 0;
+        document.getElementById('sprint-setup-box').classList.add('hidden');
+        document.getElementById('sprint-done-box').classList.add('hidden');
+        document.getElementById('sprint-play-box').classList.remove('hidden');
+        document.getElementById('sprint-ok').textContent = '0';
+        document.getElementById('sprint-ng').textContent = '0';
+        document.getElementById('sprint-timer').textContent = '60';
+        nextSprintCard();
+        clearInterval(spState.timer);
+        spState.timer = setInterval(() => {
+          spState.sec--;
+          document.getElementById('sprint-timer').textContent = String(spState.sec);
+          if (spState.sec <= 0) finishSprint();
+        }, 1000);
+      }
+
+      function answerSprint(guessTrue) {
+        if (!spState.active || !spState.cur) return;
+        const ok = guessTrue === spState.cur.isTrue;
+        if (ok) { spState.ok++; if (window.SouBGM) window.SouBGM.playSfx('correct'); }
+        else { spState.ng++; if (window.SouBGM) window.SouBGM.playSfx('wrong'); recordAnswerResult(spState.cur.it.id, false); }
+        document.getElementById('sprint-ok').textContent = String(spState.ok);
+        document.getElementById('sprint-ng').textContent = String(spState.ng);
+        nextSprintCard();
+      }
+
+      function finishSprint() {
+        clearInterval(spState.timer);
+        spState.active = false;
+        document.getElementById('sprint-play-box').classList.add('hidden');
+        document.getElementById('sprint-done-box').classList.remove('hidden');
+        const prevBest = parseInt(localStorage.getItem(SPRINT_BEST_KEY) || '0', 10);
+        if (spState.ok > prevBest) {
+          try { localStorage.setItem(SPRINT_BEST_KEY, String(spState.ok)); } catch (_) {}
+          if (bestEl) bestEl.textContent = String(spState.ok);
+        }
+        document.getElementById('sprint-done-summary').textContent = `60秒で ${spState.ok + spState.ng} 肢を判定（正解 ${spState.ok} ／ 誤答 ${spState.ng}）。誤答した問題は「要復習」へ登録されました。`;
+      }
+
+      document.getElementById('sprint-start-btn')?.addEventListener('click', startSprint);
+      document.getElementById('sprint-retry-btn')?.addEventListener('click', startSprint);
+      document.getElementById('sprint-btn-true')?.addEventListener('click', () => answerSprint(true));
+      document.getElementById('sprint-btn-false')?.addEventListener('click', () => answerSprint(false));
+      document.getElementById('sprint-to-review-btn')?.addEventListener('click', () => {
+        document.getElementById('today-start-due-btn')?.click();
+      });
+
+      // Mock Full Exam Engine (通し演習)
+      let mockState = { queue: [], idx: 0, picks: {}, timer: null, sec: 0, area: '必須', exam: 111 };
+      function startMockExam() {
+        const exam = parseInt(document.getElementById('mock-exam-select').value, 10);
+        const area = document.getElementById('mock-area-select').value;
+        const items = (window.__yakuGetItems && window.__yakuGetItems()) || [];
+        const q = items.filter((it) => it.exam === exam && it.area === area).sort((a, b) => a.qnum - b.qnum);
+        if (!q.length) return;
+        mockState = { queue: q, idx: 0, picks: {}, timer: null, sec: area === '必須' ? 5400 : area === '理論' ? 9000 : 11100, area, exam };
+        document.getElementById('mock-setup-box').classList.add('hidden');
+        document.getElementById('mock-result-box').classList.add('hidden');
+        document.getElementById('mock-play-box').classList.remove('hidden');
+        clearInterval(mockState.timer);
+        mockState.timer = setInterval(() => {
+          mockState.sec = Math.max(0, mockState.sec - 1);
+          const m = Math.floor(mockState.sec / 60), s = mockState.sec % 60;
+          document.getElementById('mock-timer-lbl').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+          if (mockState.sec <= 0) finishMockExam();
+        }, 1000);
+        renderMockQuestion();
+      }
+      function renderMockQuestion() {
+        const it = mockState.queue[mockState.idx];
+        const cmap = (window.__yakuGetChoices && window.__yakuGetChoices()) || new Map();
+        const ch = cmap.get(`${it.exam}-${it.qnum}`) || ['1', '2', '3', '4', '5'];
+        document.getElementById('mock-progress-lbl').textContent = `第${it.exam}回 ${it.area} 問${it.qnum}（${mockState.idx + 1} / ${mockState.queue.length}）`;
+        const picked = mockState.picks[it.id] || [];
+        document.getElementById('mock-question-area').innerHTML = `
+          <div class="p-4 rounded-sm bg-[#0b1022] border border-amber-500/20 space-y-2">
+            <div class="text-[11px] text-amber-300">${it.subject}</div>
+            <p class="text-sm text-[#f5efe2] whitespace-pre-line leading-relaxed">${it.qtext || ''}</p>
+          </div>
+          <div class="space-y-2">${ch.map((c, idx) => {
+            const num = idx + 1;
+            const on = picked.includes(num);
+            return `<button type="button" data-mock-pick="${num}" class="w-full text-left p-3 rounded-sm border text-xs sm:text-sm transition ${on ? 'border-amber-400 bg-amber-500/20 text-[#f2d784]' : 'border-amber-500/20 bg-[#080c1a] text-[#ede6d6]'}">${num}. ${c}</button>`;
+          }).join('')}</div>`;
+        document.querySelectorAll('[data-mock-pick]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const n = parseInt(b.dataset.mockPick, 10);
+            const cur = mockState.picks[it.id] || [];
+            const ansLen = String(it.ans || '').split(/[、,\s]+/).filter(Boolean).length || 1;
+            if (ansLen === 1) mockState.picks[it.id] = [n];
+            else mockState.picks[it.id] = cur.includes(n) ? cur.filter((x) => x !== n) : [...cur, n];
+            renderMockQuestion();
+          });
+        });
+      }
+      function finishMockExam() {
+        clearInterval(mockState.timer);
+        document.getElementById('mock-play-box').classList.add('hidden');
+        const resBox = document.getElementById('mock-result-box');
+        resBox.classList.remove('hidden');
+        let ok = 0;
+        const subjStat = {};
+        for (const it of mockState.queue) {
+          const ans = String(it.ans || '').split(/[、,\s]+/).map((s) => parseInt(s, 10)).filter(Boolean).sort().join(',');
+          const pick = (mockState.picks[it.id] || []).slice().sort().join(',');
+          const isOk = ans && ans === pick;
+          if (isOk) ok++;
+          if (!subjStat[it.subject]) subjStat[it.subject] = { ok: 0, tot: 0 };
+          subjStat[it.subject].tot++;
+          if (isOk) subjStat[it.subject].ok++;
+        }
+        const pct = Math.round((ok / mockState.queue.length) * 100);
+        const subjHtml = Object.entries(subjStat).map(([k, v]) => {
+          const sp = Math.round((v.ok / v.tot) * 100);
+          const warn = mockState.area === '必須' && sp < 30 ? ' text-red-300 font-bold' : '';
+          return `<div class="flex justify-between text-xs py-1 border-b border-amber-500/10${warn}"><span>${k}</span><span>${v.ok}/${v.tot}（${sp}%）</span></div>`;
+        }).join('');
+        const passMsg = mockState.area === '必須'
+          ? (pct >= 70 && Object.values(subjStat).every((v) => (v.ok / v.tot) * 100 >= 30) ? '必須基準（70%以上・各科目30%以上）クリア' : '必須基準未達（足切り確認）')
+          : `正答率 ${pct}%`;
+        resBox.innerHTML = `
+          <div class="p-4 rounded-sm bg-[#0b1022] border border-amber-400/40 space-y-3">
+            <div class="font-mincho text-lg text-[#f2d784]">第${mockState.exam}回 ${mockState.area} 結果　${ok} / ${mockState.queue.length}問（${pct}%）</div>
+            <div class="text-xs text-amber-200">${passMsg}</div>
+            <div class="space-y-1">${subjHtml}</div>
+            <button type="button" id="mock-reset-btn" class="btn-gold px-4 py-2 rounded-sm text-xs">設定へ戻る</button>
+          </div>`;
+        document.getElementById('mock-reset-btn')?.addEventListener('click', () => {
+          resBox.classList.add('hidden');
+          document.getElementById('mock-setup-box').classList.remove('hidden');
+        });
+      }
+      document.getElementById('mock-start-btn')?.addEventListener('click', startMockExam);
+      document.getElementById('mock-prev-btn')?.addEventListener('click', () => { if (mockState.idx > 0) { mockState.idx--; renderMockQuestion(); } });
+      document.getElementById('mock-next-btn')?.addEventListener('click', () => { if (mockState.idx < mockState.queue.length - 1) { mockState.idx++; renderMockQuestion(); } });
+      document.getElementById('mock-finish-btn')?.addEventListener('click', finishMockExam);
+
+      // Custom Games Library (自作ゲーム書庫)
+      const DEFAULT_GAMES = [];
+      function renderCustomGames() {
+        const grid = document.getElementById('custom-games-grid');
+        if (!grid) return;
+        const extra = loadJson(GAMES_KEY, []);
+        const all = [...extra, ...DEFAULT_GAMES];
+        grid.innerHTML = all.map((g) => `
+          <a href="${g.url}" target="_blank" rel="noopener" class="block p-4 rounded-sm border border-amber-500/25 bg-[#0b1022]/90 hover:border-amber-400 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mincho text-sm text-[#f2d784]">${g.title}</span>
+              <span class="text-[10px] text-amber-300/80 border border-amber-500/30 px-2 py-0.5 rounded-full">開く ↗</span>
+            </div>
+            <p class="text-[11px] text-[#aba290] mt-1.5">${g.desc || '追加登録ゲーム'}</p>
+          </a>`).join('');
+      }
+      document.getElementById('custom-game-add-btn')?.addEventListener('click', () => {
+        const t = document.getElementById('custom-game-title')?.value.trim();
+        const u = document.getElementById('custom-game-url')?.value.trim();
+        if (!t || !u) return;
+        const extra = loadJson(GAMES_KEY, []);
+        extra.unshift({ title: t, desc: '手動追加した自作ゲーム', url: u });
+        saveJson(GAMES_KEY, extra);
+        document.getElementById('custom-game-title').value = '';
+        document.getElementById('custom-game-url').value = '';
+        renderCustomGames();
+      });
+
+      // ---- 6. 聴。 Media Session API + Sleep Timer + Orgel Overlap + Memory Songs ----
+      let sleepTimerId = null;
+      let sleepEndTs = 0;
+      const sleepSel = document.getElementById('kiku-sleep-select');
+      const sleepRem = document.getElementById('kiku-sleep-rem');
+      if (sleepSel) sleepSel.addEventListener('change', () => {
+        clearInterval(sleepTimerId);
+        const mins = parseInt(sleepSel.value, 10) || 0;
+        if (!mins) { if (sleepRem) sleepRem.textContent = ''; return; }
+        sleepEndTs = Date.now() + mins * 60000;
+        sleepTimerId = setInterval(() => {
+          const left = Math.max(0, sleepEndTs - Date.now());
+          const m = Math.ceil(left / 60000);
+          if (sleepRem) sleepRem.textContent = left > 0 ? `残${m}分` : '';
+          if (left <= 0) {
+            clearInterval(sleepTimerId);
+            ['kiku-native-audio', 'kiku-jyuten-audio'].forEach((aid) => { document.querySelectorAll('#view-kiku audio').forEach((el) => el.pause()); });
+            sleepSel.value = '0';
+          }
+        }, 5000);
+      });
+
+      let orgelOn = false;
+      const orgelBtn = document.getElementById('kiku-orgel-toggle');
+      if (orgelBtn) orgelBtn.addEventListener('click', () => {
+        orgelOn = !orgelOn;
+        orgelBtn.textContent = orgelOn ? 'オルゴール聴き流し ON' : 'オルゴール聴き流し OFF';
+        orgelBtn.classList.toggle('border-amber-400', orgelOn);
+        orgelBtn.classList.toggle('text-[#f2d784]', orgelOn);
+        if (window.SouBGM) {
+          if (orgelOn && !window.SouBGM.playing) { window.SouBGM.setVolume(25); window.SouBGM.start(); }
+          else if (!orgelOn && window.SouBGM.playing) window.SouBGM.stop(true);
+        }
+      });
+
+      // Media Session setup for lock-screen controls
+      ['kiku-native-audio', 'kiku-jyuten-audio'].forEach((aid) => {
+        const el = document.getElementById(aid);
+        if (!el || !('mediaSession' in navigator)) return;
+        el.addEventListener('play', () => {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: aid === 'kiku-jyuten-audio' ? '薬。重点884文 音声教材' : '薬。空・雨・傘 40話',
+              artist: '青山龍星・四国めたん',
+              album: '薬。天球音響書庫'
+            });
+            navigator.mediaSession.setActionHandler('play', () => el.play());
+            navigator.mediaSession.setActionHandler('pause', () => el.pause());
+            navigator.mediaSession.setActionHandler('previoustrack', () => document.getElementById('kiku-prev-btn')?.click());
+            navigator.mediaSession.setActionHandler('nexttrack', () => document.getElementById('kiku-next-btn')?.click());
+          } catch (_) {}
+        });
+      });
+
+      // Memory Songs (max 10)
+      function renderSongs() {
+        const grid = document.getElementById('kiku-songs-grid');
+        if (!grid) return;
+        const songs = loadJson(SONGS_KEY, []);
+        if (!songs.length) {
+          grid.innerHTML = '<div class="md:col-span-2 p-4 rounded-sm border border-amber-500/15 bg-[#0b1022]/70 text-xs text-[#aba290]">暗記ソングはまだ登録されていません（基準値・半減期・分類など最大10曲まで追加できます）。</div>';
+          return;
+        }
+        grid.innerHTML = songs.slice(0, 10).map((s) => `
+          <div class="p-4 rounded-sm border border-amber-500/25 bg-[#0b1022]/90 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mincho text-sm text-[#f2d784]">${s.title}</span>
+              ${s.ref ? `<button type="button" onclick="window.YakuBridge.openByRef('${s.ref}')" class="text-[10px] px-2 py-0.5 rounded border border-amber-400/40 text-amber-200">${s.ref} を解。で開く</button>` : ''}
+            </div>
+            <audio controls class="w-full h-9" src="${s.url}"></audio>
+          </div>`).join('');
+      }
+      document.getElementById('song-add-btn')?.addEventListener('click', () => {
+        const title = document.getElementById('song-add-title')?.value.trim();
+        const url = document.getElementById('song-add-url')?.value.trim();
+        const ref = document.getElementById('song-add-ref')?.value.trim();
+        if (!title || !url) return;
+        const songs = loadJson(SONGS_KEY, []);
+        if (songs.length >= 10) return;
+        songs.push({ title, url, ref });
+        saveJson(SONGS_KEY, songs);
+        document.getElementById('song-add-title').value = '';
+        document.getElementById('song-add-url').value = '';
+        document.getElementById('song-add-ref').value = '';
+        renderSongs();
+      });
+      renderSongs();
+
+      // ---- 7. Cross-Canon Bridge ----
+      window.YakuBridge = {
+        jumpFromQuestion(id, target) {
+          const items = (window.__yakuGetItems && window.__yakuGetItems()) || [];
+          const it = items.find((x) => x.id === id);
+          if (!it) return;
+          document.getElementById('modal-close-btn')?.click();
+          if (target === 'sho') {
+            document.querySelector('[data-nav="sho"]')?.click();
+            setShoTab('seibun');
+            pickSeibunQuestion(id);
+          } else if (target === 'yomi') {
+            document.querySelector('[data-nav="yomi"]')?.click();
+            setYomiMode('ronten');
+            const ySearch = document.getElementById('yomi-search-input');
+            if (ySearch) {
+              ySearch.value = `第${it.exam}回 問${it.qnum}`;
+              ySearch.dispatchEvent(new Event('input'));
+            }
+          } else if (target === 'manga') {
+            document.querySelector('[data-nav="manga"]')?.click();
+          }
+        },
+        openByRef(refStr) {
+          const m = String(refStr).match(/(\d{3})\D+(\d+)/);
+          if (!m) return;
+          const items = (window.__yakuGetItems && window.__yakuGetItems()) || [];
+          const it = items.find((x) => x.exam === parseInt(m[1], 10) && x.qnum === parseInt(m[2], 10));
+          if (it && typeof window.openDetailModal === 'function') window.openDetailModal(it.id);
+        }
+      };
+
+      // Periodic initial refresh after dataset loads
+      setTimeout(refreshTodayOrbit, 800);
+      setTimeout(refreshTodayOrbit, 2200);
+      document.querySelectorAll('[data-nav="top"],[data-nav="chronicle"]').forEach((b) => {
+        b.addEventListener('click', () => setTimeout(refreshTodayOrbit, 80));
       });
     })();
   </script>
