@@ -34098,11 +34098,18 @@ void main() {
     return a + seed / 2147483647 * (b - a);
   };
   var pick = (a) => a[Math.floor(srand(0, a.length)) % a.length];
-  var renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.6 : 1.85));
+  var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  var IS_MOBILE = IS_IOS || /Android/.test(navigator.userAgent) || Math.min(innerWidth, innerHeight) < 700;
+  // iPhone Safariはメモリ上限が厳しいため、まず落ちない構成を既定にする
+  var Q = IS_IOS ? { dpr: 1.1, dprMax: 1.4, dprMin: 0.8, shadow: 1024, env: 256, tex: 0.5, aniso: 4, reflector: false, bloomRes: 0.5, smaa: false, buildingMats: 4, rain: 700, photoMax: 1024 }
+    : IS_MOBILE ? { dpr: 1.3, dprMax: 1.6, dprMin: 0.85, shadow: 1024, env: 256, tex: 0.5, aniso: 4, reflector: false, bloomRes: 0.6, smaa: false, buildingMats: 6, rain: 1000, photoMax: 1280 }
+    : { dpr: 1.85, dprMax: 1.85, dprMin: 1, shadow: 2048, env: 512, tex: 1, aniso: 8, reflector: true, bloomRes: 1, smaa: true, buildingMats: 8, rain: 1600, photoMax: 2720 };
+  var renderer = new WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, Q.dpr));
   renderer.setSize(innerWidth, innerHeight);
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.shadowMap.type = IS_MOBILE ? PCFShadowMap : PCFSoftShadowMap;
+  renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); setTimeout(() => location.reload(), 600); });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
   $("game").appendChild(renderer.domElement);
@@ -34114,8 +34121,9 @@ void main() {
     const faces = [];
     for (let f = 0; f < 6; f++) {
       const c = document.createElement("canvas");
-      c.width = c.height = 512;
+      c.width = c.height = Q.env;
       const g = c.getContext("2d");
+      g.scale(Q.env / 512, Q.env / 512);
       const gr = g.createLinearGradient(0, 0, 0, 1024);
       if (f === 2) {
         gr.addColorStop(0, "#1b2a44");
@@ -34143,12 +34151,14 @@ void main() {
     tex.needsUpdate = true;
     const pm = new PMREMGenerator(renderer);
     scene.environment = pm.fromCubemap(tex).texture;
+    pm.dispose();
+    tex.dispose();
   })();
   scene.add(new HemisphereLight(9417960, 1709072, 0.38));
   var moon = new DirectionalLight(12440831, 0.75);
   moon.position.set(-60, 90, -40);
   moon.castShadow = true;
-  moon.shadow.mapSize.set(2048, 2048);
+  moon.shadow.mapSize.set(Q.shadow, Q.shadow);
   moon.shadow.camera.left = -70;
   moon.shadow.camera.right = 70;
   moon.shadow.camera.top = 70;
@@ -34159,9 +34169,10 @@ void main() {
   scene.add(moon.target);
   (function sky() {
     const c = document.createElement("canvas");
-    c.width = 2048;
-    c.height = 1024;
+    c.width = 2048 * Q.tex;
+    c.height = 1024 * Q.tex;
     const g = c.getContext("2d");
+    g.scale(Q.tex, Q.tex);
     const gr = g.createLinearGradient(0, 0, 0, 1024);
     gr.addColorStop(0, "#060b16");
     gr.addColorStop(0.45, "#12203a");
@@ -34198,7 +34209,7 @@ void main() {
     }
     const tex = new CanvasTexture(c);
     tex.colorSpace = SRGBColorSpace;
-    tex.anisotropy = 8;
+    tex.anisotropy = Math.min(Q.aniso, renderer.capabilities.getMaxAnisotropy());
     const dome = new Mesh(
       new SphereGeometry(760, 64, 36),
       new MeshBasicMaterial({ map: tex, side: BackSide, fog: false })
@@ -34207,13 +34218,15 @@ void main() {
   })();
   function canvasTex(w, h, draw, rx = 1, ry = 1) {
     const c = document.createElement("canvas");
-    c.width = w;
-    c.height = h;
-    draw(c.getContext("2d"), w, h);
+    c.width = Math.max(2, Math.round(w * Q.tex));
+    c.height = Math.max(2, Math.round(h * Q.tex));
+    const g2 = c.getContext("2d");
+    g2.scale(Q.tex, Q.tex);
+    draw(g2, w, h);
     const t = new CanvasTexture(c);
     t.wrapS = t.wrapT = RepeatWrapping;
     t.repeat.set(rx, ry);
-    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    t.anisotropy = Math.min(Q.aniso, renderer.capabilities.getMaxAnisotropy());
     t.colorSpace = SRGBColorSpace;
     return t;
   }
@@ -34284,12 +34297,13 @@ void main() {
   function asphaltMaps() {
     const S2 = 1024;
     const col = document.createElement("canvas");
-    col.width = col.height = S2;
+    col.width = col.height = S2 * Q.tex;
     const rgh = document.createElement("canvas");
-    rgh.width = rgh.height = S2;
+    rgh.width = rgh.height = S2 * Q.tex;
     const bmp = document.createElement("canvas");
-    bmp.width = bmp.height = S2;
+    bmp.width = bmp.height = S2 * Q.tex;
     const g = col.getContext("2d"), r = rgh.getContext("2d"), b = bmp.getContext("2d");
+    g.scale(Q.tex, Q.tex); r.scale(Q.tex, Q.tex); b.scale(Q.tex, Q.tex);
     g.fillStyle = "#11151b";
     g.fillRect(0, 0, S2, S2);
     r.fillStyle = "#4a4a4a";
@@ -34377,7 +34391,7 @@ void main() {
     const mk = (cv, srgb) => {
       const t = new CanvasTexture(cv);
       t.wrapS = t.wrapT = RepeatWrapping;
-      t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      t.anisotropy = Math.min(Q.aniso, renderer.capabilities.getMaxAnisotropy());
       if (srgb) t.colorSpace = SRGBColorSpace;
       return t;
     };
@@ -34546,12 +34560,13 @@ void main() {
   function buildingMaps(base, style) {
     const W = 1024, H = 2048;
     const col = document.createElement("canvas");
-    col.width = W;
-    col.height = H;
+    col.width = W * Q.tex;
+    col.height = H * Q.tex;
     const emi = document.createElement("canvas");
-    emi.width = W;
-    emi.height = H;
+    emi.width = W * Q.tex;
+    emi.height = H * Q.tex;
     const g = col.getContext("2d"), e = emi.getContext("2d");
+    g.scale(Q.tex, Q.tex); e.scale(Q.tex, Q.tex);
     g.fillStyle = base;
     g.fillRect(0, 0, W, H);
     e.fillStyle = "#000";
@@ -34686,13 +34701,13 @@ void main() {
     g.fillRect(0, sy - 14, W, 14);
     const mk = (cv) => {
       const t = new CanvasTexture(cv);
-      t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      t.anisotropy = Math.min(Q.aniso, renderer.capabilities.getMaxAnisotropy());
       t.colorSpace = SRGBColorSpace;
       return t;
     };
     return { map: mk(col), emissiveMap: mk(emi) };
   }
-  var buildingMats = ["#232b36", "#2a2530", "#1f2a36", "#2e2820", "#24303c", "#26222e", "#202a24", "#2c2620"].map((b, i) => {
+  var buildingMats = ["#232b36", "#2a2530", "#1f2a36", "#2e2820", "#24303c", "#26222e", "#202a24", "#2c2620"].slice(0, Q.buildingMats).map((b, i) => {
     const m = buildingMaps(b, i % 3);
     return new MeshStandardMaterial({
       map: m.map,
@@ -34705,8 +34720,11 @@ void main() {
     });
   });
   var roofMat = new MeshStandardMaterial({ color: 1316895, roughness: 0.8 });
+  var signTexCache = {};
   function signTexture(text, colorCss, vertical) {
-    return canvasTex(vertical ? 256 : 1024, vertical ? 1024 : 256, (g, w, h) => {
+    const key = text + colorCss + (vertical ? "v" : "h");
+    if (signTexCache[key]) return signTexCache[key];
+    const tex = canvasTex(vertical ? 256 : 1024, vertical ? 1024 : 256, (g, w, h) => {
       g.fillStyle = "rgba(8,10,16,.96)";
       g.fillRect(0, 0, w, h);
       g.strokeStyle = colorCss;
@@ -34729,6 +34747,8 @@ void main() {
       }
       g.shadowBlur = 0;
     });
+    signTexCache[key] = tex;
+    return tex;
   }
   function addSign(text, color, x, y, z, rotY, vertical = false) {
     const css = "#" + color.toString(16).padStart(6, "0");
@@ -35071,11 +35091,19 @@ void main() {
     scene.add(studInst);
   })();
   (function photoBoards() {
-    const loader = new TextureLoader();
     const mkBoard = (url, w, h, x, y, z, rot) => {
-      const tex = loader.load(url);
+      const tex = new CanvasTexture(document.createElement("canvas"));
       tex.colorSpace = SRGBColorSpace;
-      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      tex.anisotropy = Math.min(Q.aniso, renderer.capabilities.getMaxAnisotropy());
+      const img = new Image();
+      img.onload = () => {
+        const sc = Math.min(1, Q.photoMax / img.naturalWidth);
+        tex.image.width = Math.round(img.naturalWidth * sc);
+        tex.image.height = Math.round(img.naturalHeight * sc);
+        tex.image.getContext("2d").drawImage(img, 0, 0, tex.image.width, tex.image.height);
+        tex.needsUpdate = true;
+      };
+      img.src = url;
       const frame = new Mesh(
         new BoxGeometry(w + 0.5, h + 0.5, 0.35),
         new MeshStandardMaterial({ color: 1448996, roughness: 0.4, metalness: 0.7 })
@@ -35118,6 +35146,7 @@ void main() {
       }
     }, 3, 3);
     const geo = new CircleGeometry(10.5, 36);
+    if (Q.reflector) {
     const ref = new Reflector(geo, {
       clipBias: 3e-3,
       textureWidth: innerWidth < 700 ? 512 : 1024,
@@ -35130,6 +35159,7 @@ void main() {
     ref.material.opacity = 0.3;
     scene.add(ref);
     puddleReflectors.push(ref);
+    }
     const ripple = new Mesh(
       new CircleGeometry(10.5, 36),
       new MeshBasicMaterial({ map: rippleTex, transparent: true, opacity: 0.5, depthWrite: false })
@@ -35582,7 +35612,7 @@ void main() {
     });
   }
   buildGates();
-  var RAIN = 1600;
+  var RAIN = Q.rain;
   var rainPos = new Float32Array(RAIN * 3);
   for (let i = 0; i < RAIN; i++) {
     rainPos[i * 3] = rand(-70, 70);
@@ -36099,7 +36129,7 @@ void main() {
   }
   var composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  var bloom = new UnrealBloomPass(new Vector2(innerWidth, innerHeight), 0.62, 0.72, 0.78);
+  var bloom = new UnrealBloomPass(new Vector2(innerWidth * Q.bloomRes, innerHeight * Q.bloomRes), 0.62, 0.72, 0.78);
   composer.addPass(bloom);
   var gradePass = new ShaderPass({
     uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uSpeed: { value: 0 } },
@@ -36124,7 +36154,7 @@ void main() {
     }`
   });
   composer.addPass(gradePass);
-  composer.addPass(new SMAAPass(innerWidth, innerHeight));
+  if (Q.smaa) composer.addPass(new SMAAPass(innerWidth, innerHeight));
   composer.addPass(new OutputPass());
   addEventListener("resize", () => {
     camera.aspect = innerWidth / innerHeight;
@@ -36290,15 +36320,19 @@ void main() {
       frameAcc = 0;
       frameN = 0;
       const cur = renderer.getPixelRatio();
-      if (avg > 0.026 && cur > 1) {
-        const next = Math.max(1, cur - 0.25);
+      if (avg > 0.026 && cur > Q.dprMin) {
+        const next = Math.max(Q.dprMin, cur - 0.2);
         renderer.setPixelRatio(next);
         composer.setPixelRatio(next);
         renderer.setSize(innerWidth, innerHeight);
         composer.setSize(innerWidth, innerHeight);
-        if (next <= 1.01) puddleReflectors.forEach((r2) => r2.visible = false);
-      } else if (avg < 0.012 && cur < Math.min(devicePixelRatio, 2)) {
-        const next = Math.min(Math.min(devicePixelRatio, 2), cur + 0.25);
+        if (next <= Q.dprMin + 0.01) {
+          puddleReflectors.forEach((r2) => r2.visible = false);
+          if (bloom.enabled) bloom.enabled = false;
+          else if (renderer.shadowMap.enabled) { renderer.shadowMap.enabled = false; scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; }); }
+        }
+      } else if (avg < 0.012 && cur < Math.min(devicePixelRatio, Q.dprMax)) {
+        const next = Math.min(Math.min(devicePixelRatio, Q.dprMax), cur + 0.15);
         renderer.setPixelRatio(next);
         composer.setPixelRatio(next);
         renderer.setSize(innerWidth, innerHeight);
