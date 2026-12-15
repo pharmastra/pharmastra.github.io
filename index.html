@@ -6028,8 +6028,8 @@ function _bct2(it) {
       const gate = document.getElementById('entrance-gate');
       const status = document.getElementById('gate-status');
       if (gate && status) {
-        const names = ['読', '解', '書', '声', '聴', '描'];
-        const pts = [[22, 30], [72, 14], [122, 34], [172, 12], [222, 30], [262, 16]];
+        const names = ['読', '解', '音', '声', '遊'];
+        const pts = [[32, 30], [92, 14], [152, 34], [212, 12], [262, 30]];
         const path = 'M' + pts.map((p) => p.join(' ')).join(' L');
         const svg = '<svg class="gate-constellation" viewBox="0 0 284 66" aria-hidden="true">'
           + '<path class="cl" d="' + path + '"/>'
