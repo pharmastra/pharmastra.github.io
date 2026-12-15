@@ -973,7 +973,7 @@
             </div>
             <h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">問題解説・天球書庫</h3>
             <p class="text-xs text-amber-200/85 font-mincho mt-1">「疑い、確かめ、その軌道を描け。」</p>
-            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">赤ペン・青ペン添削、コナンの推理、選択肢正文集、論点赤シート、書いて直す演習まで。番号で全柱と直結。</p>
+            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">赤ペン・青ペン添削、コナンの推理、選択肢正文集、論点赤シート、書いて覚える冊子まで。番号で全柱と直結。</p>
           </button>
         </div>
 
@@ -1035,7 +1035,7 @@
       <div class="kai-tabbar flex flex-wrap justify-center gap-2 sm:gap-3 mb-6" role="tablist" aria-label="解。">
         <button type="button" data-kai-tab="kaisetsu" class="kai-tab-btn px-5 py-2 text-xs sm:text-sm tracking-[0.14em] rounded-sm border">問題解説</button>
         <button type="button" data-kai-tab="ronten" class="kai-tab-btn px-5 py-2 text-xs sm:text-sm tracking-[0.14em] rounded-sm border">論点赤シート</button>
-        <button type="button" data-kai-tab="kaku" class="kai-tab-btn px-5 py-2 text-xs sm:text-sm tracking-[0.14em] rounded-sm border">書いて直す</button>
+        <button type="button" data-kai-tab="kaku" class="kai-tab-btn px-5 py-2 text-xs sm:text-sm tracking-[0.14em] rounded-sm border">書いて覚える冊子</button>
       </div>
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
@@ -1579,7 +1579,7 @@
       <div class="kai-tabbar flex flex-wrap justify-center gap-2 sm:gap-3 mb-6" role="tablist" aria-label="解。">
         <button type="button" data-kai-tab="kaisetsu" class="kai-tab-btn px-5 py-2 text-xs sm:text-sm tracking-[0.14em] rounded-sm border">問題解説</button>
         <button type="button" data-kai-tab="ronten" class="kai-tab-btn px-5 py-2 text-xs sm:text-sm tracking-[0.14em] rounded-sm border">論点赤シート</button>
-        <button type="button" data-kai-tab="kaku" class="kai-tab-btn px-5 py-2 text-xs sm:text-sm tracking-[0.14em] rounded-sm border">書いて直す</button>
+        <button type="button" data-kai-tab="kaku" class="kai-tab-btn px-5 py-2 text-xs sm:text-sm tracking-[0.14em] rounded-sm border">書いて覚える冊子</button>
       </div>
       <div class="text-center mb-6">
         <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">声。 — 音読例文・空・雨・傘</p>
@@ -1672,79 +1672,23 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW: 書。 (WRITE — 正文化ドリル・白紙再現・重点1日ノート) ==================== -->
+    <!-- ==================== VIEW: 解。書いて覚える冊子 (重点1日ノート) ==================== -->
     <section id="view-sho" class="view-section hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <div class="kai-tabbar flex flex-wrap justify-center gap-2 sm:gap-3 mb-6" role="tablist" aria-label="解。">
         <button type="button" data-kai-tab="kaisetsu" class="kai-tab-btn px-5 py-2 text-xs sm:text-sm tracking-[0.14em] rounded-sm border">問題解説</button>
         <button type="button" data-kai-tab="ronten" class="kai-tab-btn px-5 py-2 text-xs sm:text-sm tracking-[0.14em] rounded-sm border">論点赤シート</button>
-        <button type="button" data-kai-tab="kaku" class="kai-tab-btn px-5 py-2 text-xs sm:text-sm tracking-[0.14em] rounded-sm border">書いて直す</button>
+        <button type="button" data-kai-tab="kaku" class="kai-tab-btn px-5 py-2 text-xs sm:text-sm tracking-[0.14em] rounded-sm border">書いて覚える冊子</button>
       </div>
       <div class="text-center mb-6">
-        <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">解。 — 書いて直す</p>
-        <h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">解。　書いて直す</h2>
+        <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">解。 — 書いて覚える冊子</p>
+        <h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">解。　書いて覚える冊子</h2>
         <p class="text-xs text-[#aba290] mt-2 max-w-2xl mx-auto leading-relaxed">
-          誤りの選択肢を自分の手で正しい文に直す「正文化ドリル」、884文の「白紙再現」、青ペンで書く「重点1日ノート」の3つを切り替えられます。
+          計算・構造式・覚える数値・似た薬の書き分けを、青ペンで書いて覚える冊子「書いて覚える 重点1日ノート」です。章ごとに書いたら記録できます。
         </p>
       </div>
 
-      <div class="flex flex-wrap justify-center gap-2 mb-6" id="sho-mode-tabs">
-        <button type="button" data-sho-tab="seibun" class="sho-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-400/70 bg-amber-500/20 text-[#f2d784]">正文化ドリル（記述）</button>
-        <button type="button" data-sho-tab="blank" class="sho-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">白紙再現（884文）</button>
-        <button type="button" data-sho-tab="note" class="sho-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">重点1日ノート</button>
-      </div>
-
-      <!-- Sho Tab 1: 正文化ドリル -->
-      <div id="sho-panel-seibun" class="max-w-3xl mx-auto space-y-4">
-        <div class="orb-frame p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <select id="sho-seibun-scope" class="bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-1.5 text-xs text-[#ede6d6]">
-              <option value="review">要復習・未卒業を優先（重点1,725問）</option>
-              <option value="focus">重点1,725問からランダム</option>
-            </select>
-            <button type="button" id="sho-seibun-next-q" class="btn-ghost px-3.5 py-1.5 rounded-sm text-xs">別の問題を出題</button>
-          </div>
-          <div id="sho-seibun-meta" class="text-xs text-amber-300/90"></div>
-          <div id="sho-seibun-stem" class="text-sm text-[#f5efe2] leading-relaxed bg-[#0b1022] p-4 rounded-sm border border-amber-500/20"></div>
-          <div id="sho-seibun-wrong-box" class="p-4 rounded-sm bg-red-950/20 border border-red-500/30 text-sm text-[#ede6d6] leading-relaxed"></div>
-          <div>
-            <label for="sho-seibun-input" class="block text-xs text-[#aba290] mb-1">紙に書く、またはここへ正文化を入力して確認</label>
-            <textarea id="sho-seibun-input" rows="2" placeholder="誤っている箇所を正しい表現に書き直してください..." class="w-full bg-[#070b18] border border-amber-500/25 rounded-sm p-3 text-xs sm:text-sm text-[#ede6d6] focus:outline-none focus:border-amber-400"></textarea>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button type="button" id="sho-seibun-reveal" class="btn-gold px-5 py-2 rounded-sm text-xs">正文化・答えを見る</button>
-            <button type="button" id="sho-seibun-open-detail" class="btn-ghost px-3.5 py-2 rounded-sm text-xs">解。で全文を開く</button>
-          </div>
-          <div id="sho-seibun-answer" class="hidden p-4 rounded-sm bg-emerald-950/25 border border-emerald-500/35 space-y-2 text-xs sm:text-sm text-[#ede6d6]"></div>
-          <div id="sho-seibun-grade" class="hidden flex flex-wrap items-center gap-2 pt-2">
-            <span class="text-xs text-[#aba290] mr-1">自己採点</span>
-            <button type="button" data-sho-grade="ok" class="px-3.5 py-1.5 rounded-sm text-xs border border-emerald-400/50 bg-emerald-950/35 text-emerald-200 hover:bg-emerald-900/50">言えた（正解）</button>
-            <button type="button" data-sho-grade="partial" class="px-3.5 py-1.5 rounded-sm text-xs border border-amber-400/50 bg-amber-950/35 text-amber-200 hover:bg-amber-900/50">一部だけ（要復習）</button>
-            <button type="button" data-sho-grade="ng" class="px-3.5 py-1.5 rounded-sm text-xs border border-red-400/50 bg-red-950/35 text-red-200 hover:bg-red-900/50">言えない（要復習）</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sho Tab 2: 白紙再現 -->
-      <div id="sho-panel-blank" class="hidden max-w-3xl mx-auto space-y-4">
-        <div class="orb-frame p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs text-[#aba290]">重点884文の問題番号とテーマだけを見て、紙に要点を書き出してから本文で照合します。</div>
-            <button type="button" id="sho-blank-next-q" class="btn-ghost px-3.5 py-1.5 rounded-sm text-xs">次の文へ</button>
-          </div>
-          <div id="sho-blank-prompt" class="p-4 rounded-sm bg-[#0b1022] border border-amber-500/25 space-y-1.5"></div>
-          <button type="button" id="sho-blank-reveal" class="btn-gold px-5 py-2 rounded-sm text-xs">本文を開いて照合する</button>
-          <div id="sho-blank-answer" class="hidden p-4 rounded-sm bg-emerald-950/25 border border-emerald-500/35 text-sm text-[#ede6d6] leading-relaxed"></div>
-          <div id="sho-blank-grade" class="hidden flex flex-wrap items-center gap-2 pt-1">
-            <span class="text-xs text-[#aba290] mr-1">再現度</span>
-            <button type="button" data-blank-grade="ok" class="px-3.5 py-1.5 rounded-sm text-xs border border-emerald-400/50 bg-emerald-950/35 text-emerald-200">書けた</button>
-            <button type="button" data-blank-grade="partial" class="px-3.5 py-1.5 rounded-sm text-xs border border-amber-400/50 bg-amber-950/35 text-amber-200">一部だけ</button>
-            <button type="button" data-blank-grade="ng" class="px-3.5 py-1.5 rounded-sm text-xs border border-red-400/50 bg-red-950/35 text-red-200">書けない</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sho Tab 3: 重点1日ノート（既存） -->
-      <div id="sho-panel-note" class="hidden space-y-5">
+      <!-- 書いて覚える冊子: 重点1日ノート -->
+      <div id="sho-panel-note" class="space-y-5">
         <div class="flex flex-wrap items-center justify-center gap-3">
           <a href="sho/書_重点1日ノート.pdf" target="_blank" rel="noopener" class="btn-gold px-7 py-3 rounded-sm font-mincho text-sm tracking-[0.18em] inline-flex items-center justify-center gap-2">ノートを開く（PDF）</a>
         </div>
@@ -3593,7 +3537,7 @@ function _bct2(it) {
 
             <div class="flex flex-wrap gap-2 pt-1">
               <button type="button" onclick="window.YakuBridge && window.YakuBridge.jumpFromQuestion(${it.id}, 'yomi')" class="px-3 py-1.5 rounded-sm text-xs border border-amber-500/35 bg-[#0e1326] text-amber-200 hover:border-amber-400 transition">解。で論点赤シートを開く</button>
-              <button type="button" onclick="window.YakuBridge && window.YakuBridge.jumpFromQuestion(${it.id}, 'sho')" class="px-3 py-1.5 rounded-sm text-xs border border-amber-500/35 bg-[#0e1326] text-amber-200 hover:border-amber-400 transition">解。で書いて直す</button>
+              <button type="button" onclick="window.YakuBridge && window.YakuBridge.jumpFromQuestion(${it.id}, 'sho')" class="px-3 py-1.5 rounded-sm text-xs border border-amber-500/35 bg-[#0e1326] text-amber-200 hover:border-amber-400 transition">解。の冊子を開く</button>
               <button type="button" onclick="window.YakuBridge && window.YakuBridge.jumpFromQuestion(${it.id}, 'manga')" class="px-3 py-1.5 rounded-sm text-xs border border-amber-500/35 bg-[#0e1326] text-amber-200 hover:border-amber-400 transition">読。で関連漫画を開く</button>
             </div>
 
@@ -7793,7 +7737,7 @@ function _bct2(it) {
       const LOC_INFO = {
         home: { text: '自宅・車向け　移動中は「音。」、朝夜は「声。」の音読例文が最適です。', nav: 'yomi' },
         cafe: { text: 'カフェ向け　「解。」で赤ペン・青ペン精読、苦手章は「読。」の漫画で整理。', nav: 'archive' },
-        library: { text: '図書館・自習室向け　「解。」の書いて直す演習と「遊。」の通し演習が最適です。', nav: 'kai-kaku' },
+        library: { text: '図書館・自習室向け　「解。」の書いて覚える冊子と「遊。」の通し演習が最適です。', nav: 'kai-kaku' },
         gap: { text: 'スキマ数分向け　「遊。」の60秒・正誤スプリントで選択肢を高速回転。', nav: 'trial' }
       };
       document.querySelectorAll('.loc-btn').forEach((b) => {
@@ -7856,103 +7800,7 @@ function _bct2(it) {
         });
       });
 
-      // ---- 4. 書。 Tabs (正文化ドリル / 白紙再現 / 重点1日ノート) ----
-      let shoCurrentItem = null;
-      let blankIdx = 0;
-
-      function setShoTab(tab) {
-        ['seibun', 'blank', 'note'].forEach((t) => {
-          const el = document.getElementById(`sho-panel-${t}`);
-          if (el) el.classList.toggle('hidden', t !== tab);
-        });
-        document.querySelectorAll('.sho-tab-btn').forEach((b) => {
-          const on = b.dataset.shoTab === tab;
-          b.className = on
-            ? 'sho-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-400/70 bg-amber-500/20 text-[#f2d784]'
-            : 'sho-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]';
-        });
-        if (tab === 'seibun' && !shoCurrentItem) pickSeibunQuestion();
-        if (tab === 'blank') renderBlankQuestion();
-      }
-      document.querySelectorAll('.sho-tab-btn').forEach((b) => b.addEventListener('click', () => setShoTab(b.dataset.shoTab)));
-
-      function pickSeibunQuestion(specificId) {
-        const items = (window.__yakuGetItems && window.__yakuGetItems()) || [];
-        const cmap = (window.__yakuGetChoices && window.__yakuGetChoices()) || new Map();
-        const prog = loadJson('sou_orb_progress_v1', {});
-        if (specificId) {
-          shoCurrentItem = items.find((x) => x.id === specificId) || null;
-        } else {
-          const scope = document.getElementById('sho-seibun-scope')?.value || 'review';
-          let pool = items.filter((it) => it.exam >= 107 && it.seibun && it.seibun.trim());
-          if (scope === 'review') {
-            const rev = pool.filter((it) => prog[it.id] === 'review' || prog[it.id] === 'once');
-            if (rev.length) pool = rev;
-          }
-          shoCurrentItem = pool[Math.floor(Math.random() * pool.length)] || null;
-        }
-        const metaEl = document.getElementById('sho-seibun-meta');
-        const stemEl = document.getElementById('sho-seibun-stem');
-        const wrongEl = document.getElementById('sho-seibun-wrong-box');
-        const ansEl = document.getElementById('sho-seibun-answer');
-        const gradeEl = document.getElementById('sho-seibun-grade');
-        const inpEl = document.getElementById('sho-seibun-input');
-        if (!shoCurrentItem) return;
-        const it = shoCurrentItem;
-        const ch = cmap.get(`${it.exam}-${it.qnum}`) || [];
-        const ansNums = String(it.ans || '').split(/[、,\s]+/).map((s) => parseInt(s, 10)).filter(Boolean);
-        let wrongIdx = ch.findIndex((c, idx) => !ansNums.includes(idx + 1) && c && c !== '（図）');
-        if (wrongIdx < 0) wrongIdx = 0;
-        if (metaEl) metaEl.textContent = `第${it.exam}回 ${it.area} 問${it.qnum}（${it.subject}）`;
-        if (stemEl) stemEl.textContent = it.qtext || '';
-        if (wrongEl) wrongEl.textContent = ch[wrongIdx] ? `誤りを含む選択肢 ${wrongIdx + 1}： ${ch[wrongIdx]}`.replace('：', '　') : '正文を確認して紙に書き出してください';
-        if (inpEl) inpEl.value = '';
-        if (ansEl) { ansEl.classList.add('hidden'); ansEl.textContent = it.seibun || ''; ansEl.style.whiteSpace = 'pre-line'; }
-        if (gradeEl) gradeEl.classList.add('hidden');
-      }
-
-      document.getElementById('sho-seibun-next-q')?.addEventListener('click', () => pickSeibunQuestion());
-      document.getElementById('sho-seibun-reveal')?.addEventListener('click', () => {
-        document.getElementById('sho-seibun-answer')?.classList.remove('hidden');
-        document.getElementById('sho-seibun-grade')?.classList.remove('hidden');
-      });
-      document.getElementById('sho-seibun-open-detail')?.addEventListener('click', () => {
-        if (shoCurrentItem && typeof window.openDetailModal === 'function') window.openDetailModal(shoCurrentItem.id);
-      });
-      document.querySelectorAll('[data-sho-grade]').forEach((b) => {
-        b.addEventListener('click', () => {
-          if (!shoCurrentItem) return;
-          recordAnswerResult(shoCurrentItem.id, b.dataset.shoGrade === 'ok');
-          pickSeibunQuestion();
-        });
-      });
-
-      function renderBlankQuestion() {
-        const promptEl = document.getElementById('sho-blank-prompt');
-        const ansEl = document.getElementById('sho-blank-answer');
-        const gradeEl = document.getElementById('sho-blank-grade');
-        const items = (window.__yakuGetItems && window.__yakuGetItems()) || [];
-        const pool = items.filter((it) => it.exam >= 107 && it.obo);
-        if (!pool.length || !promptEl) return;
-        const it = pool[blankIdx % pool.length];
-        promptEl.innerHTML = `<div class="text-xs text-amber-300">第${it.exam}回 ${it.area} 問${it.qnum}（${it.subject}）</div><div class="text-sm text-[#f5efe2] font-mincho mt-1">${it.qtext ? it.qtext.slice(0, 120) : ''}</div>`;
-        if (ansEl) { ansEl.classList.add('hidden'); ansEl.textContent = it.obo; ansEl.style.whiteSpace = 'pre-line'; }
-        if (gradeEl) gradeEl.classList.add('hidden');
-        promptEl.dataset.curId = String(it.id);
-      }
-      document.getElementById('sho-blank-next-q')?.addEventListener('click', () => { blankIdx++; renderBlankQuestion(); });
-      document.getElementById('sho-blank-reveal')?.addEventListener('click', () => {
-        document.getElementById('sho-blank-answer')?.classList.remove('hidden');
-        document.getElementById('sho-blank-grade')?.classList.remove('hidden');
-      });
-      document.querySelectorAll('[data-blank-grade]').forEach((b) => {
-        b.addEventListener('click', () => {
-          const id = parseInt(document.getElementById('sho-blank-prompt')?.dataset.curId || '0', 10);
-          if (id) recordAnswerResult(id, b.dataset.blankGrade === 'ok');
-          blankIdx++;
-          renderBlankQuestion();
-        });
-      });
+      // ---- 4. 解。書いて覚える冊子（重点1日ノートのみ。章チェックは sou_sho_note_v1） ----
 
       // ---- 5. 遊。 Tabs (Sprint / Mock / Inquisition / Custom Games) ----
       function setAsobiTab(tab) {
@@ -8251,8 +8099,6 @@ function _bct2(it) {
           document.getElementById('modal-close-btn')?.click();
           if (target === 'sho') {
             document.querySelector('[data-kai-tab="kaku"]')?.click();
-            setShoTab('seibun');
-            pickSeibunQuestion(id);
           } else if (target === 'yomi') {
             document.querySelector('[data-kai-tab="ronten"]')?.click();
             setYomiMode('ronten');
@@ -8318,7 +8164,7 @@ function _bct2(it) {
   document.querySelectorAll('[data-nav="archive"]').forEach(function(b){
     b.addEventListener('click', function(){ paintKaiTabs('kaisetsu'); });
   });
-  // 旧data-nav値のリダイレクト（sho=解・書いて直す / koe=声）
+  // 旧data-nav値のリダイレクト（sho=解・書いて覚える冊子 / koe=声）
   document.querySelectorAll('[data-nav="sho"]').forEach(function(b){
     b.addEventListener('click', function(ev){ ev.preventDefault(); goKai('kaku'); });
   });
