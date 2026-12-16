@@ -190,7 +190,12 @@
   .kpi-val { font-size: 20px; font-weight: 800; color: var(--text-light); }
   .kpi-note { font-size: 11px; color: var(--accent); margin-top: 2px; }
 
-.living-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.living-card{text-align:left;border:2px solid #cbd5e1;border-radius:14px;padding:14px;background:#f8fafc;cursor:pointer;font:inherit}.living-card.active{border-color:#2563eb;background:#eff6ff}.living-card b{display:block;font-size:15px;margin-bottom:4px}.living-card span{font-size:12.5px;color:#475569;line-height:1.5}.living-head{font-weight:800;margin-bottom:8px}@media(max-width:560px){.living-choice{grid-template-columns:1fr}}
+.living-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.living-card{color:#0f172a;text-align:left;border:2px solid #cbd5e1;border-radius:14px;padding:14px;background:#f8fafc;cursor:pointer;font:inherit}.living-card.active{border-color:#2563eb;background:#eff6ff}.living-card b{color:#0f172a;display:block;font-size:15px;margin-bottom:4px}.living-card span{font-size:12.5px;color:#475569;line-height:1.5}.living-head{font-weight:800;margin-bottom:8px;color:var(--text-light)}
+.profile-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;text-align:left}
+.profile-form label{display:block;font-size:12px;font-weight:800;color:var(--text-muted);margin-bottom:4px}
+.profile-form input,.profile-form select{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #334155;background:#0f172a;color:#f1f5f9;font:inherit;font-size:14px;min-height:44px}
+.profile-form .wide{grid-column:1/-1}
+@media(max-width:560px){.profile-form{grid-template-columns:1fr}}@media(max-width:560px){.living-choice{grid-template-columns:1fr}}
 .start-actions{
     display: flex;
     flex-wrap: wrap;
@@ -742,10 +747,13 @@
             <div class="kpi-note">6年制新卒86.25%・既卒41.33%</div>
           </div>
         </div>
-        <div class="living-head">住まいを選ぶ</div>
-        <div class="living-choice" role="radiogroup" aria-label="住まい">
-          <button type="button" class="living-card active" data-living="home" aria-pressed="true"><b>実家から通う</b><span>家賃がかからず、食事や洗濯の負担も少ない。通学時間はかかるが、資金と体力に余裕がある。</span></button>
-          <button type="button" class="living-card" data-living="alone" aria-pressed="false"><b>アパートで一人暮らし</b><span>大学の近くで通学は楽だが、家賃・食費・自炊の負担がある。自由な時間は増える。</span></button>
+        <div class="living-head">あなたのことを教えてください（空欄でも始められます）</div>
+        <div class="profile-form">
+          <div><label for="pfName">名前</label><input id="pfName" type="text" maxlength="20" placeholder="例：山田 花子（空欄なら自動）"></div>
+          <div><label for="pfGender">性別</label><select id="pfGender"><option value="unspecified">答えない</option><option value="female">女性</option><option value="male">男性</option><option value="other">その他</option></select></div>
+          <div><label for="pfSiblings">兄弟構成</label><select id="pfSiblings"><option value="only">ひとりっ子</option><option value="older">兄・姉がいる</option><option value="younger">弟・妹がいる</option><option value="both">兄・姉も弟・妹もいる</option></select></div>
+          <div><label for="pfHobby">趣味</label><input id="pfHobby" type="text" maxlength="30" placeholder="例：サッカー観戦（空欄なら音楽を聴くこと）"></div>
+          <div class="wide"><label for="pfOshi">推し</label><input id="pfOshi" type="text" maxlength="30" placeholder="例：好きなアーティストやキャラクター（空欄でも可）"></div>
         </div>
         <div class="start-actions">
           <button class="btn-primary" id="btnRandomStart">運命の薬学部に入学する（定員比率で抽選）</button>
@@ -911,7 +919,7 @@
         <button class="btn-danger" id="btnResetSave">記録を初期化する</button>
       </div>
       <div class="kpi-grid" id="recordsKpi"></div>
-      <div class="section-h" style="margin-top:8px;"><span>到達した進路・エンディング（全12種）</span></div>
+      <div class="section-h" style="margin-top:8px;"><span>到達した進路・エンディング（全14種）</span></div>
       <div id="endingsGrid" class="gallery-grid-sprites" style="margin-bottom:18px;"></div>
       <div class="section-h"><span>直近に発見したパターン</span></div>
       <div id="patternSampleList" class="log-list" style="max-height:320px;"></div>
@@ -1000,6 +1008,8 @@ const ENDINGS = [
   { id: "public_servant", title: "行政で働く薬剤師・公務員", scene: "bg_10", desc: "保健所や行政機関で、地域の医薬品安全と公衆衛生を支える道。" },
   { id: "industry_medical", title: "製薬企業のメディカル・学術職", scene: "bg_10", desc: "医薬品情報や学術の専門性で、医療現場と企業をつなぐ道。" },
   { id: "repeat_pass", title: "留年を乗り越えて合格した薬剤師", scene: "bg_09", desc: "遠回りした分だけ、患者さんや後輩の気持ちが分かる薬剤師への道。" },
+  { id: "family_pass", title: "家族に支えられて合格した薬剤師", scene: "bg_12", desc: "通学の日々と家族の支えが力になり、合格を家族と分かち合った道。" },
+  { id: "alone_pass", title: "一人暮らしを乗り切って合格した薬剤師", scene: "bg_09", desc: "家賃と自炊と勉強を両立し、自立した生活のまま合格を勝ち取った道。" },
   { id: "friends_pass", title: "同期と励まし合って合格した薬剤師", scene: "bg_12", desc: "勉強会と励まし合いが力になり、同期とともに合格を勝ち取った道。" }
 ];
 
@@ -1014,6 +1024,21 @@ const LIVING_MODES = [
     room: "ワンルームの勉強机", life: "一人暮らしのペース" }
 ];
 let selectedLivingId = "home";
+const SIBLING_LABELS = { only: "ひとりっ子", older: "兄・姉がいる", younger: "弟・妹がいる", both: "兄・姉も弟・妹もいる" };
+function readProfile() {
+  const nameInput = (document.getElementById("pfName")?.value || "").trim();
+  const hobby = (document.getElementById("pfHobby")?.value || "").trim() || "音楽を聴くこと";
+  const oshi = (document.getElementById("pfOshi")?.value || "").trim();
+  return {
+    nameInput,
+    gender: document.getElementById("pfGender")?.value || "unspecified",
+    siblings: document.getElementById("pfSiblings")?.value || "only",
+    hobby,
+    oshi,
+    oshiLabel: oshi || "推し"
+  };
+}
+function beatChoices(beat) { return typeof beat.choices === "function" ? beat.choices(state) : beat.choices; }
 const LAB_TYPES = [
   { id: "chem", label: "創薬・有機化学系" },
   { id: "clin", label: "臨床薬学・薬理系" },
@@ -1026,7 +1051,7 @@ const TIMELINE = [
   {
     step: 0, year: 1, term: "1年次 春", scene: "bg_01", badge: "入学式", item: 14,
     title: "桜舞うキャンパスで薬学6年間の幕開け",
-    text: (s) => `${s.univ.name}（${s.univ.type}）の門をくぐった。全国81学部・入学定員11,287名のうちの1人として、${s.living.start}。配布された分厚いシラバスに、6年後の国家試験までの長い道のりを実感した。`,
+    text: (s) => `${s.callName}は${s.univ.name}（${s.univ.type}）の門をくぐった。全国81学部・入学定員11,287名のうちの1人として、${s.living.start}。配布された分厚いシラバスに、6年後の国家試験までの長い道のりを実感した。`,
     choices: [
       { label: "最初の講義から前列でノートを取る", hint: "学力が上がる・少し疲れる", eff: { study: 9, stamina: -4, mental: 3 }, log: "入学直後から講義を前列で受け、ノートを丁寧に取った。" },
       { label: "新歓やサークルで同期と仲良くなる", hint: "気持ちが楽になる・お金は少し使う", eff: { mental: 10, money: -6, study: 2 }, flag: "friends", log: "同期と仲良くなり、授業や試験の情報を分け合えるようになった。" },
@@ -1054,7 +1079,23 @@ const TIMELINE = [
     ]
   },
   {
-    step: 3, year: 1, term: "1年次 秋", scene: "bg_02", badge: "基礎科目", item: 1,
+    step: 3, year: 1, term: "1年次 夏", scene: "bg_12", badge: "暮らしの形", item: null,
+    title: (s) => s.living.id === "alone" ? "初めての一人暮らしの夏" : "通学と終電のある夏",
+    text: (s) => s.living.id === "alone"
+      ? `夏の光熱費と食費の請求を見て、${s.callName}は一人暮らしの現実を知る。自炊を続けるか、楽をするかで家計も体調も変わる。`
+      : `サークルの集まりが長引き、${s.callName}は終電の時刻を気にしながら時計を見る。通学時間は長いが、電車の中は暗記の時間にもなる。`,
+    choices: (s) => s.living.id === "alone" ? [
+      { label: "作り置きを覚えて自炊を続ける", hint: "お金が助かる・体調が安定する", eff: { money: 8, stamina: 5, mental: 3 }, flag: "living_alone", log: "作り置きを覚え、食費を抑えながら体調も安定した。" },
+      { label: "外食とコンビニで楽をする", hint: "時間は増える・お金は減る", eff: { study: 4, money: -10, stamina: -3 }, log: "食事を楽にした分、勉強時間は増えたが家計は厳しくなった。" },
+      { label: "同期を部屋に呼んで一緒にご飯を作る", hint: "同期と仲良くなる・少しお金を使う", eff: { mental: 9, money: -5, stamina: 2 }, flag: "friends", log: "部屋が同期の集まる場所になり、勉強の相談もできるようになった。" },
+    ] : [
+      { label: "電車の中を暗記の時間にする", hint: "学力が上がる・少し疲れる", eff: { study: 9, stamina: -4, mental: 2 }, flag: "living_home", log: "通学時間を暗記に充て、講義の復習が習慣になった。" },
+      { label: "終電を気にせず同期と過ごす日を作る", hint: "同期と仲良くなる・帰りは遅くなる", eff: { mental: 9, stamina: -5, money: -4 }, flag: "friends", log: "終電ぎりぎりまで同期と過ごし、大学生活が楽しくなった。" },
+      { label: "家で夕食を食べて早めに寝る", hint: "体力が回復する", eff: { stamina: 9, mental: 5, study: 2 }, flag: "living_home", log: "家族との夕食と早寝で、体調を整えながら通えた。" },
+    ]
+  },
+  {
+    step: 4, year: 1, term: "1年次 秋", scene: "bg_02", badge: "基礎科目", item: 1,
     title: "物理・化学・生物の基礎科目が一気に始まる",
     text: (s) => `高校までの暗記とは別次元の有機化学や物理化学が始まった。${s.univ.type==='国立'?'進度の速い講義と原書ベースの資料':'毎回の小テストと出席確認'}に追われ、放課後の図書室はすでに満席に近い。`,
     choices: [
@@ -1064,7 +1105,17 @@ const TIMELINE = [
     ]
   },
   {
-    step: 4, year: 1, term: "1年次 冬", scene: "bg_04", badge: "定期試験対策", item: null,
+    step: 5, year: 1, term: "1年次 秋", scene: "bg_12", badge: "趣味と推し", item: null,
+    title: "息抜きの時間を取り戻す",
+    text: (s) => `講義と課題に追われる日々の中で、${s.callName}は${s.profile.hobby}の時間が取れていないことに気づく。${s.profile.oshi ? s.profile.oshi + "の新しい情報も追えていない。" : "好きなものに触れる時間が、気持ちを保つ力になる。"}同期に話すと「${s.callName}、たまには休みなよ」と言われた。`,
+    choices: (s) => [
+      { label: s.profile.oshi ? `${s.profile.oshi}のイベントや配信で思い切り息抜きする` : "好きなものに触れて思い切り息抜きする", hint: "気持ちが大きく回復する・お金は使う", eff: { mental: 13, money: -8, stamina: 3 }, flag: "hobby", log: "好きなものに触れて気持ちが回復し、また勉強に向き合えた。" },
+      { label: `${s.profile.hobby}を週末の楽しみに決める`, hint: "気持ちと生活のリズムが安定する", eff: { mental: 9, stamina: 5, study: 3 }, flag: "hobby", log: "週末の楽しみを決めたことで、平日の勉強にもメリハリがついた。" },
+      { label: "今は我慢して勉強に集中する", hint: "学力は上がる・気持ちは疲れる", eff: { study: 8, mental: -8, stamina: -3 }, log: "勉強に集中したが、息抜きのなさが少しずつ疲れになった。" },
+    ]
+  },
+  {
+    step: 6, year: 1, term: "1年次 冬", scene: "bg_04", badge: "定期試験対策", item: null,
     title: "初めての定期試験、勉強法を試す",
     text: (s) => `試験範囲の広さに圧倒される。${s.living.room}で机に向かう夜が増え、どの科目から手を付けるかで結果が変わりそうだ。`,
     choices: [
@@ -1074,7 +1125,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 5, year: 1, term: "1年次 冬", scene: "bg_04", badge: "進級判定", item: 9,
+    step: 7, year: 1, term: "1年次 冬", scene: "bg_04", badge: "進級判定", item: 9,
     title: "1年次進級の壁",
     text: (s) => `1月下旬、深夜の${s.living.room}でホットコーヒーを片手に試験範囲を詰め込む。${s.univ.name}の5年次進級率は実測${s.univ.p5!==null?s.univ.p5+'%':'区分平均水準'}。ここで落とすと春休みの予定が再試験の勉強で埋まる。${s.living.id==='alone'?'家賃の支払いも待ってはくれない。':'実家なので生活の心配はないが、家族の期待は重い。'}`,
     milestone: "promote_y1",
@@ -1085,7 +1136,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 6, year: 2, term: "2年次 春", scene: "bg_03", badge: "基礎実習", item: 0,
+    step: 8, year: 2, term: "2年次 春", scene: "bg_03", badge: "基礎実習", item: 0,
     title: "白衣に袖を通す有機・分析化学実験",
     text: (s) => `いよいよ本格的な実験実習がスタート。滴定のわずかな色の変化や合成収率に一喜一憂し、終われば毎週の考察レポートが待ち受ける。`,
     choices: [
@@ -1095,7 +1146,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 7, year: 2, term: "2年次 春", scene: "bg_02", badge: "有機化学の壁", item: null,
+    step: 9, year: 2, term: "2年次 春", scene: "bg_02", badge: "有機化学の壁", item: null,
     title: "有機化学の壁にぶつかる",
     text: (s) => `反応の種類が一気に増え、丸暗記では追いつかなくなった。同期の中にも、ここでつまずく人が出始める。`,
     choices: [
@@ -1105,7 +1156,22 @@ const TIMELINE = [
     ]
   },
   {
-    step: 8, year: 2, term: "2年次 夏", scene: "bg_10", badge: "研究室見学", item: null,
+    step: 10, year: 2, term: "2年次 夏", scene: "bg_01", badge: "家族との時間", item: null,
+    title: "帰省と家族への報告",
+    text: (s) => {
+      if (s.profile.siblings === "older") return `夏休み、${s.callName}は兄・姉に大学生活の相談をした。先に社会や大学を経験した言葉は具体的で、進路の考え方にも影響した。`;
+      if (s.profile.siblings === "younger") return `夏休み、${s.callName}は弟・妹に勉強を教えたり進路の相談に乗ったりした。頼られる嬉しさと、自分の勉強時間との兼ね合いを考えた。`;
+      if (s.profile.siblings === "both") return `夏休み、${s.callName}は兄・姉に相談し、弟・妹の相談にも乗った。家族の中での自分の位置を改めて感じる時間だった。`;
+      return `夏休み、${s.callName}は家族に大学生活を報告した。ひとりっ子として期待を一身に受ける分、進路の考えを自分の言葉で伝える大切さを感じた。`;
+    },
+    choices: (s) => [
+      { label: "家族に将来の希望を正直に話す", hint: "家族との絆が深まる", eff: { mental: 9, study: 3 }, flag: "family", log: "家族と将来の話をして、応援してもらえる形になった。" },
+      { label: s.profile.siblings === "younger" || s.profile.siblings === "both" ? "弟・妹の勉強を見て、教える力をつける" : "家族との時間を楽しんで英気を養う", hint: "気持ちが回復する", eff: { mental: 8, stamina: 6, study: 3 }, flag: "family", log: "家族との時間で英気を養い、秋からの勉強に戻った。" },
+      { label: "早く大学に戻って勉強を進める", hint: "学力は上がる・家族との時間は短い", eff: { study: 8, mental: -3 }, log: "早めに戻って勉強を進めたが、家族との時間は短くなった。" },
+    ]
+  },
+  {
+    step: 11, year: 2, term: "2年次 夏", scene: "bg_10", badge: "研究室見学", item: null,
     title: "研究室見学で将来を思い描く",
     text: (s) => `夏休みに研究室見学の案内が届いた。実験台の向こうで先輩たちが研究に没頭している。自分はどんな薬剤師になりたいのか、初めて真剣に考えた。`,
     choices: [
@@ -1115,7 +1181,23 @@ const TIMELINE = [
     ]
   },
   {
-    step: 9, year: 2, term: "2年次 秋", scene: "bg_12", badge: "専門科目", item: 4,
+    step: 12, year: 2, term: "2年次 夏", scene: "bg_04", badge: "体調を崩した日", item: null,
+    title: "熱を出した週末",
+    text: (s) => s.living.id === "alone"
+      ? `週末、${s.callName}は熱を出して一人で寝込んだ。薬も食事も自分で用意しなければならない心細さに、健康のありがたさを知る。`
+      : `週末、${s.callName}は熱を出して寝込んだ。家族が食事と薬を用意してくれて、実家暮らしのありがたさと、期待に応えたい気持ちが交錯する。`,
+    choices: (s) => s.living.id === "alone" ? [
+      { label: "同期に頼んで薬と食事を買ってきてもらう", hint: "同期との絆が深まる", eff: { mental: 8, stamina: 4, money: -3 }, flag: "friends", log: "同期が駆けつけてくれて、一人暮らしでも支え合えることを知った。" },
+      { label: "無理せず休んで、回復を優先する", hint: "体力が回復する・勉強は少し遅れる", eff: { stamina: 10, study: -3, mental: 2 }, flag: "living_alone", log: "しっかり休んで回復し、生活リズムを見直した。" },
+      { label: "熱があっても課題だけは終わらせる", hint: "学力は保てる・体調は悪化する", eff: { study: 5, stamina: -10, mental: -5 }, log: "課題は終わったが、回復に時間がかかってしまった。" },
+    ] : [
+      { label: "家族に甘えてしっかり休む", hint: "体力が回復する", eff: { stamina: 11, mental: 6, study: -2 }, flag: "living_home", log: "家族の看病で早く回復し、感謝の気持ちが力になった。" },
+      { label: "回復したら家族に勉強の進み具合を話す", hint: "家族の期待に応える気持ちが強まる", eff: { mental: 6, study: 5, stamina: 2 }, flag: "family", log: "家族と将来の話をして、目標がはっきりした。" },
+      { label: "心配をかけまいと無理をして大学へ行く", hint: "体調は悪化する", eff: { study: 3, stamina: -9, mental: -4 }, log: "無理がたたり、かえって長引いてしまった。" },
+    ]
+  },
+  {
+    step: 13, year: 2, term: "2年次 秋", scene: "bg_12", badge: "専門科目", item: 4,
     title: "薬理学と病態・薬物治療で覚える薬の多さ",
     text: (s) => `雨の夕暮れ、カフェで同期と集まり作用機序と副作用を出し合う。カタカナの医薬品名が何百も並び、語呂合わせが頭の中を駆け巡る。`,
     choices: [
@@ -1125,7 +1207,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 10, year: 2, term: "2年次 秋", scene: "bg_04", badge: "留年の危機", item: null,
+    step: 14, year: 2, term: "2年次 秋", scene: "bg_04", badge: "留年の危機", item: null,
     title: "中間試験の結果に青ざめる",
     text: (s) => `中間試験で思うように点が取れなかった。このままでは留年の文字が現実になる。${s.living.id==='alone'?'留年すれば家賃も学費も1年分増える。':'家族にどう説明するか考えると気が重い。'}`,
     choices: [
@@ -1135,7 +1217,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 11, year: 2, term: "2年次 冬", scene: "bg_02", badge: "折り返し前", item: 7,
+    step: 15, year: 2, term: "2年次 冬", scene: "bg_02", badge: "折り返し前", item: 7,
     title: "生薬・漢方と薬剤学の連続試験",
     text: (s) => `2年次の後期試験は科目数が一気に増える。${s.living.life}も固まってきたが、ここで単位を落とすと3年次以降の過密日程が一気に厳しくなる。`,
     milestone: "promote_y2",
@@ -1146,7 +1228,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 12, year: 3, term: "3年次 春", scene: "bg_03", badge: "研究室配属", item: 3,
+    step: 16, year: 3, term: "3年次 春", scene: "bg_03", badge: "研究室配属", item: 3,
     title: "進路を左右する研究室配属の選択",
     text: (s) => `配属先は「${s.lab.label}」に決まった。真新しい白衣を着て先輩の指導を受けながら、実験手技や文献抄読のいろはを叩き込まれる。`,
     choices: [
@@ -1156,7 +1238,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 13, year: 3, term: "3年次 春", scene: "bg_02", badge: "薬理・病態の山場", item: null,
+    step: 17, year: 3, term: "3年次 春", scene: "bg_02", badge: "薬理・病態の山場", item: null,
     title: "薬理と病態、3年次の山場",
     text: (s) => `循環器、呼吸器、消化器と、疾患と薬の組み合わせが次々に増える。覚える量は2年次とは比べものにならない。`,
     choices: [
@@ -1166,7 +1248,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 14, year: 3, term: "3年次 夏", scene: "bg_12", badge: "友人の留年", item: null,
+    step: 18, year: 3, term: "3年次 夏", scene: "bg_12", badge: "友人の留年", item: null,
     title: "友人の留年を聞いた夏",
     text: (s) => `仲の良かった同期が留年することになった。来年は別の学年で学ぶことになる。薬学部の厳しさを、身近な形で思い知らされた。`,
     choices: [
@@ -1176,7 +1258,23 @@ const TIMELINE = [
     ]
   },
   {
-    step: 15, year: 3, term: "3年次 秋", scene: "bg_02", badge: "法規・衛生", item: 13,
+    step: 19, year: 3, term: "3年次 夏", scene: "bg_12", badge: "暮らしと勉強", item: null,
+    title: (s) => s.living.id === "alone" ? "部屋が勉強会の場所になる" : "家族との距離と期待",
+    text: (s) => s.living.id === "alone"
+      ? `試験前、${s.callName}の部屋に同期が集まるようになった。教え合えるのは心強いが、自分の勉強と生活のリズムも守らなければならない。`
+      : `3年次になり専門科目が重くなる。家族は「薬剤師になるんだね」と期待を口にする。${s.callName}は支えへの感謝と、自分の進路を自分で決めたい気持ちの間で考える。`,
+    choices: (s) => s.living.id === "alone" ? [
+      { label: "週1回だけ勉強会を開く約束にする", hint: "学力と絆が両立する", eff: { study: 8, mental: 6, stamina: -3 }, flag: "friends", log: "決めた日に集まる形にして、教え合いと自分の勉強を両立した。" },
+      { label: "いつでも集まってよいことにする", hint: "絆は深まる・自分の時間は減る", eff: { mental: 10, study: 2, stamina: -6, money: -4 }, flag: "friends", log: "部屋はいつも賑やかで、試験前の不安は和らいだ。" },
+      { label: "試験前は一人で集中する宣言をする", hint: "学力が上がる・少し寂しい", eff: { study: 10, mental: -3, stamina: 1 }, flag: "living_alone", log: "一人の時間を守って集中し、試験に臨んだ。" },
+    ] : [
+      { label: "家族に今の勉強と将来の希望を話す", hint: "家族との絆が深まる", eff: { mental: 8, study: 4 }, flag: "family", log: "家族が進路の考えを理解してくれて、気持ちが軽くなった。" },
+      { label: "期待を力に変えて勉強に集中する", hint: "学力が上がる・少し疲れる", eff: { study: 10, stamina: -5, mental: 2 }, flag: "living_home", log: "家族の期待を励みに、専門科目に取り組んだ。" },
+      { label: "家では勉強の話をせず息抜きする", hint: "気持ちが切り替わる", eff: { mental: 9, stamina: 5, study: -1 }, log: "家を息抜きの場所にして、メリハリのある生活になった。" },
+    ]
+  },
+  {
+    step: 20, year: 3, term: "3年次 秋", scene: "bg_02", badge: "法規・衛生", item: 13,
     title: "薬物動態の計算と、法規・衛生の暗記が重なる",
     text: (s) => `3年次後期は4年次の共用試験に直結する重要科目が並ぶ。スマホの過去問アプリを入れ、通学電車でも1問ずつ潰す習慣が身についてきた。`,
     choices: [
@@ -1186,7 +1284,20 @@ const TIMELINE = [
     ]
   },
   {
-    step: 16, year: 3, term: "3年次 秋", scene: "bg_10", badge: "進路の迷い", item: null,
+    step: 21, year: 3, term: "3年次 秋", scene: "bg_10", badge: "同期との関係", item: null,
+    title: "同期との距離感を考える",
+    text: (s) => {
+      const g = s.profile.gender === "female" ? "実習や実験の身だしなみ、夜遅くの帰り道など、生活の中で気をつける場面も多い。" : s.profile.gender === "male" ? "力仕事を頼まれたり、弱音を吐きにくかったりする場面もある。" : "周りとの距離感や、自分のペースを守ることが大事になる場面もある。";
+      return `3年次になり、同期との関係も深まってきた。${g}${s.callName}は、頼り合える関係と自分の時間をどう両立するか考えた。`;
+    },
+    choices: (s) => [
+      { label: "困ったときに声をかけ合える約束をする", hint: "同期との絆が深まる", eff: { mental: 9, study: 4 }, flag: "friends", log: "同期と支え合う約束をして、実習や試験への不安が和らいだ。" },
+      { label: "自分のペースを守る線引きをする", hint: "気持ちが安定する", eff: { mental: 7, stamina: 5, study: 4 }, log: "自分の時間を守る線引きをして、無理のない関係を保てた。" },
+      { label: `${s.profile.hobby}を通じて新しい友人を作る`, hint: "世界が広がる", eff: { mental: 10, money: -4, stamina: 2 }, flag: "hobby", log: "趣味を通じて薬学部以外の友人もでき、視野が広がった。" },
+    ]
+  },
+  {
+    step: 22, year: 3, term: "3年次 秋", scene: "bg_10", badge: "進路の迷い", item: null,
     title: "進路の迷い、病院か薬局か企業か",
     text: (s) => `実習先の希望調査が近づき、進路を真剣に考える時期になった。病院、薬局、製薬企業、公務員。どれも魅力があり、決めきれない。`,
     choices: [
@@ -1196,7 +1307,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 17, year: 3, term: "3年次 冬", scene: "bg_04", badge: "3年次進級判定", item: null,
+    step: 23, year: 3, term: "3年次 冬", scene: "bg_04", badge: "3年次進級判定", item: null,
     title: "3年次後期試験、共用試験への助走",
     text: (s) => `3年次の単位がそろわなければ、4年次の共用試験にも進めない。${s.living.room}での夜の勉強が続く。`,
     milestone: "promote_y3",
@@ -1207,7 +1318,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 18, year: 4, term: "4年次 春", scene: "bg_04", badge: "CBT対策", item: 2,
+    step: 24, year: 4, term: "4年次 春", scene: "bg_04", badge: "CBT対策", item: 2,
     title: "共用試験CBTに向けた本格的な演習開始",
     text: (s) => `5年次の病院・薬局実習へ進むための絶対条件、共用試験が半年後に迫る。参考書と問題集を広げ、基礎から臨床まで全範囲の総復習に入った。`,
     choices: [
@@ -1217,7 +1328,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 19, year: 4, term: "4年次 春", scene: "bg_05", badge: "OSCE練習", item: null,
+    step: 25, year: 4, term: "4年次 春", scene: "bg_05", badge: "OSCE練習", item: null,
     title: "OSCEの服薬指導練習",
     text: (s) => `模擬患者を前にした服薬指導の練習が始まった。知識があっても、言葉で伝えられなければ点にならない。`,
     choices: [
@@ -1227,7 +1338,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 20, year: 4, term: "4年次 夏", scene: "bg_03", badge: "研究室配属の本格化", item: null,
+    step: 26, year: 4, term: "4年次 夏", scene: "bg_03", badge: "研究室配属の本格化", item: null,
     title: "研究室での実験が本格化する",
     text: (s) => `${s.lab.label}での実験が本格化し、卒業研究のテーマも見えてきた。共用試験の勉強との両立が課題だ。`,
     choices: [
@@ -1237,7 +1348,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 21, year: 4, term: "4年次 秋", scene: "bg_07", badge: "実習先の希望", item: null,
+    step: 27, year: 4, term: "4年次 秋", scene: "bg_07", badge: "実習先の希望", item: null,
     title: "実務実習先の希望を出す",
     text: (s) => `5年次の病院・薬局実習先の希望調査が始まった。どこで実習するかで、学べることも就職の縁も変わる。${s.living.id==='alone'?'実習先が遠ければ、引っ越しも考えなければならない。':'実家から通える範囲かどうかも大事な条件だ。'}`,
     choices: [
@@ -1247,7 +1358,23 @@ const TIMELINE = [
     ]
   },
   {
-    step: 22, year: 4, term: "4年次 冬", scene: "bg_05", badge: "CBT・OSCE", item: 10,
+    step: 28, year: 4, term: "4年次 秋", scene: "bg_07", badge: "実習先と住まい", item: null,
+    title: "実習先までの距離を考える",
+    text: (s) => s.living.id === "alone"
+      ? `実習先の候補を見ながら、${s.callName}は通勤時間と家賃を計算する。遠い実習先なら、実習期間だけ引っ越す手もある。`
+      : `実習先の候補を見ながら、${s.callName}は実家から通える範囲かどうかを確かめる。朝の集合が早い実習では、通学時間がそのまま負担になる。`,
+    choices: (s) => s.living.id === "alone" ? [
+      { label: "学びたい実習先を優先し、近くへ引っ越す", hint: "学びは大きい・お金はかかる", eff: { study: 9, money: -12, mental: 4 }, flag: "living_alone", log: "実習先の近くへ引っ越し、通勤の負担なく実習に集中できた。" },
+      { label: "今の部屋から通える実習先を選ぶ", hint: "お金は助かる・選択肢は狭まる", eff: { money: 6, stamina: 4, study: 3 }, log: "住まいを変えずに済む実習先を選び、生活費を抑えた。" },
+      { label: "同期と部屋を借りてシェアする", hint: "お金と気持ちが助かる", eff: { money: 4, mental: 8, stamina: 1 }, flag: "friends", log: "同期とシェアして、実習の悩みも分け合えた。" },
+    ] : [
+      { label: "通える範囲で一番学べる実習先を選ぶ", hint: "学びと生活が両立する", eff: { study: 8, stamina: 2, mental: 4 }, flag: "living_home", log: "通学と学びの両立を考えて実習先を決めた。" },
+      { label: "遠くても希望の実習先に挑戦する", hint: "学びは大きい・通学は大変", eff: { study: 11, stamina: -8, mental: 3 }, log: "早起きの通学は大変だったが、希望の実習先で多くを学んだ。" },
+      { label: "家族と相談して無理のない範囲に決める", hint: "気持ちが安定する", eff: { mental: 8, study: 4, stamina: 3 }, flag: "family", log: "家族と相談し、続けられる形で実習先を決めた。" },
+    ]
+  },
+  {
+    step: 29, year: 4, term: "4年次 冬", scene: "bg_05", badge: "CBT・OSCE", item: 10,
     title: "共用試験CBTとOSCEの本番",
     text: (s) => `PCブースでのCBT310問と、模擬患者を前にしたOSCE実技試験。${s.univ.name}の2020年度入学生ベース5年次進級率は${s.univ.p5!==null?s.univ.p5+'%':'区分平均水準'}（全国平均74.5%）。白衣のポケットに手を当て、深呼吸して席に着く。`,
     milestone: "cbt_osce",
@@ -1258,7 +1385,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 23, year: 4, term: "4年次 冬", scene: "bg_01", badge: "実習前の準備", item: null,
+    step: 30, year: 4, term: "4年次 冬", scene: "bg_01", badge: "実習前の準備", item: null,
     title: "実習前の準備と予防接種",
     text: (s) => `共用試験を終え、実習前のオリエンテーションが始まった。予防接種、身だしなみ、個人情報の扱い。学生から医療者への一歩だ。`,
     choices: [
@@ -1268,7 +1395,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 24, year: 5, term: "5年次 春", scene: "bg_06", badge: "病院実習", item: 6,
+    step: 31, year: 5, term: "5年次 春", scene: "bg_06", badge: "病院実習", item: 6,
     title: "大学病院薬剤部での11週間実務実習",
     text: (s) => `スチューデント・ファーマシストとして病院薬剤部へ。クリーンベンチでの無菌調製、注射薬セット、病棟での症例カンファレンスと、毎日が学びの連続だ。`,
     choices: [
@@ -1278,7 +1405,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 25, year: 5, term: "5年次 夏", scene: "bg_06", badge: "病院実習の山場", item: null,
+    step: 32, year: 5, term: "5年次 夏", scene: "bg_06", badge: "病院実習の山場", item: null,
     title: "病棟業務と症例発表の山場",
     text: (s) => `担当患者さんの薬物治療を検討し、医師や看護師の前で発表する日が来た。緊張で声が震えるが、準備してきた分だけ言葉が出る。`,
     choices: [
@@ -1288,7 +1415,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 26, year: 5, term: "5年次 秋", scene: "bg_07", badge: "薬局実習", item: 5,
+    step: 33, year: 5, term: "5年次 秋", scene: "bg_07", badge: "薬局実習", item: 5,
     title: "地域調剤薬局での11週間実務実習",
     text: (s) => `調剤薬局カウンターでの服薬指導や在宅訪問を経験する。患者さんとの距離の近さに、病院実習とは違う学びがある。`,
     choices: [
@@ -1298,7 +1425,23 @@ const TIMELINE = [
     ]
   },
   {
-    step: 27, year: 5, term: "5年次 秋", scene: "bg_10", badge: "就職活動の開始", item: null,
+    step: 34, year: 5, term: "5年次 秋", scene: "bg_07", badge: "実習と暮らし", item: null,
+    title: "実習期間の生活をどう回すか",
+    text: (s) => s.living.id === "alone"
+      ? `実習の記録を書く夜が続く。${s.callName}は自炊の手間と家賃の支払いを抱えながら、睡眠時間をどう守るか考える。`
+      : `実習の記録を書く夜が続く。帰宅が遅くなっても夕食が用意されているありがたさを、${s.callName}は改めて感じる。`,
+    choices: (s) => s.living.id === "alone" ? [
+      { label: "週末に作り置きして平日を乗り切る", hint: "体調と家計が安定する", eff: { stamina: 7, money: 5, study: 4 }, flag: "living_alone", log: "作り置きで実習期間の食生活を守り抜いた。" },
+      { label: "実習先の食堂と外食に頼る", hint: "時間は増える・お金は減る", eff: { study: 6, money: -9, stamina: 1 }, log: "食事の手間を省いて記録と勉強に時間を使った。" },
+      { label: "同期と夕食を分け合う約束をする", hint: "絆と体調が助かる", eff: { mental: 8, stamina: 4, money: -2 }, flag: "friends", log: "同期と支え合い、実習期間を乗り切った。" },
+    ] : [
+      { label: "家族に実習の話をして記録を仕上げる", hint: "気持ちと学びが深まる", eff: { study: 7, mental: 7 }, flag: "family", log: "家族に実習の出来事を話すうち、学びが整理できた。" },
+      { label: "帰宅後はすぐ寝て朝に記録を書く", hint: "体力が回復する", eff: { stamina: 8, study: 4 }, flag: "living_home", log: "睡眠を守る形にして、実習の疲れをためなかった。" },
+      { label: "家事を少し手伝って感謝を伝える", hint: "家族との絆が深まる", eff: { mental: 9, stamina: -2 }, flag: "family", log: "家事を手伝い、家族への感謝を言葉にした。" },
+    ]
+  },
+  {
+    step: 35, year: 5, term: "5年次 秋", scene: "bg_10", badge: "就職活動の開始", item: null,
     title: "就職活動をいつ始めるか",
     text: (s) => `実習と並行して、就職活動の足音が聞こえ始める。早く動く同期もいれば、国家試験を優先する同期もいる。${s.living.id==='alone'?'卒業後の住まいと家賃も考えなければならない。':'実家から通える範囲かどうかも、進路選びの条件になる。'}`,
     choices: [
@@ -1308,7 +1451,17 @@ const TIMELINE = [
     ]
   },
   {
-    step: 28, year: 5, term: "5年次 冬", scene: "bg_04", badge: "国試対策の開始", item: null,
+    step: 36, year: 5, term: "5年次 冬", scene: "bg_12", badge: "推しと息抜き", item: null,
+    title: "実習疲れと、好きなものの力",
+    text: (s) => `実習を終えた${s.callName}は、疲れがたまっていることに気づいた。${s.profile.oshi ? s.profile.oshi + "の曲や映像に触れると、気持ちが少しずつ戻ってくる。" : s.profile.hobby + "の時間が、気持ちを戻してくれる。"}同期も同じで、好きなものの話で盛り上がった。`,
+    choices: (s) => [
+      { label: s.profile.oshi ? `${s.profile.oshi}を応援する時間を確保して切り替える` : `${s.profile.hobby}の時間を確保して切り替える`, hint: "気持ちが回復し、勉強にも集中できる", eff: { mental: 12, study: 4, money: -5 }, flag: "hobby", log: "好きなものの時間で気持ちを切り替え、国試対策に入れた。" },
+      { label: "同期と好きなものの話で盛り上がる", hint: "同期との絆が深まる", eff: { mental: 10, stamina: 3 }, flag: "friends", log: "同期と好きなものの話をして、実習の疲れが和らいだ。" },
+      { label: "息抜きを断って国試対策に全振りする", hint: "学力は上がる・気持ちは疲れる", eff: { study: 9, mental: -9, stamina: -4 }, log: "勉強量は増えたが、気持ちの疲れが残った。" },
+    ]
+  },
+  {
+    step: 37, year: 5, term: "5年次 冬", scene: "bg_04", badge: "国試対策の開始", item: null,
     title: "国家試験対策を本格的に始める",
     text: (s) => `実習を終え、6年次に向けて国家試験対策の計画を立てる。青本と過去問をどう回すかで、1年後の結果が変わる。`,
     choices: [
@@ -1318,7 +1471,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 29, year: 5, term: "5年次 冬", scene: "bg_12", badge: "同期との忘年会", item: null,
+    step: 38, year: 5, term: "5年次 冬", scene: "bg_12", badge: "同期との忘年会", item: null,
     title: "実習を終えた同期と語る夜",
     text: (s) => `22週間の実習を終えた同期と集まり、それぞれの現場の話で盛り上がる。病院、薬局、企業。進路は違っても、国家試験という同じ山を目指す仲間だ。`,
     choices: [
@@ -1328,7 +1481,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 30, year: 6, term: "6年次 春", scene: "bg_03", badge: "卒論と就活", item: 8,
+    step: 39, year: 6, term: "6年次 春", scene: "bg_03", badge: "卒論と就活", item: 8,
     title: "卒業研究の仕上げと就職活動",
     text: (s) => `いよいよ最終学年。${s.lab.label}での実験データまとめと卒論発表、そして就職試験が重なる。全国統一模擬試験の判定結果も返却され、緊張感が高まる。`,
     choices: [
@@ -1338,7 +1491,22 @@ const TIMELINE = [
     ]
   },
   {
-    step: 31, year: 6, term: "6年次 春", scene: "bg_10", badge: "進路決定", item: null,
+    step: 40, year: 6, term: "6年次 春", scene: "bg_10", badge: "家族と進路", item: null,
+    title: "進路を家族にどう伝えるか",
+    text: (s) => {
+      if (s.profile.siblings === "older") return `進路の候補が絞れてきた。${s.callName}は兄・姉の働き方も参考にしながら、自分の希望を家族にどう伝えるか考えた。`;
+      if (s.profile.siblings === "younger") return `進路の候補が絞れてきた。弟・妹の将来も考えると、${s.callName}は働く場所と家族との距離を改めて考えた。`;
+      if (s.profile.siblings === "both") return `進路の候補が絞れてきた。兄・姉と弟・妹、それぞれの将来を思いながら、${s.callName}は自分の希望を整理した。`;
+      return `進路の候補が絞れてきた。ひとりっ子として家族の近くで働くかどうかも含め、${s.callName}は自分の希望を整理した。`;
+    },
+    choices: (s) => [
+      { label: "希望の進路と理由を家族に伝える", hint: "家族の応援を得られる", eff: { mental: 10, study: 3 }, flag: "family", log: "家族に進路の希望を伝え、応援してもらえる形になった。" },
+      { label: "自分の希望を優先して決める", hint: "気持ちが定まる", eff: { mental: 7, study: 5 }, log: "自分の希望を優先して進路を決め、国試対策に集中できた。" },
+      { label: "家族の希望に寄せて進路を選び直す", hint: "家族は安心する・気持ちは複雑", eff: { mental: -2, money: 5, study: 3 }, flag: "family", log: "家族の希望に寄せた進路に決め、気持ちの整理に時間を使った。" },
+    ]
+  },
+  {
+    step: 41, year: 6, term: "6年次 春", scene: "bg_10", badge: "進路決定", item: null,
     title: "進路を決める、内定の季節",
     text: (s) => `内定の知らせが届く同期も出始めた。自分の進路を決める期限が近づく。病院、薬局、企業、公務員、大学院。どの道にも薬剤師の仕事がある。`,
     choices: [
@@ -1348,7 +1516,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 32, year: 6, term: "6年次 夏", scene: "bg_04", badge: "統一模試", item: null,
+    step: 42, year: 6, term: "6年次 夏", scene: "bg_04", badge: "統一模試", item: null,
     title: "全国統一模擬試験の判定",
     text: (s) => `統一模試の結果が返ってきた。判定は厳しいが、ここから本番まで半年ある。弱点をどう潰すかで結果は変わる。`,
     choices: [
@@ -1358,7 +1526,23 @@ const TIMELINE = [
     ]
   },
   {
-    step: 33, year: 6, term: "6年次 秋", scene: "bg_02", badge: "卒論発表", item: null,
+    step: 43, year: 6, term: "6年次 秋", scene: "bg_04", badge: "直前期の暮らし", item: null,
+    title: "国家試験直前期の生活を整える",
+    text: (s) => s.living.id === "alone"
+      ? `直前期、${s.callName}の部屋は静かだ。誰にも邪魔されない反面、生活リズムと気持ちの浮き沈みは自分で整えなければならない。`
+      : `直前期、家族はそっと見守ってくれている。${s.callName}は通学時間を最後の暗記に使い、家では体調を整える。`,
+    choices: (s) => s.living.id === "alone" ? [
+      { label: "起床と食事の時間を固定してリズムを作る", hint: "体調と学力が安定する", eff: { study: 8, stamina: 6, mental: 5 }, flag: "living_alone", log: "生活リズムを固定し、直前期を安定して過ごした。" },
+      { label: "同期と毎朝連絡を取り合って励まし合う", hint: "気持ちが安定する", eff: { mental: 10, study: 5 }, flag: "friends", log: "同期との朝の連絡が、直前期の支えになった。" },
+      { label: "夜型に振り切って追い込む", hint: "知識は増える・体調は崩れやすい", eff: { study: 10, stamina: -10, mental: -5 }, log: "夜型の追い込みで知識は増えたが、体調管理が難しくなった。" },
+    ] : [
+      { label: "通学時間を暗記の仕上げに使う", hint: "学力が上がる", eff: { study: 10, stamina: -3 }, flag: "living_home", log: "電車の中の暗記が、最後の仕上げになった。" },
+      { label: "家族と試験当日の動きを決めておく", hint: "気持ちが安定する", eff: { mental: 9, stamina: 4 }, flag: "family", log: "当日の送迎や食事まで決めて、安心して臨めるようになった。" },
+      { label: "家では勉強を切り上げてよく寝る", hint: "体力が回復する", eff: { stamina: 9, mental: 6, study: 3 }, flag: "living_home", log: "睡眠を守り、本番に向けた体調を整えた。" },
+    ]
+  },
+  {
+    step: 44, year: 6, term: "6年次 秋", scene: "bg_02", badge: "卒論発表", item: null,
     title: "卒業研究の発表会",
     text: (s) => `6年間の研究の集大成を発表する日。質疑応答では厳しい質問も飛ぶが、自分の研究を語れる喜びがある。`,
     choices: [
@@ -1368,7 +1552,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 34, year: 6, term: "6年次 秋〜冬", scene: "bg_04", badge: "卒業試験", item: 11,
+    step: 45, year: 6, term: "6年次 秋〜冬", scene: "bg_04", badge: "卒業試験", item: 11,
     title: "6年次の卒業試験",
     text: (s) => `${s.univ.name}の標準修業年限内卒業率は実測${s.univ.grad!==null?s.univ.grad+'%':'区分平均水準'}（全国平均65.2%）。ここを突破できなければ、2月の国家試験会場に立つことすらできない。`,
     milestone: "grad_exam",
@@ -1379,7 +1563,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 35, year: 6, term: "6年次 冬", scene: "bg_04", badge: "直前期", item: null,
+    step: 46, year: 6, term: "6年次 冬", scene: "bg_04", badge: "直前期", item: null,
     title: "国家試験直前期の過ごし方",
     text: (s) => `本番まであと少し。新しい問題集に手を出すか、今までの復習を固めるか。${s.living.id==='alone'?'一人暮らしの部屋で、静かに机に向かう夜が続く。':'実家の家族も、そっと見守ってくれている。'}`,
     choices: [
@@ -1389,7 +1573,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 36, year: 6, term: "6年次 2月", scene: "bg_08", badge: "国家試験", item: 15,
+    step: 47, year: 6, term: "6年次 2月", scene: "bg_08", badge: "国家試験", item: 15,
     title: "2月の薬剤師国家試験",
     text: (s) => `2日間にわたる全345問（必須90・理論105・実践150）。${s.univ.name}の第111回新卒合格率は${s.univ.e_new!==null?s.univ.e_new+'%':'区分平均水準'}（全国新卒86.25%・全体68.49%）。鉛筆を握り、6年間のすべてを解答用紙にぶつける。`,
     milestone: "national_exam",
@@ -1400,7 +1584,7 @@ const TIMELINE = [
     ]
   },
   {
-    step: 37, year: 6, term: "3月25日", scene: "bg_09", badge: "合格発表", item: 12,
+    step: 48, year: 6, term: "3月25日", scene: "bg_09", badge: "合格発表", item: 12,
     title: "合格発表と新たな門出",
     text: (s) => `令和8年3月25日 午後2時。厚生労働省の発表ページで自分の受験番号を探す。6年間、あるいはそれ以上の月日をかけた挑戦の答えが、今目の前に現れる。`,
     milestone: "ending",
@@ -1522,20 +1706,25 @@ function startNewRun(specifiedUniv = null) {
   AudioEngine.good();
   const univ = specifiedUniv || drawWeightedUniv();
   const charId = Math.floor(Math.random() * 16);
-  const living = LIVING_MODES.find(m => m.id === selectedLivingId) || LIVING_MODES[0];
+  const living = LIVING_MODES[0];
+  const profile = readProfile();
   const lab = pick(LAB_TYPES);
   const baseStudy = univ.type === "国立" ? 64 : (univ.type === "公立" ? 60 : 50);
 
+  const randomLast = pick(LAST_NAMES), randomFirst = pick(FIRST_NAMES);
   state = {
-    name: pick(LAST_NAMES) + " " + pick(FIRST_NAMES),
+    name: profile.nameInput || (randomLast + " " + randomFirst),
+    callName: profile.nameInput ? profile.nameInput.split(/[\s　]+/).pop() : randomFirst,
+    profile,
+    pendingLiving: true,
     charId,
     univ,
     living,
     lab,
     study: clamp(baseStudy + Math.floor(Math.random() * 12) - 5),
-    stamina: clamp(75 + living.staminaMod),
-    mental: clamp(75 + living.mentalMod),
-    money: clamp(62 + living.moneyMod),
+    stamina: 75,
+    mental: 75,
+    money: 62,
     step: 0,
     repeats: 0,
     ronin: 0,
@@ -1552,7 +1741,54 @@ function startNewRun(specifiedUniv = null) {
   document.getElementById("startView").style.display = "none";
   document.getElementById("gameView").style.display = "block";
   switchTab("play");
+  renderLivingChoice();
+}
+
+function chooseLiving(id) {
+  if (!state || !state.pendingLiving) return;
+  const living = LIVING_MODES.find(m => m.id === id) || LIVING_MODES[0];
+  state.living = living;
+  state.pendingLiving = false;
+  state.stamina = clamp(state.stamina + living.staminaMod);
+  state.mental = clamp(state.mental + living.mentalMod);
+  state.money = clamp(state.money + living.moneyMod);
+  state.logs.unshift({ term: "入学前", text: `${state.univ.name}への入学が決まり、${living.label}ことにした。` });
+  AudioEngine.good();
   renderStep();
+}
+
+function renderLivingChoice() {
+  const beat = TIMELINE[0];
+  document.getElementById("stageBg").src = ASSETS[beat.scene];
+  document.getElementById("hudTerm").textContent = "入学前";
+  document.getElementById("hudScene").textContent = (SCENES.find(x => x.id === beat.scene) || SCENES[0]).name;
+  document.getElementById("hudPatternPill").textContent = `発見パターン ${saveData.patterns.length} / 648`;
+  const ps = document.getElementById("playerSprite");
+  ps.style.backgroundImage = `url(${ASSETS.chars})`;
+  ps.style.backgroundPosition = spriteBgPos(state.charId);
+  document.getElementById("playerName").textContent = `${state.name}（${CHARS[state.charId].name}）`;
+  document.getElementById("playerUniv").textContent = `${state.univ.name}・${state.univ.type}`;
+  [["Study","study"],["Stamina","stamina"],["Mental","mental"],["Money","money"]].forEach(([cap, k]) => {
+    document.getElementById("val" + cap).textContent = state[k];
+    document.getElementById("bar" + cap).style.width = `${state[k]}%`;
+  });
+  document.getElementById("eventBadge").textContent = "入学先決定";
+  const u = state.univ;
+  document.getElementById("univStatsInline").textContent = `進級 ${u.p5 !== null ? u.p5 + "%" : "新設"} ／ ストレート ${u.straight !== null ? u.straight + "%" : "新設"} ／ 第111回新卒 ${u.e_new !== null ? u.e_new + "%" : "新設"}`;
+  document.getElementById("eventTitle").textContent = `${state.univ.name}への入学が決まった`;
+  document.getElementById("eventText").textContent = `${state.callName}の入学先は${state.univ.name}（${state.univ.type}）に決まった。入学までの間に、住まいを決めなければならない。実家から通うか、大学の近くで一人暮らしをするかで、これからの6年間の生活は大きく変わる。`;
+  document.getElementById("eventDelta").innerHTML = "";
+  document.getElementById("endingSlot").innerHTML = "";
+  const choicesEl = document.getElementById("choicesWrap");
+  choicesEl.innerHTML = `
+    <button type="button" class="living-card" data-living="home"><b>実家から通う</b><span>家賃がかからず、食事や洗濯の負担も少ない。通学時間はかかるが、資金と体力に余裕がある。</span></button>
+    <button type="button" class="living-card" data-living="alone"><b>アパートで一人暮らし</b><span>大学の近くで通学は楽だが、家賃・食費・自炊の負担がある。自由な時間は増える。</span></button>`;
+  choicesEl.querySelectorAll(".living-card").forEach(btn => {
+    btn.addEventListener("click", () => chooseLiving(btn.dataset.living));
+  });
+  document.getElementById("btnNext").textContent = "住まいを選んでください";
+  document.getElementById("profileTags").textContent = `${SIBLING_LABELS[state.profile.siblings]} ／ 趣味 ${state.profile.hobby}${state.profile.oshi ? " ／ 推し " + state.profile.oshi : ""}`;
+  document.getElementById("logList").innerHTML = `<div class="log-row">入学先が決まった。住まいを選ぶと6年間が始まります。</div>`;
 }
 
 function recordPattern(stepId, choiceIdx, outcomeTag) {
@@ -1606,7 +1842,7 @@ function updatePeersForStep(step) {
 function applyChoice(idx) {
   if (!state || state.choiceDone || state.ended) return;
   const beat = TIMELINE[state.step];
-  const ch = beat.choices[idx];
+  const ch = beatChoices(beat)[idx];
   if (!ch) return;
 
   AudioEngine.click();
@@ -1721,8 +1957,10 @@ function resolveEnding() {
     } else {
       if (state.repeats === 0) saveData.straightPasses += 1;
       const career = [["hospital", f.hospital||0], ["pharmacy", f.pharmacy||0], ["drugstore", f.drugstore||0], ["industry", f.industry||0], ["public", f.public||0], ["research", f.research||0]].sort((a,b)=>b[1]-a[1])[0];
-      if (state.repeats > 0 && career[1] < 2) endId = "repeat_pass";
-      else if ((f.friends||0) >= 4 && career[1] < 3) endId = "friends_pass";
+      if ((f.living_home||0) + (f.family||0) >= 4 && state.living.id === "home" && career[1] < 3) endId = "family_pass";
+      else if ((f.living_alone||0) >= 3 && state.living.id === "alone" && career[1] < 3) endId = "alone_pass";
+      else if (state.repeats > 0 && career[1] < 2) endId = "repeat_pass";
+      else if ((f.friends||0) + (f.hobby||0) >= 5 && career[1] < 3) endId = "friends_pass";
       else if (career[0] === "research" && state.univ.type === "国立") endId = "grad_school";
       else if (career[0] === "research") endId = "pharma_rd";
       else if (career[0] === "industry") endId = (f.research||0) >= 2 ? "pharma_rd" : "industry_medical";
@@ -1756,9 +1994,10 @@ function nextStep() {
     return;
   }
   const beat = TIMELINE[state.step];
-  if (beat.choices.length > 0 && !state.choiceDone) {
+  if (state.pendingLiving) { chooseLiving(pick(LIVING_MODES).id); return; }
+  if (beatChoices(beat).length > 0 && !state.choiceDone) {
     // Auto-select a choice if user clicks Next or Auto is running
-    applyChoice(Math.floor(Math.random() * beat.choices.length));
+    applyChoice(Math.floor(Math.random() * beatChoices(beat).length));
     return;
   }
   if (state.step < TIMELINE.length - 1) {
@@ -1806,8 +2045,8 @@ function renderStep(overrideText = null) {
   deltaEl.innerHTML = state.lastDelta.map(d => `<span class="delta-pill ${d.up ? "delta-up" : "delta-down"}">${d.text}</span>`).join("");
 
   const choicesEl = document.getElementById("choicesWrap");
-  if (!state.ended && beat.choices.length > 0 && !state.choiceDone) {
-    choicesEl.innerHTML = beat.choices.map((c, i) => `
+  if (!state.ended && beatChoices(beat).length > 0 && !state.choiceDone) {
+    choicesEl.innerHTML = beatChoices(beat).map((c, i) => `
       <button class="choice-btn" data-choice="${i}">
         <span class="choice-label">${c.label}</span>
         <span class="choice-hint">${c.hint}</span>
@@ -1826,9 +2065,9 @@ function renderStep(overrideText = null) {
     const tuitionEst = state.univ.type === "国立" ? "約350万円" : (state.univ.type === "公立" ? "約370万円" : "約1,150〜1,350万円");
     endSlot.innerHTML = `
       <div class="ending-box">
-        <div class="ending-rank">6年間の到達エンディング（全12種中 ${saveData.endings.length}種解放）</div>
+        <div class="ending-rank">6年間の到達エンディング（全14種中 ${saveData.endings.length}種解放）</div>
         <div class="ending-title">${endObj.title}</div>
-        <p style="font-size:13.5px;color:#e2e8f0;margin-bottom:10px;">${endObj.desc}</p>
+        <p style="font-size:13.5px;color:#e2e8f0;margin-bottom:10px;">${state.callName}の6年間。${endObj.desc} ${state.living.id === "alone" ? "一人暮らしの家賃と自炊を抱えながら" : "実家からの通学と家族の支えの中で"}、${state.profile.hobby}や${state.profile.oshi ? state.profile.oshi + "への応援" : "好きなもの"}が息抜きになった。</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;">
           <span class="tag tag-amber">大学 ${state.univ.name}</span>
           <span class="tag tag-blue">所要年数 ${yearsTotal}年（留年${state.repeats}回・既卒${state.ronin}回）</span>
@@ -1840,7 +2079,7 @@ function renderStep(overrideText = null) {
     document.getElementById("btnNext").textContent = "新しい薬学生としてもう一度入学する";
   } else {
     endSlot.innerHTML = "";
-    document.getElementById("btnNext").textContent = (beat.choices.length > 0 && !state.choiceDone) ? "おまかせで選択して進む" : "次の季節へ進む";
+    document.getElementById("btnNext").textContent = (beatChoices(beat).length > 0 && !state.choiceDone) ? "おまかせで選択して進む" : "次の季節へ進む";
   }
 
   // Render Peers
@@ -1867,7 +2106,7 @@ function renderStep(overrideText = null) {
   }).join("");
 
   // Render Logs
-  document.getElementById("profileTags").textContent = `${state.living.label} ／ ${state.lab.label}`;
+  document.getElementById("profileTags").textContent = `${state.living.label} ／ ${SIBLING_LABELS[state.profile.siblings]} ／ 趣味 ${state.profile.hobby}${state.profile.oshi ? " ／ 推し " + state.profile.oshi : ""} ／ ${state.lab.label}`;
   document.getElementById("logList").innerHTML = state.logs.length
     ? state.logs.map(l => `<div class="log-row"><span class="log-term">${l.term}</span>${l.text}</div>`).join("")
     : `<div class="log-row">これから6年間の歩みが記録されます。</div>`;
@@ -2018,7 +2257,6 @@ window.addEventListener("DOMContentLoaded", () => {
     if (AudioEngine.enabled) AudioEngine.click();
   });
 
-  document.querySelectorAll(".living-card").forEach(btn => { btn.addEventListener("click", () => { selectedLivingId = btn.dataset.living; document.querySelectorAll(".living-card").forEach(b => { b.classList.toggle("active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); }); AudioEngine.click(); }); });
   document.getElementById("btnRandomStart").addEventListener("click", () => startNewRun(null));
   document.getElementById("btnPickUniv").addEventListener("click", () => { AudioEngine.click(); switchTab("data"); });
   document.getElementById("btnNext").addEventListener("click", () => nextStep());
