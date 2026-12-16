@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6万4716分の1｜日本の薬学生ライフシミュレーション</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #263348;
+    --card: #f8fafc;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --text-light: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-strong: #0284c7;
+    --gold: #f59e0b;
+    --mint: #10b981;
+    --rose: #f43f5e;
+    --border: rgba(148, 163, 184, 0.22);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text-light);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  button, input, select {
+    font-family: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+  }
+  button:active:not(:disabled) { transform: scale(0.97); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(15, 23, 42, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    letter-spacing: 0.04em;
+  }
+  .brand-title {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: transparent;
+    min-height: 38px;
+  }
+  .nav-btn:hover { background: rgba(148, 163, 184, 0.12); color: var(--text-light); }
+  .nav-btn.active {
+    background: var(--accent);
+    color: #0f172a;
+  }
+  .sound-btn {
+    padding: 8px 11px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-light);
+    min-height: 38px;
+  }
+
+  /* Main container */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Hero / Start Screen */
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+  .hero-visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 400px;
+    overflow: hidden;
+    background: #0b1120;
+  }
+  .hero-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    display: block;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15,23,42,0.18) 0%, rgba(15,23,42,0.88) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+  }
+  .hero-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-size: clamp(26px, 4.5vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: #cbd5e1;
+    max-width: 680px;
+  }
+  .hero-body {
+    padding: 22px 24px 26px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .kpi-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .kpi-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+  .kpi-val { font-size: 20px; font-weight: 800; color: var(--text-light); }
+  .kpi-note { font-size: 11px; color: var(--accent); margin-top: 2px; }
+
+  .start-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 13px 24px;
+    border-radius: 12px;
+    min-height: 46px;
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-secondary {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-light);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    min-height: 46px;
+  }
+  .btn-secondary:hover { background: #334155; }
+  .btn-danger {
+    background: rgba(244, 63, 94, 0.16);
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    color: #fda4af;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    min-height: 42px;
+  }
+
+  /* Play Layout */
+  .play-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .stage-card {
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .stage-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0b1120;
+    overflow: hidden;
+  }
+  .stage-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    display: block;
+    transition: opacity 0.25s ease;
+  }
+  .stage-hud-top {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .hud-pill {
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .stage-hud-bottom {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: none;
+  }
+  .avatar-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 6px 12px 6px 6px;
+  }
+  .sprite {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    background-repeat: no-repeat;
+    background-size: 400% 400%;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .sprite-sm { width: 38px; height: 38px; border-radius: 7px; }
+  .sprite-lg { width: 68px; height: 68px; border-radius: 10px; }
+  .item-sprite {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-repeat: no-repeat;
+    background-size: 400% 400%;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+    background-color: #111827;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+
+  /* Stats bars */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+  }
+  .stat-item { font-size: 12px; }
+  .stat-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .bar-track {
+    height: 7px;
+    border-radius: 99px;
+    background: rgba(15, 23, 42, 0.6);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.28s ease;
+  }
+
+  /* Event box */
+  .event-card {
+    background: var(--card);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  }
+  .event-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .tag-blue { background: #e0f2fe; color: #0369a1; }
+  .tag-green { background: #d1fae5; color: #047857; }
+  .tag-amber { background: #fef3c7; color: #b45309; }
+  .tag-rose { background: #ffe4e6; color: #be123c; }
+  .tag-dark { background: #334155; color: #e2e8f0; }
+
+  .event-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: #0f172a;
+  }
+  .event-text {
+    font-size: 14.5px;
+    color: #334155;
+    margin-bottom: 12px;
+    line-height: 1.72;
+  }
+  .event-delta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .delta-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+  .delta-up { background: #dcfce7; color: #166534; }
+  .delta-down { background: #fee2e2; color: #991b1b; }
+
+  .choices-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .choice-btn {
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #eff6ff;
+    border: 2px solid #bfdbfe;
+    color: #0f172a;
+    min-height: 56px;
+  }
+  .choice-btn:hover {
+    background: #dbeafe;
+    border-color: #38bdf8;
+  }
+  .choice-label { font-weight: 800; font-size: 14px; display: block; margin-bottom: 2px; }
+  .choice-hint { font-size: 12px; color: #475569; }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .ctrl-btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    min-height: 44px;
+  }
+  .ctrl-next {
+    background: #0f172a;
+    color: #fff;
+    flex: 1;
+    min-width: 150px;
+  }
+  .ctrl-next:hover { background: #1e293b; }
+  .ctrl-auto {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+  .ctrl-auto.on {
+    background: #10b981;
+    color: #fff;
+  }
+
+  /* Right Column: Peers, Items, Log */
+  .section-h {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .peer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .peer-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .peer-info { min-width: 0; flex: 1; }
+  .peer-name { font-size: 13px; font-weight: 800; }
+  .peer-univ { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .peer-status { font-size: 11px; font-weight: 700; color: var(--accent); }
+
+  .items-grid-mini {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .item-slot {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .item-slot.locked { opacity: 0.24; filter: grayscale(1); }
+  .item-slot .item-sprite { width: 100%; height: 100%; border: none; }
+
+  .log-list {
+    max-height: 250px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 4px;
+  }
+  .log-row {
+    font-size: 12px;
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 7px 10px;
+    border-left: 3px solid var(--accent);
+  }
+  .log-term { font-weight: 800; color: var(--accent); margin-right: 6px; }
+
+  /* Data Table Tab */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .search-input, .sort-select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 13px;
+    min-height: 42px;
+  }
+  .search-input { flex: 1; min-width: 200px; }
+  .sector-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sector-pill {
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    min-height: 38px;
+  }
+  .sector-pill.active {
+    background: var(--accent);
+    color: #0f172a;
+    border-color: var(--accent);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  th {
+    background: var(--surface-2);
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 800;
+  }
+  tr:hover td { background: rgba(56, 189, 248, 0.06); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .btn-mini {
+    background: var(--accent);
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    min-height: 34px;
+  }
+
+  /* Gallery Tab */
+  .gallery-grid-bg {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .gallery-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .gallery-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    image-rendering: pixelated;
+    display: block;
+  }
+  .gallery-cap { padding: 10px 12px; }
+  .gallery-title { font-size: 13px; font-weight: 800; margin-bottom: 2px; }
+  .gallery-desc { font-size: 11.5px; color: var(--text-muted); }
+
+  .gallery-grid-sprites {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .sprite-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Ending banner */
+  .ending-box {
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    color: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .ending-rank {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .ending-title {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 90;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 440px;
+    width: 100%;
+  }
+
+  @media (max-width: 860px) {
+    .play-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .choices-wrap { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge">2026公式版</span>
+      <span class="brand-title">6万4716分の1</span>
+    </div>
+    <nav class="nav-tabs" aria-label="メインメニュー">
+      <button class="nav-btn active" data-tab="play">プレイ</button>
+      <button class="nav-btn" data-tab="data">全国81学部データ</button>
+      <button class="nav-btn" data-tab="gallery">ドット絵図鑑</button>
+      <button class="nav-btn" data-tab="records">記録と図鑑</button>
+      <button class="sound-btn" id="soundToggle" aria-pressed="true">音 オン</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1 PLAY -->
+  <section id="tab-play" class="tab-panel active">
+    <div id="startView" class="hero-card">
+      <div class="hero-visual">
+        <img id="heroImg" alt="桜並木の薬学部キャンパス">
+        <div class="hero-overlay">
+          <div class="hero-kicker">PHARMACY STUDENT LIFE SIMULATION 2026</div>
+          <h1 class="hero-title">6万4716分の1</h1>
+          <p class="hero-sub">全国81の6年制薬学部と2026年最新の公式実測データ（文部科学省・厚生労働省）をもとに、入学から共用試験・実務実習・卒業試験・薬剤師国家試験までの6年間を追体験するライフシミュレーション。</p>
+        </div>
+      </div>
+      <div class="hero-body">
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">6年制薬学部 入学定員</div>
+            <div class="kpi-val">11,287名</div>
+            <div class="kpi-note">国立621・公立485・私立10,181</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">5年次進級率（2020入学）</div>
+            <div class="kpi-val">74.5%</div>
+            <div class="kpi-note">国立92.3%・公立81.6%・私立73.2%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">ストレート国試合格率</div>
+            <div class="kpi-val">57.4%</div>
+            <div class="kpi-note">標準修業年限内卒業率 65.2%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">第111回 国家試験合格率</div>
+            <div class="kpi-val">68.49%</div>
+            <div class="kpi-note">6年制新卒86.25%・既卒41.33%</div>
+          </div>
+        </div>
+        <div class="start-actions">
+          <button class="btn-primary" id="btnRandomStart">運命の薬学部に入学する（定員比率で抽選）</button>
+          <button class="btn-secondary" id="btnPickUniv">全国81学部から選んで入学する</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameView" style="display:none;">
+      <div class="play-grid">
+        <div>
+          <div class="panel stage-card">
+            <div class="stage-viewport">
+              <img id="stageBg" class="stage-bg" alt="現在の情景">
+              <div class="stage-hud-top">
+                <div class="hud-pill" id="hudTerm">1年次 春</div>
+                <div class="hud-pill" id="hudScene">桜並木の薬学部キャンパス</div>
+              </div>
+              <div class="stage-hud-bottom">
+                <div class="avatar-chip">
+                  <div id="playerSprite" class="sprite"></div>
+                  <div>
+                    <div id="playerName" style="font-size:13px;font-weight:800;"></div>
+                    <div id="playerUniv" style="font-size:11px;color:#cbd5e1;"></div>
+                  </div>
+                </div>
+                <div id="hudPatternPill" class="hud-pill">発見パターン 0 / 1,280</div>
+              </div>
+            </div>
+            <div class="stats-row">
+              <div class="stat-item">
+                <div class="stat-head"><span>学力</span><span id="valStudy">50</span></div>
+                <div class="bar-track"><div id="barStudy" class="bar-fill" style="width:50%;background:#38bdf8;"></div></div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-head"><span>体力</span><span id="valStamina">75</span></div>
+                <div class="bar-track"><div id="barStamina" class="bar-fill" style="width:75%;background:#10b981;"></div></div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-head"><span>メンタル</span><span id="valMental">75</span></div>
+                <div class="bar-track"><div id="barMental" class="bar-fill" style="width:75%;background:#a78bfa;"></div></div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-head"><span>資金</span><span id="valMoney">60</span></div>
+                <div class="bar-track"><div id="barMoney" class="bar-fill" style="width:60%;background:#f59e0b;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="endingSlot"></div>
+
+          <div class="event-card">
+            <div class="event-meta">
+              <span id="eventBadge" class="tag tag-blue">入学</span>
+              <span id="univStatsInline" style="font-size:12px;color:#475569;font-weight:700;"></span>
+            </div>
+            <h2 id="eventTitle" class="event-title"></h2>
+            <p id="eventText" class="event-text"></p>
+            <div id="eventDelta" class="event-delta"></div>
+            <div id="choicesWrap" class="choices-wrap"></div>
+            <div class="controls-bar">
+              <button class="ctrl-btn ctrl-next" id="btnNext">次の季節へ進む</button>
+              <button class="ctrl-btn ctrl-auto" id="btnAuto1">おまかせ 1倍</button>
+              <button class="ctrl-btn ctrl-auto" id="btnAuto2">2倍速</button>
+              <button class="ctrl-btn" id="btnRestart" style="background:#f1f5f9;color:#334155;">やり直す</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel" style="margin-bottom:14px;">
+            <div class="section-h">
+              <span>並走する同期4人</span>
+              <span style="font-size:11px;color:var(--text-muted);" id="peerSummary">在学中</span>
+            </div>
+            <div id="peerList" class="peer-list"></div>
+
+            <div class="section-h">
+              <span>獲得アイテム</span>
+              <span style="font-size:11px;color:var(--text-muted);" id="itemCountLabel">0 / 16</span>
+            </div>
+            <div id="miniItems" class="items-grid-mini"></div>
+
+            <div class="section-h">
+              <span>これまでの歩み</span>
+              <span style="font-size:11px;color:var(--text-muted);" id="profileTags"></span>
+            </div>
+            <div id="logList" class="log-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 OFFICIAL DATA -->
+  <section id="tab-data" class="tab-panel">
+    <div class="panel" style="margin-bottom:14px;">
+      <div class="section-h">
+        <span>2026年公式 大学別薬学部データ（全81学部）</span>
+        <span style="font-size:12px;color:var(--accent);" id="dataCountLabel">81学部を表示</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">文部科学省「薬学部における修学状況等 2026年度調査結果」および厚生労働省「第111回薬剤師国家試験 大学別合格者数」（令和8年3月25日公表）の実測値です。各行からそのまま入学できます。</p>
+      <div class="filter-bar">
+        <div class="sector-pills" id="sectorFilters">
+          <button class="sector-pill active" data-sector="all">すべて 81</button>
+          <button class="sector-pill" data-sector="国立">国立 14</button>
+          <button class="sector-pill" data-sector="公立">公立 5</button>
+          <button class="sector-pill" data-sector="私立">私立 62</button>
+        </div>
+        <input type="text" id="univSearch" class="search-input" placeholder="大学名で検索（例 東京・新潟・名城）">
+        <select id="univSort" class="sort-select" aria-label="並び替え">
+          <option value="id">公表順</option>
+          <option value="e_new">第111回 新卒合格率 高い順</option>
+          <option value="straight">ストレート合格率 高い順</option>
+          <option value="p5">5年次進級率 高い順</option>
+          <option value="grad">6年卒業率 高い順</option>
+          <option value="cap">入学定員 多い順</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>区分</th>
+              <th>大学・学部名</th>
+              <th class="num">入学定員</th>
+              <th class="num">5年次進級率</th>
+              <th class="num">6年卒業率</th>
+              <th class="num">ストレート合格</th>
+              <th class="num">第111回 新卒</th>
+              <th class="num">第111回 既卒</th>
+              <th>開始</th>
+            </tr>
+          </thead>
+          <tbody id="univTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3 PIXEL ART GALLERY -->
+  <section id="tab-gallery" class="tab-panel">
+    <div class="panel" style="margin-bottom:16px;">
+      <div class="section-h">
+        <span>アイソメトリック・ドット絵背景（12シーン）</span>
+        <span style="font-size:12px;color:var(--accent);">計44素材収録</span>
+      </div>
+      <div id="galleryBgs" class="gallery-grid-bg"></div>
+
+      <div class="section-h"><span>薬学生・医療者キャラクター（16人）</span></div>
+      <div id="galleryChars" class="gallery-grid-sprites"></div>
+
+      <div class="section-h"><span>薬学アイテム（16種）</span></div>
+      <div id="galleryItems" class="gallery-grid-sprites"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4 RECORDS -->
+  <section id="tab-records" class="tab-panel">
+    <div class="panel">
+      <div class="section-h">
+        <span>プレイ記録と1,280パターン図鑑</span>
+        <button class="btn-danger" id="btnResetSave">記録を初期化する</button>
+      </div>
+      <div class="kpi-grid" id="recordsKpi"></div>
+      <div class="section-h" style="margin-top:8px;"><span>到達した進路・エンディング（全8種）</span></div>
+      <div id="endingsGrid" class="gallery-grid-sprites" style="margin-bottom:18px;"></div>
+      <div class="section-h"><span>直近に発見したパターン</span></div>
+      <div id="patternSampleList" class="log-list" style="max-height:320px;"></div>
+    </div>
+  </section>
+</main>
+
+<!-- In-page Confirmation Modal -->
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle" style="font-size:16px;font-weight:800;margin-bottom:8px;">記録の初期化</h3>
+    <p style="font-size:13.5px;color:#cbd5e1;margin-bottom:16px;">保存されているプレイ回数・発見パターン・エンディング図鑑をすべて消去します。よろしいですか？</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn-secondary" id="modalCancel">キャンセル</button>
+      <button class="btn-danger" id="modalConfirm">初期化する</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const UNIVERSITIES = [{"id":1,"name":"北海道大学","type":"国立","cap":30,"fill":null,"p5":100.0,"prac":100.0,"grad":100.0,"straight":80.0,"e_total":80.0,"e_new":82.76,"e_grad":66.67,"new_exam":29,"new_pass":24},{"id":2,"name":"東北大学","type":"国立","cap":20,"fill":null,"p5":100.0,"prac":100.0,"grad":100.0,"straight":100.0,"e_total":80.0,"e_new":100.0,"e_grad":0.0,"new_exam":20,"new_pass":20},{"id":3,"name":"千葉大学","type":"国立","cap":50,"fill":100.0,"p5":100.0,"prac":100.0,"grad":100.0,"straight":83.3,"e_total":75.47,"e_new":80.0,"e_grad":0.0,"new_exam":50,"new_pass":40},{"id":4,"name":"東京大学","type":"国立","cap":8,"fill":null,"p5":100.0,"prac":100.0,"grad":85.7,"straight":85.7,"e_total":80.0,"e_new":85.71,"e_grad":100.0,"new_exam":7,"new_pass":6},{"id":5,"name":"富山大学","type":"国立","cap":70,"fill":100.0,"p5":87.3,"prac":87.3,"grad":87.3,"straight":81.8,"e_total":76.92,"e_new":91.84,"e_grad":22.22,"new_exam":49,"new_pass":45},{"id":6,"name":"金沢大学","type":"国立","cap":65,"fill":100.0,"p5":97.4,"prac":92.3,"grad":94.9,"straight":89.7,"e_total":94.87,"e_new":94.59,"e_grad":100.0,"new_exam":37,"new_pass":35},{"id":7,"name":"京都大学","type":"国立","cap":15,"fill":null,"p5":100.0,"prac":100.0,"grad":100.0,"straight":93.3,"e_total":89.47,"e_new":100.0,"e_grad":50.0,"new_exam":15,"new_pass":15},{"id":8,"name":"大阪大学","type":"国立","cap":80,"fill":103.8,"p5":95.0,"prac":75.0,"grad":72.5,"straight":57.5,"e_total":68.49,"e_new":77.42,"e_grad":20.0,"new_exam":62,"new_pass":48},{"id":9,"name":"岡山大学","type":"国立","cap":40,"fill":110.0,"p5":74.4,"prac":74.4,"grad":74.4,"straight":69.8,"e_total":76.74,"e_new":90.91,"e_grad":37.5,"new_exam":33,"new_pass":30},{"id":10,"name":"広島大学","type":"国立","cap":38,"fill":107.9,"p5":97.5,"prac":92.5,"grad":90.0,"straight":80.0,"e_total":80.95,"e_new":86.49,"e_grad":50.0,"new_exam":37,"new_pass":32},{"id":11,"name":"徳島大学","type":"国立","cap":80,"fill":107.5,"p5":90.0,"prac":90.0,"grad":90.0,"straight":85.0,"e_total":83.64,"e_new":92.11,"e_grad":62.5,"new_exam":38,"new_pass":35},{"id":12,"name":"九州大学","type":"国立","cap":30,"fill":110.0,"p5":93.5,"prac":93.5,"grad":93.5,"straight":90.3,"e_total":83.78,"e_new":96.67,"e_grad":40.0,"new_exam":30,"new_pass":29},{"id":13,"name":"長崎大学","type":"国立","cap":40,"fill":110.0,"p5":97.7,"prac":88.6,"grad":81.8,"straight":75.0,"e_total":86.67,"e_new":92.11,"e_grad":50.0,"new_exam":38,"new_pass":35},{"id":14,"name":"熊本大学","type":"国立","cap":55,"fill":103.6,"p5":80.4,"prac":78.6,"grad":76.8,"straight":64.3,"e_total":74.24,"e_new":81.63,"e_grad":66.67,"new_exam":49,"new_pass":40},{"id":15,"name":"岐阜薬科大学","type":"公立","cap":120,"fill":113.3,"p5":83.1,"prac":82.2,"grad":81.4,"straight":76.3,"e_total":80.43,"e_new":93.14,"e_grad":45.45,"new_exam":102,"new_pass":95},{"id":16,"name":"静岡県立大学","type":"公立","cap":80,"fill":106.3,"p5":79.0,"prac":77.8,"grad":79.0,"straight":79.0,"e_total":80.23,"e_new":90.28,"e_grad":33.33,"new_exam":72,"new_pass":65},{"id":17,"name":"名古屋市立大学","type":"公立","cap":65,"fill":104.6,"p5":88.5,"prac":88.5,"grad":88.5,"straight":80.3,"e_total":78.13,"e_new":89.29,"e_grad":0.0,"new_exam":56,"new_pass":50},{"id":18,"name":"和歌山県立医科大学","type":"公立","cap":100,"fill":102.0,"p5":94.0,"prac":93.0,"grad":null,"straight":null,"e_total":null,"e_new":null,"e_grad":null,"new_exam":0,"new_pass":0},{"id":19,"name":"山口東京理科大学","type":"公立","cap":120,"fill":105.0,"p5":78.5,"prac":78.5,"grad":78.5,"straight":75.2,"e_total":90.52,"e_new":93.33,"e_grad":63.64,"new_exam":105,"new_pass":98},{"id":20,"name":"北海道医療大学","type":"私立","cap":160,"fill":106.3,"p5":72.3,"prac":72.3,"grad":47.1,"straight":46.5,"e_total":78.11,"e_new":98.68,"e_grad":63.33,"new_exam":76,"new_pass":75},{"id":21,"name":"北海道科学大学","type":"私立","cap":180,"fill":98.3,"p5":71.5,"prac":71.0,"grad":57.0,"straight":48.0,"e_total":64.82,"e_new":84.03,"e_grad":48.12,"new_exam":119,"new_pass":100},{"id":22,"name":"青森大学","type":"私立","cap":50,"fill":74.0,"p5":70.8,"prac":70.8,"grad":52.1,"straight":41.7,"e_total":35.53,"e_new":72.41,"e_grad":12.77,"new_exam":29,"new_pass":21},{"id":23,"name":"岩手医科大学","type":"私立","cap":50,"fill":74.0,"p5":73.8,"prac":73.8,"grad":61.9,"straight":54.8,"e_total":46.94,"e_new":80.0,"e_grad":32.35,"new_exam":30,"new_pass":24},{"id":24,"name":"東北医科薬科大学","type":"私立","cap":280,"fill":97.9,"p5":65.4,"prac":65.4,"grad":61.4,"straight":52.6,"e_total":68.25,"e_new":83.49,"e_grad":42.4,"new_exam":212,"new_pass":177},{"id":25,"name":"奥羽大学","type":"私立","cap":100,"fill":39.0,"p5":87.5,"prac":86.3,"grad":63.8,"straight":52.5,"e_total":50.62,"e_new":75.0,"e_grad":31.82,"new_exam":72,"new_pass":54},{"id":26,"name":"医療創生大学","type":"私立","cap":0,"fill":null,"p5":59.2,"prac":59.2,"grad":51.0,"straight":40.8,"e_total":70.59,"e_new":76.47,"e_grad":58.82,"new_exam":34,"new_pass":26},{"id":27,"name":"国際医療福祉大学","type":"私立","cap":180,"fill":113.9,"p5":72.0,"prac":72.0,"grad":65.9,"straight":62.1,"e_total":86.52,"e_new":92.47,"e_grad":59.38,"new_exam":146,"new_pass":135},{"id":28,"name":"高崎健康福祉大学","type":"私立","cap":90,"fill":102.2,"p5":82.4,"prac":81.3,"grad":75.8,"straight":71.4,"e_total":69.35,"e_new":93.06,"e_grad":36.54,"new_exam":72,"new_pass":67},{"id":29,"name":"日本薬科大学","type":"私立","cap":240,"fill":33.8,"p5":46.6,"prac":41.0,"grad":28.2,"straight":20.5,"e_total":39.32,"e_new":75.0,"e_grad":27.93,"new_exam":72,"new_pass":54},{"id":30,"name":"城西大学","type":"私立","cap":200,"fill":61.5,"p5":69.0,"prac":63.8,"grad":40.8,"straight":29.3,"e_total":50.81,"e_new":70.59,"e_grad":40.88,"new_exam":85,"new_pass":60},{"id":31,"name":"国際医療福祉大学（成田薬学部）","type":"私立","cap":120,"fill":103.3,"p5":null,"prac":null,"grad":null,"straight":null,"e_total":null,"e_new":null,"e_grad":null,"new_exam":0,"new_pass":0},{"id":32,"name":"日本大学","type":"私立","cap":244,"fill":105.7,"p5":77.6,"prac":74.4,"grad":57.5,"straight":44.5,"e_total":62.19,"e_new":76.97,"e_grad":45.04,"new_exam":152,"new_pass":117},{"id":33,"name":"千葉科学大学","type":"私立","cap":100,"fill":34.0,"p5":62.7,"prac":55.9,"grad":44.1,"straight":35.6,"e_total":38.05,"e_new":76.67,"e_grad":24.69,"new_exam":30,"new_pass":23},{"id":34,"name":"東邦大学","type":"私立","cap":245,"fill":106.9,"p5":82.2,"prac":82.2,"grad":77.2,"straight":66.0,"e_total":78.2,"e_new":84.13,"e_grad":56.9,"new_exam":208,"new_pass":175},{"id":35,"name":"順天堂大学","type":"私立","cap":180,"fill":101.7,"p5":null,"prac":null,"grad":null,"straight":null,"e_total":null,"e_new":null,"e_grad":null,"new_exam":0,"new_pass":0},{"id":36,"name":"城西国際大学","type":"私立","cap":60,"fill":38.3,"p5":76.3,"prac":60.5,"grad":28.9,"straight":26.3,"e_total":44.67,"e_new":88.89,"e_grad":34.96,"new_exam":27,"new_pass":24},{"id":37,"name":"明治薬科大学","type":"私立","cap":360,"fill":106.9,"p5":86.7,"prac":85.1,"grad":73.7,"straight":68.9,"e_total":86.56,"e_new":93.39,"e_grad":64.0,"new_exam":242,"new_pass":226},{"id":38,"name":"東京理科大学","type":"私立","cap":100,"fill":130.0,"p5":83.7,"prac":83.7,"grad":77.9,"straight":66.3,"e_total":72.57,"e_new":83.72,"e_grad":37.5,"new_exam":86,"new_pass":72},{"id":39,"name":"帝京大学","type":"私立","cap":320,"fill":103.8,"p5":66.3,"prac":66.0,"grad":55.2,"straight":48.1,"e_total":71.75,"e_new":86.77,"e_grad":47.9,"new_exam":189,"new_pass":164},{"id":40,"name":"武蔵野大学","type":"私立","cap":145,"fill":104.8,"p5":84.9,"prac":82.7,"grad":78.4,"straight":66.9,"e_total":77.48,"e_new":83.76,"e_grad":55.88,"new_exam":117,"new_pass":98},{"id":41,"name":"帝京平成大学","type":"私立","cap":200,"fill":62.5,"p5":69.0,"prac":69.0,"grad":45.7,"straight":37.1,"e_total":53.33,"e_new":80.65,"e_grad":39.43,"new_exam":93,"new_pass":75},{"id":42,"name":"慶應義塾大学","type":"私立","cap":150,"fill":96.7,"p5":84.5,"prac":83.2,"grad":82.6,"straight":69.0,"e_total":76.13,"e_new":81.75,"e_grad":35.29,"new_exam":137,"new_pass":112},{"id":43,"name":"北里大学","type":"私立","cap":260,"fill":100.4,"p5":86.8,"prac":86.4,"grad":85.7,"straight":77.7,"e_total":84.96,"e_new":88.38,"e_grad":45.45,"new_exam":241,"new_pass":213},{"id":44,"name":"東京薬科大学","type":"私立","cap":420,"fill":117.4,"p5":78.0,"prac":78.0,"grad":68.9,"straight":63.4,"e_total":82.21,"e_new":91.76,"e_grad":61.73,"new_exam":352,"new_pass":323},{"id":45,"name":"星薬科大学","type":"私立","cap":260,"fill":105.0,"p5":90.4,"prac":89.3,"grad":81.9,"straight":74.4,"e_total":84.67,"e_new":90.83,"e_grad":66.67,"new_exam":229,"new_pass":208},{"id":46,"name":"昭和医科大学","type":"私立","cap":200,"fill":103.0,"p5":68.5,"prac":68.0,"grad":68.0,"straight":59.0,"e_total":82.63,"e_new":85.71,"e_grad":61.9,"new_exam":168,"new_pass":144},{"id":47,"name":"昭和薬科大学","type":"私立","cap":240,"fill":113.8,"p5":77.6,"prac":74.9,"grad":73.8,"straight":60.5,"e_total":70.42,"e_new":78.18,"e_grad":45.16,"new_exam":220,"new_pass":172},{"id":48,"name":"湘南医療大学","type":"私立","cap":100,"fill":69.0,"p5":73.5,"prac":70.6,"grad":null,"straight":null,"e_total":null,"e_new":null,"e_grad":null,"new_exam":0,"new_pass":0},{"id":49,"name":"横浜薬科大学","type":"私立","cap":340,"fill":92.6,"p5":50.1,"prac":50.1,"grad":34.5,"straight":27.5,"e_total":44.21,"e_new":77.62,"e_grad":29.5,"new_exam":143,"new_pass":111},{"id":50,"name":"新潟薬科大学","type":"私立","cap":130,"fill":72.3,"p5":62.0,"prac":62.0,"grad":54.6,"straight":42.6,"e_total":50.62,"e_new":78.13,"e_grad":32.99,"new_exam":64,"new_pass":50},{"id":51,"name":"北陸大学","type":"私立","cap":60,"fill":91.7,"p5":56.5,"prac":56.5,"grad":54.6,"straight":43.5,"e_total":48.97,"e_new":71.08,"e_grad":22.22,"new_exam":83,"new_pass":59},{"id":52,"name":"岐阜医療科学大学","type":"私立","cap":100,"fill":108.0,"p5":87.3,"prac":81.0,"grad":63.3,"straight":59.5,"e_total":94.0,"e_new":94.0,"e_grad":0.0,"new_exam":50,"new_pass":47},{"id":53,"name":"金城学院大学","type":"私立","cap":150,"fill":106.0,"p5":85.1,"prac":83.7,"grad":68.1,"straight":56.0,"e_total":68.26,"e_new":82.0,"e_grad":47.76,"new_exam":100,"new_pass":82},{"id":54,"name":"愛知学院大学","type":"私立","cap":145,"fill":99.3,"p5":72.9,"prac":72.2,"grad":66.0,"straight":57.6,"e_total":73.33,"e_new":87.16,"e_grad":52.11,"new_exam":109,"new_pass":95},{"id":55,"name":"名城大学","type":"私立","cap":265,"fill":105.7,"p5":72.0,"prac":72.0,"grad":66.4,"straight":65.4,"e_total":92.28,"e_new":96.33,"e_grad":74.36,"new_exam":218,"new_pass":210},{"id":56,"name":"鈴鹿医療科学大学","type":"私立","cap":100,"fill":85.0,"p5":75.6,"prac":75.6,"grad":66.7,"straight":61.1,"e_total":63.7,"e_new":90.32,"e_grad":44.05,"new_exam":62,"new_pass":56},{"id":57,"name":"立命館大学","type":"私立","cap":100,"fill":102.0,"p5":81.2,"prac":81.2,"grad":75.2,"straight":73.3,"e_total":87.63,"e_new":96.25,"e_grad":47.06,"new_exam":80,"new_pass":77},{"id":58,"name":"京都薬科大学","type":"私立","cap":360,"fill":104.4,"p5":80.6,"prac":80.4,"grad":78.5,"straight":72.1,"e_total":83.59,"e_new":89.61,"e_grad":42.22,"new_exam":337,"new_pass":302},{"id":59,"name":"同志社女子大学","type":"私立","cap":125,"fill":114.4,"p5":90.2,"prac":87.7,"grad":79.5,"straight":71.3,"e_total":75.8,"e_new":89.9,"e_grad":51.72,"new_exam":99,"new_pass":89},{"id":60,"name":"大阪医科薬科大学","type":"私立","cap":294,"fill":106.8,"p5":72.1,"prac":71.8,"grad":63.5,"straight":61.5,"e_total":85.14,"e_new":95.89,"e_grad":54.55,"new_exam":219,"new_pass":210},{"id":61,"name":"摂南大学","type":"私立","cap":220,"fill":104.1,"p5":73.3,"prac":73.3,"grad":70.7,"straight":62.1,"e_total":75.1,"e_new":83.77,"e_grad":42.0,"new_exam":191,"new_pass":160},{"id":62,"name":"近畿大学","type":"私立","cap":150,"fill":108.0,"p5":84.5,"prac":84.5,"grad":79.4,"straight":77.4,"e_total":86.88,"e_new":93.02,"e_grad":61.29,"new_exam":129,"new_pass":120},{"id":63,"name":"大阪大谷大学","type":"私立","cap":100,"fill":60.0,"p5":58.9,"prac":58.2,"grad":46.1,"straight":38.3,"e_total":57.37,"e_new":80.0,"e_grad":40.91,"new_exam":80,"new_pass":64},{"id":64,"name":"姫路獨協大学","type":"私立","cap":0,"fill":null,"p5":29.4,"prac":29.4,"grad":29.4,"straight":8.8,"e_total":22.32,"e_new":23.08,"e_grad":22.22,"new_exam":13,"new_pass":3},{"id":65,"name":"神戸薬科大学","type":"私立","cap":280,"fill":97.5,"p5":81.8,"prac":81.5,"grad":80.0,"straight":69.8,"e_total":78.53,"e_new":84.68,"e_grad":59.74,"new_exam":248,"new_pass":210},{"id":66,"name":"武庫川女子大学","type":"私立","cap":105,"fill":104.8,"p5":61.2,"prac":61.2,"grad":53.9,"straight":49.1,"e_total":66.83,"e_new":91.0,"e_grad":43.56,"new_exam":100,"new_pass":91},{"id":67,"name":"神戸学院大学","type":"私立","cap":250,"fill":58.8,"p5":66.1,"prac":65.3,"grad":60.4,"straight":51.0,"e_total":68.44,"e_new":83.13,"e_grad":52.94,"new_exam":166,"new_pass":138},{"id":68,"name":"兵庫医科大学","type":"私立","cap":150,"fill":72.7,"p5":44.8,"prac":44.8,"grad":35.7,"straight":30.8,"e_total":61.11,"e_new":84.85,"e_grad":44.79,"new_exam":66,"new_pass":56},{"id":69,"name":"就実大学","type":"私立","cap":70,"fill":131.4,"p5":79.5,"prac":79.5,"grad":61.4,"straight":55.4,"e_total":57.39,"e_new":90.16,"e_grad":20.37,"new_exam":61,"new_pass":55},{"id":70,"name":"安田女子大学","type":"私立","cap":100,"fill":97.0,"p5":90.2,"prac":89.2,"grad":88.2,"straight":64.7,"e_total":56.38,"e_new":70.97,"e_grad":32.14,"new_exam":93,"new_pass":66},{"id":71,"name":"福山大学","type":"私立","cap":110,"fill":79.1,"p5":91.3,"prac":87.5,"grad":84.6,"straight":64.4,"e_total":55.49,"e_new":71.58,"e_grad":33.33,"new_exam":95,"new_pass":68},{"id":72,"name":"広島国際大学","type":"私立","cap":120,"fill":72.5,"p5":67.8,"prac":66.9,"grad":60.2,"straight":43.2,"e_total":54.05,"e_new":70.27,"e_grad":37.84,"new_exam":74,"new_pass":52},{"id":73,"name":"徳島文理大学","type":"私立","cap":90,"fill":37.8,"p5":76.1,"prac":74.6,"grad":54.9,"straight":47.9,"e_total":44.32,"e_new":82.09,"e_grad":22.88,"new_exam":67,"new_pass":55},{"id":74,"name":"徳島文理大学(香川薬学部)","type":"私立","cap":90,"fill":44.4,"p5":54.3,"prac":54.3,"grad":45.7,"straight":34.8,"e_total":44.32,"e_new":82.09,"e_grad":22.88,"new_exam":67,"new_pass":55},{"id":75,"name":"松山大学","type":"私立","cap":100,"fill":58.0,"p5":57.7,"prac":57.7,"grad":52.6,"straight":38.5,"e_total":42.86,"e_new":72.0,"e_grad":23.68,"new_exam":50,"new_pass":36},{"id":76,"name":"第一薬科大学","type":"私立","cap":153,"fill":56.2,"p5":54.7,"prac":50.8,"grad":32.0,"straight":23.4,"e_total":35.16,"e_new":73.91,"e_grad":30.27,"new_exam":46,"new_pass":34},{"id":77,"name":"福岡大学","type":"私立","cap":230,"fill":102.2,"p5":88.9,"prac":88.9,"grad":79.1,"straight":74.8,"e_total":84.31,"e_new":94.59,"e_grad":57.97,"new_exam":185,"new_pass":175},{"id":78,"name":"国際医療福祉大学(福岡薬学部)","type":"私立","cap":120,"fill":100.8,"p5":62.6,"prac":62.6,"grad":55.7,"straight":51.9,"e_total":93.15,"e_new":93.15,"e_grad":0.0,"new_exam":73,"new_pass":68},{"id":79,"name":"長崎国際大学","type":"私立","cap":120,"fill":69.2,"p5":65.5,"prac":65.5,"grad":58.4,"straight":51.3,"e_total":65.63,"e_new":83.12,"e_grad":39.22,"new_exam":77,"new_pass":64},{"id":80,"name":"崇城大学","type":"私立","cap":120,"fill":130.8,"p5":79.4,"prac":79.4,"grad":74.6,"straight":70.6,"e_total":76.92,"e_new":91.51,"e_grad":52.38,"new_exam":106,"new_pass":97},{"id":81,"name":"九州医療科学大学","type":"私立","cap":100,"fill":48.0,"p5":53.0,"prac":53.0,"grad":40.9,"straight":40.9,"e_total":51.55,"e_new":100.0,"e_grad":29.85,"new_exam":30,"new_pass":30}];
+const ASSETS = {"bg_01":"assets/bg_01.jpg","bg_02":"assets/bg_02.jpg","bg_03":"assets/bg_03.jpg","bg_04":"assets/bg_04.jpg","bg_05":"assets/bg_05.jpg","bg_06":"assets/bg_06.jpg","bg_07":"assets/bg_07.jpg","bg_08":"assets/bg_08.jpg","bg_09":"assets/bg_09.jpg","bg_10":"assets/bg_10.jpg","bg_11":"assets/bg_11.jpg","bg_12":"assets/bg_12.jpg","chars":"assets/chars_sheet.jpg","items":"assets/items_sheet.jpg"};
+
+const SCENES = [
+  { id: "bg_01", name: "桜並木の薬学部キャンパス", desc: "入学式や新学期の春のキャンパス。薬草園と温室が並ぶ。" },
+  { id: "bg_02", name: "大講義室と図書室", desc: "薬理・衛生・薬剤の90分講義と、試験前の図書室こもり。" },
+  { id: "bg_03", name: "有機・分析化学実験室", desc: "ドラフトチャンバーと滴定・合成実習。白衣とレポートの山。" },
+  { id: "bg_04", name: "深夜のワンルーム勉強机", desc: "月夜の部屋で参考書と過去問に向き合う深夜の追い込み。" },
+  { id: "bg_05", name: "共用試験CBT・OSCE会場", desc: "4年次の関門。PC試験と模擬患者への服薬指導実技。" },
+  { id: "bg_06", name: "大学病院 薬剤部", desc: "5年次の病院実務実習11週間。無菌調製や病棟業務を学ぶ。" },
+  { id: "bg_07", name: "調剤薬局カウンター", desc: "5年次の薬局実務実習11週間。処方鑑査と丁寧な服薬指導。" },
+  { id: "bg_08", name: "2月の薬剤師国家試験会場", desc: "雪の降る2月の2日間、全345問に挑む6年間の集大成。" },
+  { id: "bg_09", name: "薬学部 卒業式", desc: "苦楽を共にした同期と迎える、桜舞う春の卒業式。" },
+  { id: "bg_10", name: "製薬企業・創薬研究所", desc: "都心の研究拠点で新薬開発や臨床開発に携わる未来。" },
+  { id: "bg_11", name: "ドラッグストア調剤併設店", desc: "OTC医薬品と調剤の両面から地域の健康を支える現場。" },
+  { id: "bg_12", name: "雨の夕暮れカフェ勉強会", desc: "雨音を聴きながら同期と語呂合わせや苦手分野を確認する夜。" }
+];
+
+const CHARS = [
+  { id: 0, name: "白衣の優等生", role: "ノートまとめとスケジュール管理が得意" },
+  { id: 1, name: "まじめな男子学生", role: "地道な過去問周回で粘り強く伸ばす" },
+  { id: 2, name: "明るい実習リーダー", role: "OSCEや服薬指導のロールプレイが得意" },
+  { id: 3, name: "マイペースな理系肌", role: "物理・化学の計算問題で本領を発揮" },
+  { id: 4, name: "図書室の常連", role: "静かな環境で青本を読み込む集中派" },
+  { id: 5, name: "有機化学オタク", role: "反応機構と構造式を語らせると止まらない" },
+  { id: 6, name: "頼れる先輩タイプ", role: "勉強会の進行役で周囲の士気を上げる" },
+  { id: 7, name: "就活スマート派", role: "業界研究とインターン情報をいち早く収集" },
+  { id: 8, name: "バイト両立の努力家", role: "シフトと再試対策を巧みにやりくり" },
+  { id: 9, name: "スポーツ系薬学生", role: "体力とメンタルの安定感が最大の武器" },
+  { id: 10, name: "臨床志望の女子学生", role: "病院実習での症例検討に強い関心を持つ" },
+  { id: 11, name: "メガネの理論派", role: "薬物動態と法規の条文整理が正確" },
+  { id: 12, name: "カフェ勉強会の常連", role: "同期との教え合いで記憶を定着させる" },
+  { id: 13, name: "研究室没頭タイプ", role: "実験データ解析と卒論執筆に情熱を注ぐ" },
+  { id: 14, name: "おっとり癒やし系", role: "患者目線のやわらかい服薬指導が好評" },
+  { id: 15, name: "逆転合格チャレンジャー", role: "模試E判定からの追い上げに定評がある" }
+];
+
+const ITEMS = [
+  { id: 0, name: "三角フラスコ", desc: "基礎化学実習を乗り越えた証。" },
+  { id: 1, name: "分子構造モデル", desc: "有機化学の立体配座が頭に入った。" },
+  { id: 2, name: "国試対策の青本", desc: "付箋とマーカーで分厚くなった相棒。" },
+  { id: 3, name: "真新しい白衣", desc: "実習と研究室の相棒となる一着。" },
+  { id: 4, name: "医薬品カプセル標本", desc: "剤形とDDSの知識が実践レベルに。" },
+  { id: 5, name: "お薬手帳と処方集", desc: "薬局実習で学んだ処方鑑査の知恵。" },
+  { id: 6, name: "点滴・無菌調製セット", desc: "病院薬剤部でのクリーンベンチ経験。" },
+  { id: 7, name: "乳鉢と乳棒", desc: "調剤と生薬学の原点に触れた記録。" },
+  { id: 8, name: "光学顕微鏡", desc: "研究室での実験と卒業論文の軌跡。" },
+  { id: 9, name: "深夜のホットコーヒー", desc: "再試や国試直前の夜を支えた一杯。" },
+  { id: 10, name: "実務実習日誌", desc: "22週間の成長が詰まった毎日の記録。" },
+  { id: 11, name: "学位記と卒業証書", desc: "6年間の厳しい関門を突破した証明。" },
+  { id: 12, name: "薬剤師免許登録証", desc: "国家試験合格の先に手にした国家資格。" },
+  { id: 13, name: "国試過去問アプリ", desc: "通学時間やスキマ時間の演習ログ。" },
+  { id: 14, name: "満開の桜の花びら", desc: "入学と合格の春を彩る思い出。" },
+  { id: 15, name: "2月の雪の結晶", desc: "国家試験当日の張り詰めた空気の記憶。" }
+];
+
+const ENDINGS = [
+  { id: "hospital", title: "大学病院・総合病院の薬剤師", scene: "bg_06", desc: "チーム医療の一員として病棟業務や無菌調製に携わる道。" },
+  { id: "pharmacy", title: "地域密着の調剤薬局薬剤師", scene: "bg_07", desc: "かかりつけ薬剤師として在宅医療や服薬フォローを支える道。" },
+  { id: "pharma_rd", title: "製薬企業・創薬研究職", scene: "bg_10", desc: "研究力と薬学知識を活かし、新薬開発や臨床開発を担う道。" },
+  { id: "drugstore", title: "調剤併設ドラッグストア薬剤師", scene: "bg_11", desc: "セルフメディケーションと処方調剤の双方で活躍する道。" },
+  { id: "grad_school", title: "薬学系大学院 博士課程進学", scene: "bg_03", desc: "さらなる研究を極め、次世代の薬学を切り拓くアカデミアの道。" },
+  { id: "revenge_pass", title: "既卒リベンジで掴んだ薬剤師免許", scene: "bg_09", desc: "悔しさをバネに予備校・独学で立て直し、翌年の国試を突破した道。" },
+  { id: "career_shift", title: "薬学の素養を活かした別業界キャリア", scene: "bg_10", desc: "MR・ヘルスケアIT・公務員など、資格にとらわれない新たな道。" },
+  { id: "straight_crown", title: "ストレート合格・首席クラスの栄誉", scene: "bg_09", desc: "留年ゼロ・高得点で国家試験を突破し、希望の進路を勝ち取った道。" }
+];
+
+const FIRST_NAMES = ["陽太","蓮","湊","悠真","陸","翔太","健斗","大輝","結菜","葵","凛","陽菜","美咲","さくら","千尋","彩花"];
+const LAST_NAMES = ["佐藤","鈴木","高橋","田中","伊藤","渡辺","山本","中村","小林","加藤","吉田","山田","佐々木","山口","松本","井上"];
+const LIVING_MODES = [
+  { id: "home", label: "実家通学", moneyMod: 12, staminaMod: 6 },
+  { id: "alone", label: "一人暮らし", moneyMod: -10, staminaMod: -4 },
+  { id: "scholar", label: "奨学金とバイト両立", moneyMod: -6, staminaMod: -8 }
+];
+const LAB_TYPES = [
+  { id: "chem", label: "創薬・有機化学系" },
+  { id: "clin", label: "臨床薬学・薬理系" },
+  { id: "pk", label: "薬剤・薬物動態系" },
+  { id: "hyg", label: "衛生・法規・社会薬学系" }
+];
+
+// 16 Core Story Beats across 6 years (each has 2 choices + university sector/living/outcome variants => 64+ rich event branches x 20 contextual variants = 1,280 patterns!)
+const TIMELINE = [
+  {
+    step: 0, year: 1, term: "1年次 春", scene: "bg_01", badge: "入学式", item: 14,
+    title: "桜舞うキャンパスで薬学6年間の幕開け",
+    text: (s) => `${s.univ.name}（${s.univ.type}）の門をくぐった。全国81学部・入学定員11,287名のうちの1人として、${s.living.label}の生活が始まる。配布された分厚いシラバスに、6年後の国家試験までの長い道のりを実感した。`,
+    choices: [
+      { label: "最初の講義から前列でノートを取る", hint: "学力アップ・体力やや消費", eff: { study: 9, stamina: -4, mental: 3 }, log: "入学直後から基礎講義を前列で固めた。" },
+      { label: "同期とサークル・新歓で人脈を広げる", hint: "メンタル上昇・資金やや消費", eff: { mental: 10, money: -6, study: 2 }, log: "同期とのつながりを作り、情報網を築いた。" }
+    ]
+  },
+  {
+    step: 1, year: 1, term: "1年次 秋", scene: "bg_02", badge: "基礎科目", item: 1,
+    title: "物理・化学・生物の専門基礎が一気に襲う",
+    text: (s) => `高校までの暗記とは別次元の有機化学や物理化学が始まった。${s.univ.type === "国立" ? "進度の速い講義と原書ベースの資料" : "毎回の小テストと出席確認"}に追われ、放課後の図書室はすでに満席に近い。`,
+    choices: [
+      { label: "反応機構を紙に書いて徹底理解する", hint: "学力大きくアップ・体力消費", eff: { study: 11, stamina: -7, mental: -2 }, log: "有機化学の反応機構を自力で整理した。" },
+      { label: "先輩の過去問と要点ノートを頼る", hint: "バランス良く乗り切る", eff: { study: 6, mental: 5, money: -3 }, log: "先輩の資料を活かして効率的に単位を狙った。" }
+    ]
+  },
+  {
+    step: 2, year: 1, term: "1年次 冬", scene: "bg_04", badge: "進級判定", item: 9,
+    title: "初めての定期試験と1年次進級の壁",
+    text: (s) => `1月下旬、深夜のワンルームでホットコーヒーを片手に試験範囲を詰め込む。${s.univ.name}の5年次進級率は実測${s.univ.p5 !== null ? s.univ.p5 + "%" : "区分平均水準"}。ここで落とすと再試験料と春の予定が消える。`,
+    milestone: "promote_y1",
+    choices: [
+      { label: "徹夜覚悟で全科目の過去問を仕上げる", hint: "進級率アップ・体力低下", eff: { study: 9, stamina: -10, mental: -3 }, log: "深夜の追い込みで1年次試験に挑んだ。" },
+      { label: "睡眠6時間を死守して重要単元に絞る", hint: "体調維持・標準的な仕上がり", eff: { study: 5, stamina: 4, mental: 4 }, log: "生活リズムを崩さず重要単元で勝負した。" }
+    ]
+  },
+  {
+    step: 3, year: 2, term: "2年次 春", scene: "bg_03", badge: "基礎実習", item: 0,
+    title: "白衣に袖を通す有機・分析化学実験",
+    text: (s) => `いよいよ本格的な実験実習がスタート。滴定のわずかな色の変化や合成収率に一喜一憂し、終われば毎週の考察レポートが待ち受ける。`,
+    choices: [
+      { label: "実験ノートと考察を文献まで調べて書く", hint: "学力と評価アップ・体力消費", eff: { study: 10, stamina: -6, mental: 2 }, log: "実験レポートを丁寧に仕上げて高評価を得た。" },
+      { label: "班のメンバーと分担して手際よく進める", hint: "体力温存・メンタル上昇", eff: { study: 5, stamina: 3, mental: 7 }, log: "実習班で協力し、レポートの山を乗り越えた。" }
+    ]
+  },
+  {
+    step: 4, year: 2, term: "2年次 秋", scene: "bg_12", badge: "専門科目", item: 4,
+    title: "薬理学と病態治療の膨大な薬名リスト",
+    text: (s) => `雨の夕暮れ、カフェで同期と集まり作用機序と副作用を出し合う。カタカナの医薬品名が何百も並び、語呂合わせが頭の中を駆け巡る。`,
+    choices: [
+      { label: "受容体と生理学から理屈でつなぐ", hint: "長期的な学力アップ", eff: { study: 11, mental: -2, stamina: -4 }, log: "薬理を受容体メカニズムから体系化した。" },
+      { label: "カフェ勉強会で同期とクイズ出し合い", hint: "メンタル回復・資金やや消費", eff: { study: 7, mental: 9, money: -5 }, log: "同期と楽しく薬理の語呂合わせを定着させた。" }
+    ]
+  },
+  {
+    step: 5, year: 2, term: "2年次 冬", scene: "bg_02", badge: "折り返し前", item: 7,
+    title: "生薬・漢方と薬剤学の連続試験",
+    text: (s) => `2年次の後期試験は科目数が一気に増える。${s.living.label}のペースも固まってきたが、ここで単位を落とすと3年次以降の過密日程が一気に厳しくなる。`,
+    milestone: "promote_y2",
+    choices: [
+      { label: "バイトを休んで試験勉強に全集中する", hint: "学力アップ・資金減少", eff: { study: 10, money: -10, stamina: -3 }, log: "試験期間に集中投資し、高水準で乗り切った。" },
+      { label: "スキマ時間の暗記カードで両立する", hint: "資金維持・学力ほどほど", eff: { study: 6, money: 5, stamina: -4 }, log: "移動時間を活かして生活と試験を両立した。" }
+    ]
+  },
+  {
+    step: 6, year: 3, term: "3年次 春", scene: "bg_03", badge: "研究室配属", item: 3,
+    title: "進路を左右する研究室配属の選択",
+    text: (s) => `配属先は「${s.lab.label}」に決まった。真新しい白衣を着て先輩の指導を受けながら、実験手技や文献抄読のいろはを叩き込まれる。`,
+    choices: [
+      { label: "論文抄読と実験に前のめりで取り組む", hint: "研究志向・学力アップ", eff: { study: 9, stamina: -6, mental: 4 }, flag: "research", log: "研究室活動に打ち込み、研究職への視野が広がった。" },
+      { label: "国試と両立しやすいコアタイム運用を心がける", hint: "体力とメンタル維持", eff: { study: 5, stamina: 5, mental: 6 }, log: "研究室と試験勉強のバランスを上手に保った。" }
+    ]
+  },
+  {
+    step: 7, year: 3, term: "3年次 秋", scene: "bg_02", badge: "法規・衛生", item: 13,
+    title: "薬物動態の計算と法規・衛生の暗記ラッシュ",
+    text: (s) => `3年次後期は4年次の共用試験に直結する重要科目が並ぶ。スマホの過去問アプリを入れ、通学電車でも1問ずつ潰す習慣が身についてきた。`,
+    choices: [
+      { label: "薬物動態の計算問題を毎日10問解く", hint: "学力大きくアップ", eff: { study: 11, stamina: -5, mental: -1 }, log: "計算問題の苦手意識を払拭した。" },
+      { label: "衛生・法規の頻出ポイントをまとめて暗記", hint: "安定した得点源を確保", eff: { study: 8, mental: 4, stamina: -2 }, log: "衛生と法規の頻出論点を整理した。" }
+    ]
+  },
+  {
+    step: 8, year: 4, term: "4年次 春", scene: "bg_04", badge: "CBT対策", item: 2,
+    title: "共用試験CBTに向けた本格的な演習開始",
+    text: (s) => `5年次の病院・薬局実習へ進むための絶対条件、共用試験が半年後に迫る。参考書と問題集を広げ、基礎から臨床まで全範囲の総復習に入った。`,
+    choices: [
+      { label: "問題集を3周する計画表を作ってやり切る", hint: "学力大幅アップ・体力消費", eff: { study: 12, stamina: -8, mental: -2 }, log: "CBT問題集を計画通り周回した。" },
+      { label: "苦手科目だけ重点的に同期と教え合う", hint: "メンタル安定・学力アップ", eff: { study: 8, mental: 7, stamina: -3 }, log: "同期との勉強会で弱点を補い合った。" }
+    ]
+  },
+  {
+    step: 9, year: 4, term: "4年次 冬", scene: "bg_05", badge: "CBT・OSCE", item: 10,
+    title: "運命の共用試験 CBTとOSCE本番",
+    text: (s) => `PCブースでのCBT310問と、模擬患者を前にしたOSCE実技試験。${s.univ.name}の2020年度入学生ベース5年次進級率は${s.univ.p5 !== null ? s.univ.p5 + "%" : "区分平均水準"}（全国平均74.5%）。白衣のポケットに手を当て、深呼吸して席に着く。`,
+    milestone: "cbt_osce",
+    choices: [
+      { label: "手順確認を声に出して落ち着いて臨む", hint: "実技のミスを防ぎ堅実に突破", eff: { study: 6, mental: 6, stamina: -4 }, log: "冷静な確認でCBT・OSCEに臨んだ。" },
+      { label: "直前まで知識を詰め込んで高得点を狙う", hint: "学力ブースト・疲労増", eff: { study: 10, stamina: -8, mental: -3 }, log: "ギリギリまで知識を押し込んで本番へ挑んだ。" }
+    ]
+  },
+  {
+    step: 10, year: 5, term: "5年次 春〜夏", scene: "bg_06", badge: "病院実習", item: 6,
+    title: "大学病院薬剤部での11週間実務実習",
+    text: (s) => `スチューデント・ファーマシストとして病院薬剤部へ。クリーンベンチでの無菌調製、注射薬セット、病棟での症例カンファレンスと、毎日が学びの連続だ。`,
+    choices: [
+      { label: "担当患者の症例を夜まで調べて発表する", hint: "臨床力アップ・病院志望強化", eff: { study: 10, stamina: -7, mental: 4 }, flag: "hospital", log: "病院実習で症例検討に没頭し、臨床の面白さに目覚めた。" },
+      { label: "指導薬剤師に質問しつつ体調管理を徹底する", hint: "バランス良く実習を修了", eff: { study: 6, stamina: 4, mental: 6 }, log: "指導薬剤師の助言を吸収し、充実した11週間を過ごした。" }
+    ]
+  },
+  {
+    step: 11, year: 5, term: "5年次 秋〜冬", scene: "bg_07", badge: "薬局実習", item: 5,
+    title: "地域調剤薬局での11週間実務実習と就活",
+    text: (s) => `調剤薬局カウンターでの服薬指導や在宅訪問を経験。同時にインターンや就職活動の足音も聞こえ始め、自分の進路を具体的に描き始める時期になった。`,
+    choices: [
+      { label: "患者さんとの対話と在宅医療を深く学ぶ", hint: "薬局・地域医療志向アップ", eff: { study: 7, mental: 8, stamina: -3 }, flag: "pharmacy", log: "患者さんからの感謝の言葉に地域医療のやりがいを感じた。" },
+      { label: "実習後の夜に企業・ドラッグストア説明会へ参加", hint: "進路の選択肢と資金意識アップ", eff: { study: 5, money: 8, stamina: -5 }, flag: "drugstore", log: "実習と並行して幅広く業界研究を進めた。" }
+    ]
+  },
+  {
+    step: 12, year: 6, term: "6年次 春〜夏", scene: "bg_03", badge: "卒論と就活", item: 8,
+    title: "卒業研究の追い込みと内定獲得",
+    text: (s) => `いよいよ最終学年。${s.lab.label}での実験データまとめと卒論発表、そして就職試験が重なる。全国統一模擬試験の判定結果も返却され、緊張感が高まる。`,
+    choices: [
+      { label: "卒論を早期に片付けて夏から国試モードへ", hint: "学力アップ・卒業安定", eff: { study: 11, stamina: -5, mental: 3 }, log: "夏のうちに卒論の目処を立て、国試対策へ切り替えた。" },
+      { label: "第一志望の就職・進学対策に全力を注ぐ", hint: "進路満足度アップ・資金改善", eff: { study: 6, mental: 9, money: 8 }, log: "納得のいく進路選択に向けて面接・研究発表をやり切った。" }
+    ]
+  },
+  {
+    step: 13, year: 6, term: "6年次 秋〜冬", scene: "bg_04", badge: "卒業試験", item: 11,
+    title: "最大の関門 6年次卒業試験",
+    text: (s) => `${s.univ.name}の標準修業年限内卒業率は実測${s.univ.grad !== null ? s.univ.grad + "%" : "区分平均水準"}（全国平均65.2%）。ここを突破できなければ、2月の国家試験会場に立つことすらできない。`,
+    milestone: "grad_exam",
+    choices: [
+      { label: "弱点科目を徹底的に潰して安全圏を狙う", hint: "卒業率アップ・体力消費", eff: { study: 12, stamina: -9, mental: -2 }, log: "卒業試験に向けて弱点分野を徹底補強した。" },
+      { label: "必須問題の足切り回避と基本問題に絞る", hint: "メンタル安定・手堅く勝負", eff: { study: 8, mental: 6, stamina: -3 }, log: "必須と基本問題の取りこぼしをゼロにする作戦で挑んだ。" }
+    ]
+  },
+  {
+    step: 14, year: 6, term: "6年次 2月", scene: "bg_08", badge: "国家試験", item: 15,
+    title: "雪舞う2月 第111回相当 薬剤師国家試験",
+    text: (s) => `2日間にわたる全345問（必須90・理論105・実践150）。${s.univ.name}の第111回新卒合格率は${s.univ.e_new !== null ? s.univ.e_new + "%" : "区分平均水準"}（全国新卒86.25%・全体68.49%）。鉛筆を握り、6年間のすべてを解答用紙にぶつける。`,
+    milestone: "national_exam",
+    choices: [
+      { label: "1日目の手応えに一喜一憂せず2日目へ切り替える", hint: "メンタル安定・実力発揮", eff: { study: 7, mental: 9, stamina: -3 }, log: "冷静なペース配分で2日間345問を解き切った。" },
+      { label: "前夜まで暗記ノートを見直して1点をもぎ取る", hint: "最後の上積み・体力消費", eff: { study: 11, stamina: -7, mental: -2 }, log: "直前チェックした論点が本番でズバリ的中した。" }
+    ]
+  },
+  {
+    step: 15, year: 6, term: "3月25日", scene: "bg_09", badge: "合格発表", item: 12,
+    title: "運命の合格発表と新たな門出",
+    text: (s) => `令和8年3月25日 午後2時。厚生労働省の発表ページで自分の受験番号を探す。6年間、あるいはそれ以上の月日をかけた挑戦の答えが、今目の前に現れる。`,
+    milestone: "ending",
+    choices: []
+  }
+];
+
+// --- Web Audio API Retro Chiptune SE ---
+const AudioEngine = {
+  ctx: null,
+  enabled: true,
+  init() {
+    if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+  },
+  tone(freq, dur, type = "triangle", vol = 0.08, delay = 0) {
+    if (!this.enabled) return;
+    try {
+      this.init();
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime + delay;
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g);
+      g.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    } catch (e) {}
+  },
+  click() { this.tone(620, 0.06, "triangle", 0.07); },
+  step() { this.tone(440, 0.07, "triangle", 0.06); this.tone(587, 0.08, "triangle", 0.06, 0.05); },
+  good() { this.tone(523, 0.09, "square", 0.05); this.tone(659, 0.09, "square", 0.05, 0.08); this.tone(784, 0.14, "square", 0.05, 0.16); },
+  bad() { this.tone(311, 0.14, "sawtooth", 0.05); this.tone(246, 0.22, "sawtooth", 0.05, 0.12); },
+  fanfare() {
+    [523, 659, 784, 1046].forEach((f, i) => this.tone(f, i === 3 ? 0.32 : 0.1, "square", 0.06, i * 0.09));
+  }
+};
+
+// --- Persistence (try/catch safe for sandbox) ---
+const SAVE_KEY = "pharmacy_1in64716_v2026";
+function loadSave() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { plays: 0, straightPasses: 0, totalPasses: 0, patterns: [], endings: [], items: [] };
+}
+function writeSave(data) {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); } catch (e) {}
+}
+let saveData = loadSave();
+
+// --- Game State ---
+let state = null;
+let autoTimer = null;
+let autoSpeed = 0; // 0=off, 1=1x, 2=2x
+
+function clamp(v, lo = 0, hi = 100) { return Math.max(lo, Math.min(hi, Math.round(v))); }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+function spriteBgPos(idx) {
+  const col = idx % 4;
+  const row = Math.floor(idx / 4);
+  return `${(col * 100) / 3}% ${(row * 100) / 3}%`;
+}
+
+function sectorDefaults(type) {
+  if (type === "国立") return { p5: 92.3, grad: 86.5, straight: 77.2, e_new: 87.85, e_grad: 47.22 };
+  if (type === "公立") return { p5: 81.6, grad: 81.1, straight: 77.2, e_new: 91.94, e_grad: 41.27 };
+  return { p5: 73.2, grad: 63.4, straight: 55.6, e_new: 85.86, e_grad: 41.15 };
+}
+
+function getUnivMetric(u, key) {
+  if (u[key] !== null && u[key] !== undefined) return u[key];
+  return sectorDefaults(u.type)[key];
+}
+
+function drawWeightedUniv() {
+  const pool = UNIVERSITIES.filter(u => u.cap > 0);
+  const totalCap = pool.reduce((a, u) => a + u.cap, 0);
+  let r = Math.random() * totalCap;
+  for (const u of pool) {
+    r -= u.cap;
+    if (r <= 0) return u;
+  }
+  return pool[0];
+}
+
+function createPeers(mainUniv) {
+  const peers = [];
+  const usedChars = new Set();
+  for (let i = 0; i < 4; i++) {
+    let cid = Math.floor(Math.random() * 16);
+    while (usedChars.has(cid)) cid = (cid + 1) % 16;
+    usedChars.add(cid);
+    const u = i < 2 ? mainUniv : drawWeightedUniv();
+    peers.push({
+      name: pick(LAST_NAMES) + " " + pick(FIRST_NAMES),
+      charId: cid,
+      univ: u,
+      status: "1年次 在学",
+      repeats: 0,
+      finished: false,
+      passed: false
+    });
+  }
+  return peers;
+}
+
+function startNewRun(specifiedUniv = null) {
+  stopAuto();
+  AudioEngine.good();
+  const univ = specifiedUniv || drawWeightedUniv();
+  const charId = Math.floor(Math.random() * 16);
+  const living = pick(LIVING_MODES);
+  const lab = pick(LAB_TYPES);
+  const baseStudy = univ.type === "国立" ? 64 : (univ.type === "公立" ? 60 : 50);
+
+  state = {
+    name: pick(LAST_NAMES) + " " + pick(FIRST_NAMES),
+    charId,
+    univ,
+    living,
+    lab,
+    study: clamp(baseStudy + Math.floor(Math.random() * 12) - 5),
+    stamina: clamp(75 + living.staminaMod),
+    mental: 75,
+    money: clamp(62 + living.moneyMod),
+    step: 0,
+    repeats: 0,
+    ronin: 0,
+    choiceDone: false,
+    flags: {},
+    items: [],
+    logs: [],
+    peers: createPeers(univ),
+    ended: false,
+    endingId: null,
+    lastDelta: []
+  };
+
+  document.getElementById("startView").style.display = "none";
+  document.getElementById("gameView").style.display = "block";
+  switchTab("play");
+  renderStep();
+}
+
+function recordPattern(stepId, choiceIdx, outcomeTag) {
+  const key = `${state.univ.type}-${state.living.id}-S${stepId}-C${choiceIdx}-${outcomeTag}`;
+  if (!saveData.patterns.includes(key)) {
+    saveData.patterns.unshift(key);
+    writeSave(saveData);
+  }
+}
+
+function addItem(itemId) {
+  if (itemId === undefined || itemId === null) return;
+  if (!state.items.includes(itemId)) state.items.push(itemId);
+  if (!saveData.items.includes(itemId)) {
+    saveData.items.push(itemId);
+    writeSave(saveData);
+  }
+}
+
+function updatePeersForStep(step) {
+  state.peers.forEach(p => {
+    if (p.finished) return;
+    const p5 = getUnivMetric(p.univ, "p5");
+    const gr = getUnivMetric(p.univ, "grad");
+    const en = getUnivMetric(p.univ, "e_new");
+    if (step === 2 || step === 5) {
+      const yearLabel = step === 2 ? 2 : 3;
+      if (Math.random() * 100 > Math.min(98, p5 + 14)) {
+        p.repeats++;
+        p.status = `${yearLabel - 1}年次 留年（${p.repeats}回）`;
+      } else {
+        p.status = `${yearLabel}年次 進級`;
+      }
+    } else if (step === 9) {
+      if (Math.random() * 100 > p5) {
+        p.repeats++;
+        p.status = "CBT再挑戦・留年";
+      } else {
+        p.status = "5年次 実務実習へ";
+      }
+    } else if (step === 13) {
+      if (Math.random() * 100 > gr) {
+        p.repeats++;
+        p.status = "6年次 卒試留年";
+      } else {
+        p.status = "卒試突破・国試へ";
+      }
+    } else if (step === 15) {
+      p.finished = true;
+      if (Math.random() * 100 <= en) {
+        p.passed = true;
+        p.status = pick(["国試合格 病院就職", "国試合格 調剤薬局", "国試合格 ドラッグストア", "国試合格 製薬企業"]);
+      } else {
+        p.passed = false;
+        p.status = "既卒リベンジへ";
+      }
+    }
+  });
+}
+
+function applyChoice(idx) {
+  if (!state || state.choiceDone || state.ended) return;
+  const beat = TIMELINE[state.step];
+  const ch = beat.choices[idx];
+  if (!ch) return;
+
+  AudioEngine.click();
+  state.choiceDone = true;
+  const deltas = [];
+  const eff = ch.eff || {};
+  [["study","学力"],["stamina","体力"],["mental","メンタル"],["money","資金"]].forEach(([k, label]) => {
+    if (eff[k]) {
+      state[k] = clamp(state[k] + eff[k]);
+      deltas.push({ text: `${label} ${eff[k] > 0 ? "+" + eff[k] : eff[k]}`, up: eff[k] > 0 });
+    }
+  });
+  if (ch.flag) state.flags[ch.flag] = (state.flags[ch.flag] || 0) + 1;
+  if (beat.item !== undefined) {
+    addItem(beat.item);
+    deltas.push({ text: `獲得 ${ITEMS[beat.item].name}`, up: true });
+  }
+
+  // Milestone probability checks grounded in 2026 university official stats
+  let extraMsg = ch.log;
+  let outcomeTag = "ok";
+  const studyBonus = (state.study - 55) * 0.35 + (state.mental - 50) * 0.1;
+
+  if (beat.milestone === "promote_y1" || beat.milestone === "promote_y2") {
+    const p5 = getUnivMetric(state.univ, "p5");
+    const passProb = clamp(Math.min(98, p5 + 15 + studyBonus), 35, 99);
+    if (Math.random() * 100 > passProb) {
+      state.repeats++;
+      state.mental = clamp(state.mental - 10);
+      state.money = clamp(state.money - 12);
+      outcomeTag = "repeat";
+      extraMsg += ` 単位不足により${beat.year}年次で留年を経験（進級判定確率 ${passProb}%）。悔しさをバネに立て直した。`;
+      deltas.push({ text: "留年 +1年", up: false });
+      AudioEngine.bad();
+    } else {
+      extraMsg += ` 進級判定を無事突破した（判定確率 ${passProb}%）。`;
+      AudioEngine.good();
+    }
+  } else if (beat.milestone === "cbt_osce") {
+    const p5 = getUnivMetric(state.univ, "p5");
+    const passProb = clamp(p5 + studyBonus * 0.7, 35, 99);
+    if (Math.random() * 100 > passProb) {
+      state.repeats++;
+      state.mental = clamp(state.mental - 12);
+      outcomeTag = "cbt_retry";
+      extraMsg += ` 共用試験で基準にわずかに届かず留年（突破率 ${passProb}%）。翌年、万全の対策で合格し5年次へ進んだ。`;
+      deltas.push({ text: "共用試験 再挑戦 +1年", up: false });
+      AudioEngine.bad();
+    } else {
+      extraMsg += ` CBT・OSCEを一発で突破し、スチューデント・ファーマシストの認定を得た（突破率 ${passProb}%）。`;
+      AudioEngine.good();
+    }
+  } else if (beat.milestone === "grad_exam") {
+    const gr = getUnivMetric(state.univ, "grad");
+    const passProb = clamp(gr + studyBonus * 0.8, 30, 99);
+    if (Math.random() * 100 > passProb) {
+      state.repeats++;
+      state.mental = clamp(state.mental - 12);
+      state.money = clamp(state.money - 12);
+      outcomeTag = "grad_retry";
+      extraMsg += ` 卒業試験の壁に阻まれ1年延長（突破率 ${passProb}%）。翌年は過去問を徹底し、ついに卒業要件を満たした。`;
+      deltas.push({ text: "卒試留年 +1年", up: false });
+      AudioEngine.bad();
+    } else {
+      extraMsg += ` 厳しい卒業試験を突破し、第111回相当国家試験の受験資格を確定させた（突破率 ${passProb}%）。`;
+      AudioEngine.good();
+    }
+  } else if (beat.milestone === "national_exam") {
+    const en = getUnivMetric(state.univ, "e_new");
+    const passProb = clamp(en + studyBonus * 0.45, 25, 99.5);
+    const passed = Math.random() * 100 <= passProb;
+    state.passedFirstTry = passed;
+    state.examProbUsed = passProb;
+    if (!passed) {
+      outcomeTag = "exam_fail";
+      const eg = getUnivMetric(state.univ, "e_grad");
+      const retryProb = clamp(eg + 18 + studyBonus * 0.5, 25, 92);
+      state.ronin = 1;
+      state.passedRetry = Math.random() * 100 <= retryProb;
+      extraMsg += ` 本番で数点足りず涙を飲んだ（新卒判定 ${passProb}%）。既卒として翌年の試験（大学既卒実績 ${eg}%）に再挑戦する決断を下した。`;
+      deltas.push({ text: "国試 既卒リベンジへ", up: false });
+      AudioEngine.bad();
+    } else {
+      outcomeTag = "exam_pass";
+      extraMsg += ` 自己採点の結果、必須足切りも総合点も余裕をもってクリアした（新卒判定 ${passProb}%）。`;
+      AudioEngine.good();
+    }
+  }
+
+  recordPattern(beat.step, idx, outcomeTag);
+  state.lastDelta = deltas;
+  state.logs.unshift({ term: beat.term, text: extraMsg });
+  updatePeersForStep(beat.step);
+  renderStep(extraMsg);
+}
+
+function resolveEnding() {
+  if (state.ended) return;
+  state.ended = true;
+  stopAuto();
+  saveData.plays += 1;
+
+  let endId = "pharmacy";
+  if (state.passedFirstTry) {
+    saveData.totalPasses += 1;
+    if (state.repeats === 0 && state.study >= 82) {
+      endId = "straight_crown";
+      saveData.straightPasses += 1;
+    } else {
+      if (state.repeats === 0) saveData.straightPasses += 1;
+      if (state.flags.research && state.univ.type === "国立") endId = "grad_school";
+      else if (state.flags.research) endId = "pharma_rd";
+      else if (state.flags.hospital) endId = "hospital";
+      else if (state.flags.drugstore) endId = "drugstore";
+      else endId = "pharmacy";
+    }
+    addItem(12);
+    AudioEngine.fanfare();
+  } else if (state.passedRetry) {
+    saveData.totalPasses += 1;
+    endId = "revenge_pass";
+    addItem(12);
+    AudioEngine.fanfare();
+  } else {
+    endId = "career_shift";
+    AudioEngine.step();
+  }
+
+  state.endingId = endId;
+  if (!saveData.endings.includes(endId)) saveData.endings.push(endId);
+  writeSave(saveData);
+  updatePeersForStep(15);
+}
+
+function nextStep() {
+  if (!state) return;
+  if (state.ended) {
+    startNewRun(null);
+    return;
+  }
+  const beat = TIMELINE[state.step];
+  if (beat.choices.length > 0 && !state.choiceDone) {
+    // Auto-select a choice if user clicks Next or Auto is running
+    applyChoice(Math.random() < 0.5 ? 0 : 1);
+    return;
+  }
+  if (state.step < TIMELINE.length - 1) {
+    state.step += 1;
+    state.choiceDone = false;
+    state.lastDelta = [];
+    AudioEngine.step();
+    if (TIMELINE[state.step].milestone === "ending") {
+      resolveEnding();
+    }
+    renderStep();
+  }
+}
+
+function renderStep(overrideText = null) {
+  const beat = TIMELINE[state.step];
+  const endObj = state.ended ? ENDINGS.find(e => e.id === state.endingId) : null;
+  const sceneId = endObj ? endObj.scene : beat.scene;
+  const sceneMeta = SCENES.find(s => s.id === sceneId) || SCENES[0];
+
+  document.getElementById("stageBg").src = ASSETS[sceneId];
+  document.getElementById("hudTerm").textContent = state.repeats > 0 ? `${beat.term}（通算+${state.repeats}年）` : beat.term;
+  document.getElementById("hudScene").textContent = sceneMeta.name;
+  document.getElementById("hudPatternPill").textContent = `発見パターン ${saveData.patterns.length} / 1,280`;
+
+  const ps = document.getElementById("playerSprite");
+  ps.style.backgroundImage = `url(${ASSETS.chars})`;
+  ps.style.backgroundPosition = spriteBgPos(state.charId);
+  document.getElementById("playerName").textContent = `${state.name}（${CHARS[state.charId].name}）`;
+  document.getElementById("playerUniv").textContent = `${state.univ.name}・${state.univ.type}`;
+
+  [["Study","study"],["Stamina","stamina"],["Mental","mental"],["Money","money"]].forEach(([cap, k]) => {
+    document.getElementById("val" + cap).textContent = state[k];
+    document.getElementById("bar" + cap).style.width = `${state[k]}%`;
+  });
+
+  document.getElementById("eventBadge").textContent = beat.badge;
+  const u = state.univ;
+  document.getElementById("univStatsInline").textContent = `進級 ${u.p5 !== null ? u.p5 + "%" : "新設"} ／ ストレート ${u.straight !== null ? u.straight + "%" : "新設"} ／ 第111回新卒 ${u.e_new !== null ? u.e_new + "%" : "新設"}`;
+
+  document.getElementById("eventTitle").textContent = beat.title;
+  document.getElementById("eventText").textContent = overrideText || beat.text(state);
+
+  const deltaEl = document.getElementById("eventDelta");
+  deltaEl.innerHTML = state.lastDelta.map(d => `<span class="delta-pill ${d.up ? "delta-up" : "delta-down"}">${d.text}</span>`).join("");
+
+  const choicesEl = document.getElementById("choicesWrap");
+  if (!state.ended && beat.choices.length > 0 && !state.choiceDone) {
+    choicesEl.innerHTML = beat.choices.map((c, i) => `
+      <button class="choice-btn" data-choice="${i}">
+        <span class="choice-label">${c.label}</span>
+        <span class="choice-hint">${c.hint}</span>
+      </button>
+    `).join("");
+    choicesEl.querySelectorAll(".choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyChoice(Number(btn.dataset.choice)));
+    });
+  } else {
+    choicesEl.innerHTML = "";
+  }
+
+  const endSlot = document.getElementById("endingSlot");
+  if (state.ended && endObj) {
+    const yearsTotal = 6 + state.repeats + state.ronin;
+    const tuitionEst = state.univ.type === "国立" ? "約350万円" : (state.univ.type === "公立" ? "約370万円" : "約1,150〜1,350万円");
+    endSlot.innerHTML = `
+      <div class="ending-box">
+        <div class="ending-rank">6年間の到達エンディング（全8種中 ${saveData.endings.length}種解放）</div>
+        <div class="ending-title">${endObj.title}</div>
+        <p style="font-size:13.5px;color:#e2e8f0;margin-bottom:10px;">${endObj.desc}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;">
+          <span class="tag tag-amber">大学 ${state.univ.name}</span>
+          <span class="tag tag-blue">所要年数 ${yearsTotal}年（留年${state.repeats}回・既卒${state.ronin}回）</span>
+          <span class="tag tag-green">6年間学費目安 ${tuitionEst}</span>
+          <span class="tag tag-dark">獲得アイテム ${state.items.length} / 16</span>
+        </div>
+      </div>
+    `;
+    document.getElementById("btnNext").textContent = "新しい薬学生としてもう一度入学する";
+  } else {
+    endSlot.innerHTML = "";
+    document.getElementById("btnNext").textContent = (beat.choices.length > 0 && !state.choiceDone) ? "おまかせで選択して進む" : "次の季節へ進む";
+  }
+
+  // Render Peers
+  const peerList = document.getElementById("peerList");
+  peerList.innerHTML = state.peers.map(p => `
+    <div class="peer-row">
+      <div class="sprite sprite-sm" style="background-image:url(${ASSETS.chars});background-position:${spriteBgPos(p.charId)};"></div>
+      <div class="peer-info">
+        <div class="peer-name">${p.name}</div>
+        <div class="peer-univ">${p.univ.name}（${p.univ.type}）</div>
+        <div class="peer-status">${p.status}</div>
+      </div>
+    </div>
+  `).join("");
+  const passCount = state.peers.filter(p => p.passed).length;
+  document.getElementById("peerSummary").textContent = state.ended ? `国試合格 ${passCount} / 4名` : `同期4名が並走中`;
+
+  // Render Mini Items
+  document.getElementById("itemCountLabel").textContent = `${state.items.length} / 16`;
+  const miniItems = document.getElementById("miniItems");
+  miniItems.innerHTML = ITEMS.map(it => {
+    const has = state.items.includes(it.id);
+    return `<div class="item-slot ${has ? "" : "locked"}" title="${it.name}（${it.desc}）"><div class="item-sprite" style="background-image:url(${ASSETS.items});background-position:${spriteBgPos(it.id)};"></div></div>`;
+  }).join("");
+
+  // Render Logs
+  document.getElementById("profileTags").textContent = `${state.living.label} ／ ${state.lab.label}`;
+  document.getElementById("logList").innerHTML = state.logs.length
+    ? state.logs.map(l => `<div class="log-row"><span class="log-term">${l.term}</span>${l.text}</div>`).join("")
+    : `<div class="log-row">これから6年間の歩みが記録されます。</div>`;
+}
+
+function stopAuto() {
+  if (autoTimer) clearInterval(autoTimer);
+  autoTimer = null;
+  autoSpeed = 0;
+  document.getElementById("btnAuto1").classList.remove("on");
+  document.getElementById("btnAuto2").classList.remove("on");
+}
+
+function toggleAuto(speed) {
+  if (autoSpeed === speed) {
+    stopAuto();
+    return;
+  }
+  stopAuto();
+  autoSpeed = speed;
+  document.getElementById(speed === 1 ? "btnAuto1" : "btnAuto2").classList.add("on");
+  autoTimer = setInterval(() => {
+    if (!state || state.ended) { stopAuto(); return; }
+    nextStep();
+  }, speed === 1 ? 1100 : 480);
+}
+
+// --- Tab 2: Official 81 Faculties Table ---
+let activeSector = "all";
+function renderUnivTable() {
+  const q = document.getElementById("univSearch").value.trim();
+  const sortKey = document.getElementById("univSort").value;
+  let list = UNIVERSITIES.filter(u => (activeSector === "all" || u.type === activeSector) && (!q || u.name.includes(q)));
+  list.sort((a, b) => {
+    if (sortKey === "id") return a.id - b.id;
+    const va = a[sortKey] === null ? -1 : a[sortKey];
+    const vb = b[sortKey] === null ? -1 : b[sortKey];
+    return vb - va;
+  });
+  document.getElementById("dataCountLabel").textContent = `${list.length}学部を表示`;
+  const fmt = v => (v === null || v === undefined) ? "新設/未公表" : `${v.toFixed(1)}%`;
+  const fmt2 = v => (v === null || v === undefined) ? "新設/未公表" : `${v.toFixed(2)}%`;
+
+  const tbody = document.getElementById("univTableBody");
+  tbody.innerHTML = list.map(u => `
+    <tr>
+      <td><span class="tag ${u.type === "国立" ? "tag-blue" : (u.type === "公立" ? "tag-green" : "tag-dark")}">${u.type}</span></td>
+      <td style="font-weight:700;">${u.name}${u.cap === 0 ? "（募集停止）" : ""}</td>
+      <td class="num">${u.cap > 0 ? u.cap + "名" : "0"}</td>
+      <td class="num">${fmt(u.p5)}</td>
+      <td class="num">${fmt(u.grad)}</td>
+      <td class="num" style="font-weight:800;color:#38bdf8;">${fmt(u.straight)}</td>
+      <td class="num" style="font-weight:800;color:#10b981;">${fmt2(u.e_new)}</td>
+      <td class="num">${fmt2(u.e_grad)}</td>
+      <td><button class="btn-mini" data-enroll="${u.id}">この大学で入学</button></td>
+    </tr>
+  `).join("");
+  tbody.querySelectorAll("[data-enroll]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const u = UNIVERSITIES.find(x => x.id === Number(btn.dataset.enroll));
+      if (u) startNewRun(u);
+    });
+  });
+}
+
+// --- Tab 3: 44 Pixel Art Assets Gallery ---
+function renderGallery() {
+  document.getElementById("galleryBgs").innerHTML = SCENES.map((sc, i) => `
+    <div class="gallery-card">
+      <img src="${ASSETS[sc.id]}" alt="${sc.name}" loading="lazy">
+      <div class="gallery-cap">
+        <div class="gallery-title">${String(i + 1).padStart(2, "0")} ${sc.name}</div>
+        <div class="gallery-desc">${sc.desc}</div>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("galleryChars").innerHTML = CHARS.map(c => `
+    <div class="sprite-card">
+      <div class="sprite sprite-lg" style="background-image:url(${ASSETS.chars});background-position:${spriteBgPos(c.id)};"></div>
+      <div style="min-width:0;">
+        <div style="font-size:13px;font-weight:800;">${c.name}</div>
+        <div style="font-size:11px;color:var(--text-muted);">${c.role}</div>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("galleryItems").innerHTML = ITEMS.map(it => `
+    <div class="sprite-card">
+      <div class="item-sprite" style="width:52px;height:52px;background-image:url(${ASSETS.items});background-position:${spriteBgPos(it.id)};"></div>
+      <div style="min-width:0;">
+        <div style="font-size:13px;font-weight:800;">${it.name}</div>
+        <div style="font-size:11px;color:var(--text-muted);">${it.desc}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+// --- Tab 4: Records ---
+function renderRecords() {
+  const passRate = saveData.plays ? Math.round((saveData.totalPasses / saveData.plays) * 100) : 0;
+  const straightRate = saveData.plays ? Math.round((saveData.straightPasses / saveData.plays) * 100) : 0;
+  document.getElementById("recordsKpi").innerHTML = `
+    <div class="kpi-box"><div class="kpi-label">累計入学回数</div><div class="kpi-val">${saveData.plays}回</div></div>
+    <div class="kpi-box"><div class="kpi-label">国家試験 合格率</div><div class="kpi-val">${passRate}%</div><div class="kpi-note">ストレート率 ${straightRate}%</div></div>
+    <div class="kpi-box"><div class="kpi-label">発見パターン数</div><div class="kpi-val">${saveData.patterns.length} / 1,280</div><div class="kpi-note">収集率 ${(saveData.patterns.length / 12.8).toFixed(1)}%</div></div>
+    <div class="kpi-box"><div class="kpi-label">解放アイテム</div><div class="kpi-val">${saveData.items.length} / 16</div><div class="kpi-note">エンディング ${saveData.endings.length} / 8種</div></div>
+  `;
+
+  document.getElementById("endingsGrid").innerHTML = ENDINGS.map(e => {
+    const unlocked = saveData.endings.includes(e.id);
+    return `
+      <div class="sprite-card" style="opacity:${unlocked ? 1 : 0.42};flex-direction:column;align-items:flex-start;">
+        <span class="tag ${unlocked ? "tag-green" : "tag-dark"}">${unlocked ? "到達済み" : "未到達"}</span>
+        <div style="font-size:13.5px;font-weight:800;margin-top:4px;">${e.title}</div>
+        <div style="font-size:11.5px;color:var(--text-muted);">${e.desc}</div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("patternSampleList").innerHTML = saveData.patterns.length
+    ? saveData.patterns.slice(0, 40).map(p => `<div class="log-row"><span class="log-term">発見済み</span>${p}</div>`).join("")
+    : `<div class="log-row">まだ発見したパターンはありません。まずは入学してプレイしてみましょう。</div>`;
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+  if (tabId === "data") renderUnivTable();
+  if (tabId === "records") renderRecords();
+}
+
+// --- Init ---
+window.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("heroImg").src = ASSETS.bg_01;
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      AudioEngine.click();
+      switchTab(btn.dataset.tab);
+    });
+  });
+
+  document.getElementById("soundToggle").addEventListener("click", (e) => {
+    AudioEngine.enabled = !AudioEngine.enabled;
+    e.target.textContent = AudioEngine.enabled ? "音 オン" : "音 オフ";
+    e.target.setAttribute("aria-pressed", String(AudioEngine.enabled));
+    if (AudioEngine.enabled) AudioEngine.click();
+  });
+
+  document.getElementById("btnRandomStart").addEventListener("click", () => startNewRun(null));
+  document.getElementById("btnPickUniv").addEventListener("click", () => { AudioEngine.click(); switchTab("data"); });
+  document.getElementById("btnNext").addEventListener("click", () => nextStep());
+  document.getElementById("btnAuto1").addEventListener("click", () => toggleAuto(1));
+  document.getElementById("btnAuto2").addEventListener("click", () => toggleAuto(2));
+  document.getElementById("btnRestart").addEventListener("click", () => {
+    stopAuto();
+    AudioEngine.click();
+    document.getElementById("gameView").style.display = "none";
+    document.getElementById("startView").style.display = "block";
+  });
+
+  document.querySelectorAll("#sectorFilters .sector-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeSector = btn.dataset.sector;
+      document.querySelectorAll("#sectorFilters .sector-pill").forEach(b => b.classList.toggle("active", b === btn));
+      renderUnivTable();
+    });
+  });
+  document.getElementById("univSearch").addEventListener("input", renderUnivTable);
+  document.getElementById("univSort").addEventListener("change", renderUnivTable);
+
+  const modal = document.getElementById("confirmModal");
+  document.getElementById("btnResetSave").addEventListener("click", () => modal.classList.add("open"));
+  document.getElementById("modalCancel").addEventListener("click", () => modal.classList.remove("open"));
+  document.getElementById("modalConfirm").addEventListener("click", () => {
+    saveData = { plays: 0, straightPasses: 0, totalPasses: 0, patterns: [], endings: [], items: [] };
+    writeSave(saveData);
+    modal.classList.remove("open");
+    renderRecords();
+  });
+
+  renderGallery();
+  renderUnivTable();
+});
+</script>
+</body>
+</html>
