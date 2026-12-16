@@ -163,9 +163,10 @@
   .profile-form .wide { grid-column: 1 / -1; }
   .living-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
   .living-card {
+    position: relative;
     color: var(--ink); text-align: left;
     border: 1.5px solid var(--line); border-radius: var(--radius);
-    padding: 16px; background: #fff; cursor: pointer; font: inherit;
+    padding: 16px 48px 16px 16px; background: #fff; cursor: pointer; font: inherit;
   }
   .living-card:hover { border-color: var(--green); }
   .living-card.active { border-color: var(--green); background: #eef5f0; box-shadow: inset 0 0 0 1px var(--green); }
@@ -292,22 +293,44 @@
   .delta-up { background: #e2f0e8; color: var(--green-deep); }
   .delta-down { background: #f9e6ec; color: #a13a55; }
 
+  .choices-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+    margin-top: 18px; padding-top: 14px; border-top: 3px double var(--line);
+  }
+  .choices-head[hidden] { display: none; }
+  .choices-head-title { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--green-deep); }
+  .choices-head-note { font-size: 12.5px; color: var(--muted); }
   .choices-wrap { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
   .choice-btn {
-    text-align: left; padding: 14px 18px; border-radius: var(--radius);
-    background: #fff; border: 1.5px solid var(--line); color: var(--ink);
-    min-height: 58px; width: 100%;
+    position: relative; text-align: left; padding: 16px 52px 16px 18px;
+    border-radius: var(--radius); background: #fff;
+    border: 1.5px solid var(--line); color: var(--ink);
+    min-height: 62px; width: 100%; box-shadow: 0 1px 2px rgba(70,55,25,.05);
+  }
+  .choice-btn::after, .living-card::after {
+    content: "›"; position: absolute; right: 16px; top: 50%;
+    transform: translateY(-50%); font-size: 26px; line-height: 1;
+    font-weight: 700; color: var(--green);
   }
   .choice-btn:hover { border-color: var(--green); background: #f4f9f5; }
-  .choice-label { font-weight: 800; font-size: 15px; display: block; margin-bottom: 2px; }
+  .choice-label { font-weight: 800; font-size: 15.5px; display: block; margin-bottom: 2px; }
   .choice-hint { font-size: 12.5px; color: var(--muted); }
 
-  .controls-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+  /* 補助操作は選択肢より一段小さく、区切り線の下に置く */
+  .controls-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line);
+  }
   .ctrl-btn { padding: 11px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 800; min-height: 46px; }
-  .ctrl-next { background: var(--green); color: #fff; flex: 1; min-width: 160px; font-size: 15px; }
+  .ctrl-next { background: var(--green); color: #fff; flex: 1 1 100%; font-size: 15.5px; min-height: 52px; }
   .ctrl-next:hover { background: var(--green-deep); }
-  .ctrl-auto { background: var(--surface-2); color: var(--ink-soft); }
-  .ctrl-auto.on { background: var(--gold); color: #fff; }
+  .ctrl-sub {
+    background: transparent; border: 1px solid var(--line); color: var(--ink-soft);
+    font-size: 12.5px; font-weight: 700; padding: 8px 14px; min-height: 40px;
+  }
+  .ctrl-sub:hover { border-color: var(--green); color: var(--green-deep); }
+  .ctrl-auto.on { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .controls-note { flex-basis: 100%; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
 
   .section-h {
     font-family: var(--serif); font-size: 16px; font-weight: 700;
@@ -593,12 +616,17 @@
             <h2 id="eventTitle" class="event-title"></h2>
             <p id="eventText" class="event-text"></p>
             <div id="eventDelta" class="event-delta"></div>
+            <div id="choicesHead" class="choices-head" hidden>
+              <span class="choices-head-title" id="choicesHeadTitle">どうする？</span>
+              <span class="choices-head-note" id="choicesHeadNote">選択肢を選ぶと、そのまま結果が進みます。</span>
+            </div>
             <div id="choicesWrap" class="choices-wrap"></div>
             <div class="controls-bar">
               <button class="ctrl-btn ctrl-next" id="btnNext">次の季節へ進む</button>
-              <button class="ctrl-btn ctrl-auto" id="btnAuto1">おまかせ 1倍</button>
-              <button class="ctrl-btn ctrl-auto" id="btnAuto2">2倍速</button>
-              <button class="ctrl-btn" id="btnRestart" style="background:#f1f5f9;color:#334155;">やり直す</button>
+              <button class="ctrl-btn ctrl-sub ctrl-auto" id="btnAuto1" aria-pressed="false" title="選択も含めて自動で進みます。もう一度押すと止まります。">自動で進める</button>
+              <button class="ctrl-btn ctrl-sub ctrl-auto" id="btnAuto2" aria-pressed="false" title="選択も含めて速く自動で進みます。もう一度押すと止まります。">自動で進める（速い）</button>
+              <button class="ctrl-btn ctrl-sub" id="btnRestart" title="入学前の画面に戻ります。">最初からやり直す</button>
+              <p class="controls-note">「自動で進める」は、選択も含めて自動で進む補助機能です。もう一度押すと止まります。</p>
             </div>
           </div>
         </div>
@@ -1655,7 +1683,8 @@ function renderLivingChoice() {
   choicesEl.querySelectorAll(".living-card").forEach(btn => {
     btn.addEventListener("click", () => chooseLiving(btn.dataset.living));
   });
-  document.getElementById("btnNext").textContent = "住まいを選んでください";
+  setChoicesHead("住まいを選ぶ", "どちらかを選ぶと、6年間が始まります。");
+  setNextButton("hidden");
   document.getElementById("profileTags").textContent = `${SIBLING_LABELS[state.profile.siblings]} ／ 趣味 ${state.profile.hobby}${state.profile.oshi ? " ／ 推し " + state.profile.oshi : ""}`;
   document.getElementById("logList").innerHTML = `<div class="log-row">入学先が決まった。住まいを選ぶと6年間が始まります。</div>`;
 }
@@ -1885,6 +1914,33 @@ function nextStep() {
   }
 }
 
+function setChoicesHead(title, note) {
+  const head = document.getElementById("choicesHead");
+  if (!title) { head.hidden = true; return; }
+  document.getElementById("choicesHeadTitle").textContent = title;
+  document.getElementById("choicesHeadNote").textContent = note || "";
+  head.hidden = false;
+}
+
+// 選択待ちの間は大きな緑ボタンを出さず、選択肢が主役になるようにする
+function setNextButton(mode) {
+  const btn = document.getElementById("btnNext");
+  btn.style.display = mode === "hidden" ? "none" : "";
+  if (mode === "random") {
+    btn.className = "ctrl-btn ctrl-sub";
+    btn.textContent = "迷ったらランダムに選ぶ";
+    btn.title = "選択肢の中からランダムに1つ選んで進みます。";
+  } else if (mode === "again") {
+    btn.className = "ctrl-btn ctrl-next";
+    btn.textContent = "新しい薬学生としてもう一度入学する";
+    btn.title = "";
+  } else if (mode === "next") {
+    btn.className = "ctrl-btn ctrl-next";
+    btn.textContent = "次の季節へ進む";
+    btn.title = "";
+  }
+}
+
 function renderStep(overrideText = null) {
   const beat = TIMELINE[state.step];
   const endObj = state.ended ? ENDINGS.find(e => e.id === state.endingId) : null;
@@ -1919,7 +1975,10 @@ function renderStep(overrideText = null) {
   deltaEl.innerHTML = state.lastDelta.map(d => `<span class="delta-pill ${d.up ? "delta-up" : "delta-down"}">${d.text}</span>`).join("");
 
   const choicesEl = document.getElementById("choicesWrap");
-  if (!state.ended && beatChoices(beat).length > 0 && !state.choiceDone) {
+  const awaitingChoice = !state.ended && beatChoices(beat).length > 0 && !state.choiceDone;
+  if (awaitingChoice) setChoicesHead("どうする？", "選択肢を選ぶと、そのまま結果が進みます。");
+  else setChoicesHead(null);
+  if (awaitingChoice) {
     choicesEl.innerHTML = beatChoices(beat).map((c, i) => `
       <button class="choice-btn" data-choice="${i}">
         <span class="choice-label">${c.label}</span>
@@ -1951,10 +2010,10 @@ function renderStep(overrideText = null) {
         </div>
       </div>
     `;
-    document.getElementById("btnNext").textContent = "新しい薬学生としてもう一度入学する";
+    setNextButton("again");
   } else {
     endSlot.innerHTML = "";
-    document.getElementById("btnNext").textContent = (beatChoices(beat).length > 0 && !state.choiceDone) ? "おまかせで選択して進む" : "次の季節へ進む";
+    setNextButton(awaitingChoice ? "random" : "next");
   }
 
   // Render Peers
@@ -1987,12 +2046,22 @@ function renderStep(overrideText = null) {
     : `<div class="log-row">これから6年間の歩みが記録されます。</div>`;
 }
 
+function updateAutoButtons() {
+  const b1 = document.getElementById("btnAuto1");
+  const b2 = document.getElementById("btnAuto2");
+  b1.classList.toggle("on", autoSpeed === 1);
+  b2.classList.toggle("on", autoSpeed === 2);
+  b1.setAttribute("aria-pressed", String(autoSpeed === 1));
+  b2.setAttribute("aria-pressed", String(autoSpeed === 2));
+  b1.textContent = autoSpeed === 1 ? "自動で進める（停止）" : "自動で進める";
+  b2.textContent = autoSpeed === 2 ? "自動で進める・速い（停止）" : "自動で進める（速い）";
+}
+
 function stopAuto() {
   if (autoTimer) clearInterval(autoTimer);
   autoTimer = null;
   autoSpeed = 0;
-  document.getElementById("btnAuto1").classList.remove("on");
-  document.getElementById("btnAuto2").classList.remove("on");
+  updateAutoButtons();
 }
 
 function toggleAuto(speed) {
@@ -2002,7 +2071,7 @@ function toggleAuto(speed) {
   }
   stopAuto();
   autoSpeed = speed;
-  document.getElementById(speed === 1 ? "btnAuto1" : "btnAuto2").classList.add("on");
+  updateAutoButtons();
   autoTimer = setInterval(() => {
     if (!state || state.ended) { stopAuto(); return; }
     nextStep();
