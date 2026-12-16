@@ -613,12 +613,12 @@
     <div id="mobile-menu" class="hidden md:hidden border-t border-amber-500/20 bg-[#070a16]/95 px-4 py-3 space-y-1.5 max-h-[75vh] overflow-y-auto">
       <button type="button" data-nav="top" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#ede6d6] hover:bg-amber-500/10">TOP — 今日の分・天球観測所</button>
       <div class="pt-1 pb-0.5 px-3 text-[10px] font-cinzel tracking-[0.26em] text-amber-400/75">読解</div>
-      <button type="button" data-nav="manga" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">読。— 描。（漫画）・語。（物語）</button>
-      <button type="button" data-nav="archive" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">解。— 問題解説・添削・推理（全3,450問・重点1,725問）</button>
+      <button type="button" data-nav="manga" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">読。— ① 描。② 語。</button>
+      <button type="button" data-nav="archive" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">解。— ① 問。② 正。③ 書。（全3,450問・重点1,725問）</button>
       <div class="pt-1 pb-0.5 px-3 text-[10px] font-cinzel tracking-[0.26em] text-amber-400/75">聴話</div>
-      <button type="button" data-nav="kiku" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">聴。— 音声教材・音楽（884文＋40話＋暗記の歌）</button>
-      <button type="button" data-nav="yomi" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">話。— 音読例文・空・雨・傘（884文＋40話）</button>
-      <button type="button" data-nav="trial" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">遊。— 正誤スプリント・通し演習・異端審問・学習ゲーム</button>
+      <button type="button" data-nav="kiku" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">聴。— ① 声。② 詩。</button>
+      <button type="button" data-nav="yomi" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">話。— ① 単。② 説。</button>
+      <button type="button" data-nav="trial" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">遊。— ① 試。② 域。③ 型。</button>
       <div class="pt-1 pb-0.5 px-3 text-[10px] font-cinzel tracking-[0.26em] text-amber-400/75">CHRONICLE</div>
       <button type="button" data-nav="chronicle" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#ede6d6] hover:bg-amber-500/10">CHRONICLE — 星図・科目別正答率</button>
       <button type="button" id="mobile-trailer-btn" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#f2d784] hover:bg-amber-500/15">▶ 予告</button>
@@ -956,7 +956,7 @@
           <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">FIVE PILLARS</p>
           <h2 class="font-mincho text-2xl sm:text-3xl tracking-[0.22em] text-[#f5efe2] mt-2">五つの柱<span class="block mt-1">読・解・聴・話・遊</span></h2>
           <p class="text-xs sm:text-sm text-[#aba290] mt-3 max-w-2xl mx-auto leading-relaxed">
-            描。（漫画）と語。（物語）を読む『読。』、問題を解く『解。』で読解を。音声を聴く『聴。』、自分の言葉で話す『話。』で聴話を。そして『遊。』で定着を。五つの柱をひとつの天球書庫に束ねました。
+            読。は① 描。② 語。、解。は① 問。② 正。③ 書。、聴。は① 声。② 詩。、話。は① 単。② 説。、遊。は① 試。② 域。③ 型。。五つの柱・十二の棚をひとつの天球書庫に束ねました。
           </p>
           <div class="w-24 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent mx-auto mt-4"></div>
         </div>
@@ -970,7 +970,7 @@
             </div>
             <h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">描。漫画・語。物語</h3>
             <p class="text-xs text-amber-200/85 font-mincho mt-1">「物語で、理を掴む。」</p>
-            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">描。は要点漫画書庫（全16冊）、語。は物語884話と四人の観測者。苦手な章の入口として、いつでも開ける。</p>
+            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">① 描。要点漫画書庫（全16冊）と、② 語。物語884話・四人の観測者・解説物語。</p>
           </button>
 
           <button type="button" data-nav="archive" class="canon-card text-left rounded-sm p-6 group border-amber-400/45">
@@ -980,7 +980,7 @@
             </div>
             <h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">問題解説・天球書庫</h3>
             <p class="text-xs text-amber-200/85 font-mincho mt-1">「疑い、確かめ、その軌道を描け。」</p>
-            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">赤ペン・青ペン添削、コナンの推理、選択肢正文集、論点赤シート、書いて覚える冊子まで。番号で全柱と直結。</p>
+            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">① 問。問題解説と添削・コナンの推理、② 正。選択肢正文集と論点赤シート、③ 書。書いて覚える冊子。</p>
           </button>
         </div>
 
@@ -992,7 +992,7 @@
               <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">音声・歌</span>
             </div>
             <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-3 group-hover:text-[#f2d784] transition">音声教材・音楽</h3>
-            <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">重点884文＋40話の音声、ロック画面操作、スリープタイマー、オルゴール重ね再生、関連テーマの歌。</p>
+            <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">① 声。重点6冊と空・雨・傘40話の音声、② 詩。関連テーマの音楽と暗記の歌。</p>
           </button>
 
           <button type="button" data-nav="yomi" class="canon-card text-left rounded-sm p-6 group border-amber-400/45">
@@ -1002,7 +1002,7 @@
             </div>
             <h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">音読例文・空・雨・傘</h3>
             <p class="text-xs text-amber-200/85 font-mincho mt-1">「話して、芯を掴む。」</p>
-            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">単語帳DUO形式の重点884文と、空・雨・傘40話。暗唱マスクで伏せて、声に出して話して覚える。</p>
+            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">① 単。Duo形式の単語帳（D（Duo）の意志）と重点884文、② 説。空・雨・傘40話を自分の言葉で説明する。</p>
           </button>
         <p class="text-[11px] font-cinzel tracking-[0.26em] text-amber-300/85 mt-6 mb-3">遊。 — ゲームで定着</p>
         <div class="grid grid-cols-1 gap-4">
@@ -1013,7 +1013,7 @@
               <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">スプリント・演習</span>
             </div>
             <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-3 group-hover:text-[#f2d784] transition">学習ゲーム・通し演習</h3>
-            <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">60秒正誤スプリント、本番通し演習（足切り判定）、異端審問クイズ。</p>
+            <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">① 試。スプリント・通し演習・異端審問と国試対策ゲーム、② 域。分野別対策ゲーム、③ 型。アプローチシリーズ。</p>
           </button>
         </div>
         </div>
@@ -1962,7 +1962,7 @@
     <!-- Footer -->
     <footer class="relative z-10 border-t border-amber-500/15 py-10 px-4 text-center text-[11px] text-[#aba290]/80 space-y-2 pb-20 sm:pb-10">
       <p class="font-mincho text-sm tracking-[0.3em] text-[#f2d784]">薬。— 知の軌道について —</p>
-      <p>読解　読。（描。漫画・語。物語）／ 解。（3,450問・重点1,725問）　聴話　聴。（音声教材・音楽）／ 話。（音読例文・空・雨・傘）　遊。（スプリント・通し演習・学習ゲーム）</p>
+      <p>読解　読。（① 描。② 語。）／ 解。（① 問。② 正。③ 書。）　聴話　聴。（① 声。② 詩。）／ 話。（① 単。② 説。）　遊。（① 試。② 域。③ 型。）</p>
     </footer>
   </main>
 
@@ -5281,11 +5281,11 @@ function _bct2(it) {
         const kikuDone = Object.values(st.prog.kikuHeard).filter(Boolean).length;
 
         const cards = [
-          { nav: 'manga', kanji: '読。', label: '収録済', val: '描。漫画 全16冊・語。物語' },
+          { nav: 'manga', kanji: '読。', label: '収録済', val: '① 描。② 語。' },
           { nav: 'archive', kanji: '解。', label: '習得済み', val: `${souDone} / 3,450` },
           { nav: 'kiku', kanji: '聴。', label: '聴了済み', val: `${kikuDone} / 40話` },
           { nav: 'yomi', kanji: '話。', label: '要復習印', val: `${koeFlagged} / 40話` },
-          { nav: 'trial', kanji: '遊。', label: '演習', val: 'スプリント・通し演習' }
+          { nav: 'trial', kanji: '遊。', label: '演習', val: '① 試。② 域。③ 型。' }
         ];
         grid.innerHTML = cards.map((c) => `
           <button type="button" data-nav="${c.nav}" class="text-left rounded-sm border border-amber-500/25 bg-[#0a0f22]/90 p-3 hover:border-amber-400/65 transition">
@@ -8229,6 +8229,323 @@ function _bct2(it) {
     });
   });
   paintKaiTabs('kaisetsu');
+})();
+</script>
+<style>
+.subtab-panel.hidden{display:none!important}
+.subtab-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:0 0 1.5rem}
+.subtab-btn{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.14em;padding:.55rem 1.25rem;font-size:.85rem;border-radius:2px;border:1px solid rgba(245,158,11,.25);background:rgba(13,17,34,.8);color:#aba290;cursor:pointer;transition:all .15s;min-height:44px}
+.subtab-btn:hover{color:#f2d784;border-color:rgba(245,158,11,.55)}
+.subtab-btn.on{border-color:rgba(251,191,36,.75);background:rgba(245,158,11,.2);color:#f2d784}
+.subtab-btn:active{transform:scale(.97)}
+.duo-orange{color:#fb923c;font-weight:600}
+.duo-hide .duo-orange{background:#7c2d12;color:transparent;border-radius:2px;user-select:none}
+.sei-hide .sei-sentence{background:#7c2d12;color:transparent;border-radius:2px;user-select:none}
+.pen-red{border-left:3px solid #f87171;background:rgba(127,29,29,.18);padding:.6rem .8rem;border-radius:2px}
+.pen-blue{border-left:3px solid #60a5fa;background:rgba(30,58,138,.2);padding:.6rem .8rem;border-radius:2px}
+.conan-card{border:1px solid rgba(251,191,36,.45);background:rgba(12,16,32,.9);padding:.8rem;border-radius:2px}
+</style>
+<script>
+(function(){
+"use strict";
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var state={};
+function makeTabs(viewId,pillar,tabs,afterEl){
+  var view=document.getElementById(viewId); if(!view) return null;
+  var bar=el("div","subtab-bar"); bar.setAttribute("role","tablist"); bar.setAttribute("aria-label",pillar);
+  var panels={};
+  tabs.forEach(function(t){
+    var b=el("button","subtab-btn",esc(t.label)); b.type="button"; b.dataset.subtab=pillar+"-"+t.id;
+    b.setAttribute("role","tab");
+    b.addEventListener("click",function(){select(pillar,t.id);});
+    bar.appendChild(b);
+    var p=el("div","subtab-panel space-y-5"); p.id="subpanel-"+pillar+"-"+t.id; p.dataset.pillar=pillar;
+    panels[t.id]=p;
+  });
+  if(afterEl&&afterEl.parentNode===view){ afterEl.after(bar); }
+  else view.prepend(bar);
+  var anchor=bar;
+  tabs.forEach(function(t){ anchor.after(panels[t.id]); anchor=panels[t.id]; });
+  state[pillar]={tabs:tabs,panels:panels,bar:bar,current:tabs[0].id};
+  select(pillar,tabs[0].id);
+  return panels;
+}
+function select(pillar,id){
+  var s=state[pillar]; if(!s)return; s.current=id;
+  s.tabs.forEach(function(t){
+    s.panels[t.id].classList.toggle("hidden",t.id!==id);
+    var b=s.bar.querySelector('[data-subtab="'+pillar+"-"+t.id+'"]');
+    if(b){b.classList.toggle("on",t.id===id);b.setAttribute("aria-selected",t.id===id?"true":"false");}
+  });
+  if(pillar==="kai"&&id==="sei") renderSei();
+  if(pillar==="hanashi"&&id==="setsu"){ if(window.SixCanons&&window.SixCanons.renderKoe)window.SixCanons.renderKoe(); setTimeout(decorateKoe,800); }
+}
+window.YakuSubtabs={select:select,state:state};
+function move(panel,node){ if(panel&&node) panel.appendChild(node); }
+function heading(text){return el("h3","font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] text-center",esc(text));}
+function note(text){return el("p","text-xs text-[#aba290] text-center leading-relaxed",esc(text));}
+function cardLink(href,title,desc,external){
+  var a=el("a","block p-4 rounded-sm border border-amber-500/25 bg-[#0b1022]/90 hover:border-amber-400 transition");
+  a.href=href; if(external){a.target="_blank";a.rel="noopener";}
+  a.innerHTML='<div class="flex items-center justify-between gap-2"><span class="font-mincho text-sm text-[#f2d784]">'+esc(title)+'</span><span class="text-[10px] text-amber-300/80 border border-amber-500/30 px-2 py-0.5 rounded-full">開く ↗</span></div><p class="text-[11px] text-[#aba290] mt-1.5">'+esc(desc)+'</p>';
+  return a;
+}
+
+/* ---------- 読。 描。／語。 ---------- */
+(function(){
+  var view=document.getElementById("view-manga"); if(!view)return;
+  var header=view.children[0];
+  var kids=Array.prototype.slice.call(view.children);
+  var panels=makeTabs("view-manga","yomu",[{id:"e",label:"① 描。"},{id:"katari",label:"② 語。"}],header);
+  kids.slice(1).forEach(function(n){
+    var txt=n.textContent||"";
+    if(n.tagName==="H3"&&txt.indexOf("語。")===0) move(panels.katari,n);
+    else if(n.classList&&n.classList.contains("grid")&&txt.indexOf("物語884話")>=0) move(panels.katari,n);
+    else move(panels.e,n);
+  });
+  var grid=el("div","grid grid-cols-1 sm:grid-cols-2 gap-4");
+  grid.appendChild(cardLink("https://pharma-alterni.github.io/","薬学時報 PHARMA ALTERNI","古代から現代まで十七の時代を巡る薬学史ノベル 全17章85話",true));
+  var b=el("button","canon-card text-left rounded-sm p-5 group"); b.type="button";
+  b.innerHTML='<h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] group-hover:text-[#f2d784] transition">解説物語</h3><p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">問題ごとの解説を物語として読む。解。① 問。へ進みます。</p>';
+  b.addEventListener("click",function(){goView("archive");select("kai","toi");});
+  grid.appendChild(b);
+  panels.katari.appendChild(grid);
+})();
+
+/* ---------- 解。 問。／正。／書。 ---------- */
+var seiRendered=false;
+function renderSei(){
+  if(seiRendered) return;
+  var host=document.getElementById("sei-list"); if(!host)return;
+  var items=(window.__yakuGetItems&&window.__yakuGetItems())||[];
+  if(!items.length){ setTimeout(renderSei,600); return; }
+  seiRendered=true;
+  var list=items.filter(function(it){return it.sei;});
+  var shown=0;
+  function chunk(){
+    var frag=document.createDocumentFragment();
+    list.slice(shown,shown+100).forEach(function(it){
+      var d=el("div","rounded-sm border border-amber-500/20 bg-[#0b1022]/90 p-3.5");
+      d.innerHTML='<div class="text-[10px] text-amber-300/85 mb-1">第'+esc(it.exam)+'回 問'+esc(it.qnum)+'　'+esc(it.area)+'／'+esc(it.subject)+'</div><p class="sei-sentence text-xs sm:text-sm text-[#ede6d6] leading-relaxed whitespace-pre-line">'+esc(it.sei)+'</p>';
+      frag.appendChild(d);
+    });
+    host.appendChild(frag); shown+=100;
+    var more=document.getElementById("sei-more");
+    if(more) more.classList.toggle("hidden",shown>=list.length);
+    var cnt=document.getElementById("sei-count");
+    if(cnt) cnt.textContent="表示 "+Math.min(shown,list.length)+" ／ 全"+list.length+"問";
+  }
+  var more=document.getElementById("sei-more");
+  if(more) more.addEventListener("click",chunk);
+  chunk();
+}
+(function(){
+  var view=document.getElementById("view-archive"); if(!view)return;
+  var kids=Array.prototype.slice.call(view.children);
+  var panels=makeTabs("view-archive","kai",[{id:"toi",label:"① 問。"},{id:"sei",label:"② 正。"},{id:"sho",label:"③ 書。"}],null);
+  kids.forEach(function(n){
+    if(n.classList&&n.classList.contains("kai-tabbar")){n.classList.add("hidden");return;}
+    move(panels.toi,n);
+  });
+  /* 正。 */
+  panels.sei.appendChild(heading("正。　選択肢正文集・1問1文"));
+  panels.sei.appendChild(note("選択肢を正しい文に直した正文集を、赤シートで伏せながら高速に周回します。論点赤シートもこの棚に収めています。"));
+  var tools=el("div","flex flex-wrap items-center justify-center gap-2");
+  var toggle=el("button","px-3.5 py-1.5 rounded-full border border-red-400/50 bg-red-950/40 text-xs text-red-200","赤シート暗記 OFF"); toggle.type="button";
+  toggle.addEventListener("click",function(){
+    var on=panels.sei.classList.toggle("sei-hide");
+    toggle.textContent="赤シート暗記 "+(on?"ON":"OFF");
+  });
+  tools.appendChild(toggle);
+  tools.appendChild(el("span","text-xs text-[#aba290]")); tools.lastChild.id="sei-count";
+  panels.sei.appendChild(tools);
+  var seiList=el("div","grid grid-cols-1 lg:grid-cols-2 gap-3"); seiList.id="sei-list";
+  panels.sei.appendChild(seiList);
+  var more=el("button","btn-ghost px-5 py-2 rounded-sm text-xs mx-auto block","さらに表示する"); more.type="button"; more.id="sei-more";
+  panels.sei.appendChild(more);
+  panels.sei.appendChild(heading("論点赤シート　全3,450問"));
+  var ronten=document.getElementById("yomi-panel-ronten");
+  if(ronten){ ronten.classList.remove("hidden"); move(panels.sei,ronten); }
+  /* 書。 */
+  var sho=document.getElementById("view-sho");
+  if(sho){
+    Array.prototype.slice.call(sho.children).forEach(function(n){
+      if(n.classList&&n.classList.contains("kai-tabbar")){n.classList.add("hidden");return;}
+      move(panels.sho,n);
+    });
+  }
+})();
+
+/* ---------- 聴。 声。／詩。 ---------- */
+(function(){
+  var view=document.getElementById("view-kiku"); if(!view)return;
+  var header=view.children[0];
+  var kids=Array.prototype.slice.call(view.children);
+  var panels=makeTabs("view-kiku","kiku",[{id:"koe",label:"① 声。"},{id:"uta",label:"② 詩。"}],header);
+  kids.slice(1).forEach(function(n,i,arr){
+    if(i===arr.length-1) move(panels.uta,n); else move(panels.koe,n);
+  });
+  var shelf=el("div","orb-frame p-5 space-y-2");
+  shelf.innerHTML='<h3 class="font-mincho text-base text-[#f2d784]">DUO例文の音声</h3><p class="text-[11px] text-[#aba290] leading-relaxed">話。① 単。のDuo形式例文に対応する音声の棚です。例文は話。で読めます。</p>';
+  var btn=el("button","btn-ghost px-4 py-2 rounded-sm text-xs","話。① 単。で例文を読む"); btn.type="button";
+  btn.addEventListener("click",function(){goView("yomi");select("hanashi","tan");});
+  shelf.appendChild(btn);
+  panels.koe.appendChild(shelf);
+})();
+
+/* ---------- 話。 単。／説。 ---------- */
+function decorateKoe(){
+  var list=document.getElementById("koe-list"); if(!list)return;
+  Array.prototype.forEach.call(list.children,function(card){
+    if(card.querySelector(".koe-copy-btn"))return;
+    var titleEl=card.querySelector("h3,h4,.font-mincho");
+    var title=titleEl?titleEl.textContent.trim():"空・雨・傘のテーマ";
+    var btn=el("button","koe-copy-btn mt-3 px-3.5 py-1.5 rounded-sm border border-sky-400/45 bg-sky-950/35 text-[11px] text-sky-200 hover:bg-sky-900/40 transition","Gemini Liveで説明する練習プロンプトをコピー");
+    btn.type="button";
+    btn.addEventListener("click",function(){
+      var prompt="薬剤師国家試験の実践問題を題材に、空・雨・傘の枠組みで説明する練習をしたいです。テーマは「"+title+"」です。まず私に、事実である空、解釈である雨、行動である傘の順で説明させてください。私の説明が終わったら、抜けている論点と誤りを指摘し、最後に模範となる説明を短く示してください。";
+      function done(){btn.textContent="コピーしました";}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(prompt).then(done,function(){fallback();});}
+      else fallback();
+      function fallback(){
+        var ta=document.createElement("textarea");ta.value=prompt;document.body.appendChild(ta);
+        ta.select();try{document.execCommand("copy");done();}catch(e){}ta.remove();
+      }
+      setTimeout(function(){btn.textContent="Gemini Liveで説明する練習プロンプトをコピー";},2000);
+    });
+    card.appendChild(btn);
+  });
+}
+(function(){
+  var view=document.getElementById("view-yomi"); if(!view)return;
+  var kids=Array.prototype.slice.call(view.children);
+  var header=null;
+  kids.forEach(function(n){ if(!header&&n.classList&&n.classList.contains("text-center")) header=n; });
+  var panels=makeTabs("view-yomi","hanashi",[{id:"tan",label:"① 単。"},{id:"setsu",label:"② 説。"}],header);
+  kids.forEach(function(n){
+    if(n===header)return;
+    if(n.classList&&(n.classList.contains("kai-tabbar"))) {n.classList.add("hidden");return;}
+    if(n.id==="yomi-mode-tabs"){n.classList.add("hidden");return;}
+    if(n.id==="yomi-panel-ondoku"){
+      var inner=Array.prototype.slice.call(n.children);
+      inner.forEach(function(m){
+        var txt=m.textContent||"";
+        if(m.tagName==="H3"&&txt.indexOf("空・雨・傘")>=0) move(panels.setsu,m);
+        else if(m.id==="koe-list") move(panels.setsu,m);
+        else if(m.querySelector&&m.querySelector("#koe-search-input")) move(panels.setsu,m);
+        else move(panels.tan,m);
+      });
+      n.remove();
+      return;
+    }
+    if(n.id==="yomi-panel-ronten") return; /* 解。正。へ移動済み */
+    move(panels.tan,n);
+  });
+  /* 単。Duo枠 */
+  var duo=el("div","orb-frame p-5 sm:p-6 space-y-4");
+  duo.innerHTML='<div class="text-center"><p class="text-[11px] tracking-[0.3em] text-amber-400/85">D（Duo）の意志</p><h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] mt-1">単。　Duo形式の単語帳</h3><p class="text-xs text-[#aba290] mt-1.5">大項目1〜21・全962文。オレンジの文字を赤シートで伏せて、声に出して覚えます。</p></div>';
+  var chips=el("div","flex flex-wrap justify-center gap-1.5");
+  for(var i=1;i<=21;i++){
+    var c=el("span","px-2.5 py-1 rounded-full border border-amber-500/30 bg-[#0b1022]/90 text-[11px] text-amber-200","大項目"+i);
+    chips.appendChild(c);
+  }
+  duo.appendChild(chips);
+  var tools=el("div","flex flex-wrap justify-center gap-2");
+  var toggle=el("button","px-3.5 py-1.5 rounded-full border border-red-400/50 bg-red-950/40 text-xs text-red-200","赤シートでオレンジ文字を隠す OFF"); toggle.type="button";
+  toggle.addEventListener("click",function(){
+    var on=panels.tan.classList.toggle("duo-hide");
+    toggle.textContent="赤シートでオレンジ文字を隠す "+(on?"ON":"OFF");
+  });
+  tools.appendChild(toggle);
+  var toKiku=el("button","px-3.5 py-1.5 rounded-sm border border-sky-400/45 bg-sky-950/35 text-xs text-sky-200 hover:bg-sky-900/40 transition","聴。① 声。で音声を聴く →"); toKiku.type="button";
+  toKiku.addEventListener("click",function(){goView("kiku");select("kiku","koe");});
+  tools.appendChild(toKiku);
+  duo.appendChild(tools);
+  panels.tan.prepend(duo);
+  /* 既存884文の見出しにオレンジ強調を効かせる */
+  panels.tan.querySelectorAll("h3").forEach(function(h){
+    if(h.textContent.indexOf("重点884文")>=0) h.innerHTML='重点<span class="duo-orange">884文</span>　1問1文で音読する';
+  });
+  decorateKoe();
+  var koeList=document.getElementById("koe-list");
+  if(koeList) new MutationObserver(function(){decorateKoe();}).observe(koeList,{childList:true});
+})();
+
+/* ---------- 遊。 試。／域。／型。 ---------- */
+(function(){
+  var view=document.getElementById("view-trial"); if(!view)return;
+  var header=view.children[0];
+  var panels=makeTabs("view-trial","asobi",[{id:"shi",label:"① 試。"},{id:"iki",label:"② 域。"},{id:"kata",label:"③ 型。"}],header);
+  var tabs=document.getElementById("asobi-tabs"); if(tabs)tabs.classList.add("hidden");
+  ["sprint","mock","inquisition"].forEach(function(t){
+    var p=document.getElementById("asobi-panel-"+t);
+    if(p){p.classList.remove("hidden");move(panels.shi,p);}
+  });
+  var games=document.getElementById("asobi-panel-games");
+  if(games){
+    Array.prototype.slice.call(games.children).forEach(function(frame){
+      var txt=frame.textContent||"";
+      if(txt.indexOf("分野別対策")>=0){
+        move(panels.iki,frame);
+        var grid=frame.querySelector(".grid");
+        if(grid) grid.appendChild(cardLink("games/hachitairiku/","八大陸の薬師伝","疾患12章を巡る学習RPG 病魔との3択バトルと演習"));
+      }
+      else if(txt.indexOf("アプローチシリーズ")>=0) move(panels.kata,frame);
+      else move(panels.shi,frame);
+    });
+    games.remove();
+  }
+})();
+
+/* ---------- 旧タブ経由の導線を新サブタブへ ---------- */
+function goView(name){
+  var b=document.querySelector('.nav-link[data-nav="'+name+'"]')||document.querySelector('[data-nav="'+name+'"]');
+  if(b)b.click();
+}
+document.addEventListener("click",function(ev){
+  var kai=ev.target.closest&&ev.target.closest("[data-kai-tab]");
+  if(kai){
+    ev.preventDefault();ev.stopPropagation();
+    goView("archive");
+    select("kai",kai.dataset.kaiTab==="ronten"?"sei":kai.dataset.kaiTab==="kaku"?"sho":"toi");
+    return;
+  }
+  var asobi=ev.target.closest&&ev.target.closest("[data-asobi-tab]");
+  if(asobi){ev.preventDefault();ev.stopPropagation();goView("trial");select("asobi","shi");return;}
+  var sho=ev.target.closest&&ev.target.closest('[data-nav="sho"]');
+  if(sho){ev.preventDefault();ev.stopPropagation();goView("archive");select("kai","sho");}
+},true);
+
+/* ---------- 解。問。 4部構成レンダラー ---------- */
+(function(){
+  var body=document.getElementById("modal-body"); if(!body)return;
+  function render4bu(){
+    if(body.querySelector(".yaku-4bu"))return;
+    var meta=document.getElementById("modal-meta");
+    var m=meta&&meta.textContent.match(/第(\d+)回\s*問(\d+)/);
+    if(!m)return;
+    var items=(window.__yakuGetItems&&window.__yakuGetItems())||[];
+    var it=items.find(function(x){return String(x.exam)===m[1]&&String(x.qnum)===m[2];});
+    if(!it)return;
+    var src=(window.YAKU_4BU&&window.YAKU_4BU[m[1]+"-"+m[2]])||it;
+    var tensaku=src.tensaku||src.aka||src.redPen;
+    var ao=src.ao||src.bluePen||src.hosoku;
+    var zu=src.zuTensaku||src.figureNote;
+    var conan=src.conan||src.suiri||src.reasoning;
+    var seibun=src.seibun||src.sei;
+    if(!(tensaku||ao||zu||conan))return;
+    var wrap=el("div","yaku-4bu space-y-3");
+    wrap.appendChild(el("h4","font-mincho text-base text-[#f2d784] tracking-[0.14em]","添削と推理"));
+    if(tensaku)wrap.appendChild(el("div","pen-red text-xs sm:text-sm leading-relaxed whitespace-pre-line",'<span class="font-mincho text-red-300">赤ペン　</span>'+esc(tensaku)));
+    if(ao)wrap.appendChild(el("div","pen-blue text-xs sm:text-sm leading-relaxed whitespace-pre-line",'<span class="font-mincho text-blue-300">青ペン　</span>'+esc(ao)));
+    if(zu)wrap.appendChild(el("div","pen-red text-xs sm:text-sm leading-relaxed whitespace-pre-line",'<span class="font-mincho text-red-300">図の添削　</span>'+esc(zu)));
+    if(conan)wrap.appendChild(el("div","conan-card text-xs sm:text-sm leading-relaxed whitespace-pre-line",'<span class="font-mincho text-[#f2d784]">コナンの推理　</span>'+esc(conan)));
+    if(seibun)wrap.appendChild(el("div","rounded-sm border border-amber-500/25 bg-[#0b1022]/90 p-3 text-xs sm:text-sm leading-relaxed whitespace-pre-line",'<span class="font-mincho text-amber-200">選択肢正文集　</span>'+esc(seibun)));
+    body.appendChild(wrap);
+  }
+  new MutationObserver(function(){render4bu();}).observe(body,{childList:true});
+})();
 })();
 </script>
 </body>
