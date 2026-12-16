@@ -7271,18 +7271,20 @@ function _bct2(it) {
         void modal.offsetWidth; // trigger reflow for smooth zoom-up animation
         modal.classList.add('open');
 
-        // Load and autoplay
+        // Load and autoplay (parallax has no video: keep it paused)
         if (!item.src) {
-          // 立体パララックスは動画なし
-        } else if (videoEl.getAttribute('src') !== item.src) {
-          videoEl.setAttribute('src', item.src);
-          videoEl.load();
+          videoEl.pause();
         } else {
-          videoEl.currentTime = 0;
-        }
-        const playPromise = videoEl.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => {});
+          if (videoEl.getAttribute('src') !== item.src) {
+            videoEl.setAttribute('src', item.src);
+            videoEl.load();
+          } else {
+            videoEl.currentTime = 0;
+          }
+          const playPromise = videoEl.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
         }
       }
 
