@@ -149,7 +149,7 @@
   }
   .portrait.dim{opacity:.32}
   .nameplate.narr{visibility:hidden}
-  .stage-bottom{position:relative;z-index:3;width:min(920px,100%);margin:0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+  .stage-bottom{position:relative;z-index:3;width:min(920px,100%);margin:0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom));flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .nameplate{
     display:inline-block;background:#471616;
     border:1px solid #c9a35f;border-bottom:none;border-radius:9px 9px 0 0;
