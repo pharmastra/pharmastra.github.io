@@ -1,0 +1,525 @@
+{
+  "title": "八大陸の薬師伝 ファーマ・クロニクル",
+  "version": "20261216a",
+  "assets": [
+    "./assets/kv_main.webp",
+    "./assets/char_01_normal.webp",
+    "./assets/char_01_happy.webp",
+    "./assets/char_01_serious.webp",
+    "./assets/char_02_normal.webp",
+    "./assets/char_02_happy.webp",
+    "./assets/char_02_serious.webp",
+    "./assets/char_03_normal.webp",
+    "./assets/char_03_happy.webp",
+    "./assets/char_03_serious.webp",
+    "./assets/char_04_normal.webp",
+    "./assets/char_04_happy.webp",
+    "./assets/char_04_serious.webp",
+    "./assets/char_05_normal.webp",
+    "./assets/char_05_happy.webp",
+    "./assets/char_05_serious.webp",
+    "./assets/char_06_normal.webp",
+    "./assets/char_06_happy.webp",
+    "./assets/char_06_serious.webp",
+    "./assets/char_07_normal.webp",
+    "./assets/char_07_happy.webp",
+    "./assets/char_07_serious.webp",
+    "./assets/char_08_normal.webp",
+    "./assets/char_08_happy.webp",
+    "./assets/char_08_serious.webp",
+    "./assets/char_09_normal.webp",
+    "./assets/char_09_happy.webp",
+    "./assets/char_09_serious.webp",
+    "./assets/char_10_normal.webp",
+    "./assets/char_10_happy.webp",
+    "./assets/char_10_serious.webp",
+    "./assets/char_11_normal.webp",
+    "./assets/char_11_happy.webp",
+    "./assets/char_11_serious.webp",
+    "./assets/char_12_normal.webp",
+    "./assets/char_12_happy.webp",
+    "./assets/char_12_serious.webp",
+    "./assets/char_13_normal.webp",
+    "./assets/char_13_happy.webp",
+    "./assets/char_13_serious.webp",
+    "./assets/char_14_normal.webp",
+    "./assets/char_14_happy.webp",
+    "./assets/char_14_serious.webp",
+    "./assets/char_15_normal.webp",
+    "./assets/char_15_happy.webp",
+    "./assets/char_15_serious.webp",
+    "./assets/bg_01.webp",
+    "./assets/bg_02.webp",
+    "./assets/bg_03.webp",
+    "./assets/bg_04.webp",
+    "./assets/bg_05.webp",
+    "./assets/bg_06.webp",
+    "./assets/bg_07.webp",
+    "./assets/bg_08.webp",
+    "./assets/bg_09.webp",
+    "./assets/bg_10.webp",
+    "./assets/bg_11.webp",
+    "./assets/bg_12.webp",
+    "./assets/bg_13.webp",
+    "./assets/bg_14.webp",
+    "./assets/bg_15.webp",
+    "./assets/bg_16.webp",
+    "./assets/bg_17.webp",
+    "./assets/bg_18.webp",
+    "./assets/bg_19.webp",
+    "./assets/bg_20.webp",
+    "./assets/mon_01.webp",
+    "./assets/mon_02.webp",
+    "./assets/mon_03.webp",
+    "./assets/mon_04.webp",
+    "./assets/mon_05.webp",
+    "./assets/mon_06.webp",
+    "./assets/mon_07.webp",
+    "./assets/mon_08.webp",
+    "./assets/mon_09.webp",
+    "./assets/mon_10.webp",
+    "./assets/mon_11.webp",
+    "./assets/mon_12.webp",
+    "./assets/mon_13.webp",
+    "./assets/mon_14.webp",
+    "./assets/mon_15.webp",
+    "./assets/mon_16.webp",
+    "./assets/mon_17.webp",
+    "./assets/mon_18.webp",
+    "./assets/mon_19.webp",
+    "./assets/mon_20.webp",
+    "./assets/mon_21.webp",
+    "./assets/mon_22.webp",
+    "./assets/mon_23.webp",
+    "./assets/mon_24.webp",
+    "./assets/mon_25.webp",
+    "./assets/mon_26.webp",
+    "./assets/mon_27.webp",
+    "./assets/mon_28.webp",
+    "./assets/mon_29.webp",
+    "./assets/mon_30.webp",
+    "./assets/mon_31.webp",
+    "./assets/mon_32.webp",
+    "./assets/mon_33.webp",
+    "./assets/mon_34.webp",
+    "./assets/mon_35.webp",
+    "./assets/mon_36.webp"
+  ],
+  "chapters": [
+    {
+      "id": "ch01",
+      "num": 1,
+      "title": "紅蓮の変異大陸",
+      "domain": "がん",
+      "bg": "./assets/bg_05.webp",
+      "charId": "char_02",
+      "monsters": [
+        "mon_01",
+        "mon_02",
+        "mon_03"
+      ]
+    },
+    {
+      "id": "ch02",
+      "num": 2,
+      "title": "紅圧の城塞大陸",
+      "domain": "高血圧症",
+      "bg": "./assets/bg_06.webp",
+      "charId": "char_03",
+      "monsters": [
+        "mon_04",
+        "mon_05",
+        "mon_06"
+      ]
+    },
+    {
+      "id": "ch03",
+      "num": 3,
+      "title": "甘露の砂漠大陸",
+      "domain": "糖尿病",
+      "bg": "./assets/bg_07.webp",
+      "charId": "char_02",
+      "monsters": [
+        "mon_07",
+        "mon_08",
+        "mon_09"
+      ]
+    },
+    {
+      "id": "ch04",
+      "num": 4,
+      "title": "瘴気の密林大陸",
+      "domain": "感染症",
+      "bg": "./assets/bg_08.webp",
+      "charId": "char_04",
+      "monsters": [
+        "mon_10",
+        "mon_11",
+        "mon_12"
+      ]
+    },
+    {
+      "id": "ch05",
+      "num": 5,
+      "title": "霧深き星見大陸",
+      "domain": "精神神経疾患",
+      "bg": "./assets/bg_09.webp",
+      "charId": "char_02",
+      "monsters": [
+        "mon_13",
+        "mon_14",
+        "mon_15"
+      ]
+    },
+    {
+      "id": "ch06",
+      "num": 6,
+      "title": "蒼穹の結晶大陸",
+      "domain": "免疫・アレルギー疾患",
+      "bg": "./assets/bg_10.webp",
+      "charId": "char_05",
+      "monsters": [
+        "mon_16",
+        "mon_17",
+        "mon_18"
+      ]
+    },
+    {
+      "id": "ch07",
+      "num": 7,
+      "title": "鼓動の火山大陸",
+      "domain": "心疾患",
+      "bg": "./assets/bg_11.webp",
+      "charId": "char_03",
+      "monsters": [
+        "mon_19",
+        "mon_20",
+        "mon_21"
+      ]
+    },
+    {
+      "id": "ch08",
+      "num": 8,
+      "title": "閃光の雷鳴大陸",
+      "domain": "脳血管障害",
+      "bg": "./assets/bg_12.webp",
+      "charId": "char_04",
+      "monsters": [
+        "mon_22",
+        "mon_23",
+        "mon_24"
+      ]
+    },
+    {
+      "id": "ch09",
+      "num": 9,
+      "title": "黄金の鉱脈諸島",
+      "domain": "内分泌・代謝・骨疾患",
+      "bg": "./assets/bg_13.webp",
+      "charId": "char_09",
+      "monsters": [
+        "mon_25",
+        "mon_26",
+        "mon_27"
+      ]
+    },
+    {
+      "id": "ch10",
+      "num": 10,
+      "title": "疾風の雲海諸島",
+      "domain": "呼吸器・眼疾患",
+      "bg": "./assets/bg_14.webp",
+      "charId": "char_12",
+      "monsters": [
+        "mon_28",
+        "mon_29",
+        "mon_30"
+      ]
+    },
+    {
+      "id": "ch11",
+      "num": 11,
+      "title": "翠緑の渓谷諸島",
+      "domain": "消化器・肝胆膵疾患",
+      "bg": "./assets/bg_15.webp",
+      "charId": "char_02",
+      "monsters": [
+        "mon_31",
+        "mon_32",
+        "mon_33"
+      ]
+    },
+    {
+      "id": "ch12",
+      "num": 12,
+      "title": "深淵の水都諸島",
+      "domain": "腎・泌尿器・血液・皮膚疾患",
+      "bg": "./assets/bg_16.webp",
+      "charId": "char_13",
+      "monsters": [
+        "mon_34",
+        "mon_35",
+        "mon_36"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "char_01",
+      "name": "柴崎 悠真",
+      "role": "主人公・見習い薬師"
+    },
+    {
+      "id": "char_02",
+      "name": "佐野 結衣",
+      "role": "調剤ギルドの案内役"
+    },
+    {
+      "id": "char_03",
+      "name": "安西 健斗",
+      "role": "高血圧と心疾患の守護薬師"
+    },
+    {
+      "id": "char_04",
+      "name": "植田 海斗",
+      "role": "感染症と脳血管の斥候薬師"
+    },
+    {
+      "id": "char_05",
+      "name": "柴崎 拓海",
+      "role": "免疫と内分泌の策士薬師"
+    },
+    {
+      "id": "char_06",
+      "name": "鈴木 航太郎",
+      "role": "感染症対策の前衛薬師"
+    },
+    {
+      "id": "char_07",
+      "name": "樋口 晴己",
+      "role": "がん治療の首席薬師"
+    },
+    {
+      "id": "char_08",
+      "name": "小池 千尋",
+      "role": "高血圧と心疾患の記録薬師"
+    },
+    {
+      "id": "char_09",
+      "name": "関川 大志",
+      "role": "糖尿病と内分泌の聖職薬師"
+    },
+    {
+      "id": "char_10",
+      "name": "荒木 陽登",
+      "role": "精神神経と脳血管の賢者薬師"
+    },
+    {
+      "id": "char_11",
+      "name": "松原 優人",
+      "role": "免疫・アレルギーの守護薬師"
+    },
+    {
+      "id": "char_12",
+      "name": "渡邉 佳祐",
+      "role": "呼吸器と眼疾患の薬師"
+    },
+    {
+      "id": "char_13",
+      "name": "西川 怜依",
+      "role": "腎・泌尿器と血液の薬師"
+    },
+    {
+      "id": "char_14",
+      "name": "田川 康太",
+      "role": "消化器と肝胆膵の薬師"
+    },
+    {
+      "id": "char_15",
+      "name": "大崎 隼大",
+      "role": "伝説の八大陸筆頭薬師"
+    }
+  ],
+  "monsters": [
+    {
+      "id": "mon_01",
+      "name": "変異スライム・ミュータント",
+      "chapter": 1
+    },
+    {
+      "id": "mon_02",
+      "name": "浸潤の甲冑騎士・メタスタシス",
+      "chapter": 1
+    },
+    {
+      "id": "mon_03",
+      "name": "紅蓮変異竜・カルシノマ",
+      "chapter": 1
+    },
+    {
+      "id": "mon_04",
+      "name": "収縮の鉄腕ゴーレム・レニン",
+      "chapter": 2
+    },
+    {
+      "id": "mon_05",
+      "name": "紅圧の双頭犬・アンジオテン",
+      "chapter": 2
+    },
+    {
+      "id": "mon_06",
+      "name": "紅圧皇帝・ハイパーテン",
+      "chapter": 2
+    },
+    {
+      "id": "mon_07",
+      "name": "甘露砂のスカラベ・グルコ",
+      "chapter": 3
+    },
+    {
+      "id": "mon_08",
+      "name": "渇きの砂嵐魔人・ケトアシド",
+      "chapter": 3
+    },
+    {
+      "id": "mon_09",
+      "name": "糖晶のファラオ・グリケミア",
+      "chapter": 3
+    },
+    {
+      "id": "mon_10",
+      "name": "瘴気の胞子獣・コクシ",
+      "chapter": 4
+    },
+    {
+      "id": "mon_11",
+      "name": "耐性の鎧蜘蛛・メチシリン",
+      "chapter": 4
+    },
+    {
+      "id": "mon_12",
+      "name": "疫病の密林竜・セプシス",
+      "chapter": 4
+    },
+    {
+      "id": "mon_13",
+      "name": "霧の幻影蝶・セロトニア",
+      "chapter": 5
+    },
+    {
+      "id": "mon_14",
+      "name": "記憶の砂時計魔導士・アミロイド",
+      "chapter": 5
+    },
+    {
+      "id": "mon_15",
+      "name": "星蝕の神経巨神・ドーパミラージュ",
+      "chapter": 5
+    },
+    {
+      "id": "mon_16",
+      "name": "過敏の花粉精霊・ヒスタミン",
+      "chapter": 6
+    },
+    {
+      "id": "mon_17",
+      "name": "蒼氷の鏡盾騎士・サイトカイン",
+      "chapter": 6
+    },
+    {
+      "id": "mon_18",
+      "name": "自己免疫の蒼竜王・リウマトラ",
+      "chapter": 6
+    },
+    {
+      "id": "mon_19",
+      "name": "乱脈の溶岩狼・期外収縮",
+      "chapter": 7
+    },
+    {
+      "id": "mon_20",
+      "name": "虚血の黒曜巨兵・アンギーナ",
+      "chapter": 7
+    },
+    {
+      "id": "mon_21",
+      "name": "鼓動の火山魔神・アリスミア",
+      "chapter": 7
+    },
+    {
+      "id": "mon_22",
+      "name": "閉塞の雷獣・エンボラス",
+      "chapter": 8
+    },
+    {
+      "id": "mon_23",
+      "name": "破裂の閃光鳥・ヘモラージ",
+      "chapter": 8
+    },
+    {
+      "id": "mon_24",
+      "name": "雷鳴血栓竜・トロンボス",
+      "chapter": 8
+    },
+    {
+      "id": "mon_25",
+      "name": "黄金脂質のゴーレム・コレステラ",
+      "chapter": 9
+    },
+    {
+      "id": "mon_26",
+      "name": "結晶針の甲獣・ウリケミア",
+      "chapter": 9
+    },
+    {
+      "id": "mon_27",
+      "name": "骨窟の古竜王・オステオロス",
+      "chapter": 9
+    },
+    {
+      "id": "mon_28",
+      "name": "喘鳴の風精・ブロンコス",
+      "chapter": 10
+    },
+    {
+      "id": "mon_29",
+      "name": "霧眼の石像魔・グラウコマ",
+      "chapter": 10
+    },
+    {
+      "id": "mon_30",
+      "name": "疾風の閉塞怪鳥・エンフィゼマ",
+      "chapter": 10
+    },
+    {
+      "id": "mon_31",
+      "name": "酸霧の渓谷蛇・ペプティック",
+      "chapter": 11
+    },
+    {
+      "id": "mon_32",
+      "name": "胆石の甲殻獣・ビリルビン",
+      "chapter": 11
+    },
+    {
+      "id": "mon_33",
+      "name": "翠緑の硬化巨竜・シローシス",
+      "chapter": 11
+    },
+    {
+      "id": "mon_34",
+      "name": "濁流の電解質精霊・カリエミア",
+      "chapter": 12
+    },
+    {
+      "id": "mon_35",
+      "name": "蒼白の吸血蝙蝠王・アネミア",
+      "chapter": 12
+    },
+    {
+      "id": "mon_36",
+      "name": "深淵の糸球体クラーケン・ネフロス",
+      "chapter": 12
+    }
+  ]
+}

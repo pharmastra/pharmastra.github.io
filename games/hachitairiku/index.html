@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>八大陸の薬師伝 ファーマ・クロニクル</title>
+  <link rel="stylesheet" href="./styles.css?v=20261216a">
+  <link rel="icon" href="./assets/kv_main.webp?v=20261216a">
+  <meta name="description" content="八大陸と四聖域を巡る、薬剤師国家試験対策の冒険譚。学習モード・演習モード・良問集・一問一答ドリルで知識を定着させる。">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 常駐トップバー -->
+    <header class="top-hud">
+      <div class="hud-brand">
+        <span class="hud-emblem">✦</span>
+        <span class="hud-title">八大陸の薬師伝</span>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-sound-toggle" class="dq-btn dq-btn-sm" type="button" aria-label="音声切り替え">音 OFF</button>
+      </div>
+    </header>
+
+    <!-- 1. タイトル画面 -->
+    <section id="screen-title" class="screen active" aria-label="タイトル画面">
+      <div class="bg-layer">
+        <img id="kv-main-img" class="bg-img" src="./assets/kv_main.webp?v=20261216a" alt="八大陸の薬師伝 キービジュアル">
+        <div class="bg-scrim title-scrim"></div>
+      </div>
+
+      <div class="screen-content title-layout">
+        <div class="title-hero">
+          <p class="title-sub">第112回薬剤師国家試験 領域横断冒険譚</p>
+          <h1 class="title-logo">八大陸の薬師伝<br><span class="title-logo-sub">ファーマ・クロニクル</span></h1>
+        </div>
+
+        <!-- プレイヤーステータスバー -->
+        <div class="dq-window status-bar" aria-label="冒険者ステータス">
+          <div class="status-item">
+            <span class="status-label">Lv</span>
+            <span id="stat-lv" class="status-val">1</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">EXP</span>
+            <span id="stat-exp" class="status-val">0</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">HP</span>
+            <span id="stat-hp" class="status-val">100 / 100</span>
+          </div>
+          <div class="status-item status-equip">
+            <span class="status-label">装備</span>
+            <span id="stat-equip" class="status-val">見習いの乳鉢</span>
+          </div>
+        </div>
+
+        <!-- 2x2 メインモードボタン -->
+        <div class="mode-grid">
+          <button class="dq-btn dq-btn-mode" data-mode="study" type="button">
+            <span class="mode-badge">第1章〜第12章</span>
+            <span class="mode-name">学習モード</span>
+            <span class="mode-desc">4幕構成の物語と3択バトルで基礎を固める</span>
+          </button>
+          <button class="dq-btn dq-btn-mode" data-mode="practice" type="button">
+            <span class="mode-badge">国試5択演習</span>
+            <span class="mode-name">演習モード</span>
+            <span class="mode-desc">出典付き5択問題で実戦力を鍛える</span>
+          </button>
+          <button class="dq-btn dq-btn-mode" data-mode="weak" type="button">
+            <span class="mode-badge">弱点克服</span>
+            <span class="mode-name">良問集</span>
+            <span class="mode-desc">直近誤答や重要問題を連続ボス戦で攻略</span>
+          </button>
+          <button class="dq-btn dq-btn-mode" data-mode="drill" type="button">
+            <span class="mode-badge">○×スピード</span>
+            <span class="mode-name">一問一答ドリル</span>
+            <span class="mode-desc">連続コンボで正誤判断の瞬発力を磨く</span>
+          </button>
+        </div>
+
+        <!-- ユーティリティ行 -->
+        <div class="utility-row">
+          <button id="btn-go-char-book" class="dq-btn dq-btn-util" type="button">登場人物図鑑</button>
+          <button id="btn-go-mon-book" class="dq-btn dq-btn-util" type="button">病魔図鑑</button>
+          <button id="btn-reset-save" class="dq-btn dq-btn-danger" type="button">セーブ初期化</button>
+        </div>
+
+        <!-- 共通ナビゲーション -->
+        <nav class="screen-nav" aria-label="画面ナビゲーション">
+          <button class="dq-btn dq-btn-nav nav-back" type="button">戻る</button>
+          <button class="dq-btn dq-btn-nav nav-chapters" type="button">章一覧</button>
+          <button class="dq-btn dq-btn-nav nav-title" type="button">タイトルへ</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 2. 章選択画面 -->
+    <section id="screen-chapters" class="screen" aria-label="章選択画面">
+      <div class="bg-layer">
+        <img class="bg-img" src="./assets/bg_01.webp?v=20261216a" alt="大陸地図背景">
+        <div class="bg-scrim"></div>
+      </div>
+
+      <div class="screen-content">
+        <div class="section-header dq-window">
+          <div>
+            <p id="chapters-mode-tag" class="section-tag">冒険の舞台を選択</p>
+            <h2 class="section-heading">全12章 八大陸と四聖域</h2>
+          </div>
+          <p class="section-sub">すべての章が最初から解放済み</p>
+        </div>
+
+        <div id="chapters-grid" class="chapters-grid"></div>
+
+        <nav class="screen-nav" aria-label="画面ナビゲーション">
+          <button class="dq-btn dq-btn-nav nav-back" type="button">戻る</button>
+          <button class="dq-btn dq-btn-nav nav-chapters" type="button">章一覧</button>
+          <button class="dq-btn dq-btn-nav nav-title" type="button">タイトルへ</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 3. 学習モード（4幕ノベル＋RPGバトル） -->
+    <section id="screen-story" class="screen" aria-label="学習モード画面">
+      <div class="bg-layer">
+        <img id="story-bg-img" class="bg-img" src="./assets/bg_01.webp?v=20261216a" alt="章背景">
+        <div class="bg-scrim story-scrim"></div>
+      </div>
+
+      <div class="screen-content story-layout">
+        <!-- 上部ステータス -->
+        <div class="story-topbar dq-window">
+          <span id="story-chapter-title" class="story-ch-name">第1章</span>
+          <span id="story-act-badge" class="story-act-badge">第1幕</span>
+          <div class="story-hp-wrap">
+            <span class="hp-label">味方HP</span>
+            <div class="hp-bar-track"><div id="story-player-hp-bar" class="hp-bar-fill player"></div></div>
+            <span id="story-player-hp-text" class="hp-num">100</span>
+          </div>
+        </div>
+
+        <!-- 立ち絵・モンスターステージ -->
+        <div class="stage-area">
+          <div id="story-char-stage" class="char-stage">
+            <img id="story-char-img" class="char-portrait" src="./assets/char_01_normal.webp?v=20261216a" alt="登場人物">
+          </div>
+          <div id="story-monster-stage" class="monster-stage hidden">
+            <div class="monster-hud dq-window">
+              <span id="story-monster-name" class="monster-name">病魔</span>
+              <div class="hp-bar-track"><div id="story-monster-hp-bar" class="hp-bar-fill monster"></div></div>
+              <span id="story-monster-hp-text" class="hp-num">100 / 100</span>
+            </div>
+            <img id="story-monster-img" class="monster-sprite" src="./assets/mon_01.webp?v=20261216a" alt="病魔の姿">
+          </div>
+        </div>
+
+        <!-- キーワードチップ -->
+        <div id="story-keywords" class="keyword-row"></div>
+
+        <!-- 会話・選択肢・バトルボックス -->
+        <div class="dq-window dialogue-box">
+          <div class="dialogue-head">
+            <span id="story-speaker" class="speaker-name">語り部</span>
+            <span id="story-step-indicator" class="step-indicator">1 / 4</span>
+          </div>
+          <p id="story-text" class="dialogue-text">物語を読み込み中</p>
+
+          <!-- 2択分岐エリア -->
+          <div id="story-branch-area" class="branch-area hidden"></div>
+
+          <!-- 3択バトルエリア -->
+          <div id="story-battle-area" class="story-battle-area hidden">
+            <div id="story-lifelines" class="lifeline-bar">
+              <span class="lifeline-title">けんじゃのしょ</span>
+              <button class="dq-btn dq-btn-lifeline" data-lifeline="heaven" type="button">てんのこえ</button>
+              <button class="dq-btn dq-btn-lifeline" data-lifeline="dispel" type="button">まやかし払い</button>
+              <button class="dq-btn dq-btn-lifeline" data-lifeline="record" type="button">冒険者の記録</button>
+              <button class="dq-btn dq-btn-lifeline" data-lifeline="secret" type="button">秘伝調剤奥義</button>
+            </div>
+            <div id="story-lifeline-panel" class="lifeline-panel hidden"></div>
+            <div id="story-choices" class="choice-list"></div>
+          </div>
+
+          <div id="story-explanation" class="explanation-box hidden"></div>
+
+          <div class="dialogue-footer">
+            <button id="btn-story-next" class="dq-btn dq-btn-primary" type="button">次へ進む</button>
+          </div>
+        </div>
+
+        <nav class="screen-nav" aria-label="画面ナビゲーション">
+          <button class="dq-btn dq-btn-nav nav-back" type="button">戻る</button>
+          <button class="dq-btn dq-btn-nav nav-chapters" type="button">章一覧</button>
+          <button class="dq-btn dq-btn-nav nav-title" type="button">タイトルへ</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 4. バトル画面（演習・良問集・一問一答ドリル） -->
+    <section id="screen-battle" class="screen" aria-label="バトル画面">
+      <div class="bg-layer">
+        <img id="battle-bg-img" class="bg-img" src="./assets/bg_17.webp?v=20261216a" alt="決戦背景">
+        <div class="bg-scrim battle-scrim"></div>
+      </div>
+
+      <div class="screen-content battle-layout">
+        <div class="battle-hud dq-window">
+          <div class="battle-hud-left">
+            <span id="battle-mode-label" class="mode-badge">演習モード</span>
+            <span id="battle-source-badge" class="source-badge">出典</span>
+          </div>
+          <div class="battle-hud-right">
+            <span id="battle-progress-text" class="progress-text">1 / 5</span>
+            <span id="battle-combo-badge" class="combo-badge hidden">0 コンボ</span>
+          </div>
+        </div>
+
+        <div class="battle-arena">
+          <div class="battle-enemy-box">
+            <div class="monster-hud dq-window">
+              <span id="battle-monster-name" class="monster-name">試練の魔物</span>
+              <div class="hp-bar-track"><div id="battle-monster-hp-bar" class="hp-bar-fill monster"></div></div>
+            </div>
+            <img id="battle-monster-img" class="monster-sprite" src="./assets/mon_01.webp?v=20261216a" alt="魔物">
+          </div>
+          <div class="battle-ally-box">
+            <img id="battle-ally-img" class="ally-mini-portrait" src="./assets/char_01_normal.webp?v=20261216a" alt="味方薬師">
+            <div class="hp-bar-track"><div id="battle-player-hp-bar" class="hp-bar-fill player"></div></div>
+            <span id="battle-player-hp-text" class="hp-num">HP 100</span>
+          </div>
+        </div>
+
+        <div class="dq-window battle-question-box">
+          <p id="battle-question-text" class="question-text">問題文</p>
+
+          <div id="battle-lifelines" class="lifeline-bar">
+            <span class="lifeline-title">けんじゃのしょ</span>
+            <button class="dq-btn dq-btn-lifeline" data-lifeline="heaven" type="button">てんのこえ</button>
+            <button class="dq-btn dq-btn-lifeline" data-lifeline="dispel" type="button">まやかし払い</button>
+            <button class="dq-btn dq-btn-lifeline" data-lifeline="record" type="button">冒険者の記録</button>
+            <button class="dq-btn dq-btn-lifeline" data-lifeline="secret" type="button">秘伝調剤奥義</button>
+          </div>
+          <div id="battle-lifeline-panel" class="lifeline-panel hidden"></div>
+
+          <div id="battle-options" class="choice-list"></div>
+          <div id="battle-explanation" class="explanation-box hidden"></div>
+
+          <div class="dialogue-footer">
+            <button id="btn-battle-next" class="dq-btn dq-btn-primary hidden" type="button">次の問題へ</button>
+          </div>
+        </div>
+
+        <nav class="screen-nav" aria-label="画面ナビゲーション">
+          <button class="dq-btn dq-btn-nav nav-back" type="button">戻る</button>
+          <button class="dq-btn dq-btn-nav nav-chapters" type="button">章一覧</button>
+          <button class="dq-btn dq-btn-nav nav-title" type="button">タイトルへ</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 5. 図鑑画面（登場人物図鑑・病魔図鑑） -->
+    <section id="screen-encyclopedia" class="screen" aria-label="図鑑画面">
+      <div class="bg-layer">
+        <img class="bg-img" src="./assets/bg_18.webp?v=20261216a" alt="図鑑背景">
+        <div class="bg-scrim"></div>
+      </div>
+
+      <div class="screen-content">
+        <div class="section-header dq-window">
+          <div>
+            <p class="section-tag">大図書館の記録</p>
+            <h2 id="encyclopedia-title" class="section-heading">登場人物図鑑</h2>
+          </div>
+          <div class="tab-switch">
+            <button id="tab-char-book" class="dq-btn dq-btn-sm active" type="button">登場人物図鑑</button>
+            <button id="tab-mon-book" class="dq-btn dq-btn-sm" type="button">病魔図鑑</button>
+          </div>
+        </div>
+
+        <div id="encyclopedia-grid" class="encyclopedia-grid"></div>
+
+        <nav class="screen-nav" aria-label="画面ナビゲーション">
+          <button class="dq-btn dq-btn-nav nav-back" type="button">戻る</button>
+          <button class="dq-btn dq-btn-nav nav-chapters" type="button">章一覧</button>
+          <button class="dq-btn dq-btn-nav nav-title" type="button">タイトルへ</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 6. 5拍子必殺技カットインオーバーレイ -->
+    <div id="overlay-special" class="special-overlay hidden" aria-hidden="true">
+      <div class="special-radial"></div>
+      <div class="special-magic-circle"></div>
+      <div class="special-flash"></div>
+      <div class="special-content">
+        <img id="special-char-img" class="special-portrait" src="./assets/char_01_serious.webp?v=20261216a" alt="奥義発動">
+        <div class="special-text-wrap">
+          <p class="special-kicker">秘伝調剤奥義 発動</p>
+          <h3 id="special-move-name" class="special-move-name">奥義名</h3>
+          <p id="special-line" class="special-line">決め台詞</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- カスタムモーダル（alert / confirm 代替） -->
+    <div id="modal-dialog" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="dq-window modal-box">
+        <h3 id="modal-title" class="modal-title">確認</h3>
+        <p id="modal-message" class="modal-message"></p>
+        <div class="modal-actions">
+          <button id="modal-cancel" class="dq-btn dq-btn-util" type="button">キャンセル</button>
+          <button id="modal-confirm" class="dq-btn dq-btn-primary" type="button">はい</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=20261216a"></script>
+</body>
+</html>
+
