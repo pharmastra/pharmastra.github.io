@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="国試廻戦 ― 術師たちと挑む全8章24話の任務と、国試10回分の実戦演習。">
+<meta property="og:title" content="国試廻戦">
+<meta property="og:description" content="術師たちと挑む全8章24話の任務と、国試10回分の実戦演習。">
+<meta property="og:image" content="assets/bg/kv.webp?v=20261216">
+<title>国試廻戦</title>
+<link rel="icon" href="assets/icon.webp?v=20261216">
+<link rel="stylesheet" href="css/style.css?v=20261216">
+</head>
+<body>
+
+<header class="topbar" aria-label="共通ナビゲーション">
+  <div class="topbar-group">
+    <button id="btnBack" class="navbtn" type="button" hidden>← 戻る</button>
+    <button id="btnList" class="navbtn" type="button" hidden>一覧</button>
+  </div>
+  <div class="topbar-group">
+    <button id="btnCast" class="navbtn" type="button">術師名簿</button>
+    <button id="btnProgress" class="navbtn" type="button">進捗</button>
+    <button id="btnSettings" class="navbtn" type="button">設定</button>
+    <button id="btnBgm" class="navbtn" type="button" aria-pressed="false">BGM OFF</button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<div id="toastBox" class="toast-box" role="status" aria-live="polite" hidden></div>
+
+<!-- 5-Beat Ultimate Cut-in Overlay -->
+<div id="ultOverlay" class="ult-ov" hidden aria-live="polite">
+  <img id="ultBgImg" class="ult-bg" alt="">
+  <canvas id="ultCanvas" class="ult-canvas"></canvas>
+  <div class="ult-top-pre">
+    <div id="ultPreLine" class="ult-pre-line" hidden></div>
+  </div>
+  <div class="ult-center-stage">
+    <div id="ultPortraitBox" class="ult-portrait-box">
+      <img id="ultPortraitImg" alt="">
+      <div class="ult-eyeband"><img id="ultEyeImg" alt=""></div>
+    </div>
+    <div class="ult-title-zone">
+      <div id="ultTechRuby" class="ult-tech-ruby"></div>
+      <div id="ultTechChars" class="ult-tech-chars"></div>
+    </div>
+  </div>
+  <div class="ult-bottom-after">
+    <div id="ultAfterBox" class="ult-after-box" hidden>
+      <div id="ultReactRow" class="ult-react-row"></div>
+      <div id="ultDecisive" class="ult-decisive"></div>
+    </div>
+    <div id="ultSkipHint" class="ult-skip-hint">画面タップでスキップ</div>
+  </div>
+</div>
+
+<!-- 3-Streak Black Flash Short Overlay -->
+<div id="bfOverlay" class="bf-ov" hidden aria-live="polite">
+  <p class="bf-jp">黒 閃</p>
+  <div id="bfSub" class="bf-sub"></div>
+</div>
+
+<!-- Image Zoom Lightbox -->
+<div id="imgLightbox" class="lightbox-ov" hidden role="dialog" aria-modal="true" aria-label="図の拡大表示">
+  <img id="lightboxImg" alt="問題の図">
+  <button type="button" class="navbtn" id="btnCloseLightbox">閉じる</button>
+</div>
+
+<!-- Backlog Modal -->
+<div id="logDialog" class="modal-ov" hidden role="dialog" aria-modal="true" aria-label="会話ログ">
+  <div class="modal-card">
+    <h3>会話ログ</h3>
+    <div id="logList" style="display:flex;flex-direction:column;gap:8px;font-size:.88rem"></div>
+    <div style="display:flex;justify-content:flex-end">
+      <button type="button" class="navbtn" id="btnCloseLog">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- Resume Bookmark Modal -->
+<div id="resumeDialog" class="modal-ov" hidden role="dialog" aria-modal="true" aria-label="再開の確認">
+  <div class="modal-card">
+    <h3>しおりから再開</h3>
+    <div id="resumeDesc" style="font-size:.9rem;color:#cbd5e1"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn-primary" id="btnResumeCont" style="flex:1">続きから再開</button>
+      <button type="button" class="navbtn" id="btnResumeFresh" style="flex:1">最初から始める</button>
+    </div>
+    <button type="button" class="navbtn" id="btnResumeCancel">やめる</button>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div id="settingsDialog" class="modal-ov" hidden role="dialog" aria-modal="true" aria-label="設定">
+  <div class="modal-card">
+    <h3>表示・音声・記録の設定</h3>
+
+    <div style="font-size:.83rem;font-weight:800;color:#93c5fd">表示レイアウト</div>
+    <div class="seg-row" style="margin:0">
+      <button type="button" class="seg-btn" data-set-layout="auto">自動</button>
+      <button type="button" class="seg-btn" data-set-layout="mobile">スマホ表示</button>
+      <button type="button" class="seg-btn" data-set-layout="tablet">タブレット表示</button>
+    </div>
+
+    <div style="font-size:.83rem;font-weight:800;color:#93c5fd">効果音（SE）</div>
+    <div class="seg-row" style="grid-template-columns:1fr 1fr;margin:0">
+      <button type="button" class="seg-btn" data-set-se="on">SE ON</button>
+      <button type="button" class="seg-btn" data-set-se="off">SE OFF</button>
+    </div>
+
+    <div style="font-size:.83rem;font-weight:800;color:#93c5fd">必殺技の演出</div>
+    <div class="seg-row" style="margin:0">
+      <button type="button" class="seg-btn" data-set-ult="full">フル</button>
+      <button type="button" class="seg-btn" data-set-ult="short">短縮</button>
+      <button type="button" class="seg-btn" data-set-ult="off">なし</button>
+    </div>
+
+    <div style="font-size:.83rem;font-weight:800;color:#93c5fd">記録の書き出しと読み込み</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="navbtn" id="btnExportSave" style="flex:1">記録を書き出す（JSON）</button>
+      <button type="button" class="navbtn" id="btnImportSave" style="flex:1">記録を読み込む</button>
+      <input type="file" id="importSaveFile" accept="application/json,.json" hidden>
+    </div>
+
+    <div style="font-size:.83rem;font-weight:800;color:#fca5a5">記録のリセット</div>
+    <button type="button" id="btnResetAsk" class="btn-danger">保存されている記録を消去する</button>
+    <div id="resetConfirmBox" hidden style="padding:11px;border-radius:10px;background:rgba(127,29,29,0.35);border:1px solid #f87171">
+      <div style="font-size:.84rem;margin-bottom:8px">解答結果、解き直し、要復習の印、補助術式、模試の結果をすべて消去しますか？</div>
+      <div style="display:flex;gap:8px">
+        <button type="button" id="btnResetYes" class="btn-danger" style="flex:1">消去する</button>
+        <button type="button" id="btnResetNo" class="navbtn" style="flex:1">やめる</button>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end">
+      <button type="button" id="btnCloseSettings" class="navbtn">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js?v=20261216"></script>
+</body>
+</html>
