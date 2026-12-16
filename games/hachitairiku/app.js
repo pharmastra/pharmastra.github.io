@@ -91,7 +91,7 @@ function makeSvgFallback(label, kind) {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-function attachImageFallback(imgEl, src, label = '画像素材', kind = 'char') {
+function attachImageFallback(imgEl, src, label = '八大陸の薬師伝', kind = 'char') {
   if (!imgEl) return;
   imgEl.dataset.fallbackStage = '0';
   imgEl.onerror = () => {
