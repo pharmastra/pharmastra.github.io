@@ -1,14 +1,17 @@
 # 6万9794分の1（日本の薬学生ライフシミュレーション）
 
-日本の6年制薬学部における6年間（入学から共用試験・実務実習・卒業試験・薬剤師国家試験・卒後進路まで）を、2026年最新の公式統計データと高精細ドット絵44素材で追体験するWebゲームです。
+日本の6年制薬学部における6年間（入学から共用試験・実務実習・卒業試験・薬剤師国家試験・卒後進路まで）を、2026年最新の公式統計データと高精細ドット絵170素材で追体験するWebゲームです。
 
 タイトルの「6万9794分の1」は、全国の大学で薬学を学ぶ学生69,794人（2025年5月1日現在、4年制課程を含む。文部科学省「学校基本統計」）のうちの1人という意味です。
 
 ## 収録構成
 - `index.html` アプリ本体（レスポンシブ対応・Web Audio効果音搭載）
-- `assets/bg_01.jpg` 〜 `bg_12.jpg` アイソメトリック・ドット絵背景（12シーン）
-- `assets/chars_sheet.jpg` キャラクター16人スプライトシート（4×4）
-- `assets/items_sheet.jpg` 薬学アイテム16種スプライトシート（4×4）
+- `assets/bg_01.jpg` 〜 `bg_48.jpg` アイソメトリック・ドット絵背景（48シーン）
+- `assets/chars_sheet.jpg` / `chars_smile_sheet.jpg` / `chars_tense_sheet.jpg` キャラクター16人×表情3種
+- `assets/hero_sheet.jpg` / `family_sheet.jpg` / `medical_sheet.jpg` 主人公・家族・医療者（各8人）
+- `assets/items_sheet.jpg` / `items2_sheet.jpg` 薬学アイテム32種
+- `assets/end_01.jpg` 〜 `end_14.jpg` エンディング絵14枚
+- `assets/key_01.jpg` 〜 `key_04.jpg` キービジュアル4枚
 - `data/universities_2026.json` 全国81学部の2026年公式実測データ
 
 ## GitHub Pagesでの公開手順
