@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/webp" href="assets/dora-doraemon-normal.webp" />
+    <meta name="description" content="処方箋の誤りを見抜く、薬剤師国家試験対策の学習ノベルゲーム。物語・演習・一問一答・過去問解説。" />
+    <title>処方箋の解読者</title>
+    <link rel="preload" as="image" href="assets/title-bg.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/dora-doraemon-normal.webp" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="bgLayer"></div>
+    <button id="bgmBtn" type="button" aria-label="BGMの再生と停止">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#4a3d1c"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="#4a3d1c" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>BGM</span><span class="st" id="bgmState">停止中</span>
+    </button>
+
+    <!-- Title -->
+    <section id="screen-title" class="screen active">
+      <div class="titlebg" aria-hidden="true"></div>
+      <div class="poster">
+        <p class="catch mincho">処方箋は、暗号文。その誤りを、見抜け。</p>
+        <p class="ruby">ディサイファラー</p>
+        <h1 class="logo mincho">処方箋の解読者</h1>
+        <div class="goldrule"><i></i></div>
+        <div class="poster-cast" id="posterCast"></div>
+        <div class="modegrid" role="navigation" aria-label="モードを選ぶ">
+          <button type="button" id="btnTitleStudy"><span class="mt">学習モード</span><span class="ms">物語で学ぶ</span></button>
+          <button type="button" id="btnTitleEnshu"><span class="mt">演習モード</span><span class="ms">国試過去問に挑戦</span></button>
+          <button type="button" id="btnTitleBoss"><span class="mt">良問集</span><span class="ms">弱点で組むボス戦</span></button>
+          <button type="button" id="btnTitleFlash"><span class="mt">一問一答ドリル</span><span class="ms">カードで暗記</span></button>
+        </div>
+        <div class="title-subbtns">
+          <button class="casttab" id="btnCastFromTitle" type="button" style="margin:0">
+            <span class="en">CAST</span><span class="jp">登場人物</span>
+          </button>
+          <button class="casttab" id="btnTitleKai" type="button" style="margin:0">
+            <span class="en">PAST EXAMS</span><span class="jp">過去問解説</span>
+          </button>
+        </div>
+        <p class="poster-meta">本編 ― 漢方編 ― 薬理用語編</p>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Mode -->
+    <section id="screen-mode" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho">モードを選ぶ</h2>
+          <div class="sub">進め方を選びます。学習は物語、演習は国試過去問、ドリルはカード、良問集は弱点のボス戦です。</div>
+        </div>
+        <div class="modegrid" style="width:100%; margin-top:0">
+          <button type="button" id="btnModeStudy"><span class="mt">学習モード</span><span class="ms">物語で学ぶ</span></button>
+          <button type="button" id="btnModeEnshu"><span class="mt">演習モード</span><span class="ms">国試過去問に挑戦</span></button>
+          <button type="button" id="btnModeBoss"><span class="mt">良問集</span><span class="ms">弱点で組むボス戦</span></button>
+          <button type="button" id="btnModeFlash"><span class="mt">一問一答ドリル</span><span class="ms">カードで暗記</span></button>
+        </div>
+        <button class="ccard modecard" id="btnModeKai" type="button" style="margin-top:14px">
+          <span class="modeicon kai">過</span>
+          <span><h3>過去問解説</h3>
+          <p>第102回から第111回までの解説を、回と冊子と問番号から引いて読めます。キーワードで解説文を検索することもできます。</p></span>
+        </button>
+        <p class="progress-line" id="modeProgress"></p>
+        <p class="progress-line" id="kmModeProgress"></p>
+        <button class="textlink" id="btnCastFromMode" type="button">登場人物を見る →</button><br />
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Group -->
+    <section id="screen-group" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho">編を選ぶ</h2>
+          <div class="sub" id="groupSub"></div>
+        </div>
+        <div id="groupList"></div>
+        <button class="backlink" data-back="mode" type="button">← モード選択にもどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Round -->
+    <section id="screen-round" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho" id="roundTitle"></h2>
+          <div class="sub">回を選ぶと、その回の話の一覧が開きます。各回には、その回で網羅するリストが付いています。</div>
+        </div>
+        <div id="roundList"></div>
+        <button class="backlink" data-back="group" type="button">← 編の選択にもどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Stories -->
+    <section id="screen-stories" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho" id="storiesTitle"></h2>
+          <div class="sub" id="storiesSub"></div>
+        </div>
+        <button class="ccard listbtn" id="btnShowList" type="button"></button>
+        <div id="storyList"></div>
+        <button class="backlink" id="btnStoriesBack" type="button">← もどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Coverage list -->
+    <section id="screen-list" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho" id="listTitle"></h2>
+          <div class="sub" id="listSub"></div>
+        </div>
+        <div class="ccard listcard">
+          <h3 id="listCount"></h3>
+          <div class="dashline"></div>
+          <div class="itempills" id="listGrid"></div>
+        </div>
+        <button class="backlink" data-back="stories" type="button">← 話の選択にもどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Cast -->
+    <section id="screen-cast" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho">登場人物</h2>
+          <div class="sub">処方箋の解読にあたる15人の紹介です。</div>
+        </div>
+        <div id="castList"></div>
+        <button class="backlink" id="btnCastBack" type="button">← もどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Play -->
+    <section id="screen-play" class="screen">
+      <div class="playnav" role="navigation" aria-label="プレイ中の移動">
+        <button type="button" id="btnNavToStories" aria-label="話の一覧へ戻る">≪ 話の一覧</button>
+        <button type="button" data-back="title">タイトルへ</button>
+        <button type="button" id="btnNavBackPlay" class="nav-back" aria-label="前のページへ戻る">← 前へ</button>
+      </div>
+      <div class="playhead" id="playHead"></div>
+      <div id="playBody"></div>
+      <div class="bottom-space"></div>
+      <dialog id="logDialog" aria-label="会話ログ">
+        <div class="loghead"><h3>会話ログ</h3><button id="btnLogClose" type="button">閉じる</button></div>
+        <div id="logList" class="loglist"></div>
+      </dialog>
+    </section>
+
+    <!-- Result -->
+    <section id="screen-result" class="screen">
+      <div class="playnav" role="navigation" aria-label="結果画面の移動" style="max-width:760px">
+        <button type="button" id="btnResultToStories" aria-label="話の一覧へ戻る">≪ 話の一覧</button>
+        <button type="button" data-back="title">タイトルへ</button>
+        <button type="button" id="btnResultBack" class="nav-back" aria-label="前のページへ戻る">← 前へ</button>
+      </div>
+      <div class="wrap">
+        <div class="pagehead" style="padding-right:0">
+          <h2 class="mincho" id="resultHead">結果発表</h2>
+          <div class="sub" id="resultSub"></div>
+        </div>
+        <div id="resultBody"></div>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Kaisetsu: round select + search -->
+    <section id="screen-kai-rounds" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho">過去問解説</h2>
+          <div class="sub">第102回〜第111回の薬剤師国家試験の解説です。回を選ぶと冊子・問番号から解説が開きます。</div>
+        </div>
+        <form class="ccard kaisearch" id="kaiSearchForm">
+          <h3>キーワードで探す</h3>
+          <p>解説文から、言葉で検索します。</p>
+          <div class="searchrow">
+            <input type="search" id="kaiSearchInput" placeholder="例 シスプラチン、間欠性跛行" aria-label="解説文のキーワード" autocomplete="off" />
+            <button type="submit">検索</button>
+          </div>
+        </form>
+        <div id="kaiRoundList"></div>
+        <button class="backlink" data-back="mode" type="button">← モード選択にもどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Kaisetsu: booklet select -->
+    <section id="screen-kai-booklets" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho" id="kaiBookletTitle">冊子を選ぶ</h2>
+          <div class="sub">冊子を選ぶと、その冊子の問の一覧が開きます。</div>
+        </div>
+        <div id="kaiBookletList"></div>
+        <p class="loadnote" id="kaiBookletNote"></p>
+        <button class="backlink" id="btnKaiBookletsBack" type="button">← 回の選択にもどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Kaisetsu: question list -->
+    <section id="screen-kai-qlist" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho" id="kaiQListTitle"></h2>
+          <div class="sub">問を選ぶと、その問の解説全文（正答と①〜⑤の5節）が開きます。複合問題は、2問で1つの解説を共有するものがあります。</div>
+        </div>
+        <button class="ccard listbtn" id="btnKaiExtras" type="button" style="display:none"></button>
+        <div class="qgrid" id="kaiQGrid"></div>
+        <button class="backlink" id="btnKaiQListBack" type="button">← 冊子の選択にもどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Kaisetsu: booklet extras (summaries etc.) -->
+    <section id="screen-kai-extras" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho" id="kaiExtrasTitle">冊子の資料</h2>
+          <div class="sub">この冊子の解説集に付いている、正答一覧・まとめなどの資料です。</div>
+        </div>
+        <div id="kaiExtrasBody"></div>
+        <button class="backlink" id="btnKaiExtrasBack" type="button">← 問の一覧にもどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Kaisetsu: explanation detail -->
+    <section id="screen-kai-detail" class="screen">
+      <div class="playnav" role="navigation" aria-label="解説画面の移動" style="max-width:760px">
+        <button type="button" id="btnKaiNavToList" aria-label="問の一覧へ戻る">≪ 問の一覧</button>
+        <button type="button" data-back="title">タイトルへ</button>
+        <button type="button" id="btnKaiNavBack" class="nav-back" aria-label="前のページへ戻る">← 前へ</button>
+      </div>
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho" id="kaiDetailTitle"></h2>
+          <div class="sub" id="kaiDetailSub"></div>
+        </div>
+        <div class="kaidoc"><div class="md" id="kaiDetailBody"></div></div>
+        <div class="kainav">
+          <button class="navybtn" id="btnKaiPrev" type="button">← 前の問</button>
+          <button class="navybtn" id="btnKaiNext" type="button">次の問 →</button>
+        </div>
+        <button class="backlink" id="btnKaiDetailBack" type="button">← 問の一覧にもどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Kaisetsu: search results -->
+    <section id="screen-kai-search" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho">検索結果</h2>
+          <div class="sub" id="kaiSearchSub"></div>
+        </div>
+        <div id="kaiSearchResults"></div>
+        <button class="backlink" id="btnKaiSearchBack" type="button">← 過去問解説にもどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Kakomon: round select -->
+    <section id="screen-km-rounds" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho" id="kmRoundsTitle">過去問演習 ― 回を選ぶ</h2>
+          <div class="sub" id="kmRoundsSub"></div>
+        </div>
+        <div class="storytoggle" id="kmStoryToggle" style="display:none">
+          <span class="tl">物語</span>
+          <button type="button" id="btnStoryOn">ON</button>
+          <button type="button" id="btnStoryOff">OFF</button>
+        </div>
+        <p class="loadnote" id="kmRoundsNote"></p>
+        <div id="kmRoundList"></div>
+        <button class="textlink" id="btnKmKaibetsuBrowse" type="button" style="display:none">回別の問題を開く →</button>
+        <p class="progress-line" id="kmProgress"></p>
+        <button class="backlink" data-back="mode" type="button">← モード選択にもどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Kakomon: subject / booklet select -->
+    <section id="screen-km-groups" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho" id="kmGroupsTitle"></h2>
+          <div class="sub" id="kmGroupsSub"></div>
+        </div>
+        <div id="kmGroupList"></div>
+        <button class="backlink" id="btnKmGroupsBack" type="button">← 回の選択にもどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Kakomon: question list -->
+    <section id="screen-km-qlist" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho" id="kmQListTitle"></h2>
+          <div class="sub" id="kmQListSub"></div>
+        </div>
+        <div id="kmQListBody"></div>
+        <button class="backlink" id="btnKmQListBack" type="button">← もどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Kakomon: question -->
+    <section id="screen-km-question" class="screen">
+      <h2 class="sr-only">問題</h2>
+      <div class="playnav" role="navigation" aria-label="問題画面の移動">
+        <button type="button" id="btnKmNavToList" aria-label="問の一覧へ戻る">≪ 問の一覧</button>
+        <button type="button" data-back="title">タイトルへ</button>
+        <button type="button" id="btnKmNavBack" class="nav-back" aria-label="前のページへ戻る">← 前へ</button>
+      </div>
+      <div class="playhead" id="kmQHead"></div>
+      <div class="playbody" id="kmQBody"></div>
+      <div class="bottom-space"></div>
+    </section>
+
+
+    <!-- Flash drill -->
+    <section id="screen-flash" class="screen">
+      <div class="wrap">
+        <div class="pagehead">
+          <h2 class="mincho">一問一答ドリル</h2>
+          <div class="sub" id="flashSub">カードをタップすると答えが出ます。覚えたかどうかは自分で判定します。</div>
+        </div>
+        <div id="flashBody"></div>
+        <button class="backlink" data-back="mode" type="button">← モード選択にもどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- Session result (enshu set / boss) -->
+    <section id="screen-session-result" class="screen">
+      <div class="wrap">
+        <div class="pagehead" style="padding-right:0">
+          <h2 class="mincho" id="sessResHead">結果</h2>
+          <div class="sub" id="sessResSub"></div>
+        </div>
+        <div id="sessResBody"></div>
+        <button class="navybtn" id="btnSessResMode" type="button">モード選択へもどる</button>
+        <button class="backlink" data-back="title" type="button">← タイトルへ</button>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <div id="liveRegion" class="sr-only" role="status" aria-live="polite"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
