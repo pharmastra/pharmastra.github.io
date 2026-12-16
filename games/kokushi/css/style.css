@@ -980,3 +980,10 @@ button{min-height:44px}
   .ult-portrait-box,.ult-eyeband,.ult-bg{transition:none}
   .novel-gauge-fill,.boss-bar{transition:none}
 }
+
+/* 背の低い画面では立ち絵を縮め、会話と選択肢が画面内に収まるようにする */
+@media (max-height:760px){
+  .novel-stage{padding-bottom:calc(96px + var(--safe-bot))}
+  .novel-center{min-height:140px}
+  .novel-portrait{height:min(36dvh,340px)}
+}
