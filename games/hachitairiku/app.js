@@ -1,7 +1,7 @@
 'use strict';
 
 const SAVE_KEY = 'pharma_chronicle_save_v1';
-const ASSET_VERSION = '20261216b';
+const ASSET_VERSION = '20261216d';
 
 const EQUIPMENTS = [
   { lv: 1, name: '見習いの乳鉢' },
@@ -84,6 +84,15 @@ const MONSTERS = [
 ];
 
 /* SVG フォールバック生成 */
+/* セリフ・問題文の送り: 小さな浮き上がりを毎回最初から再生する。
+   入力は止めない（アニメーション中でも次へ進める）。 */
+function restartLineIn(el) {
+  if (!el) return;
+  el.classList.remove('line-in');
+  void el.offsetWidth;
+  el.classList.add('line-in');
+}
+
 function makeSvgFallback(label, kind) {
   const bg = kind === 'bg' ? '#0f1c3f' : '#13224a';
   const accent = kind === 'mon' ? '#f87171' : '#e5c158';
@@ -825,7 +834,9 @@ class PharmaChronicleApp {
     document.getElementById('story-act-badge').textContent = act.actLabel || `第${act.act}幕`;
     document.getElementById('story-step-indicator').textContent = `${st.actIndex + 1} / ${st.data.acts.length}`;
     document.getElementById('story-speaker').textContent = act.speaker || charMeta.name;
-    document.getElementById('story-text').textContent = act.text;
+    const storyTextEl = document.getElementById('story-text');
+    storyTextEl.textContent = act.text;
+    restartLineIn(storyTextEl);
 
     this.updateStoryHpBars();
 
@@ -888,7 +899,9 @@ class PharmaChronicleApp {
         monMeta.name,
         'mon'
       );
-      document.getElementById('story-text').textContent = act.battle.question;
+      const storyQEl = document.getElementById('story-text');
+      storyQEl.textContent = act.battle.question;
+      restartLineIn(storyQEl);
       this.renderStoryLifelines();
 
       const choicesEl = document.getElementById('story-choices');
@@ -1097,7 +1110,9 @@ class PharmaChronicleApp {
     document.getElementById('battle-progress-text').textContent = `${bs.index + 1} / ${bs.items.length}`;
     document.getElementById('battle-monster-name').textContent = monMeta.name;
     document.getElementById('battle-monster-hp-bar').style.width = '100%';
-    document.getElementById('battle-question-text').textContent = item.question;
+    const battleQEl = document.getElementById('battle-question-text');
+    battleQEl.textContent = item.question;
+    restartLineIn(battleQEl);
 
     const comboBadge = document.getElementById('battle-combo-badge');
     if (bs.kind === 'drill') {
@@ -1256,15 +1271,24 @@ class PharmaChronicleApp {
       ov.classList.remove('hidden', 'beat-1', 'beat-2', 'beat-3', 'beat-4', 'beat-5');
       ov.classList.add('beat-1');
 
-      setTimeout(() => ov.classList.add('beat-2'), 320);
-      setTimeout(() => ov.classList.add('beat-3'), 680);
-      setTimeout(() => ov.classList.add('beat-4'), 1120);
-      setTimeout(() => ov.classList.add('beat-5'), 1500);
-      setTimeout(() => {
+      /* 演出の途中でもタップで飛ばせる（最後まで入力を止めない） */
+      const timers = [];
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        timers.forEach(clearTimeout);
+        ov.removeEventListener('pointerdown', finish);
         ov.classList.add('hidden');
         ov.classList.remove('beat-1', 'beat-2', 'beat-3', 'beat-4', 'beat-5');
         resolve();
-      }, 2150);
+      };
+      ov.addEventListener('pointerdown', finish);
+      timers.push(setTimeout(() => ov.classList.add('beat-2'), 320));
+      timers.push(setTimeout(() => ov.classList.add('beat-3'), 680));
+      timers.push(setTimeout(() => ov.classList.add('beat-4'), 1120));
+      timers.push(setTimeout(() => ov.classList.add('beat-5'), 1500));
+      timers.push(setTimeout(finish, 2150));
     });
   }
 
@@ -1288,7 +1312,7 @@ class PharmaChronicleApp {
         const card = document.createElement('div');
         card.className = 'dq-window book-card';
         card.innerHTML = `
-          <img class="book-img" alt="${c.name}">
+          <img class="book-img book-img-char" alt="${c.name}">
           <div>
             <span class="chapter-num">${c.chapter} ${c.age}歳</span>
             <h3 class="chapter-name">${c.name}</h3>
@@ -1315,7 +1339,7 @@ class PharmaChronicleApp {
         const card = document.createElement('div');
         card.className = 'dq-window book-card';
         card.innerHTML = `
-          <img class="book-img" alt="${m.name}">
+          <img class="book-img book-img-mon" alt="${m.name}">
           <div>
             <span class="chapter-num">第${m.ch}章</span>
             <h3 class="chapter-name">${m.name}</h3>

@@ -887,3 +887,96 @@ body.is-tablet .cast-grid{grid-template-columns:repeat(3,1fr)}
   font-size:.85rem;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,0.75);
 }
 .toast-box.err{border-color:#f87171;color:#fecaca}
+
+/* ==========================================================================
+   apple-design 反映層（2026-12-16）
+   押した瞬間の反応 / 割り込み可能な遷移 / 慣性スクロール /
+   44pxタップ領域 / reduced-motion / 文字階層。世界観・配色は不変。
+   ========================================================================== */
+:root{
+  --ad-ease:cubic-bezier(.22,1,.36,1);   /* 減衰感のある自然なイージング */
+  --ad-press:100ms ease-out;             /* 押下反応は即時 */
+}
+*{-webkit-tap-highlight-color:transparent}
+button,[role="button"],input,select,.novel-box,.q-fig img,.ult-ov,.bf-ov{
+  touch-action:manipulation;             /* ダブルタップズーム待ち（約300ms）を除去 */
+}
+button,[role="button"]{-webkit-user-select:none;user-select:none}
+button:focus-visible,[role="button"]:focus-visible,input:focus-visible{
+  outline:2px solid var(--gold-hi);outline-offset:2px;
+}
+/* 戻りはゆっくり減衰、押し込みは即時。transform/opacity/色のみ */
+.navbtn,.mode-card,.btn-primary,.btn-danger,.btn-life,.ep-btn,.seg-btn,
+.kai-btn,.ex-card,.hit-item,.branch-btn,.choice-btn,.hud-mini-btn,
+.life-item,.var-ox-btn,.tf-big-btn,.jump-cell,.novel-box{
+  transition:transform 180ms var(--ad-ease),opacity 160ms ease,
+    background-color 150ms ease,border-color 150ms ease,color 150ms ease,
+    filter 150ms ease,box-shadow 180ms ease;
+}
+button:not(:disabled):active{
+  transform:scale(.97);filter:brightness(1.14);
+  transition-duration:100ms;transition-timing-function:ease-out;
+}
+/* 大きなカードは縮小を控えめに（.985） */
+.mode-card:not(:disabled):active,.ex-card:not(:disabled):active,
+.kai-btn:not(:disabled):active,.hit-item:not(:disabled):active,
+.life-item:not(:disabled):active{transform:scale(.985)}
+/* セリフ枠タップの反応（中の分岐ボタンを押したときは二重にしない） */
+.novel-box{cursor:pointer}
+.novel-box:active:not(:has(.branch-btn:active)){filter:brightness(1.1)}
+.q-fig img:active{opacity:.85}
+
+/* 画面遷移: pushView/goBack/goTitle/popstate が .ad-enter を付ける。
+   アニメーション中も入力はロックしない（pointer-eventsに触れない） */
+@keyframes adIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes adInBack{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes adFade{from{opacity:0}to{opacity:1}}
+@keyframes adRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes adSheet{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+#app.ad-enter>*{animation:adIn 300ms var(--ad-ease) backwards}
+#app.ad-enter-back>*{animation:adInBack 260ms var(--ad-ease) backwards}
+/* セリフ送り: 枠は淡く切り替え、文字はタイプライター（タップで即全文・既存仕様） */
+.novel-box{animation:adFade 160ms ease-out}
+/* 解答後に現れる要素だけ、静かに浮かび上がる */
+.exp-box,.life-panel,.var-panel,.life-result{animation:adRise 240ms var(--ad-ease) backwards}
+/* モーダル・ライトボックス・トースト */
+.modal-ov{animation:adFade 200ms ease-out}
+.modal-card{animation:adSheet 300ms var(--ad-ease) backwards}
+.lightbox-ov{animation:adFade 200ms ease-out}
+.lightbox-ov img{animation:adSheet 260ms var(--ad-ease) backwards}
+.toast-box{animation:adFade 180ms ease-out}
+
+/* スクロール: 慣性を殺さず、内側スクロールの端で背景へ連鎖させない */
+.modal-card,.search-hits,.jump-grid,#logList{
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+}
+.modal-ov,.lightbox-ov,.ult-ov,.bf-ov{overscroll-behavior:contain}
+
+/* タップ領域44px以上（既存でほぼ充足。入力欄はiOSの自動ズーム回避で16px） */
+.search-inp{min-height:44px;font-size:16px}
+button{min-height:44px}
+.jump-cell{min-width:44px}
+
+/* 文字階層: 大きい見出しは字間を少し詰め、行間を締める。本文は行間を確保 */
+.sec-h{letter-spacing:.015em;line-height:1.28}
+.sec-sub-h{letter-spacing:.02em;line-height:1.35}
+.ch-title{letter-spacing:.02em;line-height:1.3}
+.mode-name{letter-spacing:.005em}
+.modal-card h3{letter-spacing:.01em;line-height:1.35}
+.ep-title{letter-spacing:.01em;line-height:1.4}
+.novel-text{line-height:1.8}
+.q-stem{line-height:1.8}
+.exp-sec p,.exp-sec li{line-height:1.75}
+
+/* 動きを減らす設定: 移動・拡大をやめ、淡い切り替えだけ残す */
+@media (prefers-reduced-motion:reduce){
+  #app.ad-enter>*,#app.ad-enter-back>*{animation:adFade 160ms ease-out backwards}
+  .exp-box,.life-panel,.var-panel,.life-result,
+  .modal-card,.lightbox-ov img{animation:adFade 160ms ease-out backwards}
+  button:not(:disabled):active{transform:none}
+  .mode-card:hover,.ex-card:hover:not(:disabled),.branch-btn:hover{transform:none}
+  .novel-portrait{animation:none;transition:opacity 160ms ease}
+  .ult-char{animation:none}
+  .ult-portrait-box,.ult-eyeband,.ult-bg{transition:none}
+  .novel-gauge-fill,.boss-bar{transition:none}
+}

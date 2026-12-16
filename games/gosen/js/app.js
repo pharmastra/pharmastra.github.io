@@ -103,6 +103,9 @@ var views = { home:document.getElementById("home"), chap:document.getElementById
 function show(name){
   Object.keys(views).forEach(function(k){ views[k].classList.toggle("hidden", k!==name); });
   window.scrollTo(0,0);
+  /* apple-design: 画面遷移の入場アニメーション（入力はロックしない） */
+  var v = views[name];
+  if(v){ v.classList.remove("ad-enter"); void v.offsetWidth; v.classList.add("ad-enter"); }
 }
 document.querySelectorAll("[data-go]").forEach(function(b){
   b.addEventListener("click", function(){ show(b.getAttribute("data-go")); });

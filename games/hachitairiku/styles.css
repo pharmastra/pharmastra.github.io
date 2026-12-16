@@ -144,7 +144,14 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
+}
+
+/* タイトルのキービジュアルは人物が右寄り。縦長画面で中央切り抜きにすると
+   人物が画面外へ出るため、人物側（右・やや上）を基準に切り抜く */
+#kv-main-img {
+  object-position: 75% 28%;
 }
 
 .bg-scrim {
@@ -405,7 +412,10 @@ body {
 
 .char-portrait {
   max-height: 240px;
+  max-width: 100%;
   width: auto;
+  height: auto;
+  object-fit: contain;
   border-radius: 10px;
   border: 2px solid rgba(229, 193, 88, 0.65);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
@@ -421,7 +431,10 @@ body {
 
 .monster-sprite {
   max-height: 200px;
+  max-width: 100%;
   width: auto;
+  height: auto;
+  object-fit: contain;
   filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.8));
 }
 
@@ -437,9 +450,13 @@ body {
 }
 
 .ally-mini-portrait {
+  flex: 0 0 auto;
   width: 56px;
   height: 56px;
   object-fit: cover;
+  /* 縦長（341×512）の人物画を円形に切り抜く。中央基準だと顔の上部が
+     切れるため上端基準にし、顔全体を円の中へ入れる */
+  object-position: center top;
   border-radius: 50%;
   border: 2px solid var(--gold-bright);
 }
@@ -585,12 +602,27 @@ body {
   gap: 8px;
 }
 
+/* 図鑑の画像は原画の縦横比そのままに表示し、上下左右とも切り抜かない。
+   以前は横長4:3＋中央切り抜きで、縦長（341×512）の人物画は顔の上部が、
+   正方形（512×512）の病魔画は頭部と足元が切れていた */
 .book-img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center top;
+  background: #0d1633;
   border-radius: 8px;
   border: 1px solid var(--gold-deep);
+}
+
+.book-img-char {
+  aspect-ratio: 341 / 512;
+}
+
+.book-img-mon {
+  aspect-ratio: 1 / 1;
 }
 
 .expr-switch {
@@ -699,6 +731,10 @@ body {
 
 .special-portrait {
   max-height: 44vh;
+  max-width: calc(100vw - 40px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
   border-radius: 12px;
   border: 3px solid var(--gold-bright);
   box-shadow: 0 0 36px rgba(229, 193, 88, 0.55);
@@ -794,3 +830,82 @@ body {
     max-height: 150px;
   }
 }
+
+/* ---- apple-design: 押した瞬間の反応・滑らかな遷移・タップ領域 ----
+   学習内容と世界観は変えず、触感だけを整える。反応は pointer-down
+   （:active）で即時に出し、確定は従来どおり離したとき（click）。 */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-overflow-scrolling: touch;
+}
+body { overscroll-behavior-y: auto; }
+
+button, [role="button"], a, input, select, textarea, summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button, [role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+  transition: transform 100ms ease-out, opacity 100ms ease-out, filter 100ms ease-out;
+}
+button:active:not(:disabled), [role="button"]:active,
+.dq-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  filter: brightness(0.94);
+}
+/* 大きなカード・モード選択は縮みを控えめに */
+.dq-btn-mode:active:not(:disabled),
+.chapter-card:active:not(:disabled) { transform: scale(0.985); }
+/* 小さいボタン類も44pxを下回らない */
+.dq-btn-sm, .dq-btn-lifeline { min-height: 44px; }
+
+/* 画面遷移・セリフ送り: transform/opacityのみ、減衰するイージング。
+   アニメーション中でも入力は止めない。 */
+@keyframes apple-screen-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes apple-line-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+.screen.active { animation: apple-screen-in 260ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+.dialogue-text.line-in, .question-text.line-in {
+  animation: apple-line-in 200ms cubic-bezier(0.22, 0.9, 0.24, 1) both;
+}
+
+/* スクロール: 慣性を殺さず、内側のスクロールは外へ連鎖させない */
+.modal-backdrop, .special-overlay {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+/* 必殺技カットインはタップで飛ばせる（入力を最後まで止めない） */
+.special-overlay { cursor: pointer; touch-action: manipulation; }
+
+/* 文字の階層: 大きい見出しは字間を少し詰め、行間は詰める */
+.title-logo { letter-spacing: -0.015em; line-height: 1.18; }
+.section-heading, .special-move-name { letter-spacing: -0.01em; line-height: 1.3; }
+.dialogue-text, .question-text { line-height: 1.8; }
+
+/* 動きを減らす設定: 移動・拡大・回転をやめ、淡い切り替えだけ残す */
+@media (prefers-reduced-motion: reduce) {
+  .screen.active,
+  .dialogue-text.line-in, .question-text.line-in {
+    animation: apple-fade 120ms ease both;
+  }
+  .special-overlay.beat-1 .special-radial,
+  .special-overlay.beat-2 .special-content,
+  .special-overlay.beat-3 .special-magic-circle,
+  .special-overlay.beat-4 .special-flash,
+  .monster-sprite.hit,
+  .record-bar-fill { animation: none !important; }
+  .special-overlay.beat-5 .special-content { transform: none; transition: none; }
+  button, [role="button"] { transition: opacity 100ms ease-out, filter 100ms ease-out; }
+  button:active:not(:disabled), [role="button"]:active,
+  .dq-btn:active:not(:disabled) {
+    transform: none;
+    opacity: 0.82;
+  }
+}
+@keyframes apple-fade { from { opacity: 0; } to { opacity: 1; } }

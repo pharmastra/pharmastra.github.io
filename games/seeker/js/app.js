@@ -181,17 +181,27 @@ function render(){
   else if(top.scr==="settings"){ curTitle="設定"; V.appendChild(viewSettings()); }
   setHeader();
 }
+/* apple-design: 画面遷移の入場アニメーション（入力はロックしない） */
+function adEnter(back){
+  const V = $("#view");
+  if(!V || !V.firstElementChild) return;
+  V.classList.remove("ad-enter", "ad-enter-back");
+  void V.offsetWidth;
+  V.classList.add(back ? "ad-enter-back" : "ad-enter");
+}
 function go(scr, params, skipPush){
   stack.push(Object.assign({scr:scr}, params||{}));
   if(!skipPush){ try{ history.pushState({n:stack.length}, ""); }catch(e){} }
   render();
+  adEnter(false);
 }
 function back(){
   if(stack.length<=1) return;
   stack.pop();
   render();
+  adEnter(true);
 }
-window.addEventListener("popstate", ()=>{ if(stack.length>1){ stack.pop(); render(); } });
+window.addEventListener("popstate", ()=>{ if(stack.length>1){ stack.pop(); render(); adEnter(true); } });
 $("#btnBack").addEventListener("click", ()=>{ try{ history.back(); }catch(e){ back(); } });
 $("#btnList").addEventListener("click", ()=>{ closeOverlay(); if(stack[stack.length-1].scr!=="areas") go("areas"); });
 $("#btnBgm").addEventListener("click", ()=>{ S.set.bgm = !S.set.bgm; save(); setHeader(); bgmApply(); });
@@ -509,6 +519,11 @@ function typeInto(el, text){
   stopType();
   const tw = { timer:null, dead:false, typing:true, finish:null };
   TW = tw;
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    el.textContent = text; tw.typing = false;
+    tw.finish = ()=>{ el.textContent = text; tw.typing = false; };
+    return tw;
+  }
   let i = 0; el.textContent = "";
   const step = ()=>{
     if(tw.dead) return;

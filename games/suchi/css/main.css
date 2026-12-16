@@ -41,3 +41,59 @@ main>div.mt-8>button{padding-top:.625rem!important;padding-bottom:.625rem!import
   main div:has(>img.h-12)>div{padding-top:.5rem!important;padding-bottom:.5rem!important}
   main p.whitespace-pre-line{line-height:1.45!important}
 }
+
+/* ---- apple-design: 押した瞬間の反応・滑らかな遷移・タップ領域 ----
+   学習内容と世界観は変えず、触感だけを整える。反応は pointer-down
+   （:active）で即時に出し、確定は従来どおり離したとき（click）。 */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-overflow-scrolling: touch;
+}
+body { line-height: 1.65; overscroll-behavior-y: auto; }
+
+/* 全ボタン・選択肢・カード: タップ遅延を消し、押下で即座に縮む */
+button, [role="button"], a, input, select, textarea, summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button, [role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+  transition: transform 100ms ease-out, opacity 100ms ease-out, filter 100ms ease-out;
+}
+button:active:not(:disabled), [role="button"]:active {
+  transform: scale(0.97);
+  filter: brightness(0.94);
+}
+
+/* 画面遷移: opacityに小さな浮き上がりを添え、減衰するイージングで。
+   アニメーション中でも入力は止めない（pointer-eventsに触れない）。 */
+@keyframes screen-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .screen-enter { animation: 260ms cubic-bezier(0.22, 0.9, 0.24, 1) both screen-fade-in; }
+}
+
+/* スクロール: 慣性を殺さず、内側のスクロールは外へ連鎖させない */
+[class*="overflow-y-auto"], [class*="overflow-auto"] {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* 文字の階層: 大きい見出しは字間を少し詰める（本文の行間は上で確保） */
+h1 { letter-spacing: -0.015em; line-height: 1.2; }
+h2 { letter-spacing: -0.01em; }
+
+/* 動きを減らす設定: 移動・拡大をやめ、淡い切り替えだけ残す */
+@media (prefers-reduced-motion: reduce) {
+  .screen-enter { animation: 120ms ease both apple-fade; }
+  .stage-zoom { animation: none !important; }
+  button, [role="button"] { transition: opacity 100ms ease-out, filter 100ms ease-out; }
+  button:active:not(:disabled), [role="button"]:active {
+    transform: none;
+    opacity: 0.82;
+  }
+}
+@keyframes apple-fade { from { opacity: 0; } to { opacity: 1; } }

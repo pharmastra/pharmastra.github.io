@@ -436,3 +436,88 @@ img{-webkit-user-drag:none; user-select:none;}
   .contentbox{padding-bottom:60px;}
   .wrap{padding-bottom:60px;}
 }
+
+/* ==========================================================================
+   apple-design 反映層（2026-12-16）
+   押した瞬間の反応 / 割り込み可能な遷移 / 慣性スクロール /
+   44pxタップ領域 / reduced-motion / 文字階層。世界観・配色は不変。
+   ========================================================================== */
+:root{
+  --ad-ease:cubic-bezier(.22,1,.36,1);
+}
+button,[role="button"],select,.dlg,.dcard{touch-action:manipulation;}
+button,[role="button"]{-webkit-user-select:none;user-select:none;}
+/* 戻りはゆっくり減衰、押し込みは即時。transform/opacity/色のみ */
+.hbtn,.btn,.acard,.epcard,.choice,.lifeitem,.ccard,.mm-pick,.mm-node,.dlg,.dcard{
+  transition:transform 180ms var(--ad-ease),opacity 160ms ease,
+    background-color 150ms ease,border-color 150ms ease,color 150ms ease,
+    filter 150ms ease,box-shadow 180ms ease;
+}
+button:not(:disabled):active{
+  transform:scale(.97);filter:brightness(1.08);
+  transition-duration:100ms;transition-timing-function:ease-out;
+}
+/* 大きなカードは縮小を控えめに（.985） */
+.acard:not(:disabled):active,.epcard:not(:disabled):active,
+.ccard:not(:disabled):active,.mm-node:not(:disabled):active{transform:scale(.985);}
+/* セリフ枠・ドリルカードのタップ反応 */
+.dlg:active{transform:scale(.99);filter:brightness(1.05);}
+.dcard:active{transform:scale(.99);}
+
+/* 画面遷移: go/back/popstate が #view に .ad-enter を付ける。入力はロックしない */
+@keyframes adIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes adInBack{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+@keyframes adFade{from{opacity:0;}to{opacity:1;}}
+@keyframes adRise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@keyframes adSheet{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes adPortrait{from{opacity:.4;transform:translateX(-50%) translateY(6px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+#view.ad-enter>*{animation:adIn 300ms var(--ad-ease) backwards;}
+#view.ad-enter-back>*{animation:adInBack 260ms var(--ad-ease) backwards;}
+/* セリフ送り: 枠と立ち絵は淡く切り替え（タップで即全文・既存仕様） */
+.dlg{animation:adFade 160ms ease-out;}
+.stagebox .portrait{animation:adPortrait 220ms var(--ad-ease) backwards;}
+/* 問題: 選択肢が少しずつ浮かび上がる（途中でもタップ可） */
+.qcard{animation:adRise 240ms var(--ad-ease) backwards;}
+.choices .choice{animation:adRise 260ms var(--ad-ease) backwards;}
+.choices .choice:nth-child(2){animation-delay:40ms;}
+.choices .choice:nth-child(3){animation-delay:80ms;}
+.choices .choice:nth-child(4){animation-delay:120ms;}
+.choices .choice:nth-child(5){animation-delay:160ms;}
+/* 解答後に現れる要素 */
+.verdict{animation:adFade 180ms ease-out backwards;}
+.react,.expl{animation:adRise 240ms var(--ad-ease) backwards;}
+/* ドリルカードのめくり */
+.dcard{animation:adRise 220ms var(--ad-ease) backwards;}
+/* 下から出るシートは下から、閉じる方向と対称に */
+.overlay{animation:adFade 200ms ease-out;}
+.sheet{animation:adSheet 320ms var(--ad-ease) backwards;}
+
+/* スクロール: 慣性を殺さず、内側スクロールの端で背景へ連鎖させない */
+.sheet{ -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+body[data-layout="tablet"] .contentbox{ -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+.overlay{overscroll-behavior:contain;}
+
+/* タップ領域44px以上 */
+.mm-pick{min-height:44px;}
+@media (max-width:860px){ #epNav .btn{min-height:44px;} }
+button{min-height:44px;}
+select.sel{font-size:16px;} /* iOSの自動ズーム回避 */
+
+/* 文字階層: 大きい見出しは字間を少し詰め、本文は行間を確保 */
+body{line-height:1.6;}
+.logo{letter-spacing:-.01em;line-height:1.12;}
+h2.sec{letter-spacing:.01em;line-height:1.3;}
+.acard .ti{letter-spacing:.01em;}
+.cdet-name{letter-spacing:.01em;}
+.dlg .txt{line-height:1.8;}
+.qcard .qtext{line-height:1.75;}
+.expl{line-height:1.8;}
+
+/* 動きを減らす設定: 移動・拡大をやめ、淡い切り替えだけ残す */
+@media (prefers-reduced-motion: reduce){
+  #view.ad-enter>*,#view.ad-enter-back>*{animation:adFade 160ms ease-out backwards;}
+  .qcard,.choices .choice,.react,.expl,.dcard,.sheet{animation:adFade 160ms ease-out backwards;}
+  .choices .choice{animation-delay:0ms;}
+  .stagebox .portrait{animation:adFade 160ms ease-out backwards;}
+  button:not(:disabled):active,.dlg:active,.dcard:active{transform:none;}
+}

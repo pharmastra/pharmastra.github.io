@@ -197,3 +197,70 @@
   @media (prefers-reduced-motion: reduce){
     .portrait{transition:none}
   }
+
+/* ==========================================================================
+   apple-design 反映層（2026-12-16）
+   押した瞬間の反応 / 割り込み可能な遷移 / 慣性スクロール /
+   44pxタップ領域 / reduced-motion / 文字階層。世界観・配色は不変。
+   ========================================================================== */
+:root{--ad-ease:cubic-bezier(.22,1,.36,1)}
+*{-webkit-tap-highlight-color:transparent}
+button,[role="button"],input,.dlg{touch-action:manipulation}
+button,[role="button"]{-webkit-user-select:none;user-select:none}
+button:focus-visible,[role="button"]:focus-visible,input:focus-visible{
+  outline:2px solid var(--gold);outline-offset:2px;
+}
+/* 戻りはゆっくり減衰、押し込みは即時。transform/opacity/色のみ */
+.btn,.subj-card,.result-item,.chap-item,.term-item,.choice,.sbtn,.crumb button,.dlg{
+  transition:transform 180ms var(--ad-ease),opacity 160ms ease,
+    background-color 150ms ease,border-color 150ms ease,color 150ms ease,
+    filter 150ms ease,box-shadow 180ms ease;
+}
+button:not(:disabled):active{
+  transform:scale(.97);filter:brightness(1.08);
+  transition-duration:100ms;transition-timing-function:ease-out;
+}
+/* 大きなカード・行は縮小を控えめに（.985） */
+.subj-card:not(:disabled):active,.chap-item:not(:disabled):active,
+.term-item:not(:disabled):active,.result-item:not(:disabled):active{transform:scale(.985)}
+/* セリフ枠タップの反応 */
+.dlg:active{transform:scale(.99);filter:brightness(1.07)}
+
+/* 画面遷移: show() が .ad-enter を付ける。入力はロックしない */
+@keyframes adIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes adFade{from{opacity:0}to{opacity:1}}
+@keyframes adRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.ad-enter{animation:adIn 300ms var(--ad-ease) backwards}
+#stage.ad-enter{animation:adFade 240ms ease-out backwards}
+/* 選択肢が少しずつ浮かび上がる（途中でもタップ可） */
+.choice{animation:adRise 260ms var(--ad-ease) backwards}
+.choice:nth-of-type(2){animation-delay:40ms}
+.choice:nth-of-type(3){animation-delay:80ms}
+.choice:nth-of-type(4){animation-delay:120ms}
+.endpanel:not(.hidden){animation:adRise 260ms var(--ad-ease) backwards}
+/* 立ち絵の切り替えは減衰イージングで */
+.portrait{transition:opacity 220ms var(--ad-ease)}
+
+/* スクロール: 舞台の端で背景ページへ連鎖させない。ページ自体は慣性スクロールのまま */
+#stage{overscroll-behavior:contain}
+
+/* タップ領域44px以上 */
+.sbtn{min-height:44px}
+.crumb button{min-height:44px;padding:10px 6px}
+.search-row input,.term-tools input{font-size:16px} /* iOSの自動ズーム回避 */
+
+/* 文字階層: 大きい見出しは字間を少し詰め、本文は行間を確保 */
+body{line-height:1.6}
+.hero h1{letter-spacing:.02em;line-height:1.18}
+h2.sec{letter-spacing:.01em;line-height:1.35}
+.subj-card .nm{letter-spacing:.01em;line-height:1.25}
+.topbar .ttl{letter-spacing:.02em}
+.dlg-text{line-height:1.9}
+
+/* 動きを減らす設定: 移動・拡大をやめ、淡い切り替えだけ残す */
+@media (prefers-reduced-motion: reduce){
+  .ad-enter{animation:adFade 160ms ease-out backwards}
+  .choice,.endpanel:not(.hidden){animation:adFade 160ms ease-out backwards;animation-delay:0ms}
+  button:not(:disabled):active,.dlg:active{transform:none}
+  .portrait{transition:opacity 160ms ease}
+}

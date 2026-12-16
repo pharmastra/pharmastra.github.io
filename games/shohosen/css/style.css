@@ -757,3 +757,71 @@
       @media (min-width:1024px) and (orientation:landscape){
         #screen-play:has(.stagearea) .playbody{padding-top:18px}
       }
+
+      /* ---- apple-design: 押した瞬間の反応・滑らかな遷移・タップ領域 ----
+         学習内容と世界観は変えず、触感だけを整える。反応は pointer-down
+         （:active）で即時に出し、確定は従来どおり離したとき（click）。 */
+      html{
+        -webkit-tap-highlight-color:transparent;
+        -webkit-overflow-scrolling:touch;
+      }
+      body{line-height:1.65; overscroll-behavior-y:auto}
+      button,[role="button"],a,input,select,textarea,summary{
+        touch-action:manipulation;
+        -webkit-tap-highlight-color:transparent;
+      }
+      button,[role="button"]{
+        min-height:44px; min-width:44px;
+        transition:transform 100ms ease-out, opacity 100ms ease-out, filter 100ms ease-out;
+      }
+      button:active:not(:disabled),[role="button"]:active,
+      .playnav button:active,.branchbtn:active{
+        transform:scale(.97);
+        filter:brightness(.94);
+      }
+      /* 大きなカードは縮みを控えめに */
+      .modecard:active,.groupcard:active,.roundcard:active,.storycard:active,
+      .castcard:active,.rescard:active,.qcard:active{transform:scale(.985)}
+      /* 従来44px未満だった箇所 */
+      #bgmBtn{min-height:44px}
+      .playnav button{min-height:44px}
+      .backlink{min-height:44px}
+      /* セリフ送り面: 押した瞬間にわずかに沈む（送り自体はclickで確定） */
+      .dialogue{transition:opacity 100ms ease-out}
+      .dialogue:active{opacity:.88}
+
+      /* 画面遷移・セリフ送り: transform/opacityのみ、減衰するイージング。
+         アニメーション中でも入力は止めない。 */
+      @keyframes apple-screen-in{
+        from{opacity:0; transform:translateY(8px)}
+        to{opacity:1; transform:none}
+      }
+      @keyframes apple-line-in{
+        from{opacity:0; transform:translateY(5px)}
+        to{opacity:1; transform:none}
+      }
+      .screen.active{animation:apple-screen-in 260ms cubic-bezier(.22,.9,.24,1) both}
+      .dialogue,.introline{animation:apple-line-in 200ms cubic-bezier(.22,.9,.24,1) both}
+
+      /* スクロール: 慣性を殺さず、内側のスクロールは外へ連鎖させない */
+      .loglist,#screen-play .playbody,.dlgtext{
+        -webkit-overflow-scrolling:touch;
+        overscroll-behavior:contain;
+      }
+
+      /* 文字の階層: 大きい見出しは字間を少し詰め、行間は詰める */
+      .logo{letter-spacing:-.015em; line-height:1.12}
+      .pagehead h2{letter-spacing:-.01em; line-height:1.3}
+      h1,h2{letter-spacing:-.01em}
+
+      /* 動きを減らす設定: 移動・拡大・背景ズームをやめ、淡い切り替えだけ残す
+         （既存の animation:none 一括指定より、こちらの淡いフェードを優先） */
+      @media (prefers-reduced-motion: reduce){
+        .screen.active,.dialogue,.introline{animation:apple-fade 120ms ease both !important}
+        button,[role="button"]{transition:opacity 100ms ease-out, filter 100ms ease-out !important}
+        button:active:not(:disabled),[role="button"]:active,
+        .playnav button:active,.branchbtn:active{transform:none; opacity:.82}
+        .dialogue:active{opacity:.82}
+      }
+      @keyframes apple-fade{from{opacity:0} to{opacity:1}}
+      .mini-link{min-height:44px}

@@ -883,12 +883,22 @@ function syncTopbar() {
   btnList.hidden = (cur.name === "title" || cur.name === "chapters");
 }
 
+/* apple-design: 画面遷移の入場アニメーション（入力はロックしない） */
+function adEnter(back) {
+  const a = document.getElementById("app");
+  if (!a || !a.firstElementChild) return;
+  a.classList.remove("ad-enter", "ad-enter-back");
+  void a.offsetWidth; /* アニメーションを最初から再生させる */
+  a.classList.add(back ? "ad-enter-back" : "ad-enter");
+}
+
 function pushView(v) {
   saveStoryBookmark();
   viewStack.push(v);
   try { history.pushState({ depth: viewStack.length }, ""); } catch (e) {}
   render();
   window.scrollTo(0, 0);
+  adEnter(false);
 }
 function goBack() {
   stopMockTimer();
@@ -897,6 +907,7 @@ function goBack() {
     viewStack.pop();
     render();
     window.scrollTo(0, 0);
+    adEnter(true);
   }
 }
 function goTitle() {
@@ -905,6 +916,7 @@ function goTitle() {
   viewStack = [{ name: "title" }];
   render();
   window.scrollTo(0, 0);
+  adEnter(true);
 }
 window.addEventListener("popstate", () => {
   if (viewStack.length > 1) {
@@ -912,6 +924,7 @@ window.addEventListener("popstate", () => {
     saveStoryBookmark();
     viewStack.pop();
     render();
+    adEnter(true);
   }
 });
 
