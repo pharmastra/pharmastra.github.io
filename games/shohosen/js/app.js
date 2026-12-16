@@ -1063,11 +1063,70 @@
         saveBookmark();
         window.scrollTo(0, 0);
       }
+      /* 長いセリフ・地の文は、表示枠の実寸で測って文の切れ目でページ分けする。
+         固定高さの枠の中でスクロールしないと末尾が読めない状態をなくすため。 */
+      function splitDialoguePages(text, dlgEl){
+        var cap = parseFloat(window.getComputedStyle(dlgEl).maxHeight);
+        if (!cap || !isFinite(cap) || dlgEl.scrollHeight <= dlgEl.clientHeight + 1) return [text];
+        var clone = document.createElement("p");
+        clone.className = "dlgtext";
+        clone.setAttribute("aria-hidden", "true");
+        clone.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;max-height:none;min-height:0;overflow:hidden;width:" + dlgEl.clientWidth + "px";
+        dlgEl.parentNode.appendChild(clone);
+        function fits(t){
+          clone.textContent = t;
+          return clone.scrollHeight <= cap + 1;
+        }
+        var chunks = [], cur = "";
+        function flush(){ if (cur){ chunks.push(cur); cur = ""; } }
+        function addUnit(unit){
+          if (fits(cur + unit)){ cur += unit; return; }
+          if (cur && !/[。！？、，・：；）」』はがをにへとでもやの]$/.test(cur)){
+            for (var i = Math.max(1, cur.length - 16); i < cur.length; i++){
+              if (!/[、，・はがをにへとでもやの：；）」』]/.test(cur[i - 1])) continue;
+              var head = cur.slice(0, i), tail = cur.slice(i);
+              if (fits(head) && fits(tail + unit)){ chunks.push(head); cur = tail + unit; return; }
+            }
+          }
+          flush();
+          if (fits(unit)){ cur = unit; return; }
+          var clauses = unit.match(/[^、，；：・]+[、，；：・]?/g) || [unit];
+          if (clauses.length > 1){ clauses.forEach(addUnit); return; }
+          if (window.Intl && Intl.Segmenter){
+            var words = Array.from(new Intl.Segmenter("ja", {granularity:"word"}).segment(unit), function(s){ return s.segment; });
+            if (words.length > 1){ words.forEach(addUnit); return; }
+          }
+          var rest = unit;
+          while (rest && !fits(rest)){
+            var lo = 1, hi = rest.length;
+            while (lo < hi){
+              var mid = Math.ceil((lo + hi) / 2);
+              if (fits(rest.slice(0, mid))) lo = mid; else hi = mid - 1;
+            }
+            chunks.push(rest.slice(0, lo));
+            rest = rest.slice(lo);
+          }
+          cur = rest;
+        }
+        (text.match(/[^。！？\n]+[。！？]+[」』）)]*|[^。！？\n]+/g) || [text]).forEach(addUnit);
+        flush();
+        clone.remove();
+        return chunks.length ? chunks : [text];
+      }
       function renderLineItem(item){
         var P = state.play, body = document.getElementById("playBody");
         logPush(item);
         body.innerHTML = actHeadHTML(item) + dialogueHTML(item) + '<div class="bottom-space"></div>';
+        var dlgText = body.querySelector(".dlgtext");
+        var pages = splitDialoguePages(item.text, dlgText);
+        var page = 0;
+        if (pages.length > 1) dlgText.textContent = pages[0];
         document.getElementById("dlgBox").addEventListener("click", function(){
+          if (page < pages.length - 1){
+            page++;
+            dlgText.textContent = pages[page];
+            return;
+          }
           P.pos++; renderPlay();
         });
         bindPlayFooter();
