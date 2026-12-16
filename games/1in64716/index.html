@@ -772,7 +772,7 @@
                     <div id="playerUniv" style="font-size:11px;color:#cbd5e1;"></div>
                   </div>
                 </div>
-                <div id="hudPatternPill" class="hud-pill">発見パターン 0 / 1,280</div>
+                <div id="hudPatternPill" class="hud-pill">発見パターン 0 / 648</div>
               </div>
             </div>
             <div class="stats-row">
@@ -907,11 +907,11 @@
   <section id="tab-records" class="tab-panel">
     <div class="panel">
       <div class="section-h">
-        <span>プレイ記録と1,280パターン図鑑</span>
+        <span>プレイ記録と648パターン図鑑</span>
         <button class="btn-danger" id="btnResetSave">記録を初期化する</button>
       </div>
       <div class="kpi-grid" id="recordsKpi"></div>
-      <div class="section-h" style="margin-top:8px;"><span>到達した進路・エンディング（全8種）</span></div>
+      <div class="section-h" style="margin-top:8px;"><span>到達した進路・エンディング（全12種）</span></div>
       <div id="endingsGrid" class="gallery-grid-sprites" style="margin-bottom:18px;"></div>
       <div class="section-h"><span>直近に発見したパターン</span></div>
       <div id="patternSampleList" class="log-list" style="max-height:320px;"></div>
@@ -996,7 +996,11 @@ const ENDINGS = [
   { id: "grad_school", title: "薬学系大学院 博士課程進学", scene: "bg_03", desc: "さらなる研究を極め、次世代の薬学を切り拓くアカデミアの道。" },
   { id: "revenge_pass", title: "翌年に合格して手にした薬剤師免許", scene: "bg_09", desc: "悔しさを力に変えて勉強し直し、翌年の国家試験に合格した道。" },
   { id: "career_shift", title: "薬学の素養を活かした別業界キャリア", scene: "bg_10", desc: "MR・ヘルスケアIT・公務員など、資格にとらわれない新たな道。" },
-  { id: "straight_crown", title: "留年なしで合格し、希望の進路へ", scene: "bg_09", desc: "留年することなく国家試験に合格し、希望の進路を勝ち取った道。" }
+  { id: "straight_crown", title: "留年なしで合格し、希望の進路へ", scene: "bg_09", desc: "留年することなく国家試験に合格し、希望の進路を勝ち取った道。" },
+  { id: "public_servant", title: "行政で働く薬剤師・公務員", scene: "bg_10", desc: "保健所や行政機関で、地域の医薬品安全と公衆衛生を支える道。" },
+  { id: "industry_medical", title: "製薬企業のメディカル・学術職", scene: "bg_10", desc: "医薬品情報や学術の専門性で、医療現場と企業をつなぐ道。" },
+  { id: "repeat_pass", title: "留年を乗り越えて合格した薬剤師", scene: "bg_09", desc: "遠回りした分だけ、患者さんや後輩の気持ちが分かる薬剤師への道。" },
+  { id: "friends_pass", title: "同期と励まし合って合格した薬剤師", scene: "bg_12", desc: "勉強会と励まし合いが力になり、同期とともに合格を勝ち取った道。" }
 ];
 
 const FIRST_NAMES = ["陽太","蓮","湊","悠真","陸","翔太","健斗","大輝","結菜","葵","凛","陽菜","美咲","さくら","千尋","彩花"];
@@ -1017,7 +1021,7 @@ const LAB_TYPES = [
   { id: "hyg", label: "衛生・法規・社会薬学系" }
 ];
 
-// 16 Core Story Beats across 6 years (each has 2 choices + university sector/living/outcome variants => 64+ rich event branches x 20 contextual variants = 1,280 patterns!)
+// 37 story beats across 6 years (6 per year + ending), 3 choices each, flags and living-mode branches
 const TIMELINE = [
   {
     step: 0, year: 1, term: "1年次 春", scene: "bg_01", badge: "入学式", item: 14,
@@ -1025,147 +1029,384 @@ const TIMELINE = [
     text: (s) => `${s.univ.name}（${s.univ.type}）の門をくぐった。全国81学部・入学定員11,287名のうちの1人として、${s.living.start}。配布された分厚いシラバスに、6年後の国家試験までの長い道のりを実感した。`,
     choices: [
       { label: "最初の講義から前列でノートを取る", hint: "学力が上がる・少し疲れる", eff: { study: 9, stamina: -4, mental: 3 }, log: "入学直後から講義を前列で受け、ノートを丁寧に取った。" },
-      { label: "新歓やサークルで同期と仲良くなる", hint: "気持ちが楽になる・お金は少し使う", eff: { mental: 10, money: -6, study: 2 }, log: "同期と仲良くなり、授業や試験の情報を分け合えるようになった。" }
+      { label: "新歓やサークルで同期と仲良くなる", hint: "気持ちが楽になる・お金は少し使う", eff: { mental: 10, money: -6, study: 2 }, flag: "friends", log: "同期と仲良くなり、授業や試験の情報を分け合えるようになった。" },
+      { label: "薬草園と図書館の場所をまず覚える", hint: "大学生活の土台ができる", eff: { study: 5, mental: 5, stamina: 2 }, log: "キャンパスの自習場所を押さえ、落ち着いて勉強できる環境を作った。" },
     ]
   },
   {
-    step: 1, year: 1, term: "1年次 秋", scene: "bg_02", badge: "基礎科目", item: 1,
+    step: 1, year: 1, term: "1年次 春", scene: "bg_02", badge: "履修登録", item: null,
+    title: "履修の組み方で1年の忙しさが決まる",
+    text: (s) => `必修科目の合間に、教養科目や語学をどう入れるかで1週間の形が変わる。${s.living.id==='alone'?'一人暮らしの家事の時間も考えなければならない。':'通学時間も含めて、無理のない時間割にしたい。'}`,
+    choices: [
+      { label: "興味のある教養科目を幅広く取る", hint: "視野が広がる・少し忙しくなる", eff: { study: 6, mental: 5, stamina: -4 }, log: "薬学以外の学びにも触れ、視野が広がった。" },
+      { label: "空きコマを作って復習の時間にする", hint: "学力が安定して上がる", eff: { study: 8, stamina: 2, mental: 2 }, log: "空きコマを復習に使い、講義の内容をその週のうちに定着させた。" },
+      { label: "先輩に聞いて楽な科目で固める", hint: "気持ちは楽・学びは少なめ", eff: { mental: 7, stamina: 5, study: -2 }, log: "無理のない時間割で大学生活に慣れることを優先した。" },
+    ]
+  },
+  {
+    step: 2, year: 1, term: "1年次 夏", scene: "bg_12", badge: "サークル・バイト", item: null,
+    title: "夏休み前の分かれ道、部活かバイトか",
+    text: (s) => `前期の講義にも慣れてきた。夏休みをどう使うかで、秋からの生活が変わる。${s.living.id==='alone'?'家賃のために収入もほしいところだ。':'実家暮らしでお金には余裕があるが、自分で稼ぐ経験もしてみたい。'}`,
+    choices: [
+      { label: "運動系サークルに入って体を動かす", hint: "体力がつく・同期が増える", eff: { stamina: 10, mental: 7, study: -2 }, flag: "friends", log: "サークルで汗を流し、体力と友人が増えた。" },
+      { label: "ドラッグストアでバイトを始める", hint: "お金が増える・薬の名前を覚える", eff: { money: 12, study: 4, stamina: -6 }, flag: "drugstore", log: "売場で市販薬の名前と使い方を少しずつ覚えた。" },
+      { label: "家庭教師のバイトで教える力をつける", hint: "お金が増える・説明が上手くなる", eff: { money: 10, study: 6, stamina: -5 }, log: "人に教えることで、自分の理解も深まった。" },
+    ]
+  },
+  {
+    step: 3, year: 1, term: "1年次 秋", scene: "bg_02", badge: "基礎科目", item: 1,
     title: "物理・化学・生物の基礎科目が一気に始まる",
-    text: (s) => `高校までの暗記とは別次元の有機化学や物理化学が始まった。${s.univ.type === "国立" ? "進度の速い講義と原書ベースの資料" : "毎回の小テストと出席確認"}に追われ、放課後の図書室はすでに満席に近い。`,
+    text: (s) => `高校までの暗記とは別次元の有機化学や物理化学が始まった。${s.univ.type==='国立'?'進度の速い講義と原書ベースの資料':'毎回の小テストと出席確認'}に追われ、放課後の図書室はすでに満席に近い。`,
     choices: [
       { label: "反応機構を紙に書いて徹底理解する", hint: "学力が大きく上がる・疲れる", eff: { study: 11, stamina: -7, mental: -2 }, log: "有機化学の反応機構を自力で整理した。" },
-      { label: "先輩の過去問と要点ノートを頼る", hint: "無理なく単位を取る", eff: { study: 6, mental: 5, money: -3 }, log: "先輩のノートを参考に、要点を絞って勉強した。" }
+      { label: "先輩の過去問と要点ノートを頼る", hint: "無理なく単位を取る", eff: { study: 6, mental: 5, money: -3 }, log: "先輩のノートを参考に、要点を絞って勉強した。" },
+      { label: "同期と週1回の勉強会を始める", hint: "気持ちが安定する・理解が進む", eff: { study: 8, mental: 7, stamina: -3 }, flag: "friends", log: "勉強会で分からない所をその場で解決できるようになった。" },
     ]
   },
   {
-    step: 2, year: 1, term: "1年次 冬", scene: "bg_04", badge: "進級判定", item: 9,
-    title: "初めての定期試験と1年次進級の壁",
-    text: (s) => `1月下旬、深夜の${s.living.room}でホットコーヒーを片手に試験範囲を詰め込む。${s.univ.name}の5年次進級率は実測${s.univ.p5 !== null ? s.univ.p5 + "%" : "区分平均水準"}。ここで落とすと春休みの予定が再試験の勉強で埋まる。${s.living.id === "alone" ? "家賃の支払いも待ってはくれない。" : "実家なので生活の心配はないが、家族の期待は重い。"}`,
+    step: 4, year: 1, term: "1年次 冬", scene: "bg_04", badge: "定期試験対策", item: null,
+    title: "初めての定期試験、勉強法を試す",
+    text: (s) => `試験範囲の広さに圧倒される。${s.living.room}で机に向かう夜が増え、どの科目から手を付けるかで結果が変わりそうだ。`,
+    choices: [
+      { label: "全科目の過去問を一通り解いて弱点を知る", hint: "学力が上がる・疲れる", eff: { study: 10, stamina: -6, mental: 1 }, log: "過去問で弱点を見つけ、優先順位をつけて勉強した。" },
+      { label: "得意科目を固めて確実に単位を取る", hint: "気持ちが安定する", eff: { study: 6, mental: 6, stamina: -2 }, log: "得意科目で確実に点を取り、気持ちに余裕を持って臨んだ。" },
+      { label: "徹夜続きで全範囲を詰め込む", hint: "知識は増える・体調を崩しやすい", eff: { study: 9, stamina: -12, mental: -6 }, log: "徹夜で詰め込んだが、試験本番は眠気との戦いになった。" },
+    ]
+  },
+  {
+    step: 5, year: 1, term: "1年次 冬", scene: "bg_04", badge: "進級判定", item: 9,
+    title: "1年次進級の壁",
+    text: (s) => `1月下旬、深夜の${s.living.room}でホットコーヒーを片手に試験範囲を詰め込む。${s.univ.name}の5年次進級率は実測${s.univ.p5!==null?s.univ.p5+'%':'区分平均水準'}。ここで落とすと春休みの予定が再試験の勉強で埋まる。${s.living.id==='alone'?'家賃の支払いも待ってはくれない。':'実家なので生活の心配はないが、家族の期待は重い。'}`,
     milestone: "promote_y1",
     choices: [
       { label: "夜遅くまで全科目の過去問を解く", hint: "進級しやすくなる・かなり疲れる", eff: { study: 9, stamina: -10, mental: -3 }, log: "深夜の追い込みで1年次試験に挑んだ。" },
-      { label: "睡眠6時間を死守して重要単元に絞る", hint: "体調を保てる・仕上がりは標準的", eff: { study: 5, stamina: 4, mental: 4 }, log: "生活リズムを崩さず重要単元で勝負した。" }
+      { label: "睡眠6時間を死守して重要単元に絞る", hint: "体調を保てる・仕上がりは標準的", eff: { study: 5, stamina: 4, mental: 4 }, log: "生活リズムを崩さず重要単元で勝負した。" },
+      { label: "友人と答案を照らし合わせて最終確認する", hint: "気持ちが楽になる・学力も上がる", eff: { study: 7, mental: 7, stamina: -4 }, flag: "friends", log: "友人と確認し合い、思い込みの誤りに気づけた。" },
     ]
   },
   {
-    step: 3, year: 2, term: "2年次 春", scene: "bg_03", badge: "基礎実習", item: 0,
+    step: 6, year: 2, term: "2年次 春", scene: "bg_03", badge: "基礎実習", item: 0,
     title: "白衣に袖を通す有機・分析化学実験",
     text: (s) => `いよいよ本格的な実験実習がスタート。滴定のわずかな色の変化や合成収率に一喜一憂し、終われば毎週の考察レポートが待ち受ける。`,
     choices: [
       { label: "実験ノートと考察を文献まで調べて書く", hint: "学力と評価が上がる・疲れる", eff: { study: 10, stamina: -6, mental: 2 }, log: "実験レポートを丁寧に仕上げて高評価を得た。" },
-      { label: "班のメンバーと分担して手際よく進める", hint: "疲れにくい・気持ちが楽になる", eff: { study: 5, stamina: 3, mental: 7 }, log: "実習班で協力し、レポートの山を乗り越えた。" }
+      { label: "班のメンバーと分担して手際よく進める", hint: "疲れにくい・気持ちが楽になる", eff: { study: 5, stamina: 3, mental: 7 }, flag: "friends", log: "実習班で協力し、レポートの山を乗り越えた。" },
+      { label: "実験の失敗を記録して次に活かす", hint: "あとまで残る力がつく", eff: { study: 8, mental: 4, stamina: -4 }, flag: "research", log: "失敗の原因を記録し、実験の腕が上がった。" },
     ]
   },
   {
-    step: 4, year: 2, term: "2年次 秋", scene: "bg_12", badge: "専門科目", item: 4,
+    step: 7, year: 2, term: "2年次 春", scene: "bg_02", badge: "有機化学の壁", item: null,
+    title: "有機化学の壁にぶつかる",
+    text: (s) => `反応の種類が一気に増え、丸暗記では追いつかなくなった。同期の中にも、ここでつまずく人が出始める。`,
+    choices: [
+      { label: "電子の動きから反応を理解し直す", hint: "学力が大きく上がる", eff: { study: 12, stamina: -6, mental: 2 }, log: "反応の仕組みが見えるようになり、有機化学が楽しくなった。" },
+      { label: "問題集を繰り返して型を覚える", hint: "安定して点が取れる", eff: { study: 8, stamina: -5, mental: -1 }, log: "繰り返し解くことで、試験で迷わなくなった。" },
+      { label: "得意な同期に教えてもらう", hint: "気持ちが楽になる", eff: { study: 6, mental: 7, stamina: -2 }, flag: "friends", log: "同期の説明で、つまずいていた所が解けた。" },
+    ]
+  },
+  {
+    step: 8, year: 2, term: "2年次 夏", scene: "bg_10", badge: "研究室見学", item: null,
+    title: "研究室見学で将来を思い描く",
+    text: (s) => `夏休みに研究室見学の案内が届いた。実験台の向こうで先輩たちが研究に没頭している。自分はどんな薬剤師になりたいのか、初めて真剣に考えた。`,
+    choices: [
+      { label: "創薬・有機化学系の研究室を見学する", hint: "研究への関心が高まる", eff: { study: 6, mental: 6, stamina: -3 }, flag: "research", log: "新しい薬を作る研究の現場に心が動いた。" },
+      { label: "臨床・薬理系の研究室を見学する", hint: "患者さんに近い仕事に惹かれる", eff: { study: 6, mental: 6, stamina: -3 }, flag: "hospital", log: "臨床に近い研究を見て、病院で働く姿を思い描いた。" },
+      { label: "見学はそこそこに、夏はしっかり休む", hint: "体力と気持ちが回復する", eff: { stamina: 10, mental: 9, study: -2 }, log: "しっかり休んで、秋からの講義に備えた。" },
+    ]
+  },
+  {
+    step: 9, year: 2, term: "2年次 秋", scene: "bg_12", badge: "専門科目", item: 4,
     title: "薬理学と病態・薬物治療で覚える薬の多さ",
     text: (s) => `雨の夕暮れ、カフェで同期と集まり作用機序と副作用を出し合う。カタカナの医薬品名が何百も並び、語呂合わせが頭の中を駆け巡る。`,
     choices: [
       { label: "受容体の仕組みから理解する", hint: "あとまで残る理解になる", eff: { study: 11, mental: -2, stamina: -4 }, log: "薬理を受容体メカニズムから体系化した。" },
-      { label: "同期と問題を出し合って覚える", hint: "気持ちが回復する・お金は少し使う", eff: { study: 7, mental: 9, money: -5 }, log: "同期と問題を出し合い、薬の名前と作用を覚えた。" }
+      { label: "同期と問題を出し合って覚える", hint: "気持ちが回復する・お金は少し使う", eff: { study: 7, mental: 9, money: -5 }, flag: "friends", log: "同期と問題を出し合い、薬の名前と作用を覚えた。" },
+      { label: "疾患ごとに薬を表にまとめる", hint: "整理が進む・時間がかかる", eff: { study: 10, stamina: -6, mental: 2 }, log: "疾患と薬の対応表を作り、全体像が見えた。" },
     ]
   },
   {
-    step: 5, year: 2, term: "2年次 冬", scene: "bg_02", badge: "折り返し前", item: 7,
+    step: 10, year: 2, term: "2年次 秋", scene: "bg_04", badge: "留年の危機", item: null,
+    title: "中間試験の結果に青ざめる",
+    text: (s) => `中間試験で思うように点が取れなかった。このままでは留年の文字が現実になる。${s.living.id==='alone'?'留年すれば家賃も学費も1年分増える。':'家族にどう説明するか考えると気が重い。'}`,
+    choices: [
+      { label: "教員のオフィスアワーに通って質問する", hint: "学力が上がる・気持ちも立て直せる", eff: { study: 10, mental: 5, stamina: -4 }, log: "教員に直接聞くことで、理解の穴が埋まった。" },
+      { label: "バイトとサークルを減らして勉強に集中する", hint: "学力が上がる・収入と楽しみは減る", eff: { study: 11, money: -8, mental: -4 }, log: "生活を勉強中心に切り替え、巻き返しを図った。" },
+      { label: "気分転換に旅行して気持ちを切り替える", hint: "気持ちは回復する・勉強は進まない", eff: { mental: 11, stamina: 6, study: -4, money: -8 }, log: "思い切って休んだことで、かえって集中できるようになった。" },
+    ]
+  },
+  {
+    step: 11, year: 2, term: "2年次 冬", scene: "bg_02", badge: "折り返し前", item: 7,
     title: "生薬・漢方と薬剤学の連続試験",
     text: (s) => `2年次の後期試験は科目数が一気に増える。${s.living.life}も固まってきたが、ここで単位を落とすと3年次以降の過密日程が一気に厳しくなる。`,
     milestone: "promote_y2",
     choices: [
       { label: "バイトを休んで試験勉強に集中する", hint: "学力が上がる・収入は減る", eff: { study: 10, money: -10, stamina: -3 }, log: "試験勉強に集中し、余裕を持って乗り切った。" },
-      { label: "通学時間に暗記カードで勉強する", hint: "収入は保てる・学力はほどほど", eff: { study: 6, money: 5, stamina: -4 }, log: "通学時間を使って、生活と試験勉強を両立した。" }
+      { label: "通学時間に暗記カードで勉強する", hint: "収入は保てる・学力はほどほど", eff: { study: 6, money: 5, stamina: -4 }, log: "通学時間を使って、生活と試験勉強を両立した。" },
+      { label: "生薬の標本を見て実物で覚える", hint: "記憶に残りやすい", eff: { study: 8, mental: 5, stamina: -3 }, log: "実物を見て覚えた生薬は、試験でも思い出せた。" },
     ]
   },
   {
-    step: 6, year: 3, term: "3年次 春", scene: "bg_03", badge: "研究室配属", item: 3,
+    step: 12, year: 3, term: "3年次 春", scene: "bg_03", badge: "研究室配属", item: 3,
     title: "進路を左右する研究室配属の選択",
     text: (s) => `配属先は「${s.lab.label}」に決まった。真新しい白衣を着て先輩の指導を受けながら、実験手技や文献抄読のいろはを叩き込まれる。`,
     choices: [
       { label: "論文を読む会と実験に積極的に取り組む", hint: "研究への関心と学力が上がる", eff: { study: 9, stamina: -6, mental: 4 }, flag: "research", log: "研究室活動に打ち込み、研究職への視野が広がった。" },
-      { label: "研究室の時間を決めて国試勉強と両立する", hint: "体力と気持ちを保てる", eff: { study: 5, stamina: 5, mental: 6 }, log: "研究室と試験勉強のバランスを上手に保った。" }
+      { label: "研究室の時間を決めて国試勉強と両立する", hint: "体力と気持ちを保てる", eff: { study: 5, stamina: 5, mental: 6 }, log: "研究室と試験勉強のバランスを上手に保った。" },
+      { label: "先輩の就職先を聞いて進路を考える", hint: "進路の見通しが立つ", eff: { study: 4, mental: 7, money: 2 }, log: "先輩の話から、卒業後の姿が具体的になった。" },
     ]
   },
   {
-    step: 7, year: 3, term: "3年次 秋", scene: "bg_02", badge: "法規・衛生", item: 13,
+    step: 13, year: 3, term: "3年次 春", scene: "bg_02", badge: "薬理・病態の山場", item: null,
+    title: "薬理と病態、3年次の山場",
+    text: (s) => `循環器、呼吸器、消化器と、疾患と薬の組み合わせが次々に増える。覚える量は2年次とは比べものにならない。`,
+    choices: [
+      { label: "症例問題で疾患と薬をつなげて覚える", hint: "臨床の力がつく", eff: { study: 11, stamina: -6, mental: 2 }, flag: "hospital", log: "症例を通して、薬の使い分けが見えるようになった。" },
+      { label: "暗記カードを毎日回す", hint: "安定して覚えられる", eff: { study: 8, stamina: -4, mental: -1 }, log: "毎日の積み重ねで、薬の名前が自然に出てくるようになった。" },
+      { label: "同期と疾患ごとに担当を分けて教え合う", hint: "気持ちが楽になる・理解が進む", eff: { study: 8, mental: 8, stamina: -3 }, flag: "friends", log: "教える側になることで、自分の理解も深まった。" },
+    ]
+  },
+  {
+    step: 14, year: 3, term: "3年次 夏", scene: "bg_12", badge: "友人の留年", item: null,
+    title: "友人の留年を聞いた夏",
+    text: (s) => `仲の良かった同期が留年することになった。来年は別の学年で学ぶことになる。薬学部の厳しさを、身近な形で思い知らされた。`,
+    choices: [
+      { label: "友人の勉強を手伝い、自分の復習にもする", hint: "気持ちが前向きになる・学力も上がる", eff: { study: 7, mental: 6, stamina: -4 }, flag: "friends", log: "友人を支えながら、自分も基礎を固め直した。" },
+      { label: "自分の進級を最優先に勉強計画を見直す", hint: "学力が上がる", eff: { study: 10, stamina: -5, mental: -2 }, log: "友人の分まで、という気持ちで勉強に集中した。" },
+      { label: "落ち込んでしばらく勉強に身が入らない", hint: "気持ちが沈む", eff: { mental: -8, stamina: 3, study: -3 }, log: "しばらく気持ちが沈んだが、やがて立て直した。" },
+    ]
+  },
+  {
+    step: 15, year: 3, term: "3年次 秋", scene: "bg_02", badge: "法規・衛生", item: 13,
     title: "薬物動態の計算と、法規・衛生の暗記が重なる",
     text: (s) => `3年次後期は4年次の共用試験に直結する重要科目が並ぶ。スマホの過去問アプリを入れ、通学電車でも1問ずつ潰す習慣が身についてきた。`,
     choices: [
       { label: "薬物動態の計算問題を毎日10問解く", hint: "学力が大きく上がる", eff: { study: 11, stamina: -5, mental: -1 }, log: "計算問題の苦手意識を払拭した。" },
-      { label: "衛生・法規の頻出ポイントをまとめて暗記", hint: "安定して点が取れる科目を作る", eff: { study: 8, mental: 4, stamina: -2 }, log: "衛生と法規の頻出論点を整理した。" }
+      { label: "衛生・法規の頻出ポイントをまとめて暗記", hint: "安定して点が取れる科目を作る", eff: { study: 8, mental: 4, stamina: -2 }, log: "衛生と法規の頻出論点を整理した。" },
+      { label: "公務員試験の情報も調べ始める", hint: "進路の選択肢が広がる", eff: { study: 5, mental: 6, money: 0 }, flag: "public", log: "行政で働く薬剤師の仕事にも関心が広がった。" },
     ]
   },
   {
-    step: 8, year: 4, term: "4年次 春", scene: "bg_04", badge: "CBT対策", item: 2,
+    step: 16, year: 3, term: "3年次 秋", scene: "bg_10", badge: "進路の迷い", item: null,
+    title: "進路の迷い、病院か薬局か企業か",
+    text: (s) => `実習先の希望調査が近づき、進路を真剣に考える時期になった。病院、薬局、製薬企業、公務員。どれも魅力があり、決めきれない。`,
+    choices: [
+      { label: "病院薬剤師の仕事を調べ、見学に行く", hint: "臨床への気持ちが固まる", eff: { study: 6, mental: 7, stamina: -4 }, flag: "hospital", log: "病棟で働く薬剤師の姿を見て、目標が定まった。" },
+      { label: "地域薬局の見学で患者さんとの距離を感じる", hint: "地域医療への関心が高まる", eff: { study: 6, mental: 7, stamina: -4 }, flag: "pharmacy", log: "かかりつけ薬剤師の仕事に惹かれた。" },
+      { label: "製薬企業の説明会で開発の仕事を知る", hint: "企業への関心が高まる", eff: { study: 6, mental: 7, stamina: -4 }, flag: "industry", log: "新薬開発の現場を知り、視野が広がった。" },
+    ]
+  },
+  {
+    step: 17, year: 3, term: "3年次 冬", scene: "bg_04", badge: "3年次進級判定", item: null,
+    title: "3年次後期試験、共用試験への助走",
+    text: (s) => `3年次の単位がそろわなければ、4年次の共用試験にも進めない。${s.living.room}での夜の勉強が続く。`,
+    milestone: "promote_y3",
+    choices: [
+      { label: "共用試験の範囲を意識して復習する", hint: "学力が大きく上がる", eff: { study: 11, stamina: -7, mental: 1 }, log: "試験勉強が、そのまま共用試験対策になった。" },
+      { label: "単位取得を最優先に手堅く勉強する", hint: "気持ちが安定する", eff: { study: 7, mental: 6, stamina: -3 }, log: "確実に単位を取り、4年次へ進む準備ができた。" },
+      { label: "研究室の実験と試験勉強を両立させる", hint: "疲れるが力がつく", eff: { study: 9, stamina: -9, mental: 3 }, flag: "research", log: "忙しい冬だったが、研究と勉強の両方を進めた。" },
+    ]
+  },
+  {
+    step: 18, year: 4, term: "4年次 春", scene: "bg_04", badge: "CBT対策", item: 2,
     title: "共用試験CBTに向けた本格的な演習開始",
     text: (s) => `5年次の病院・薬局実習へ進むための絶対条件、共用試験が半年後に迫る。参考書と問題集を広げ、基礎から臨床まで全範囲の総復習に入った。`,
     choices: [
       { label: "問題集を3周する計画表を作ってやり切る", hint: "学力が大きく上がる・疲れる", eff: { study: 12, stamina: -8, mental: -2 }, log: "CBT問題集を計画通り周回した。" },
-      { label: "苦手科目だけ重点的に同期と教え合う", hint: "気持ちが安定する・学力が上がる", eff: { study: 8, mental: 7, stamina: -3 }, log: "同期との勉強会で弱点を補い合った。" }
+      { label: "苦手科目だけ重点的に同期と教え合う", hint: "気持ちが安定する・学力が上がる", eff: { study: 8, mental: 7, stamina: -3 }, flag: "friends", log: "同期との勉強会で弱点を補い合った。" },
+      { label: "模擬試験を受けて現在地を知る", hint: "弱点がはっきりする", eff: { study: 9, mental: 3, stamina: -4, money: -4 }, log: "模試の結果から、残りの期間の優先順位が決まった。" },
     ]
   },
   {
-    step: 9, year: 4, term: "4年次 冬", scene: "bg_05", badge: "CBT・OSCE", item: 10,
+    step: 19, year: 4, term: "4年次 春", scene: "bg_05", badge: "OSCE練習", item: null,
+    title: "OSCEの服薬指導練習",
+    text: (s) => `模擬患者を前にした服薬指導の練習が始まった。知識があっても、言葉で伝えられなければ点にならない。`,
+    choices: [
+      { label: "同期と何度もロールプレイを繰り返す", hint: "実技に自信がつく", eff: { study: 8, mental: 7, stamina: -5 }, flag: "friends", log: "繰り返し練習し、自然に話せるようになった。" },
+      { label: "指導の手順を台本にして覚える", hint: "安定して実技ができる", eff: { study: 8, mental: 4, stamina: -4 }, log: "手順を体に覚え込ませ、本番でも落ち着けそうだ。" },
+      { label: "患者さんの気持ちを想像して言葉を選ぶ", hint: "伝わる指導ができる", eff: { study: 7, mental: 9, stamina: -3 }, flag: "pharmacy", log: "相手の立場で話すことの大切さを学んだ。" },
+    ]
+  },
+  {
+    step: 20, year: 4, term: "4年次 夏", scene: "bg_03", badge: "研究室配属の本格化", item: null,
+    title: "研究室での実験が本格化する",
+    text: (s) => `${s.lab.label}での実験が本格化し、卒業研究のテーマも見えてきた。共用試験の勉強との両立が課題だ。`,
+    choices: [
+      { label: "実験データを丁寧に積み上げる", hint: "研究の力がつく", eff: { study: 9, stamina: -7, mental: 4 }, flag: "research", log: "実験の手応えが、卒業研究への自信になった。" },
+      { label: "研究室の時間を区切ってCBT勉強を優先する", hint: "共用試験に集中できる", eff: { study: 10, stamina: -4, mental: 2 }, log: "優先順位をつけて、両方を進めた。" },
+      { label: "先輩の卒業研究発表を聞いて学ぶ", hint: "将来の姿が見える", eff: { study: 6, mental: 7, stamina: -2 }, log: "先輩の発表から、自分の研究の進め方を学んだ。" },
+    ]
+  },
+  {
+    step: 21, year: 4, term: "4年次 秋", scene: "bg_07", badge: "実習先の希望", item: null,
+    title: "実務実習先の希望を出す",
+    text: (s) => `5年次の病院・薬局実習先の希望調査が始まった。どこで実習するかで、学べることも就職の縁も変わる。${s.living.id==='alone'?'実習先が遠ければ、引っ越しも考えなければならない。':'実家から通える範囲かどうかも大事な条件だ。'}`,
+    choices: [
+      { label: "大学病院での実習を第一希望にする", hint: "臨床を深く学べる", eff: { study: 7, mental: 6, stamina: -3 }, flag: "hospital", log: "高度な医療の現場で学ぶことを選んだ。" },
+      { label: "地域密着の薬局を第一希望にする", hint: "患者さんとの距離が近い", eff: { study: 7, mental: 6, stamina: -3 }, flag: "pharmacy", log: "地域医療の現場で学ぶことを選んだ。" },
+      { label: "通いやすさを最優先に希望を出す", hint: "生活が安定する", eff: { stamina: 7, mental: 6, money: 4 }, log: "無理のない実習生活を送れるよう、通いやすさを優先した。" },
+    ]
+  },
+  {
+    step: 22, year: 4, term: "4年次 冬", scene: "bg_05", badge: "CBT・OSCE", item: 10,
     title: "共用試験CBTとOSCEの本番",
-    text: (s) => `PCブースでのCBT310問と、模擬患者を前にしたOSCE実技試験。${s.univ.name}の2020年度入学生ベース5年次進級率は${s.univ.p5 !== null ? s.univ.p5 + "%" : "区分平均水準"}（全国平均74.5%）。白衣のポケットに手を当て、深呼吸して席に着く。`,
+    text: (s) => `PCブースでのCBT310問と、模擬患者を前にしたOSCE実技試験。${s.univ.name}の2020年度入学生ベース5年次進級率は${s.univ.p5!==null?s.univ.p5+'%':'区分平均水準'}（全国平均74.5%）。白衣のポケットに手を当て、深呼吸して席に着く。`,
     milestone: "cbt_osce",
     choices: [
       { label: "手順確認を声に出して落ち着いて臨む", hint: "実技のミスを防いで手堅く臨む", eff: { study: 6, mental: 6, stamina: -4 }, log: "冷静な確認でCBT・OSCEに臨んだ。" },
-      { label: "直前まで知識を詰め込んで高得点を狙う", hint: "知識は増える・疲れも増える", eff: { study: 10, stamina: -8, mental: -3 }, log: "直前まで知識を確認して本番に臨んだ。" }
+      { label: "直前まで知識を詰め込んで高得点を狙う", hint: "知識は増える・疲れも増える", eff: { study: 10, stamina: -8, mental: -3 }, log: "直前まで知識を確認して本番に臨んだ。" },
+      { label: "前日は早めに寝て体調を整える", hint: "本番で実力を出しやすい", eff: { stamina: 8, mental: 8, study: 3 }, log: "十分な睡眠で、落ち着いて本番に臨めた。" },
     ]
   },
   {
-    step: 10, year: 5, term: "5年次 春〜夏", scene: "bg_06", badge: "病院実習", item: 6,
+    step: 23, year: 4, term: "4年次 冬", scene: "bg_01", badge: "実習前の準備", item: null,
+    title: "実習前の準備と予防接種",
+    text: (s) => `共用試験を終え、実習前のオリエンテーションが始まった。予防接種、身だしなみ、個人情報の扱い。学生から医療者への一歩だ。`,
+    choices: [
+      { label: "実習先の疾患と薬を予習しておく", hint: "実習の学びが深くなる", eff: { study: 9, stamina: -4, mental: 4 }, log: "予習のおかげで、実習初日から話についていけた。" },
+      { label: "白衣と靴を新調して気持ちを整える", hint: "気持ちが引き締まる・お金は使う", eff: { mental: 8, money: -6, stamina: 2 }, log: "新しい白衣に袖を通し、医療者としての自覚が芽生えた。" },
+      { label: "同期と実習の不安を話し合う", hint: "気持ちが楽になる", eff: { mental: 9, stamina: 3, study: 2 }, flag: "friends", log: "不安を共有し、励まし合って実習に臨めた。" },
+    ]
+  },
+  {
+    step: 24, year: 5, term: "5年次 春", scene: "bg_06", badge: "病院実習", item: 6,
     title: "大学病院薬剤部での11週間実務実習",
     text: (s) => `スチューデント・ファーマシストとして病院薬剤部へ。クリーンベンチでの無菌調製、注射薬セット、病棟での症例カンファレンスと、毎日が学びの連続だ。`,
     choices: [
       { label: "担当患者の症例を夜まで調べて発表する", hint: "臨床の力がつく・病院で働く希望が強まる", eff: { study: 10, stamina: -7, mental: 4 }, flag: "hospital", log: "病院実習で症例検討に没頭し、臨床の面白さに目覚めた。" },
-      { label: "指導薬剤師に質問しつつ体調管理を徹底する", hint: "無理なく実習を終える", eff: { study: 6, stamina: 4, mental: 6 }, log: "指導薬剤師の助言を吸収し、充実した11週間を過ごした。" }
+      { label: "指導薬剤師に質問しつつ体調管理を徹底する", hint: "無理なく実習を終える", eff: { study: 6, stamina: 4, mental: 6 }, log: "指導薬剤師の助言を吸収し、充実した11週間を過ごした。" },
+      { label: "病棟のチーム医療を見て薬剤師の役割を考える", hint: "進路の見通しが立つ", eff: { study: 7, mental: 7, stamina: -4 }, flag: "hospital", log: "チームの中で薬剤師が果たす役割を実感した。" },
     ]
   },
   {
-    step: 11, year: 5, term: "5年次 秋〜冬", scene: "bg_07", badge: "薬局実習", item: 5,
-    title: "地域調剤薬局での11週間実務実習と就活",
-    text: (s) => `調剤薬局カウンターでの服薬指導や在宅訪問を経験。同時にインターンや就職活動の足音も聞こえ始め、自分の進路を具体的に描き始める時期になった。${s.living.id === "alone" ? "卒業後の住まいと家賃も考えなければならない。" : "実家から通える範囲かどうかも、進路選びの条件になる。"}`,
+    step: 25, year: 5, term: "5年次 夏", scene: "bg_06", badge: "病院実習の山場", item: null,
+    title: "病棟業務と症例発表の山場",
+    text: (s) => `担当患者さんの薬物治療を検討し、医師や看護師の前で発表する日が来た。緊張で声が震えるが、準備してきた分だけ言葉が出る。`,
+    choices: [
+      { label: "文献を調べて根拠のある提案をする", hint: "評価が高まる・臨床の力がつく", eff: { study: 11, stamina: -6, mental: 5 }, flag: "hospital", log: "根拠を示した提案が採用され、大きな自信になった。" },
+      { label: "分からないことは素直に聞いて学ぶ", hint: "確実に力がつく", eff: { study: 8, mental: 6, stamina: -3 }, log: "素直に聞く姿勢が、指導薬剤師の信頼につながった。" },
+      { label: "発表の準備で夜更かしが続く", hint: "仕上がりは良い・疲れる", eff: { study: 9, stamina: -10, mental: -2 }, log: "準備は万全だったが、体力の消耗も大きかった。" },
+    ]
+  },
+  {
+    step: 26, year: 5, term: "5年次 秋", scene: "bg_07", badge: "薬局実習", item: 5,
+    title: "地域調剤薬局での11週間実務実習",
+    text: (s) => `調剤薬局カウンターでの服薬指導や在宅訪問を経験する。患者さんとの距離の近さに、病院実習とは違う学びがある。`,
     choices: [
       { label: "患者さんとの対話と在宅医療を深く学ぶ", hint: "地域医療への関心が高まる", eff: { study: 7, mental: 8, stamina: -3 }, flag: "pharmacy", log: "患者さんからの感謝の言葉に地域医療のやりがいを感じた。" },
-      { label: "実習のあとに企業やドラッグストアの説明会へ行く", hint: "進路の選択肢が広がる", eff: { study: 5, money: 8, stamina: -5 }, flag: "drugstore", log: "実習と並行して、いろいろな進路を調べた。" }
+      { label: "処方鑑査の目を養い、疑義照会を経験する", hint: "実務の力がつく", eff: { study: 10, stamina: -5, mental: 4 }, flag: "pharmacy", log: "処方の誤りに気づく目が養われた。" },
+      { label: "OTC医薬品の相談対応を学ぶ", hint: "市販薬の知識が増える", eff: { study: 7, mental: 6, money: 3 }, flag: "drugstore", log: "セルフメディケーションの現場を知った。" },
     ]
   },
   {
-    step: 12, year: 6, term: "6年次 春〜夏", scene: "bg_03", badge: "卒論と就活", item: 8,
+    step: 27, year: 5, term: "5年次 秋", scene: "bg_10", badge: "就職活動の開始", item: null,
+    title: "就職活動をいつ始めるか",
+    text: (s) => `実習と並行して、就職活動の足音が聞こえ始める。早く動く同期もいれば、国家試験を優先する同期もいる。${s.living.id==='alone'?'卒業後の住まいと家賃も考えなければならない。':'実家から通える範囲かどうかも、進路選びの条件になる。'}`,
+    choices: [
+      { label: "インターンに参加して業界を知る", hint: "進路の選択肢が広がる", eff: { study: 5, mental: 7, money: 4, stamina: -5 }, flag: "industry", log: "現場を見ることで、進路のイメージが具体的になった。" },
+      { label: "病院・薬局の説明会を回る", hint: "希望先が見えてくる", eff: { study: 5, mental: 7, stamina: -5 }, log: "説明会で、働きたい職場の条件がはっきりした。" },
+      { label: "就活は後回しにして国家試験対策を始める", hint: "学力が上がる", eff: { study: 11, stamina: -5, mental: 1 }, log: "早めに国家試験対策を始め、余裕を作った。" },
+    ]
+  },
+  {
+    step: 28, year: 5, term: "5年次 冬", scene: "bg_04", badge: "国試対策の開始", item: null,
+    title: "国家試験対策を本格的に始める",
+    text: (s) => `実習を終え、6年次に向けて国家試験対策の計画を立てる。青本と過去問をどう回すかで、1年後の結果が変わる。`,
+    choices: [
+      { label: "全範囲の計画表を作って毎日少しずつ進める", hint: "学力が安定して上がる", eff: { study: 11, stamina: -5, mental: 3 }, log: "計画通りに進める習慣がついた。" },
+      { label: "苦手科目から先に潰す", hint: "弱点が減る", eff: { study: 10, stamina: -6, mental: 1 }, log: "苦手科目の克服で、全体の点数が底上げされた。" },
+      { label: "実習の疲れを癒やしてから始める", hint: "気持ちが回復する", eff: { mental: 10, stamina: 8, study: 2 }, log: "しっかり休んで、6年次への英気を養った。" },
+    ]
+  },
+  {
+    step: 29, year: 5, term: "5年次 冬", scene: "bg_12", badge: "同期との忘年会", item: null,
+    title: "実習を終えた同期と語る夜",
+    text: (s) => `22週間の実習を終えた同期と集まり、それぞれの現場の話で盛り上がる。病院、薬局、企業。進路は違っても、国家試験という同じ山を目指す仲間だ。`,
+    choices: [
+      { label: "実習で学んだことを同期と共有する", hint: "知識が広がる・気持ちも楽になる", eff: { study: 7, mental: 8, stamina: -2 }, flag: "friends", log: "同期の経験談から、自分にない視点を得た。" },
+      { label: "国家試験の勉強法を情報交換する", hint: "対策の見通しが立つ", eff: { study: 8, mental: 6, stamina: -2 }, flag: "friends", log: "勉強法の情報交換で、6年次の計画が固まった。" },
+      { label: "進路の悩みを打ち明けて相談する", hint: "気持ちが整理できる", eff: { mental: 10, stamina: 2, study: 2 }, log: "悩みを話すことで、自分の希望が見えてきた。" },
+    ]
+  },
+  {
+    step: 30, year: 6, term: "6年次 春", scene: "bg_03", badge: "卒論と就活", item: 8,
     title: "卒業研究の仕上げと就職活動",
     text: (s) => `いよいよ最終学年。${s.lab.label}での実験データまとめと卒論発表、そして就職試験が重なる。全国統一模擬試験の判定結果も返却され、緊張感が高まる。`,
     choices: [
       { label: "卒論を早めに仕上げ、夏から国試勉強へ移る", hint: "学力が上がる・卒業しやすくなる", eff: { study: 11, stamina: -5, mental: 3 }, log: "夏のうちに卒論の見通しを立て、国試勉強に切り替えた。" },
-      { label: "第一志望の就職・進学対策に全力を注ぐ", hint: "納得できる進路に近づく", eff: { study: 6, mental: 9, money: 8 }, log: "納得のいく進路選択に向けて面接・研究発表をやり切った。" }
+      { label: "第一志望の就職・進学対策に全力を注ぐ", hint: "納得できる進路に近づく", eff: { study: 6, mental: 9, money: 8 }, log: "納得のいく進路選択に向けて面接・研究発表をやり切った。" },
+      { label: "大学院進学も視野に研究を深める", hint: "研究の道が開ける", eff: { study: 9, mental: 6, stamina: -6 }, flag: "research", log: "研究を続ける道への気持ちが固まってきた。" },
     ]
   },
   {
-    step: 13, year: 6, term: "6年次 秋〜冬", scene: "bg_04", badge: "卒業試験", item: 11,
+    step: 31, year: 6, term: "6年次 春", scene: "bg_10", badge: "進路決定", item: null,
+    title: "進路を決める、内定の季節",
+    text: (s) => `内定の知らせが届く同期も出始めた。自分の進路を決める期限が近づく。病院、薬局、企業、公務員、大学院。どの道にも薬剤師の仕事がある。`,
+    choices: [
+      { label: "病院薬剤師を目指して試験を受ける", hint: "臨床の道へ進む", eff: { study: 6, mental: 8, stamina: -5 }, flag: "hospital", log: "病院での仕事に目標を定めた。" },
+      { label: "調剤薬局・ドラッグストアを目指す", hint: "地域医療の道へ進む", eff: { study: 6, mental: 8, money: 6, stamina: -4 }, flag: "pharmacy", log: "地域で働く道に目標を定めた。" },
+      { label: "製薬企業・公務員・大学院を目指す", hint: "専門性を活かす道へ進む", eff: { study: 7, mental: 8, stamina: -5 }, flag: "industry", log: "薬学の専門性を広く活かす道に目標を定めた。" },
+    ]
+  },
+  {
+    step: 32, year: 6, term: "6年次 夏", scene: "bg_04", badge: "統一模試", item: null,
+    title: "全国統一模擬試験の判定",
+    text: (s) => `統一模試の結果が返ってきた。判定は厳しいが、ここから本番まで半年ある。弱点をどう潰すかで結果は変わる。`,
+    choices: [
+      { label: "模試の復習を徹底して弱点を潰す", hint: "学力が大きく上がる", eff: { study: 12, stamina: -7, mental: 2 }, log: "模試の復習で、同じ誤りを繰り返さなくなった。" },
+      { label: "必須問題の足切り対策を最優先にする", hint: "合格に近づく", eff: { study: 10, stamina: -5, mental: 4 }, log: "必須問題の安定感が増し、気持ちに余裕ができた。" },
+      { label: "判定に落ち込んで数日勉強が止まる", hint: "気持ちが沈む", eff: { mental: -9, stamina: 4, study: -3 }, log: "落ち込んだが、同期の励ましで再び机に向かった。" },
+    ]
+  },
+  {
+    step: 33, year: 6, term: "6年次 秋", scene: "bg_02", badge: "卒論発表", item: null,
+    title: "卒業研究の発表会",
+    text: (s) => `6年間の研究の集大成を発表する日。質疑応答では厳しい質問も飛ぶが、自分の研究を語れる喜びがある。`,
+    choices: [
+      { label: "質疑応答まで想定して準備する", hint: "発表がうまくいく", eff: { study: 9, mental: 6, stamina: -6 }, flag: "research", log: "準備の甲斐あって、質問にも落ち着いて答えられた。" },
+      { label: "発表を終えて国家試験勉強に切り替える", hint: "学力が上がる", eff: { study: 10, stamina: -4, mental: 4 }, log: "大きな山を越え、国試勉強に集中できるようになった。" },
+      { label: "研究の面白さに改めて気づく", hint: "大学院への気持ちが強まる", eff: { study: 7, mental: 9, stamina: -3 }, flag: "research", log: "研究を続けたい気持ちが強くなった。" },
+    ]
+  },
+  {
+    step: 34, year: 6, term: "6年次 秋〜冬", scene: "bg_04", badge: "卒業試験", item: 11,
     title: "6年次の卒業試験",
-    text: (s) => `${s.univ.name}の標準修業年限内卒業率は実測${s.univ.grad !== null ? s.univ.grad + "%" : "区分平均水準"}（全国平均65.2%）。ここを突破できなければ、2月の国家試験会場に立つことすらできない。`,
+    text: (s) => `${s.univ.name}の標準修業年限内卒業率は実測${s.univ.grad!==null?s.univ.grad+'%':'区分平均水準'}（全国平均65.2%）。ここを突破できなければ、2月の国家試験会場に立つことすらできない。`,
     milestone: "grad_exam",
     choices: [
       { label: "苦手科目を重点的に復習する", hint: "卒業しやすくなる・疲れる", eff: { study: 12, stamina: -9, mental: -2 }, log: "卒業試験に向けて弱点分野を徹底補強した。" },
-      { label: "必須問題と基本問題を取りこぼさない", hint: "気持ちが安定する・手堅く臨む", eff: { study: 8, mental: 6, stamina: -3 }, log: "必須と基本問題の取りこぼしをゼロにする作戦で挑んだ。" }
+      { label: "必須問題と基本問題を取りこぼさない", hint: "気持ちが安定する・手堅く臨む", eff: { study: 8, mental: 6, stamina: -3 }, log: "必須と基本問題の取りこぼしをゼロにする作戦で挑んだ。" },
+      { label: "同期と過去問を解き合って仕上げる", hint: "気持ちが楽になる・学力も上がる", eff: { study: 10, mental: 7, stamina: -5 }, flag: "friends", log: "同期と励まし合いながら、卒業試験に臨んだ。" },
     ]
   },
   {
-    step: 14, year: 6, term: "6年次 2月", scene: "bg_08", badge: "国家試験", item: 15,
+    step: 35, year: 6, term: "6年次 冬", scene: "bg_04", badge: "直前期", item: null,
+    title: "国家試験直前期の過ごし方",
+    text: (s) => `本番まであと少し。新しい問題集に手を出すか、今までの復習を固めるか。${s.living.id==='alone'?'一人暮らしの部屋で、静かに机に向かう夜が続く。':'実家の家族も、そっと見守ってくれている。'}`,
+    choices: [
+      { label: "今までのノートと過去問の復習を固める", hint: "安定して点が取れる", eff: { study: 10, mental: 5, stamina: -4 }, log: "復習を固めることで、自信を持って本番に臨めた。" },
+      { label: "新しい問題集で最後の追い込みをする", hint: "知識が増える・疲れる", eff: { study: 11, stamina: -8, mental: -3 }, log: "新しい問題にも触れ、対応力が上がった。" },
+      { label: "睡眠と食事を整えて体調を最優先にする", hint: "本番で実力を出しやすい", eff: { stamina: 10, mental: 9, study: 4 }, log: "体調を整えたことで、本番でも集中できた。" },
+    ]
+  },
+  {
+    step: 36, year: 6, term: "6年次 2月", scene: "bg_08", badge: "国家試験", item: 15,
     title: "2月の薬剤師国家試験",
-    text: (s) => `2日間にわたる全345問（必須90・理論105・実践150）。${s.univ.name}の第111回新卒合格率は${s.univ.e_new !== null ? s.univ.e_new + "%" : "区分平均水準"}（全国新卒86.25%・全体68.49%）。鉛筆を握り、6年間のすべてを解答用紙にぶつける。`,
+    text: (s) => `2日間にわたる全345問（必須90・理論105・実践150）。${s.univ.name}の第111回新卒合格率は${s.univ.e_new!==null?s.univ.e_new+'%':'区分平均水準'}（全国新卒86.25%・全体68.49%）。鉛筆を握り、6年間のすべてを解答用紙にぶつける。`,
     milestone: "national_exam",
     choices: [
       { label: "1日目の手応えに一喜一憂せず2日目へ切り替える", hint: "気持ちが安定し、実力を出しやすい", eff: { study: 7, mental: 9, stamina: -3 }, log: "冷静なペース配分で2日間345問を解き切った。" },
-      { label: "前日まで暗記ノートを見直す", hint: "最後の確認ができる・疲れる", eff: { study: 11, stamina: -7, mental: -2 }, log: "直前に確認した内容が本番で役に立った。" }
+      { label: "前日まで暗記ノートを見直す", hint: "最後の確認ができる・疲れる", eff: { study: 11, stamina: -7, mental: -2 }, log: "直前に確認した内容が本番で役に立った。" },
+      { label: "分からない問題は後回しにして全体を解く", hint: "取りこぼしが減る", eff: { study: 9, mental: 6, stamina: -3 }, log: "時間配分を守り、全問に目を通せた。" },
     ]
   },
   {
-    step: 15, year: 6, term: "3月25日", scene: "bg_09", badge: "合格発表", item: 12,
+    step: 37, year: 6, term: "3月25日", scene: "bg_09", badge: "合格発表", item: 12,
     title: "合格発表と新たな門出",
     text: (s) => `令和8年3月25日 午後2時。厚生労働省の発表ページで自分の受験番号を探す。6年間、あるいはそれ以上の月日をかけた挑戦の答えが、今目の前に現れる。`,
     milestone: "ending",
-    choices: []
-  }
+    choices: [
+    ]
+  },
 ];
 
 // --- Web Audio API Retro Chiptune SE ---
@@ -1332,42 +1573,32 @@ function addItem(itemId) {
 }
 
 function updatePeersForStep(step) {
+  const beat = TIMELINE[step];
+  if (!beat) return;
   state.peers.forEach(p => {
     if (p.finished) return;
     const p5 = getUnivMetric(p.univ, "p5");
     const gr = getUnivMetric(p.univ, "grad");
     const en = getUnivMetric(p.univ, "e_new");
-    if (step === 2 || step === 5) {
-      const yearLabel = step === 2 ? 2 : 3;
+    if (beat.milestone && beat.milestone.startsWith("promote_")) {
       if (Math.random() * 100 > Math.min(98, p5 + 14)) {
         p.repeats++;
-        p.status = `${yearLabel - 1}年次 留年（${p.repeats}回）`;
+        p.status = `${beat.year}年次 留年（${p.repeats}回）`;
       } else {
-        p.status = `${yearLabel}年次 進級`;
+        p.status = `${beat.year + 1}年次 進級`;
       }
-    } else if (step === 9) {
-      if (Math.random() * 100 > p5) {
-        p.repeats++;
-        p.status = "CBT再挑戦・留年";
-      } else {
-        p.status = "5年次 実務実習へ";
-      }
-    } else if (step === 13) {
-      if (Math.random() * 100 > gr) {
-        p.repeats++;
-        p.status = "6年次 卒試留年";
-      } else {
-        p.status = "卒試突破・国試へ";
-      }
-    } else if (step === 15) {
+    } else if (beat.milestone === "cbt_osce") {
+      if (Math.random() * 100 > p5) { p.repeats++; p.status = "CBT再挑戦・留年"; }
+      else p.status = "5年次 実務実習へ";
+    } else if (beat.milestone === "grad_exam") {
+      if (Math.random() * 100 > gr) { p.repeats++; p.status = "6年次 卒試留年"; }
+      else p.status = "卒試突破・国試へ";
+    } else if (beat.milestone === "ending") {
       p.finished = true;
       if (Math.random() * 100 <= en) {
         p.passed = true;
-        p.status = pick(["国試合格 病院就職", "国試合格 調剤薬局", "国試合格 ドラッグストア", "国試合格 製薬企業"]);
-      } else {
-        p.passed = false;
-        p.status = "既卒リベンジへ";
-      }
+        p.status = pick(["国試合格 病院就職", "国試合格 調剤薬局", "国試合格 ドラッグストア", "国試合格 製薬企業", "国試合格 公務員"]);
+      } else { p.passed = false; p.status = "既卒リベンジへ"; }
     }
   });
 }
@@ -1384,12 +1615,14 @@ function applyChoice(idx) {
   const eff = ch.eff || {};
   [["study","学力"],["stamina","体力"],["mental","メンタル"],["money","資金"]].forEach(([k, label]) => {
     if (eff[k]) {
-      state[k] = clamp(state[k] + eff[k]);
-      deltas.push({ text: `${label} ${eff[k] > 0 ? "+" + eff[k] : eff[k]}`, up: eff[k] > 0 });
+      // 選択回数が増えた分、増減をならして上限・下限に張り付きにくくする
+      let d = eff[k] > 0 ? Math.max(1, Math.round(eff[k] * 0.55 * (1 - state[k] / 160))) : Math.round(eff[k] * 0.65);
+      state[k] = clamp(state[k] + d);
+      deltas.push({ text: `${label} ${d > 0 ? "+" + d : d}`, up: d > 0 });
     }
   });
   if (ch.flag) state.flags[ch.flag] = (state.flags[ch.flag] || 0) + 1;
-  if (beat.item !== undefined) {
+  if (beat.item !== undefined && beat.item !== null) {
     addItem(beat.item);
     deltas.push({ text: `獲得 ${ITEMS[beat.item].name}`, up: true });
   }
@@ -1399,7 +1632,7 @@ function applyChoice(idx) {
   let outcomeTag = "ok";
   const studyBonus = (state.study - 55) * 0.35 + (state.mental - 50) * 0.1;
 
-  if (beat.milestone === "promote_y1" || beat.milestone === "promote_y2") {
+  if (beat.milestone && beat.milestone.startsWith("promote_")) {
     const p5 = getUnivMetric(state.univ, "p5");
     const passProb = clamp(Math.min(98, p5 + 15 + studyBonus), 35, 99);
     if (Math.random() * 100 > passProb) {
@@ -1481,15 +1714,21 @@ function resolveEnding() {
   let endId = "pharmacy";
   if (state.passedFirstTry) {
     saveData.totalPasses += 1;
+    const f = state.flags;
     if (state.repeats === 0 && state.study >= 82) {
       endId = "straight_crown";
       saveData.straightPasses += 1;
     } else {
       if (state.repeats === 0) saveData.straightPasses += 1;
-      if (state.flags.research && state.univ.type === "国立") endId = "grad_school";
-      else if (state.flags.research) endId = "pharma_rd";
-      else if (state.flags.hospital) endId = "hospital";
-      else if (state.flags.drugstore) endId = "drugstore";
+      const career = [["hospital", f.hospital||0], ["pharmacy", f.pharmacy||0], ["drugstore", f.drugstore||0], ["industry", f.industry||0], ["public", f.public||0], ["research", f.research||0]].sort((a,b)=>b[1]-a[1])[0];
+      if (state.repeats > 0 && career[1] < 2) endId = "repeat_pass";
+      else if ((f.friends||0) >= 4 && career[1] < 3) endId = "friends_pass";
+      else if (career[0] === "research" && state.univ.type === "国立") endId = "grad_school";
+      else if (career[0] === "research") endId = "pharma_rd";
+      else if (career[0] === "industry") endId = (f.research||0) >= 2 ? "pharma_rd" : "industry_medical";
+      else if (career[0] === "public") endId = "public_servant";
+      else if (career[0] === "hospital") endId = "hospital";
+      else if (career[0] === "drugstore") endId = "drugstore";
       else endId = "pharmacy";
     }
     addItem(12);
@@ -1507,7 +1746,7 @@ function resolveEnding() {
   state.endingId = endId;
   if (!saveData.endings.includes(endId)) saveData.endings.push(endId);
   writeSave(saveData);
-  updatePeersForStep(15);
+  updatePeersForStep(TIMELINE.length - 1);
 }
 
 function nextStep() {
@@ -1519,7 +1758,7 @@ function nextStep() {
   const beat = TIMELINE[state.step];
   if (beat.choices.length > 0 && !state.choiceDone) {
     // Auto-select a choice if user clicks Next or Auto is running
-    applyChoice(Math.random() < 0.5 ? 0 : 1);
+    applyChoice(Math.floor(Math.random() * beat.choices.length));
     return;
   }
   if (state.step < TIMELINE.length - 1) {
@@ -1543,7 +1782,7 @@ function renderStep(overrideText = null) {
   document.getElementById("stageBg").src = ASSETS[sceneId];
   document.getElementById("hudTerm").textContent = state.repeats > 0 ? `${beat.term}（通算+${state.repeats}年）` : beat.term;
   document.getElementById("hudScene").textContent = sceneMeta.name;
-  document.getElementById("hudPatternPill").textContent = `発見パターン ${saveData.patterns.length} / 1,280`;
+  document.getElementById("hudPatternPill").textContent = `発見パターン ${saveData.patterns.length} / 648`;
 
   const ps = document.getElementById("playerSprite");
   ps.style.backgroundImage = `url(${ASSETS.chars})`;
@@ -1587,7 +1826,7 @@ function renderStep(overrideText = null) {
     const tuitionEst = state.univ.type === "国立" ? "約350万円" : (state.univ.type === "公立" ? "約370万円" : "約1,150〜1,350万円");
     endSlot.innerHTML = `
       <div class="ending-box">
-        <div class="ending-rank">6年間の到達エンディング（全8種中 ${saveData.endings.length}種解放）</div>
+        <div class="ending-rank">6年間の到達エンディング（全12種中 ${saveData.endings.length}種解放）</div>
         <div class="ending-title">${endObj.title}</div>
         <p style="font-size:13.5px;color:#e2e8f0;margin-bottom:10px;">${endObj.desc}</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;">
@@ -1734,7 +1973,7 @@ function renderRecords() {
   document.getElementById("recordsKpi").innerHTML = `
     <div class="kpi-box"><div class="kpi-label">累計入学回数</div><div class="kpi-val">${saveData.plays}回</div></div>
     <div class="kpi-box"><div class="kpi-label">国家試験 合格率</div><div class="kpi-val">${passRate}%</div><div class="kpi-note">ストレート率 ${straightRate}%</div></div>
-    <div class="kpi-box"><div class="kpi-label">発見パターン数</div><div class="kpi-val">${saveData.patterns.length} / 1,280</div><div class="kpi-note">収集率 ${(saveData.patterns.length / 12.8).toFixed(1)}%</div></div>
+    <div class="kpi-box"><div class="kpi-label">発見パターン数</div><div class="kpi-val">${saveData.patterns.length} / 648</div><div class="kpi-note">収集率 ${(saveData.patterns.length / 6.48).toFixed(1)}%</div></div>
     <div class="kpi-box"><div class="kpi-label">解放アイテム</div><div class="kpi-val">${saveData.items.length} / 16</div><div class="kpi-note">エンディング ${saveData.endings.length} / 8種</div></div>
   `;
 
