@@ -1,4 +1,4 @@
-/* 薬。6本柱・15サブタブ（基・読・解・聴・話・遊） */
+/* 薬。6本柱・14サブタブ（基・読・解・聴・話・遊） */
 (function(){
 "use strict";
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
@@ -65,7 +65,7 @@ if(mangaNav&&!$('.nav-link[data-nav="zu"]')){
 var mobileMenu=document.getElementById("mobile-menu");
 if(mobileMenu&&!$('#mobile-menu [data-nav="zu"]')){
   var topBtn=$('#mobile-menu [data-nav="top"]');
-  var mBtn=el("button","w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10","基。— ① 幹。② 像。③ 近。（出題基準とアプローチ）");
+  var mBtn=el("button","w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10","基。— ① 幹。② 近。（出題基準とアプローチ）");
   mBtn.type="button";mBtn.dataset.nav="zu";
   if(topBtn&&topBtn.nextSibling)mobileMenu.insertBefore(mBtn,topBtn.nextSibling);else mobileMenu.prepend(mBtn);
 }
@@ -85,23 +85,23 @@ var zuView=el("section","view-section hidden max-w-6xl mx-auto px-4 sm:px-6 py-8
 zuView.id="view-zu";
 zuView.innerHTML=
  '<div class="text-center mb-6"><p class="text-[11px] tracking-[0.34em] text-amber-400/85">薬。シリーズ　出題基準とアプローチ</p>'+
- '<h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">基。　幹と像と近</h2>'+
+ '<h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">基。　幹と近</h2>'+
  '<p class="font-mincho text-sm sm:text-base text-[#f2d784] tracking-[0.14em] mt-2">全21大項目・82中項目・250小項目・962例示の幹と、アプローチシリーズから、各教材へ渡る。</p></div>';
 var mangaView=document.getElementById("view-manga");
 if(mangaView)mangaView.parentNode.insertBefore(zuView,mangaView);else document.querySelector("main").appendChild(zuView);
 
 var zuBar=el("div","subtab-bar");zuBar.setAttribute("role","tablist");zuBar.setAttribute("aria-label","基。");
 var zuPanels={};
-[["miki","① 幹。"],["zou","② 像。"],["chika","③ 近。"]].forEach(function(t){
+[["miki","① 幹。"],["chika","② 近。"]].forEach(function(t){
   var b=el("button","subtab-btn",t[1]);b.type="button";b.dataset.subtab="zu-"+t[0];b.setAttribute("role","tab");
   b.addEventListener("click",function(){selectSub("zu",t[0]);});
   zuBar.appendChild(b);
   var p=el("div","subtab-panel space-y-5");p.id="subpanel-zu-"+t[0];p.dataset.pillar="zu";
   zuPanels[t[0]]=p;
 });
-zuView.appendChild(zuBar);zuView.appendChild(zuPanels.miki);zuView.appendChild(zuPanels.zou);zuView.appendChild(zuPanels.chika);
+zuView.appendChild(zuBar);zuView.appendChild(zuPanels.miki);zuView.appendChild(zuPanels.chika);
 if(window.YakuSubtabs){
-  window.YakuSubtabs.state.zu={tabs:[{id:"miki",label:"① 幹。"},{id:"zou",label:"② 像。"},{id:"chika",label:"③ 近。"}],panels:zuPanels,bar:zuBar,current:"miki"};
+  window.YakuSubtabs.state.zu={tabs:[{id:"miki",label:"① 幹。"},{id:"chika",label:"② 近。"}],panels:zuPanels,bar:zuBar,current:"miki"};
   selectSub("zu","miki");
 }
 
@@ -144,7 +144,7 @@ function exampleRange(examples){
   var first=examples[0].no,last=examples[examples.length-1].no;
   return "No."+first+(first===last?"":"〜"+last);
 }
-function gotoZou(no){goView("zu");selectSub("zu","zou");showZouExample(no);}
+function gotoZou(no){goView("zu");selectSub("zu","miki");setTimeout(function(){showZouExample(no);},60);}
 function gotoTan(no){
   goView("yomi");selectSub("hanashi","tan");
   setTimeout(function(){
@@ -171,7 +171,7 @@ function jumpSet(no,except){
   var wrap=el("span","inline-flex flex-wrap gap-1.5");
   var L=linkOf(no);
   if(except!=="miki")wrap.appendChild(jumpBtn("幹。",function(){gotoMiki(no);}));
-  if(except!=="zou")wrap.appendChild(jumpBtn("像。",function(){gotoZou(no);},!(L.zou&&L.zou.image)));
+  if(except!=="zou")wrap.appendChild(jumpBtn("図解",function(){gotoZou(no);},!(L.zou&&L.zou.image)));
   if(except!=="tan")wrap.appendChild(jumpBtn("単。",function(){gotoTan(no);}));
   if(except!=="koe")wrap.appendChild(jumpBtn("声。",function(){gotoKoe(no);}));
   if(except!=="setsu")wrap.appendChild(jumpBtn("説。",function(){gotoSetsu(no);},!(L.setsu&&(L.setsu.sora||L.setsu.ame||L.setsu.kasa))));
@@ -184,7 +184,7 @@ function renderMiki(){
   var host=zuPanels.miki;host.innerHTML="";
   var head=el("div","text-center space-y-2");
   head.innerHTML='<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">幹。　出題基準マインドマップ</h3>'+
-   '<p class="text-xs text-[#aba290] leading-relaxed">例示ごとに3周チェックを付け、像。単。声。説。へ直接移動できます。</p>'+
+   '<p class="text-xs text-[#aba290] leading-relaxed">例示ごとに3周チェックを付け、図解・単。声。説。へ直接移動できます。図解版はこの幹。の下部に収めています。</p>'+
    '<p id="zu-progress" class="text-xs text-amber-200/90"></p>';
   host.appendChild(head);
   var book=el("a","block max-w-2xl mx-auto text-center rounded-sm border border-amber-400/50 bg-amber-500/10 px-5 py-4 hover:border-amber-300 transition");
@@ -214,6 +214,7 @@ function renderMiki(){
   host.appendChild(tools);
   var tree=el("div","zu-tree space-y-3");tree.id="zu-tree";host.appendChild(tree);
   renderZuTree();updateZuProgress();
+  renderZou(host);
 }
 function updateZuProgress(){
   var done=0,started=0;
@@ -267,12 +268,12 @@ function renderZuTree(){
   if(!tree.children.length)tree.appendChild(el("p","text-center text-xs text-[#aba290] py-8","該当する例示がありません。"));
 }
 
-/* ---------- 基。② 像。 ---------- */
+/* ---------- 基。① 幹。図解版 ---------- */
 var zouDetail=null;
-function renderZou(){
-  var host=zuPanels.zou;host.innerHTML="";
+function renderZou(host){
+  var section=el("div","space-y-5 pt-6 mt-6 border-t border-amber-500/25");section.id="zou-section";host.appendChild(section);host=section;
   host.appendChild(el("div","text-center space-y-2",
-    '<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">像。　マインドマップ図解版</h3>'+
+    '<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">幹。　マインドマップ図解版</h3>'+
     '<p class="text-xs text-[#aba290]">出題基準マインドマップ図解版の全962例示を収録しています。大項目を選ぶと、小項目ごとに図解の全体を開けます。</p>'));
   zouDetail=el("div","stage-card hidden");zouDetail.id="zou-detail";host.appendChild(zouDetail);
   var grid=el("div","grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4");
@@ -372,7 +373,7 @@ function openLightbox(src,alt){
   document.body.appendChild(box);
 }
 
-/* ---------- 基。③ 近。アプローチシリーズ ---------- */
+/* ---------- 基。② 近。アプローチシリーズ ---------- */
 function renderChika(){
   var host=zuPanels.chika;if(!host||host.children.length)return;
   var head=el("div","text-center space-y-2");
@@ -774,9 +775,9 @@ function addZuPillarCard(){
   card.innerHTML='<div class="flex items-start justify-between gap-3">'+
     '<div class="canon-emblem w-12 h-12 rounded-full flex items-center justify-center font-mincho text-xl font-bold text-[#f2d784] shrink-0">基。</div>'+
     '<span class="text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">21大項目・962例示</span></div>'+
-    '<h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">幹。出題基準・像。図解・近。アプローチ</h3>'+
+    '<h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">幹。出題基準と図解・近。アプローチ</h3>'+
     '<p class="text-xs text-amber-200/85 font-mincho mt-1">「幹から、すべての教材へ。」</p>'+
-    '<p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">① 幹。出題基準マインドマップとチェックリスト、② 像。図解カード、③ 近。アプローチシリーズ。例示番号で単。声。説。へ渡れます。</p>';
+    '<p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">① 幹。出題基準マインドマップと図解版、② 近。アプローチシリーズ。例示番号で単。声。説。へ渡れます。</p>';
   grid.insertBefore(card,grid.firstChild);
 }
 
@@ -861,10 +862,10 @@ function addSettingsButtons(){
 function init(){
   renderTopSummary();addZuPillarCard();addSettingsButtons();arrangeAsobi();renderLifeCovers();
   Promise.all([
-    fetch("data/mindmap.json").then(function(r){return r.json();}),
-    fetch("data/duo962.json").then(function(r){return r.json();}),
-    fetch("data/zu-links.json").then(function(r){return r.json();}).catch(function(){return{items:{}};}),
-    fetch("data/keisan.json").then(function(r){return r.json();}).catch(function(){return null;})
+    fetch("data/mindmap.json?v=20261217k").then(function(r){return r.json();}),
+    fetch("data/duo962.json?v=20261217k").then(function(r){return r.json();}),
+    fetch("data/zu-links.json?v=20261217k").then(function(r){return r.json();}).catch(function(){return{items:{}};}),
+    fetch("data/keisan.json?v=20261217k").then(function(r){return r.json();}).catch(function(){return null;})
   ]).then(function(res){
     DATA.mind=res[0];DATA.duo=res[1];DATA.links=res[2]||{items:{}};DATA.keisan=res[3];
     DATA.mind.majors.forEach(function(mj){
@@ -876,7 +877,7 @@ function init(){
       });});
     });
     DATA.duo.items.forEach(function(it){duoByNo[it.no]=it;});
-    renderMiki();renderZou();renderChika();renderTan();renderKoeShelf();renderSetsuBasic();renderKeisan();
+    renderMiki();renderChika();renderTan();renderKoeShelf();renderSetsuBasic();renderKeisan();
     updateSummary();
   }).catch(function(){
     zuPanels.miki.appendChild(el("p","text-center text-xs text-[#aba290] py-8","出題基準データを読み込めませんでした。通信状態を確認して再読み込みしてください。"));
