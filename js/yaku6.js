@@ -590,7 +590,7 @@ function renderSetsuBasic(){
   if(document.getElementById("setsu-basic"))return;
   var box=el("div","orb-frame p-5 sm:p-6 space-y-4");box.id="setsu-basic";
   box.innerHTML='<div class="text-center space-y-1.5"><h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">基本書の空・雨・傘　全962例示</h3>'+
-   '<p class="text-xs text-[#aba290] leading-relaxed">出題基準の例示ごとに、事実である空、解釈である雨、行動である傘の順に、自分の言葉で説明します。本文は準備中です。</p></div>';
+   '<p class="text-xs text-[#aba290] leading-relaxed">出題基準の例示ごとに、事実である空、解釈である雨、行動である傘の順に、自分の言葉で説明します。先に自分で話してから、空から順に開いて確かめてください。</p></div>';
   var tools=el("div","flex flex-wrap justify-center gap-2 items-center");
   var input=el("input","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-sm text-[#ede6d6] w-28 min-h-[44px]");
   input.id="setsu-no-input";input.type="number";input.min="1";input.max="962";input.value="1";input.setAttribute("aria-label","例示番号");
@@ -661,7 +661,7 @@ function renderKeisan(){
   var box=el("div","space-y-4");box.id="keisan-box";
   box.appendChild(el("div","text-center space-y-1.5",
     '<h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">手書き演習・計算メモ</h3>'+
-    '<p class="text-xs text-[#aba290]">計算37型、公式45、数値67、書き分け17の全166件を、手で書いて3周します。本文は準備中です。件名が入るまでは、分類と番号だけを表示します。</p>'));
+    '<p class="text-xs text-[#aba290]">'+DATA.keisan.categories.map(function(c){return c.title+c.count+'件';}).join('、')+'を、手で書いて3周します。件名が入っていない項目は、分類と番号だけを表示します。</p>'));
   DATA.keisan.categories.forEach(function(cat){
     var d=el("details","zu-major");
     var done=cat.items.filter(function(it){return (keiCheck[it.id]&&keiCheck[it.id].round||0)>=3;}).length;
@@ -867,10 +867,10 @@ function addSettingsButtons(){
 function init(){
   renderTopSummary();addZuPillarCard();addSettingsButtons();arrangeAsobi();renderLifeCovers();
   Promise.all([
-    fetch("data/mindmap.json?v=20261217k").then(function(r){return r.json();}),
-    fetch("data/duo962.json?v=20261217k").then(function(r){return r.json();}),
-    fetch("data/zu-links.json?v=20261217k").then(function(r){return r.json();}).catch(function(){return{items:{}};}),
-    fetch("data/keisan.json?v=20261217k").then(function(r){return r.json();}).catch(function(){return null;})
+    fetch("data/mindmap.json?v=20261218s").then(function(r){return r.json();}),
+    fetch("data/duo962.json?v=20261218s").then(function(r){return r.json();}),
+    fetch("data/zu-links.json?v=20261218s").then(function(r){return r.json();}).catch(function(){return{items:{}};}),
+    fetch("data/keisan.json?v=20261218s").then(function(r){return r.json();}).catch(function(){return null;})
   ]).then(function(res){
     DATA.mind=res[0];DATA.duo=res[1];DATA.links=res[2]||{items:{}};DATA.keisan=res[3];
     DATA.mind.majors.forEach(function(mj){
