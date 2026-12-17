@@ -65,7 +65,7 @@ if(mangaNav&&!$('.nav-link[data-nav="zu"]')){
 var mobileMenu=document.getElementById("mobile-menu");
 if(mobileMenu&&!$('#mobile-menu [data-nav="zu"]')){
   var topBtn=$('#mobile-menu [data-nav="top"]');
-  var mBtn=el("button","w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10","基。— ① 幹。② 近。");
+  var mBtn=el("button","w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10","基。— ① 幹。② 型。");
   mBtn.type="button";mBtn.dataset.nav="zu";
   if(topBtn&&topBtn.nextSibling)mobileMenu.insertBefore(mBtn,topBtn.nextSibling);else mobileMenu.prepend(mBtn);
 }
@@ -92,7 +92,7 @@ if(mangaView)mangaView.parentNode.insertBefore(zuView,mangaView);else document.q
 
 var zuBar=el("div","subtab-bar");zuBar.setAttribute("role","tablist");zuBar.setAttribute("aria-label","基。");
 var zuPanels={};
-[["miki","① 幹。"],["chika","② 近。"]].forEach(function(t){
+[["miki","① 幹。"],["chika","② 型。"]].forEach(function(t){
   var b=el("button","subtab-btn",t[1]);b.type="button";b.dataset.subtab="zu-"+t[0];b.setAttribute("role","tab");
   b.addEventListener("click",function(){selectSub("zu",t[0]);});
   zuBar.appendChild(b);
@@ -101,7 +101,7 @@ var zuPanels={};
 });
 zuView.appendChild(zuBar);zuView.appendChild(zuPanels.miki);zuView.appendChild(zuPanels.chika);
 if(window.YakuSubtabs){
-  window.YakuSubtabs.state.zu={tabs:[{id:"miki",label:"① 幹。"},{id:"chika",label:"② 近。"}],panels:zuPanels,bar:zuBar,current:"miki"};
+  window.YakuSubtabs.state.zu={tabs:[{id:"miki",label:"① 幹。"},{id:"chika",label:"② 型。"}],panels:zuPanels,bar:zuBar,current:"miki"};
   selectSub("zu","miki");
 }
 
@@ -373,11 +373,11 @@ function openLightbox(src,alt){
   document.body.appendChild(box);
 }
 
-/* ---------- 基。② 近。アプローチシリーズ ---------- */
+/* ---------- 基。② 型。アプローチシリーズ ---------- */
 function renderChika(){
   var host=zuPanels.chika;if(!host||host.children.length)return;
   var head=el("div","text-center space-y-2");
-  head.innerHTML='<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">近。　アプローチシリーズ</h3>'+
+  head.innerHTML='<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">型。　アプローチシリーズ</h3>'+
    '<p class="text-xs text-[#aba290] leading-relaxed">集中講義、アプローチ、やまかけ、用語の解像度を収めています。冊子名を押すと本体が開きます。</p>';
   host.appendChild(head);
   var groups=[
@@ -775,9 +775,9 @@ function addZuPillarCard(){
   card.innerHTML='<div class="flex items-start justify-between gap-3">'+
     '<div class="canon-emblem w-12 h-12 rounded-full flex items-center justify-center font-mincho text-xl font-bold text-[#f2d784] shrink-0">基。</div>'+
     '<span class="text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">21大項目・962例示</span></div>'+
-    '<h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">幹。出題基準と図解・近。アプローチ</h3>'+
+    '<h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">幹。出題基準と図解・型。アプローチ</h3>'+
     '<p class="text-xs text-amber-200/85 font-mincho mt-1">「幹から、すべての教材へ。」</p>'+
-    '<p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">① 幹。出題基準マインドマップと図解版、② 近。アプローチシリーズ。例示番号で単。声。説。へ渡れます。</p>';
+    '<p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">① 幹。出題基準マインドマップと図解版、② 型。アプローチシリーズ。例示番号で単。声。説。へ渡れます。</p>';
   grid.insertBefore(card,grid.firstChild);
 }
 
