@@ -51,7 +51,7 @@ function vline(stage,extra){
 
 /* ---------- 名セリフ ---------- */
 async function getMei(){
-  if(!MEI){try{MEI=await(await fetch('data/meiserifu.json?v=20261217c')).json();}catch(e){MEI={works:{}};}}
+  if(!MEI){try{MEI=await(await fetch('data/meiserifu.json?v=20261217v')).json();}catch(e){MEI={works:{}};}}
   return MEI;
 }
 const MEI_ALIAS={'コラソン':'ドンキホーテ・ロシナンテ（コラソン）','ボン・クレー':'ベンサム（ボンクレー）','軍子':'マンマイヤー・軍子宮','マリアンヌ':'マリアンヌ（ミス・ゴールデンウィーク）','高羽史彦':'髙羽史彦'};
