@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,"><title>知識の高速道路（ハイウェイ）</title>
+<style>body{margin:0;background:#0b1020;color:#eef2ff;font-family:sans-serif;display:grid;place-items:center;min-height:100vh}</style>
+</head><body><p>読み込み中…</p>
+<script>
+async function __loadParts(key,urls){window.__P=window.__P||{};window.__P[key]=[];
+ for(const u of urls){await new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+ const b64=window.__P[key].join('');const bin=atob(b64);const bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const ds=new DecompressionStream('gzip');
+ const stream=new Blob([bytes]).stream().pipeThrough(ds);
+ return await new Response(stream).text();}
+
+(async()=>{try{const html=await __loadParts("main",["./parts/part-0.js?v=20261217c", "./parts/part-1.js?v=20261217c", "./parts/part-2.js?v=20261217c", "./parts/part-3.js?v=20261217c", "./parts/part-4.js?v=20261217c", "./parts/part-5.js?v=20261217c", "./parts/part-6.js?v=20261217c", "./parts/part-7.js?v=20261217c", "./parts/part-8.js?v=20261217c"]);
+ document.open();document.write(html);document.close();
+}catch(e){document.body.innerHTML="<p>読み込みに失敗しました。再読み込みしてください。</p>";console.error(e);}})();
+</script></body></html>

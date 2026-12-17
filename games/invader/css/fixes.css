@@ -1,0 +1,151 @@
+/* 感染の侵入者 — 公開静的版の表示修正
+   元のバンドルCSS(app.css)への上書き。画面全体が1画面に収まるよう、
+   上部UIを詰め、舞台の高さを画面高から逆算する。挿絵は切り取らない。 */
+html, body { margin: 0; background: #030f08; }
+body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.boot {
+  min-height: 100dvh; display: grid; place-items: center;
+  color: #8fb8a2; font-family: "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+  font-size: 14px; letter-spacing: .2em;
+}
+img { max-width: 100%; }
+
+/* 末尾の大きな空白（スペース用）を公開版では詰める */
+.h-\[120px\] { height: 20px !important; }
+
+/* BGMボタン: ヘッダーと重ならない大きさに */
+button[aria-label^="BGM"] { width: 40px; height: 40px; top: calc(env(safe-area-inset-top, 0px) + 7px); right: 10px; }
+
+/* ヘッダー: 詰めて、題名が途中で切れないようにする */
+header { padding-bottom: 8px !important; gap: 8px !important; }
+header h2 { font-size: 16px !important; }
+header button { padding: 6px 10px !important; white-space: nowrap; }
+@media (max-width: 767px) {
+  header h2 { font-size: 15px !important; }
+  header [role="status"] { display: none !important; }
+}
+
+/* 現在地＋戻るボタン2つ: 高さを抑える（ボタン自体は常設のまま） */
+nav[aria-label$="中の移動"] { padding-top: 8px !important; }
+nav[aria-label$="中の移動"] > p { font-size: 11px !important; line-height: 1.45 !important; }
+nav[aria-label$="中の移動"] button {
+  min-height: 40px !important; padding-top: 7px !important; padding-bottom: 7px !important;
+  font-size: 13px !important;
+}
+
+/* タイトルへ戻るボタン */
+button.mt-6.w-full { margin-top: 14px !important; padding-top: 11px !important; padding-bottom: 11px !important; }
+
+/* ---- タイトル画面: PC・タブレット横でも1画面に収める ---- */
+main:has(img[alt="施設に潜入するプレイヤーと仲間たち"]) > div {
+  padding-top: 18px !important; padding-bottom: 16px !important;
+}
+main:has(img[alt="施設に潜入するプレイヤーと仲間たち"]) h1 {
+  font-size: clamp(34px, 6vw, 52px) !important;
+}
+main:has(img[alt="施設に潜入するプレイヤーと仲間たち"]) div:has(> img[alt="施設に潜入するプレイヤーと仲間たち"]) {
+  width: min(100%, max(300px, calc((100dvh - 492px) * 1.7778)));
+  margin-inline: auto;
+}
+@media (max-height: 720px) {
+  main:has(img[alt="施設に潜入するプレイヤーと仲間たち"]) > div {
+    padding-top: 12px !important; padding-bottom: 10px !important;
+  }
+  main:has(img[alt="施設に潜入するプレイヤーと仲間たち"]) h1 { font-size: 30px !important; }
+  main:has(img[alt="施設に潜入するプレイヤーと仲間たち"]) button { padding: 10px 12px !important; }
+}
+
+/* ---- 会話シーン: 舞台＋セリフ＋次へが1画面に収まる高さに ---- */
+.h-\[62dvh\] { height: clamp(300px, calc(100dvh - 432px), 560px) !important; }
+.h-\[44dvh\] { height: clamp(228px, calc(100dvh - 502px), 440px) !important; }
+.-mt-\[16dvh\] { margin-top: -92px !important; }
+@media (min-width: 1024px) {
+  .lg\:h-\[68dvh\] { height: clamp(300px, calc(100dvh - 432px), 560px) !important; }
+  .lg\:h-\[50dvh\] { height: clamp(228px, calc(100dvh - 502px), 440px) !important; }
+}
+
+/* エリア選択の舞台写真: 主題が切れにくい位置で切り取る */
+span.block.h-28 > img { object-position: 50% 38% !important; }
+
+/* スマホ: ヘッダー題名とBGMボタンの重なり、ボタン文字の折り返しを防ぐ */
+@media (max-width: 767px) {
+  header { padding-right: 58px !important; padding-left: 12px !important; }
+  header h2 { font-size: 13px !important; letter-spacing: -.02em; }
+  header p { font-size: 10px !important; }
+  header button { font-size: 13px !important; padding: 6px 8px !important; }
+  nav[aria-label$="中の移動"] button {
+    font-size: 12px !important; padding-left: 6px !important; padding-right: 6px !important;
+    white-space: nowrap;
+  }
+  main:has(img[alt="施設に潜入するプレイヤーと仲間たち"]) button { font-size: 13px; white-space: nowrap; }
+  main:has(img[alt="施設に潜入するプレイヤーと仲間たち"]) button .font-display {
+    font-size: 18px !important; white-space: nowrap;
+  }
+}
+
+/* 問題画面: 選択肢と問題文の行間を詰める */
+button[aria-label^="選択肢"] { padding-top: 9px !important; padding-bottom: 9px !important; }
+p[class*="whitespace-pre-wrap"] { line-height: 1.65 !important; }
+
+/* ---- apple-design: 押した瞬間の反応・滑らかな遷移・タップ領域 ----
+   学習内容と世界観は変えず、触感だけを整える。反応は pointer-down
+   （:active）で即時に出し、確定は従来どおり離したとき（click）。 */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-overflow-scrolling: touch;
+}
+body { line-height: 1.65; overscroll-behavior-y: auto; }
+
+/* 全ボタン・選択肢・カード: タップ遅延を消し、押下で即座に縮む */
+button, [role="button"], a, input, select, textarea, summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button, [role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+  transition: transform 100ms ease-out, opacity 100ms ease-out, filter 100ms ease-out;
+}
+button:active:not(:disabled), [role="button"]:active {
+  transform: scale(0.97);
+  filter: brightness(0.94);
+}
+/* ヘッダー・移動ナビ・BGMも44pxを下回らない（従来の詰め指定より優先） */
+header button, nav[aria-label$="中の移動"] button { min-height: 44px !important; }
+button[aria-label^="BGM"] { width: 44px; height: 44px; }
+
+/* 画面遷移・セリフ送り: transform/opacityのみ、減衰するイージング。
+   アニメーション中でも入力は止めない（pointer-eventsに触れない）。 */
+.fadein, dialog[open] {
+  animation: 280ms cubic-bezier(0.22, 0.9, 0.24, 1) both fadein;
+}
+
+/* スクロール: 慣性を殺さず、内側のスクロールは外へ連鎖させない */
+[class*="overflow-y-auto"], [class*="overflow-auto"], dialog {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* 文字の階層: 大きい見出しは字間を少し詰める（本文の行間は上で確保） */
+h1 { letter-spacing: -0.015em; line-height: 1.2; }
+h2 { letter-spacing: -0.01em; }
+
+/* 動きを減らす設定: 移動・拡大をやめ、淡い切り替えだけ残す */
+@media (prefers-reduced-motion: reduce) {
+  .fadein, dialog[open] { animation: 120ms ease both apple-fade; }
+  .slowzoom, .scanflow, .bossglow, .commdot, .blink { animation: none !important; }
+  button, [role="button"] { transition: opacity 100ms ease-out, filter 100ms ease-out; }
+  button:active:not(:disabled), [role="button"]:active {
+    transform: none;
+    opacity: 0.82;
+  }
+}
+@keyframes apple-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* タイトル下段3ボタン: 390px幅で「過去問・解説・資料」が溢れて隣と重なるため詰める */
+main:has(img[alt="施設に潜入するプレイヤーと仲間たち"]) div.flex > button {
+  font-size: 12px;
+  padding-left: 6px;
+  padding-right: 6px;
+  letter-spacing: -0.01em;
+}

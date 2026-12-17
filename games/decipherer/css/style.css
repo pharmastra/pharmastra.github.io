@@ -1,0 +1,827 @@
+
+      :root{
+        --navy:#1d2f47; --navy2:#16222f; --deep:#10161f;
+        --cream:#f8f2df; --cream2:#f1e7cb; --paper:#fdfaf0;
+        --ink:#2b2519; --ink2:#6d6350; --line:#ddd0ac;
+        --gold:#a8842a; --gold2:#c9a227; --goldbg:#f3e5bd;
+        --accent:#8c3b34; --green:#2e6b54;
+        --ok:#2e7d4f; --ng:#b3372f;
+        --ctext:#f3ead2; --ctext2:#cfc7ab;
+        --shadow:0 4px 18px rgba(0,0,0,.38);
+        color-scheme:dark;
+      }
+      *{box-sizing:border-box}
+      html{scrollbar-width:thin; scrollbar-color:var(--gold2) var(--navy2)}
+      html,body{margin:0;padding:0}
+      h1,h2,h3,h4{text-wrap:balance}
+      p,.dlgtext,.sub{ text-wrap:pretty}
+      :focus-visible{outline:2.5px solid var(--gold2); outline-offset:2px; border-radius:4px}
+      [tabindex="-1"]:focus{outline:none}
+      .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+      /* long lists: skip off-screen rendering (content-visibility + intrinsic size pair) */
+      .modecard,.groupcard{content-visibility:auto; contain-intrinsic-size:auto 118px}
+      .roundcard{content-visibility:auto; contain-intrinsic-size:auto 128px}
+      .storycard{content-visibility:auto; contain-intrinsic-size:auto 84px}
+      .castcard{content-visibility:auto; contain-intrinsic-size:auto 205px}
+      .sectcard{content-visibility:auto; contain-intrinsic-size:auto 170px}
+      /* slow push-in zoom (Ken Burns), transform only */
+      @keyframes kenburns{from{transform:scale(1)} to{transform:scale(1.09)}}
+      .kenburns{animation:kenburns 38s ease-in-out infinite alternate; will-change:transform}
+      @media (prefers-reduced-motion: reduce){
+        *,*::before,*::after{animation:none !important; transition:none !important}
+      }
+      body{
+        font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+        background:var(--deep); color:var(--ctext);
+        -webkit-text-size-adjust:100%;
+      }
+      button{font-family:inherit; cursor:pointer; min-height:44px}
+      .mincho{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
+      .screen{display:none; min-height:100dvh; position:relative; z-index:1}
+      .screen.active{display:block}
+      /* shared photo background for menu screens */
+      #bgLayer{
+        position:fixed; inset:0; z-index:0; display:none; overflow:hidden;
+        background:#0d1420;
+      }
+      #bgLayer::before{
+        content:""; position:absolute; inset:0;
+        background:url("../assets/title-bg.webp") center top/cover no-repeat;
+        animation:kenburns 44s ease-in-out infinite alternate; will-change:transform;
+      }
+      #bgLayer::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(9,13,22,.62), rgba(9,13,22,.78) 55%, rgba(9,13,22,.92))}
+      body.menu-bg #bgLayer{display:block}
+      .wrap{max-width:760px; margin:0 auto; padding:22px 16px 0; position:relative}
+      .bottom-space{height:calc(env(safe-area-inset-bottom) + 132px)}
+      /* BGM button (single, fixed, shared by all screens) */
+      #bgmBtn{
+        position:fixed; top:calc(env(safe-area-inset-top) + 10px); right:12px; z-index:200;
+        background:var(--cream); color:#4a3d1c; border:1px solid var(--gold2);
+        border-radius:999px; padding:8px 16px; font-size:13.5px; font-weight:900;
+        min-height:40px; box-shadow:0 3px 12px rgba(0,0,0,.35);
+        display:flex; align-items:center; gap:7px;
+      }
+      #bgmBtn svg{flex:none}
+      #bgmBtn .st{font-size:11px; font-weight:700; color:var(--gold)}
+      #bgmBtn.on .st{color:var(--ok)}
+      /* ---------- headings on photo bg ---------- */
+      .pagehead{padding-right:104px; margin-bottom:16px}
+      .pagehead h2{font-size:clamp(22px,6vw,28px); margin:0 0 8px; font-weight:800; color:var(--cream); text-shadow:0 2px 10px rgba(0,0,0,.6)}
+      .pagehead .sub{font-size:13.5px; color:var(--ctext2); line-height:1.75; text-shadow:0 1px 6px rgba(0,0,0,.6)}
+      .backlink{
+        display:inline-block; background:none; border:none; color:var(--cream);
+        font-size:15px; font-weight:700; padding:10px 4px; margin-top:6px;
+        text-shadow:0 1px 6px rgba(0,0,0,.7);
+      }
+      /* ---------- Title / poster ---------- */
+      #screen-title{
+        background:#0b0e1a;
+        color:var(--ctext); overflow:hidden;
+      }
+      .titlebg{
+        position:absolute; inset:0; z-index:0;
+        background:url("../assets/title-bg.webp") center top/cover no-repeat;
+        animation:kenburns 40s ease-in-out infinite alternate; will-change:transform;
+      }
+      #screen-title::before{content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(7,10,18,.66) 0%, rgba(7,10,18,.34) 30%, rgba(7,10,18,.18) 52%, rgba(7,10,18,.88) 88%, rgba(7,10,18,.97) 100%)}
+      .poster{position:relative; z-index:2; max-width:820px; margin:0 auto; padding:46px 18px 0; text-align:center}
+      .catch{display:flex; align-items:center; gap:12px; font-size:clamp(12.5px,4.05vw,20px); letter-spacing:.08em; font-weight:700; color:#efe3bd; margin:0 0 22px; white-space:nowrap; justify-content:center}
+      .catch::before,.catch::after{content:""; height:1px; flex:1; max-width:90px; background:linear-gradient(90deg, transparent, var(--gold2))}
+      .catch::after{background:linear-gradient(90deg, var(--gold2), transparent)}
+      .ruby{font-size:clamp(12px,3.4vw,15px); letter-spacing:.62em; text-indent:.62em; color:var(--gold2); font-weight:700; margin:0}
+      .logo{font-size:clamp(42px,12vw,74px); font-weight:800; line-height:1.15; margin:2px 0 4px; color:#fdf6dd; text-shadow:0 3px 18px rgba(0,0,0,.65)}
+      .goldrule{display:flex; align-items:center; gap:10px; margin:12px auto 4px; max-width:520px}
+      .goldrule::before,.goldrule::after{content:""; height:2px; flex:1; background:linear-gradient(90deg, transparent, var(--gold2))}
+      .goldrule::after{background:linear-gradient(90deg, var(--gold2), transparent)}
+      .goldrule i{width:9px; height:9px; background:var(--gold2); transform:rotate(45deg); flex:none}
+      .poster-cast{display:flex; justify-content:center; align-items:flex-end; margin:6px auto 0; width:118%; margin-left:-9%}
+      .poster-cast img{height:clamp(215px,58vw,330px); width:auto; flex:1 1 0; min-width:0; object-fit:cover; object-position:top center; filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+      .poster-meta{font-size:13px; color:var(--ctext2); margin:16px 0 20px; letter-spacing:.1em}
+      .startbtn{
+        display:block; width:min(430px,92%); margin:0 auto; padding:15px 16px 13px;
+        background:linear-gradient(180deg,#24344d,#182638); color:#f3ead2;
+        border:1.5px solid var(--gold2); border-radius:12px;
+        box-shadow:0 8px 26px rgba(0,0,0,.55);
+      }
+      .startbtn .en{display:block; font-size:24px; font-weight:600; letter-spacing:.3em; text-indent:.3em; font-family:"Shippori Mincho B1",serif}
+      .startbtn .jp{display:block; font-size:12.5px; color:var(--gold2); letter-spacing:.34em; text-indent:.34em; margin-top:3px; font-weight:700}
+      .casttab{
+        display:block; width:min(430px,92%); margin:12px auto 0; padding:12px 16px;
+        background:var(--cream); color:var(--ink); border:1px solid var(--gold2); border-radius:12px;
+        box-shadow:0 6px 20px rgba(0,0,0,.45);
+      }
+      .casttab .en{display:block; font-size:12px; letter-spacing:.42em; text-indent:.42em; color:var(--gold); font-weight:900}
+      .casttab .jp{display:block; font-size:16.5px; font-weight:700; margin-top:2px}
+      /* ---------- cream cards (menu) ---------- */
+      .ccard{
+        background:var(--cream); color:var(--ink); border:1px solid var(--gold2);
+        border-radius:14px; box-shadow:var(--shadow); margin-bottom:14px;
+      }
+      .modecard{width:100%; text-align:left; display:flex; gap:14px; align-items:flex-start; padding:18px 16px}
+      .modeicon{
+        flex:none; width:58px; height:58px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+        font-family:"Shippori Mincho B1",serif; font-size:27px; font-weight:800; color:#f3ead2;
+      }
+      .modeicon.drill{background:var(--navy)} .modeicon.study{background:var(--green)}
+      .modecard h3{margin:0 0 6px; font-size:19px; font-weight:800; font-family:"Shippori Mincho B1",serif}
+      .modecard p{margin:0; font-size:13.5px; color:#57503e; line-height:1.75}
+      .stepflow{display:flex; flex-wrap:wrap; gap:7px; align-items:center; justify-content:center; margin:4px 0 20px}
+      .steppill{
+        background:rgba(16,24,38,.72); border:1px solid rgba(201,162,39,.65); color:var(--ctext);
+        border-radius:999px; padding:7px 13px; font-size:12.5px; font-weight:700; backdrop-filter:blur(3px);
+      }
+      .steppill b{color:var(--gold2); letter-spacing:.06em; margin-right:5px}
+      .stepflow .arr{color:var(--gold2); font-weight:900; font-size:13px}
+      .textlink{
+        display:inline-block; background:none; border:none; color:var(--cream);
+        font-size:15px; font-weight:700; padding:10px 4px; text-shadow:0 1px 6px rgba(0,0,0,.7);
+      }
+      .progress-line{font-size:13px; color:var(--ctext2); margin:4px 0 10px; text-shadow:0 1px 6px rgba(0,0,0,.6)}
+      .progress-line b{color:var(--gold2); font-size:15px}
+      /* group (編) cards */
+      .groupcard{width:100%; text-align:left; display:flex; gap:14px; align-items:center; padding:16px}
+      .groupicon{
+        flex:none; width:58px; height:58px; border-radius:10px; background:var(--navy);
+        display:flex; align-items:center; justify-content:center;
+        font-family:"Shippori Mincho B1",serif; font-size:26px; font-weight:800; color:#e9dfba;
+      }
+      .groupcard .tx{flex:1; min-width:0}
+      .groupcard h3{margin:0 0 4px; font-size:19px; font-weight:800; font-family:"Shippori Mincho B1",serif}
+      .groupcard p{margin:0; font-size:13px; color:#57503e; line-height:1.65}
+      .countpill{
+        flex:none; background:var(--goldbg); border:1px solid var(--gold2); color:#6d5510;
+        border-radius:999px; padding:7px 12px; font-size:12.5px; font-weight:900; white-space:nowrap;
+      }
+      /* round cards */
+      .roundcard{width:100%; text-align:left; padding:16px; position:relative; margin-top:8px}
+      .roundcard::before{
+        content:""; position:absolute; top:-8px; left:18px; width:110px; height:14px;
+        background:var(--goldbg); border:1px solid var(--gold2); border-bottom:none; border-radius:8px 8px 0 0;
+      }
+      .roundcard h3{margin:2px 0 4px; font-size:19px; font-weight:800; font-family:"Shippori Mincho B1",serif}
+      .roundcard p{margin:0 0 10px; font-size:13px; color:#57503e; line-height:1.65}
+      .storypill{
+        display:inline-block; border:1.5px solid var(--gold2); color:#6d5510; background:var(--paper);
+        border-radius:999px; padding:4px 13px; font-size:12.5px; font-weight:900;
+      }
+      /* story list */
+      .listbtn{
+        width:100%; text-align:center; padding:15px 14px; font-size:16px; font-weight:800;
+        font-family:"Shippori Mincho B1",serif; margin-bottom:16px;
+      }
+      .storycard{width:100%; text-align:left; display:flex; gap:13px; align-items:center; padding:13px 14px}
+      .storynum{
+        flex:none; width:52px; height:52px; border-radius:9px; background:var(--navy);
+        display:flex; align-items:center; justify-content:center;
+        font-family:"Shippori Mincho B1",serif; font-size:19px; font-weight:800; color:#e9dfba;
+      }
+      .storycard .tx{flex:1; min-width:0}
+      .storycard .ttl{font-size:15.5px; font-weight:700; line-height:1.5; display:block}
+      .storycard .pt{font-size:12.5px; color:#57503e; display:block; margin-top:2px}
+      .storycard .st2{font-size:11.5px; font-weight:900; display:block; margin-top:2px}
+      .storycard .st2.ok{color:var(--ok)} .storycard .st2.ng{color:var(--ng)}
+      .gopill{
+        flex:none; background:var(--goldbg); border:1px solid var(--gold2); color:#6d5510;
+        border-radius:999px; padding:8px 15px; font-size:13.5px; font-weight:900; white-space:nowrap;
+      }
+      /* coverage list */
+      .listcard{padding:16px}
+      .listcard h3{margin:0 0 10px; font-size:15.5px; font-weight:900}
+      .dashline{border-top:2px dashed var(--gold2); margin:10px 0 14px}
+      .itempills{display:flex; flex-wrap:wrap; gap:8px}
+      .itempills span{background:var(--goldbg); border:1px solid #d9c284; border-radius:999px; padding:7px 13px; font-size:13.5px; color:var(--ink)}
+      /* cast */
+      .castcard{display:flex; gap:14px; align-items:flex-start; padding:14px}
+      .castcard .ph{
+        flex:none; width:104px; border-radius:9px; overflow:hidden; background:var(--cream2);
+        display:flex; align-items:flex-start; justify-content:center;
+      }
+      .castcard .ph img{width:100%; height:auto; display:block}
+      .castcard h3{margin:0; font-size:19px; font-weight:800; font-family:"Shippori Mincho B1",serif}
+      .rolechip{
+        display:inline-block; background:var(--goldbg); border:1px solid var(--gold2); color:#6d5510;
+        border-radius:999px; padding:3px 11px; font-size:12px; font-weight:900; margin:6px 0 7px;
+      }
+      .castcard p{margin:0; font-size:13.5px; line-height:1.75; color:#57503e}
+      .relbox{background:var(--cream); color:var(--ink); border:1px solid var(--gold2); border-radius:14px; padding:22px 12px 16px; position:relative; box-shadow:var(--shadow)}
+      .relbox .boxtag{
+        position:absolute; top:-13px; left:16px; background:var(--navy); color:#f3ead2;
+        font-size:13px; font-weight:900; border-radius:999px; padding:6px 16px; letter-spacing:.08em;
+      }
+      .relperson{display:flex; flex-direction:column; align-items:center; text-align:center}
+      .relperson .ph{width:86px; border-radius:9px; overflow:hidden; background:var(--cream2)}
+      .relperson .ph img{width:100%; height:auto; display:block}
+      .nameplate{
+        margin-top:7px; border-radius:7px; color:#fff; font-weight:900; font-size:14.5px;
+        padding:5px 14px; min-width:118px;
+      }
+      .nameplate.minami{background:#22354f} .nameplate.gaku{background:#7a5a34}
+      .nameplate.yuki{background:#2e6b54} .nameplate.hinata{background:#8a7a2e} .nameplate.kaori{background:#3f6390}
+      .relperson .cap{font-size:12px; color:#57503e; margin-top:5px; line-height:1.5}
+      .relpill{
+        display:inline-block; background:var(--goldbg); border:1px solid var(--gold2); color:#6d5510;
+        border-radius:999px; padding:4px 13px; font-size:12px; font-weight:900;
+      }
+      .rel-v{width:2px; height:16px; background:var(--gold2); margin:5px auto}
+      .rel-row2{display:flex; justify-content:space-around; align-items:flex-start; gap:8px}
+      .rel-center{display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:44px}
+      /* ---------- persistent play navigation ---------- */
+      .playnav{
+        position:sticky; top:0; z-index:60; background:var(--deep);
+        display:flex; gap:10px; max-width:860px; margin:0 auto;
+        padding:calc(env(safe-area-inset-top) + 10px) 144px 8px 12px;
+      }
+      @media (min-width:768px){ .playnav{max-width:min(1320px,calc(100vw - 36px)); padding-left:20px} }
+      @media (min-width:1024px){ .playnav{max-width:min(1440px,calc(100vw - 48px))} }
+      .playnav button{
+        flex:1 1 0; min-height:48px; padding:11px 10px;
+        background:var(--cream); color:var(--ink); border:1.5px solid var(--gold2);
+        border-radius:11px; font-size:14.5px; font-weight:900; line-height:1.35;
+        box-shadow:0 3px 10px rgba(0,0,0,.3);
+      }
+      .playnav button.nav-back{background:linear-gradient(180deg,#24344d,#182638); color:#f3ead2}
+      .playnav button:active{transform:translateY(1px)}
+      .storycard.current,.qcard.current{border:2.5px solid var(--accent); background:#fff6d6; box-shadow:0 0 0 3px rgba(200,162,39,.35), var(--shadow)}
+      .qbtn.current{border:2.5px solid var(--accent) !important; background:#fff6d6}
+      .current-badge{
+        display:inline-block; background:var(--accent); color:#fff; border-radius:999px;
+        padding:3px 10px; font-size:11.5px; font-weight:900; margin-left:8px; vertical-align:middle; white-space:nowrap;
+      }
+      /* ---------- play ---------- */
+      #screen-play, #screen-result{background:var(--deep)}
+      .playhead{
+        position:sticky; top:calc(env(safe-area-inset-top) + 66px); z-index:50; background:var(--deep);
+        display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap;
+        padding:6px 118px 10px 12px; max-width:860px; margin:0 auto;
+      }
+      /* screens without a playnav keep the original top padding */
+      #screen-km-question .playhead{top:calc(env(safe-area-inset-top) + 66px)}
+      .hpill{
+        background:var(--cream); color:var(--ink); border:1px solid var(--gold2); border-radius:999px;
+        padding:8px 14px; font-size:13px; font-weight:900; line-height:1.45; text-align:center;
+      }
+      .hpill .star{color:var(--gold); font-size:14px}
+      .stagearea{
+        position:relative; max-width:860px; margin:0 auto; height:min(56dvh,520px); min-height:320px;
+        overflow:hidden; background:#111;
+      }
+      .stagebg{
+        position:absolute; inset:0; z-index:0; background:center/cover no-repeat;
+        animation:kenburns 36s ease-in-out infinite alternate; will-change:transform;
+      }
+      .actor{
+        position:absolute; left:50%; bottom:34px; z-index:1; transform:translateX(-50%);
+        height:calc(100% - 34px); width:auto; max-width:none;
+        filter:drop-shadow(0 6px 18px rgba(0,0,0,.4));
+      }
+      .playbody{max-width:860px; margin:0 auto; padding:0 14px}
+      .dlgwrap{position:relative; margin-top:-34px; z-index:5; padding:0 2px}
+      .dialogue{
+        position:relative; width:100%; text-align:left; background:var(--cream); color:var(--ink);
+        border:1px solid var(--gold2); border-radius:14px; padding:26px 18px 20px;
+        box-shadow:var(--shadow); display:block;
+      }
+      .nametag{
+        position:absolute; top:-15px; left:14px; color:#fff; font-weight:900; font-size:14px;
+        border-radius:7px; padding:6px 15px; box-shadow:0 3px 10px rgba(0,0,0,.35); white-space:nowrap;
+      }
+      .nametag.minami{background:#22354f} .nametag.gaku{background:#7a5a34}
+      .nametag.yuki{background:#2e6b54} .nametag.hinata{background:#8a7a2e}
+      .nametag.kaori{background:#3f6390} .nametag.patient{background:var(--accent)}
+      .nametag.team{background:#22354f}
+      .dlgtext{font-size:16.5px; line-height:1.85; margin:0; min-height:3.4em}
+      .dlgnext{position:absolute; right:14px; bottom:9px; color:var(--gold); font-size:13px}
+      /* narration (地の文): dimmed stage only, no actor, no name tag, dark box */
+      .stagearea.narrstage::after{content:""; position:absolute; inset:0; z-index:1; background:rgba(8,12,20,.6)}
+      .dialogue.narration{
+        background:rgba(14,21,33,.95); color:var(--ctext);
+        border-color:rgba(201,162,39,.5); padding:20px 18px 20px;
+      }
+      .dialogue.narration .dlgtext{font-size:15.5px; line-height:1.9; color:var(--ctext)}
+      .playctrl{display:flex; justify-content:space-between; align-items:center; margin-top:12px}
+      .playctrl .dots{font-size:12px; color:var(--ctext2)}
+      .mini-link{background:none; border:none; color:var(--ctext2); font-size:13.5px; font-weight:700; padding:8px 4px}
+      /* clue phase (drill) */
+      .cluestrip{
+        position:relative; max-width:860px; margin:0 auto; height:150px; overflow:hidden;
+        background:#111;
+      }
+      .cluestrip img{position:absolute; z-index:1; left:50%; top:0; transform:translateX(-50%); height:340%; width:auto}
+      .cluepanel{
+        position:relative; z-index:5; margin:-16px auto 0; max-width:826px;
+        background:var(--cream); color:var(--ink); border:1px solid var(--gold2); border-radius:14px;
+        box-shadow:var(--shadow); padding:18px 16px;
+      }
+      .cluepanel .ttlrow{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+      .cluepanel h3{margin:0; font-size:19px; font-weight:800; font-family:"Shippori Mincho B1",serif}
+      .cluecount{color:var(--accent); font-weight:900; font-size:14px; white-space:nowrap}
+      .cluepanel .desc{font-size:13.5px; color:#57503e; line-height:1.75; margin:8px 0 14px}
+      .clueitem{
+        width:100%; display:flex; align-items:center; gap:12px; text-align:left;
+        background:var(--paper); border:1px solid var(--line); border-radius:10px;
+        padding:13px 14px; margin-bottom:9px; font-size:15.5px; font-weight:700; color:var(--ink);
+      }
+      .clueitem .no{
+        flex:none; width:30px; height:30px; border-radius:50%; background:var(--goldbg);
+        border:1px solid var(--gold2); color:#6d5510; display:flex; align-items:center; justify-content:center;
+        font-weight:900; font-size:14px;
+      }
+      .clueitem.done{opacity:.62}
+      .clueitem.done .no{background:var(--ok); border-color:var(--ok); color:#fff}
+      .clueitem .done-mark{margin-left:auto; font-size:12px; font-weight:900; color:var(--ok)}
+      .navybtn{
+        display:block; width:100%; background:linear-gradient(180deg,#24344d,#182638); color:#f3ead2;
+        border:1.5px solid var(--gold2); border-radius:11px; font-size:16.5px; font-weight:900;
+        padding:14px; letter-spacing:.06em; margin-top:6px;
+      }
+      .navybtn:disabled{background:#8f8b80; border-color:#8f8b80; color:#e8e4d8; cursor:default}
+      .goldbtn{
+        display:block; width:100%; background:var(--gold2); color:#191204; border:none; border-radius:11px;
+        font-size:16.5px; font-weight:900; padding:14px; margin-top:6px;
+      }
+      /* document / rx card */
+      .dochead{font-family:"Shippori Mincho B1",serif; font-size:17.5px; font-weight:800; color:var(--cream); margin:16px 2px 12px; text-shadow:0 2px 8px rgba(0,0,0,.5)}
+      .rxcard{background:var(--cream); color:var(--ink); border:1px solid var(--gold2); border-radius:14px; box-shadow:var(--shadow); padding:16px; margin-bottom:12px}
+      .rxflex{display:flex; gap:14px}
+      .rxlabel{
+        flex:none; writing-mode:vertical-rl; font-family:"Shippori Mincho B1",serif; font-weight:800;
+        font-size:21px; letter-spacing:.28em; color:var(--gold); text-align:center;
+        border-right:1px solid var(--line); padding-right:12px;
+      }
+      .rxmain{flex:1; min-width:0; font-size:14.5px; line-height:1.85}
+      .rxmain .pline{padding:8px 0; border-top:1px solid #e7dcbc}
+      .rxmain .pline:first-of-type{border-top:none}
+      .subcard{background:#fbf3d3; border:1px solid #e0cd8d; border-radius:11px; padding:12px 14px; margin-bottom:12px; color:var(--ink)}
+      .subcard h4{margin:0 0 5px; font-size:12.5px; font-weight:900; color:var(--gold); letter-spacing:.05em}
+      .subcard p{margin:0; font-size:14.5px; line-height:1.8}
+      /* study document */
+      .doccard-main{background:var(--cream); color:var(--ink); border:1px solid var(--gold2); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; margin:16px 0 14px}
+      .docband{background:var(--accent); color:#fff; font-weight:900; font-size:15px; padding:10px 16px; letter-spacing:.05em}
+      .docinner{padding:16px}
+      .docinner .ttl{font-family:"Shippori Mincho B1",serif; font-size:20px; font-weight:800; margin:0 0 14px; line-height:1.5}
+      .docbox{border:1px solid var(--line); border-radius:11px; padding:13px 14px; margin-bottom:12px}
+      .docbox h4{margin:0 0 6px; font-size:13px; font-weight:900; color:var(--gold); letter-spacing:.05em}
+      .docbox p{margin:0; font-size:14.5px; line-height:1.85; white-space:pre-wrap}
+      .docbox .rxp{font-size:14.5px; line-height:1.85}
+      .docbox .shohou{color:var(--accent); font-weight:900; font-size:13px; margin:10px 0 2px}
+      .docbox .rxline{padding:6px 0; border-top:1px dashed var(--line); font-size:14.5px; line-height:1.8}
+      .docbox .summary{color:var(--accent); font-size:13.5px; line-height:1.8; margin-top:10px}
+      .errhead{color:#7fc98f; font-size:17px; font-weight:900; margin:18px 2px 10px}
+      .sectcard{background:var(--cream); color:var(--ink); border:1px solid var(--gold2); border-radius:14px; box-shadow:var(--shadow); padding:16px; margin-bottom:12px}
+      .sectcard h3{margin:0 0 8px; font-size:14px; font-weight:900; color:var(--gold); letter-spacing:.06em}
+      .sectcard p{margin:0; font-size:15px; line-height:1.9; white-space:pre-wrap}
+      /* judge */
+      .choicebtn{
+        display:block; width:100%; text-align:left; margin-bottom:10px;
+        background:var(--cream); border:2px solid var(--gold2); border-radius:12px;
+        padding:15px 16px; font-size:17px; font-weight:900; color:var(--ink);
+      }
+      /* result */
+      .verdict{font-size:30px; font-weight:900; text-align:center; margin:10px 0 6px}
+      .verdict.ok{color:#7fc98f} .verdict.ng{color:#e08a7d}
+      .ans-table{width:100%; border-collapse:collapse; font-size:15px}
+      .ans-table th,.ans-table td{border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top}
+      .ans-table th{background:var(--cream2); width:34%; font-weight:900; white-space:nowrap}
+      .note{font-size:12.5px; color:var(--ctext2); line-height:1.7}
+      /* ---------- novel (学習モード 第19章) ---------- */
+      .actlabel{
+        display:inline-block; background:rgba(16,24,38,.88); border:1px solid var(--gold2); color:#f3ead2;
+        border-radius:8px; padding:7px 13px; font-size:13px; font-weight:900; letter-spacing:.05em; margin:12px 14px 0;
+      }
+      .gauge{height:8px; background:rgba(255,255,255,.16); border-radius:99px; margin:10px 14px 0; overflow:hidden}
+      .gauge i{display:block; height:100%; background:var(--gold2); border-radius:99px; transition:width .3s ease}
+      .gaugenote{font-size:11.5px; color:var(--ctext2); margin:5px 14px 0}
+      .branchbtn{
+        display:block; width:100%; min-height:56px; text-align:left; background:var(--cream); color:var(--ink);
+        border:2px solid var(--gold2); border-radius:12px; padding:14px 16px; font-size:16px; font-weight:900; margin-bottom:10px;
+      }
+      .branchbtn:active{transform:translateY(1px)}
+      .storycard .syn{font-size:12.5px; color:#57503e; display:block; margin-top:3px; line-height:1.6}
+      #logDialog{
+        border:1.5px solid var(--gold2); border-radius:14px; background:var(--cream); color:var(--ink);
+        width:min(680px,94vw); max-height:78dvh; padding:0; box-shadow:0 18px 50px rgba(0,0,0,.5);
+      }
+      #logDialog::backdrop{background:rgba(5,8,14,.66)}
+      .loghead{display:flex; justify-content:space-between; align-items:center; padding:14px 16px 10px; border-bottom:1px solid var(--line)}
+      .loghead h3{margin:0; font-size:17px; font-weight:900; font-family:"Shippori Mincho B1",serif}
+      .loghead button{background:var(--navy); color:#f3ead2; border:1px solid var(--gold2); border-radius:9px; padding:9px 16px; font-weight:900; min-height:44px}
+      .loglist{padding:12px 16px 18px; overflow-y:auto; max-height:calc(78dvh - 70px)}
+      .loglist .logline{margin:0 0 10px; font-size:14px; line-height:1.75}
+      .loglist .logline b{color:var(--gold); margin-right:8px}
+      .loglist .lognarr{margin:0 0 10px; font-size:13.5px; line-height:1.8; color:#57503e; background:var(--cream2); border-radius:9px; padding:9px 12px}
+      .loglist .logact{margin:14px 0 8px; font-size:12px; font-weight:900; color:var(--gold); letter-spacing:.06em}
+      /* ---------- kaisetsu (past-exam explanations) ---------- */
+      .modeicon.kai{background:var(--accent)}
+      .kaisearch{padding:16px}
+      .kaisearch h3{margin:0 0 6px; font-size:15.5px; font-weight:900}
+      .kaisearch p{margin:0 0 12px; font-size:13px; color:#57503e; line-height:1.7}
+      .searchrow{display:flex; gap:9px}
+      .searchrow input{
+        flex:1; min-width:0; font:inherit; font-size:16px; padding:12px 13px;
+        border:1.5px solid var(--gold2); border-radius:10px; background:var(--paper); color:var(--ink);
+      }
+      .searchrow button{
+        flex:none; background:linear-gradient(180deg,#24344d,#182638); color:#f3ead2;
+        border:1.5px solid var(--gold2); border-radius:10px; font-size:15px; font-weight:900; padding:12px 18px;
+      }
+      .qgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:10px}
+      .qbtn{width:100%; text-align:left; padding:12px 13px; margin:0}
+      .qbtn .qn{font-family:"Shippori Mincho B1",serif; font-size:17px; font-weight:800; display:block; line-height:1.4}
+      .qbtn .qm{font-size:12px; color:#57503e; display:block; margin-top:3px; line-height:1.6}
+      .kaidoc{
+        background:var(--cream); color:var(--ink); border:1px solid var(--gold2);
+        border-radius:14px; box-shadow:var(--shadow); padding:20px 18px; margin-bottom:14px;
+      }
+      .md{font-size:15px; line-height:1.9; overflow-wrap:break-word}
+      .md .kh1{font-family:"Shippori Mincho B1",serif; font-size:20px; font-weight:800; line-height:1.5; margin:24px 0 10px}
+      .md .kh1:first-child{margin-top:0}
+      .md .kh2{font-size:16.5px; font-weight:900; line-height:1.6; margin:20px 0 8px; color:#7a5c10}
+      .md .kh3{font-size:15px; font-weight:900; line-height:1.6; margin:16px 0 6px}
+      .md p{margin:0 0 10px}
+      .md p.ind{margin-left:1.2em}
+      .md ul{margin:0 0 10px; padding-left:1.35em}
+      .md li{margin-bottom:4px}
+      .md li.lv2{margin-left:1.3em; list-style-type:circle}
+      .md hr{border:none; border-top:2px dashed var(--gold2); margin:18px 0}
+      .md table{width:100%; border-collapse:collapse; font-size:12.8px; line-height:1.65; margin:2px 0 14px}
+      .md th,.md td{border:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; overflow-wrap:break-word}
+      .md th{background:var(--cream2); font-weight:900}
+      .md mark{background:#ffe98a; color:inherit; padding:0 1px; border-radius:2px}
+      .mdcase{border:1.5px dashed var(--gold2); border-radius:11px; background:#fbf3d3; padding:13px 15px; margin-bottom:18px}
+      .mdcase .kh1{font-size:16.5px; color:var(--accent); margin:0 0 8px}
+      .mdcase p:last-child{margin-bottom:0}
+      .rescard{width:100%; text-align:left; padding:14px 16px}
+      .rescard .rh{font-size:15.5px; font-weight:900; display:block; margin-bottom:4px}
+      .rescard .rs{font-size:13px; color:#57503e; line-height:1.75; display:block}
+      .kainav{display:flex; gap:10px; margin-top:4px}
+      .kainav button{flex:1}
+      .kainav button:disabled{background:#8f8b80; border-color:#8f8b80; color:#e8e4d8; cursor:default}
+      .loadnote{font-size:14px; color:var(--ctext2); line-height:1.8; text-shadow:0 1px 6px rgba(0,0,0,.6)}
+      /* ---------- kakomon (reconstructed past-exam questions) ---------- */
+      .modeicon.enshu{background:#3f6390} .modeicon.kaib{background:#7a5a34}
+      .qcard{content-visibility:auto; contain-intrinsic-size:auto 96px}
+      .qnum{
+        flex:none; width:58px; height:52px; border-radius:9px; background:var(--navy);
+        display:flex; align-items:center; justify-content:center;
+        font-family:"Shippori Mincho B1",serif; font-size:15px; font-weight:800; color:#e9dfba;
+      }
+      #screen-km-question{background:var(--deep)}
+      .qsrc{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:16px 0 12px}
+      .qsrc .src{
+        background:var(--accent); color:#fff; font-weight:900; font-size:15px;
+        border-radius:8px; padding:7px 14px; letter-spacing:.03em;
+      }
+      .qsrc .meta{font-size:12.5px; color:var(--ctext2)}
+      .qstem{
+        background:var(--cream); color:var(--ink); border:1px solid var(--gold2); border-radius:14px;
+        box-shadow:var(--shadow); padding:18px 16px; margin-bottom:12px;
+      }
+      .qstem p{margin:0; font-size:16px; line-height:1.95; white-space:pre-wrap; overflow-wrap:break-word}
+      .fignote{
+        margin:10px 0 0; font-size:12.5px; color:#7a6a45; background:#fbf3d3;
+        border:1px dashed var(--gold2); border-radius:8px; padding:8px 11px; line-height:1.7;
+      }
+      .pickhint{font-size:13.5px; color:var(--ctext2); margin:14px 2px 10px; line-height:1.7}
+      .pickhint b{color:var(--gold2)}
+      .qchoice{
+        display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left; margin-bottom:10px;
+        background:var(--cream); border:2px solid var(--gold2); border-radius:12px;
+        padding:14px 15px; font-size:15.5px; font-weight:500; line-height:1.75; color:var(--ink);
+      }
+      .qchoice .cno{
+        flex:none; width:30px; height:30px; border-radius:50%; background:var(--goldbg);
+        border:1.5px solid var(--gold2); color:#6d5510; display:flex; align-items:center; justify-content:center;
+        font-weight:900; font-size:15px; margin-top:1px;
+      }
+      .qchoice .ctx{flex:1; min-width:0; overflow-wrap:break-word; white-space:pre-wrap}
+      .qchoice.sel{border-color:var(--navy); background:#e9e2cd}
+      .qchoice.sel .cno{background:var(--navy); border-color:var(--navy); color:#f3ead2}
+      .qchoice.correct{border-color:var(--ok); background:#e4f0e4}
+      .qchoice.correct .cno{background:var(--ok); border-color:var(--ok); color:#fff}
+      .qchoice.wrong{border-color:var(--ng); background:#f6e3e0}
+      .qchoice.wrong .cno{background:var(--ng); border-color:var(--ng); color:#fff}
+      .qchoice:disabled{cursor:default; opacity:1}
+      .qmark{flex:none; font-weight:900; font-size:16px; margin-top:3px}
+      .qmark.ok{color:var(--ok)} .qmark.ng{color:var(--ng)}
+      .ansline{
+        background:var(--cream); color:var(--ink); border:1px solid var(--gold2); border-radius:12px;
+        padding:13px 16px; font-size:16px; font-weight:900; margin:6px 0 12px; box-shadow:var(--shadow);
+      }
+      .ansline .lab{color:var(--gold); font-size:13px; letter-spacing:.06em; margin-right:10px}
+      .qnavrow{display:flex; gap:10px; margin-top:6px}
+      .qnavrow button{flex:1}
+      .expsec{background:var(--cream); color:var(--ink); border:1px solid var(--gold2); border-radius:14px; box-shadow:var(--shadow); padding:16px; margin-bottom:12px}
+      .expsec h3{margin:0 0 8px; font-size:14px; font-weight:900; color:var(--gold); letter-spacing:.06em}
+      .expsec p{margin:0 0 8px; font-size:15px; line-height:1.9; white-space:pre-wrap}
+      .expsec p:last-child{margin-bottom:0}
+      .expsec ul{margin:0; padding-left:1.3em}
+      .expsec li{font-size:15px; line-height:1.85; margin-bottom:6px}
+      .expsec li:last-child{margin-bottom:0}
+      .expsec table{width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.65; margin:8px 0 12px}
+      .expsec th,.expsec td{border:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; overflow-wrap:break-word}
+      .expsec th{background:var(--cream2); font-weight:900}
+      .expsec li table{margin:8px 0 4px}
+
+      /* ---------- doraemon cast tags ---------- */
+      .nametag.doraemon{background:#2f6db3} .nametag.nobita{background:#c9a227;color:#241a02}
+      .nametag.shizuka{background:#c46a92} .nametag.gian{background:#8a4b1d}
+      .nametag.suneo{background:#5b7a2e} .nametag.dorami{background:#d19a1f;color:#241a02}
+      .nametag.dekisugi{background:#3f6390} .nametag.sewashi{background:#6a8caf}
+      .nametag.tamako{background:#9c5a78} .nametag.nobisuke{background:#5d6d7e}
+      .nametag.sensei{background:#4a4a52} .nametag.jaiko{background:#a05a7a}
+      .nametag.minidora{background:#3f8f8a}
+      .nametag.grandma{background:#8a7a5c} .nametag.sunekichi{background:#4f7a5e}
+      .nameplate.doraemon{background:#2f6db3} .nameplate.nobita{background:#8a6d1a}
+      .nameplate.shizuka{background:#c46a92}
+      /* ---------- title 2x2 mode grid ---------- */
+      .modegrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:min(560px,94%); margin:14px auto 0}
+      .modegrid button{
+        min-height:76px; border-radius:12px; border:1.5px solid var(--gold2);
+        background:rgba(14,21,33,.88); color:var(--ctext); padding:12px 10px; text-align:left;
+        box-shadow:0 6px 18px rgba(0,0,0,.45);
+      }
+      .modegrid button .mt{display:block; font-size:17px; font-weight:900; font-family:"Shippori Mincho B1",serif}
+      .modegrid button .ms{display:block; font-size:12px; color:var(--gold2); margin-top:3px; font-weight:700; line-height:1.5}
+      .title-subbtns{display:flex; gap:10px; width:min(560px,94%); margin:10px auto 0}
+      .title-subbtns button{flex:1; min-height:52px}
+      .poster-cast{margin-top:2px}
+      .poster-cast img{height:clamp(170px,44vw,300px)}
+      /* ---------- cast 6 items ---------- */
+      .castmeta{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 7px}
+      .castmeta span{background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700; color:#57503e}
+      /* ---------- lifelines ---------- */
+      .lifebtn{
+        display:block; width:100%; margin:4px 0 10px; padding:13px; border-radius:11px;
+        background:var(--gold2); color:#191204; border:none; font-size:15.5px; font-weight:900;
+      }
+      .lifepanel{background:var(--cream); color:var(--ink); border:1px solid var(--gold2); border-radius:14px; box-shadow:var(--shadow); padding:14px 16px; margin-bottom:12px}
+      .lifepanel h3{margin:0 0 8px; font-size:15px; font-weight:900}
+      .lifeitem{display:block; width:100%; text-align:left; margin-bottom:8px; background:var(--paper); border:1.5px solid var(--gold2); border-radius:10px; padding:11px 13px; font-size:14.5px; font-weight:700; color:var(--ink)}
+      .lifeitem small{display:block; font-weight:500; font-size:12.5px; color:#57503e; margin-top:2px; line-height:1.6}
+      .lifeitem:disabled{opacity:.45; cursor:default}
+      .lifehint{background:#fbf3d3; border:1px dashed var(--gold2); border-radius:11px; padding:12px 14px; margin-bottom:12px; color:var(--ink)}
+      .lifehint .lh-head{display:flex; gap:10px; align-items:center; margin-bottom:6px}
+      .lifehint .lh-head img{width:44px; height:56px; object-fit:cover; object-position:top center; border-radius:7px}
+      .lifehint p{margin:0; font-size:14.5px; line-height:1.85}
+      .meterrow{display:flex; align-items:center; gap:9px; margin-bottom:7px; font-size:13.5px}
+      .meterrow .mn{flex:none; width:22px; font-weight:900}
+      .meterbar{flex:1; height:16px; background:#e7dcbc; border-radius:8px; overflow:hidden}
+      .meterbar i{display:block; height:100%; background:var(--navy)}
+      .meterrow .mp{flex:none; width:44px; text-align:right; font-weight:900}
+      .meternote{font-size:11.5px; color:#7a6a45; margin:4px 0 0}
+      /* ---------- reaction ---------- */
+      .reactbox{display:flex; gap:12px; align-items:flex-start; background:var(--cream); color:var(--ink); border:1px solid var(--gold2); border-radius:14px; box-shadow:var(--shadow); padding:14px 16px; margin-bottom:12px}
+      .reactbox img{flex:none; width:64px; height:84px; object-fit:cover; object-position:top center; border-radius:8px}
+      .reactbox .rn{font-weight:900; font-size:14px; margin-bottom:3px}
+      .reactbox p{margin:0; font-size:14.5px; line-height:1.8}
+      /* ---------- intro line ---------- */
+      .introline{display:flex; gap:11px; align-items:flex-start; background:rgba(14,21,33,.92); border:1px solid rgba(201,162,39,.55); border-radius:12px; padding:11px 13px; margin-bottom:12px}
+      .introline img{flex:none; width:46px; height:60px; object-fit:cover; object-position:top center; border-radius:7px}
+      .introline .in2{font-size:12px; font-weight:900; color:var(--gold2)}
+      .introline p{margin:2px 0 0; font-size:14px; line-height:1.75; color:var(--ctext)}
+      /* ---------- flashcard ---------- */
+      .flashcard{
+        display:block; width:100%; min-height:230px; text-align:left; cursor:pointer;
+        background:var(--cream); color:var(--ink); border:1.5px solid var(--gold2); border-radius:14px;
+        box-shadow:var(--shadow); padding:20px 18px; margin-bottom:12px;
+      }
+      .flashcard .fl{font-size:12px; font-weight:900; color:var(--gold); letter-spacing:.06em}
+      .flashcard .fq{font-size:17px; font-weight:800; line-height:1.8; margin-top:8px}
+      .flashcard .fa{font-size:15px; line-height:1.9; margin-top:10px; white-space:pre-wrap}
+      .flashcard .ftap{font-size:12.5px; color:#7a6a45; margin-top:12px; font-weight:700}
+      .judgerow{display:flex; gap:10px}
+      .judgerow button{flex:1}
+      /* ---------- story toggle ---------- */
+      .storytoggle{display:flex; gap:9px; align-items:center; margin:0 0 14px}
+      .storytoggle button{
+        border:1.5px solid var(--gold2); border-radius:999px; padding:9px 18px; min-height:44px;
+        background:rgba(16,24,38,.72); color:var(--ctext); font-weight:900; font-size:14px;
+      }
+      .storytoggle button.on{background:var(--gold2); color:#191204}
+      .storytoggle .tl{font-size:13.5px; font-weight:900; color:var(--ctext); text-shadow:0 1px 6px rgba(0,0,0,.6)}
+      .lifemark{display:inline-block; background:var(--accent); color:#fff; border-radius:999px; padding:2px 9px; font-size:11px; font-weight:900; margin-left:7px}
+      /* ============ Responsive: tablet & desktop (smartphone keeps 1-column) ============ */
+      /* Tablet portrait and up: widen the centred column, grow grids */
+      @media (min-width:768px){
+        .wrap{max-width:min(1160px,calc(100vw - 36px)); padding:28px 24px 0}
+        .poster{max-width:min(1160px,calc(100vw - 36px)); padding-top:56px}
+        .poster-cast img{height:clamp(300px,38vw,380px)}
+        .logo{font-size:clamp(56px,9vw,84px)}
+        .playhead{max-width:min(1320px,calc(100vw - 36px)); padding-left:20px; padding-right:124px}
+        .stagearea{max-width:min(1320px,calc(100vw - 36px)); height:min(60dvh,600px); min-height:380px; border-radius:0 0 16px 16px}
+        .playbody{max-width:min(1320px,calc(100vw - 36px)); padding:0 20px}
+        .cluestrip{max-width:min(1320px,calc(100vw - 36px)); height:180px}
+        .cluepanel{max-width:min(1280px,calc(100vw - 56px)); padding:22px 22px}
+        .dlgtext{font-size:17.5px}
+        .dialogue{padding:30px 22px 22px}
+        .pagehead h2{font-size:30px}
+        .pagehead .sub{font-size:14.5px}
+        .qgrid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px}
+        #castList{display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:stretch}
+        #castList .castcard{margin-bottom:0; height:100%}
+        #groupList,#roundList,#kaiRoundList,#kmRoundList,#kmGroupList,#kaiSearchResults{display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start}
+        #groupList .ccard,#roundList .ccard,#kaiRoundList .ccard,#kmRoundList .ccard,#kmGroupList .ccard,#kaiSearchResults .ccard{margin-bottom:0}
+        #storyList{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start}
+        #storyList .ccard{margin-bottom:0}
+        #kmQListBody{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start}
+        #kmQListBody .ccard{margin-bottom:0}
+        .relbox{padding:28px 20px 20px}
+        .kaidoc{padding:26px 28px}
+        .md{font-size:15.5px}
+        .qstem p{font-size:17px}
+        .bottom-space{height:calc(env(safe-area-inset-bottom) + 110px)}
+      }
+      /* Tablet portrait only: keep a comfortable, not overstretched, width */
+      @media (min-width:768px) and (max-width:1023px) and (orientation:portrait){
+        .wrap{max-width:min(940px,calc(100vw - 28px))}
+        .stagearea,.playbody,.playhead{max-width:min(940px,calc(100vw - 28px))}
+      }
+      /* Large tablet / desktop */
+      @media (min-width:1200px){
+        #castList{grid-template-columns:repeat(3,1fr)}
+        #groupList,#roundList,#kaiRoundList,#kmRoundList,#kmGroupList{grid-template-columns:repeat(3,1fr)}
+        #storyList,#kmQListBody{grid-template-columns:repeat(3,1fr)}
+      }
+      @media (min-width:1024px){
+        .wrap{max-width:min(1400px,calc(100vw - 48px)); padding-left:28px; padding-right:28px}
+        .poster{max-width:1240px}
+        .playhead{max-width:min(1440px,calc(100vw - 48px))}
+        .stagearea{max-width:min(1440px,calc(100vw - 48px))}
+        .playbody{max-width:min(1440px,calc(100vw - 48px)); padding:0 24px}
+        .cluestrip{max-width:min(1440px,calc(100vw - 48px))}
+        .cluepanel{max-width:min(1400px,calc(100vw - 64px))}
+      }
+      /* Tablet landscape (incl. iPad 1024x768 / 1180x820 / 1366x1024): use the full screen.
+         Talk / narration / patient scenes become stage-left + dialogue-right. */
+      @media (min-width:1024px) and (orientation:landscape){
+        .wrap{max-width:min(1440px,calc(100vw - 40px))}
+        .stagearea{height:min(68dvh,660px)}
+        #playBody:has(> .stagearea){
+          display:grid; grid-template-columns:minmax(0,1.28fr) minmax(360px,.82fr);
+          gap:20px; align-items:start;
+          max-width:min(1440px,calc(100vw - 40px)); margin:0 auto; padding:0 4px;
+        }
+        #playBody:has(> .stagearea) > .stagearea{
+          max-width:none; width:100%; margin:0; height:min(74dvh,700px); min-height:430px;
+          border-radius:16px;
+        }
+        #playBody:has(> .stagearea) > .playbody{max-width:none; width:100%; margin:0; padding:0}
+        #playBody:has(> .stagearea) .dlgwrap{margin-top:0; padding:0}
+        #playBody:has(> .stagearea) .dialogue{min-height:300px; display:flex; flex-direction:column}
+        #playBody:has(> .stagearea) .dialogue .dlgtext{flex:1}
+        #playBody:has(> .stagearea) .actor{height:100%; bottom:0}
+        /* Document / result reading inside play: two-column sections where they stack */
+        #screen-result .wrap{max-width:min(1200px,calc(100vw - 40px))}
+        /* Title: keep cast row from overflowing wide screens */
+        .poster-cast{width:100%; margin-left:0}
+        .poster-cast img{height:clamp(320px,34vw,400px)}
+      }
+      @media (min-width:768px){
+        #kmQListBody > :not(.ccard), #kaiSearchResults > :not(.ccard){grid-column:1 / -1}
+        /* Mode select: two columns on tablet and up */
+        #screen-mode .wrap{display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start}
+        #screen-mode .wrap > *{grid-column:1 / -1; min-width:0}
+        #screen-mode .wrap > .modecard{grid-column:auto; margin-bottom:0; height:100%}
+      }
+      @media (max-width:767px){
+        #screen-mode .wrap{display:block}
+      }
+      /* Short landscape phones / small tablets: avoid an overly tall stage */
+      @media (orientation:landscape) and (max-height:500px){
+        .stagearea{height:62dvh; min-height:260px}
+      }
+    
+      /* ===== one-screen novel layout (public static build) =====
+         Top UI is compressed to two slim rows so that background,
+         standing figure and text box fit inside 100dvh. */
+      #bgmBtn{top:calc(env(safe-area-inset-top) + 8px); right:8px; padding:6px 11px; min-height:36px; font-size:12.5px; gap:5px}
+      #bgmBtn .st{font-size:10px}
+      .playnav{padding:calc(env(safe-area-inset-top) + 8px) 118px 4px 10px; gap:7px}
+      .playnav button{min-height:38px; padding:6px 6px; font-size:13px; border-radius:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+      .playhead{position:static; flex-wrap:nowrap; overflow:hidden; gap:6px; align-items:center; padding:4px 10px 6px}
+      .hpill{padding:3px 10px; font-size:12px; line-height:1.5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+      .acthead{display:flex; align-items:center; gap:9px; width:100%; max-width:860px; margin:0 auto; padding:5px 12px 7px}
+      .acthead .actlabel{margin:0; padding:4px 10px; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+      .acthead .gauge{flex:1; height:5px; margin:0}
+      .acthead .gaugenote{margin:0; font-size:11px; white-space:nowrap}
+      /* stage scenes: lock to one screen, stage takes the leftover height */
+      #screen-play.active:has(.stagearea){height:100dvh; min-height:0; display:flex; flex-direction:column; overflow:hidden}
+      #screen-play:has(.stagearea) > .bottom-space{display:none}
+      #screen-play:has(.stagearea) .playnav,
+      #screen-play:has(.stagearea) .playhead{flex:none; width:100%}
+      #screen-play:has(.stagearea) #playBody{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:column}
+      #screen-play:has(.stagearea) #playBody > .bottom-space{display:none}
+      #screen-play:has(.stagearea) .acthead{flex:none}
+      #screen-play:has(.stagearea) .stagearea{flex:1 1 auto; min-height:0; height:auto; width:100%}
+      #screen-play:has(.stagearea) .playbody{flex:none; width:100%; max-height:60%; overflow-y:auto; padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+      .stagebg{background-position:center 28%}
+      .actor{bottom:0; height:100%; max-width:94%; object-fit:contain; object-position:bottom center}
+      .poster-cast img{object-fit:contain; object-position:bottom center}
+      .dlgwrap{margin-top:-22px}
+      .dialogue{padding:23px 16px 17px}
+      .dlgtext{max-height:26dvh; overflow:hidden}
+      .playctrl{margin-top:5px}
+      .mini-link{min-height:36px; padding:6px 3px; font-size:13px}
+      .branchbtn{min-height:48px; padding:11px 14px; font-size:15.5px; margin-bottom:8px}
+      @media (max-width:767px){
+        #bgmBtn .st{display:none}
+        .playnav{padding-right:92px; padding-left:8px}
+        .playnav button{font-size:12.5px}
+        .playhead{padding-left:8px; padding-right:8px; gap:5px}
+        .hpill{font-size:11px; padding:3px 8px}
+        .hpill-stage{display:none}
+        .acthead{padding:4px 10px 6px; gap:7px}
+        .acthead .actlabel{font-size:11.5px; padding:3px 8px}
+        .dialogue{padding:21px 14px 15px}
+        .nametag{font-size:12.5px; padding:4px 11px; top:-12px}
+        .dlgtext{font-size:15.5px; line-height:1.72; min-height:2.7em}
+        .playbody{padding-left:10px; padding-right:10px}
+      }
+      /* tablet landscape / desktop: stage left, dialogue right, still one screen */
+      @media (min-width:1024px) and (orientation:landscape){
+        #screen-play:has(.stagearea) #playBody{
+          display:grid; grid-template-rows:auto minmax(0,1fr);
+          grid-template-columns:minmax(0,1.28fr) minmax(360px,.82fr);
+          gap:8px 20px; align-items:stretch;
+          max-width:min(1440px,calc(100vw - 40px)); margin:0 auto; padding:0 4px calc(env(safe-area-inset-bottom) + 10px);
+        }
+        #screen-play:has(.stagearea) .acthead{grid-column:1 / -1; max-width:none; padding-left:2px; padding-right:2px}
+        #screen-play:has(.stagearea) .stagearea{height:auto; min-height:0; border-radius:16px}
+        #screen-play:has(.stagearea) .playbody{max-height:none; overflow-y:auto; padding:0}
+        #playBody:has(> .stagearea) .dialogue{min-height:0}
+        #playBody:has(> .stagearea) .dlgtext{max-height:none}
+      }
+      @media (max-width:767px){
+        .poster-cast{width:100%; margin-left:0}
+      }
+      @media (min-width:1024px) and (orientation:landscape){
+        #screen-play:has(.stagearea) .playbody{padding-top:18px}
+      }
+
+      /* ---- apple-design: 押した瞬間の反応・滑らかな遷移・タップ領域 ----
+         学習内容と世界観は変えず、触感だけを整える。反応は pointer-down
+         （:active）で即時に出し、確定は従来どおり離したとき（click）。 */
+      html{
+        -webkit-tap-highlight-color:transparent;
+        -webkit-overflow-scrolling:touch;
+      }
+      body{line-height:1.65; overscroll-behavior-y:auto}
+      button,[role="button"],a,input,select,textarea,summary{
+        touch-action:manipulation;
+        -webkit-tap-highlight-color:transparent;
+      }
+      button,[role="button"]{
+        min-height:44px; min-width:44px;
+        transition:transform 100ms ease-out, opacity 100ms ease-out, filter 100ms ease-out;
+      }
+      button:active:not(:disabled),[role="button"]:active,
+      .playnav button:active,.branchbtn:active{
+        transform:scale(.97);
+        filter:brightness(.94);
+      }
+      /* 大きなカードは縮みを控えめに */
+      .modecard:active,.groupcard:active,.roundcard:active,.storycard:active,
+      .castcard:active,.rescard:active,.qcard:active{transform:scale(.985)}
+      /* 従来44px未満だった箇所 */
+      #bgmBtn{min-height:44px}
+      .playnav button{min-height:44px}
+      .backlink{min-height:44px}
+      /* セリフ送り面: 押した瞬間にわずかに沈む（送り自体はclickで確定） */
+      .dialogue{transition:opacity 100ms ease-out}
+      .dialogue:active{opacity:.88}
+
+      /* 画面遷移・セリフ送り: transform/opacityのみ、減衰するイージング。
+         アニメーション中でも入力は止めない。 */
+      @keyframes apple-screen-in{
+        from{opacity:0; transform:translateY(8px)}
+        to{opacity:1; transform:none}
+      }
+      @keyframes apple-line-in{
+        from{opacity:0; transform:translateY(5px)}
+        to{opacity:1; transform:none}
+      }
+      .screen.active{animation:apple-screen-in 260ms cubic-bezier(.22,.9,.24,1) both}
+      .dialogue,.introline{animation:apple-line-in 200ms cubic-bezier(.22,.9,.24,1) both}
+
+      /* スクロール: 慣性を殺さず、内側のスクロールは外へ連鎖させない */
+      .loglist,#screen-play .playbody,.dlgtext{
+        -webkit-overflow-scrolling:touch;
+        overscroll-behavior:contain;
+      }
+
+      /* 文字の階層: 大きい見出しは字間を少し詰め、行間は詰める */
+      .logo{letter-spacing:-.015em; line-height:1.12}
+      .pagehead h2{letter-spacing:-.01em; line-height:1.3}
+      h1,h2{letter-spacing:-.01em}
+
+      /* 動きを減らす設定: 移動・拡大・背景ズームをやめ、淡い切り替えだけ残す
+         （既存の animation:none 一括指定より、こちらの淡いフェードを優先） */
+      @media (prefers-reduced-motion: reduce){
+        .screen.active,.dialogue,.introline{animation:apple-fade 120ms ease both !important}
+        button,[role="button"]{transition:opacity 100ms ease-out, filter 100ms ease-out !important}
+        button:active:not(:disabled),[role="button"]:active,
+        .playnav button:active,.branchbtn:active{transform:none; opacity:.82}
+        .dialogue:active{opacity:.82}
+      }
+      @keyframes apple-fade{from{opacity:0} to{opacity:1}}
+      .mini-link{min-height:44px}

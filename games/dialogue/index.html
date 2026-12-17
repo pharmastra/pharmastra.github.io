@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+
+<script>
+(function(){
+  var PREFIX = "lg-dialogue-";
+  function get(k){ try { return localStorage.getItem(PREFIX+k); } catch(e){ return null; } }
+  function set(k,v){ try { localStorage.setItem(PREFIX+k,v); } catch(e){} }
+  function del(k){ try { localStorage.removeItem(PREFIX+k); } catch(e){} }
+  var handlers = {
+      getHistory: function(){ return {history: get("history")||""}; },
+      saveHistory: function(a){ set("history", a.value||""); return {ok:true}; },
+      getLifelineUse: function(){ return {value: get("lifelines")||""}; },
+      saveLifelineUse: function(a){ set("lifelines", a.value||""); return {ok:true}; },
+      getLearnCheck: function(){ return {value: get("learncheck")||""}; },
+      saveLearnCheck: function(a){ set("learncheck", a.value||""); return {ok:true}; },
+      getRuns: function(){ return {value: get("runs3")||""}; },
+      saveRuns: function(a){ set("runs3", a.value||""); return {ok:true}; },
+      kwChat: function(){ return {ok:false, text:null, error:"unavailable"}; }
+    };
+  var origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init){
+    var url = (typeof input === "string") ? input : (input && input.url) || "";
+    if (/\/actions(\?|$)/.test(url) || url.endsWith("/actions")) {
+      var body = {};
+      try { body = JSON.parse((init && init.body) || "{}"); } catch(e){}
+      var fn = handlers[body.action];
+      var data;
+      try { data = fn ? fn(body.args || {}) : { ok: true }; }
+      catch(e){ data = { ok: false, error: String(e) }; }
+      return Promise.resolve(new Response(JSON.stringify({ data: data }),
+        { status: 200, headers: { "content-type": "application/json" } }));
+    }
+    return origFetch(input, init);
+  };
+})();
+</script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
+         lives outside the space's routes and fails auth. -->
+    <link rel="icon" href="data:," />
+    <title>必須問題の対話（ダイアログ）</title>
+    
+  <link rel="stylesheet" crossorigin href="./assets/index-14jrv123.css?v=20261217b"><script>
+async function __loadParts(key,urls){window.__P=window.__P||{};window.__P[key]=[];
+ for(const u of urls){await new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+ const b64=window.__P[key].join('');const bin=atob(b64);const bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const ds=new DecompressionStream('gzip');
+ const stream=new Blob([bytes]).stream().pipeThrough(ds);
+ return await new Response(stream).text();}
+
+(async()=>{try{
+const code=await __loadParts("main",["./assets/part-0.js?v=20261217b", "./assets/part-1.js?v=20261217b", "./assets/part-2.js?v=20261217b", "./assets/part-3.js?v=20261217b"]);
+const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+await import(url);
+}catch(e){document.body.insertAdjacentHTML("beforeend","<p style=color:#fff;padding:20px>読み込みに失敗しました。再読み込みしてください。</p>");console.error(e);}})();
+</script></head>
+  <body style="background-color: #060b18">
+    <div
+      data-generated-space-root=""
+      data-generated-space-slug="bi-xu-wen-ti-jie-mesimiyureta"
+    ></div>
+    <!-- 起動ウォッチドッグ（アプリ本体のJSとは独立に動く最小の仕組み）。
+         実機で本体バンドルの読み込み・実行が途中で止まると、画面が
+         地色（#060B18）の真っ黒なまま固まってしまう（2026-11-17 実機
+         報告）。一定時間たってもアプリ側が起動完了フラグ
+         （window.__SIM_BOOTED__）を立てていなければ、読み込み中である
+         ことと「開き直す」ボタンをここで出す。本体が正常に起動すれば
+         フラグが立ち、この表示は一切出ない。 -->
+    <script>
+      (function () {
+        var shown = false;
+        function showBootHelp() {
+          if (shown || window.__SIM_BOOTED__) return;
+          shown = true;
+          var box = document.createElement("div");
+          box.setAttribute("role", "alert");
+          box.style.cssText =
+            "position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#060b18;color:#ffffff;font-family:sans-serif;padding:24px;text-align:center;";
+          var msg = document.createElement("p");
+          msg.style.cssText = "font-size:14px;line-height:1.7;margin:0;";
+          msg.textContent =
+            "読み込みが終わりませんでした。通信状態を確認して、開き直してみてください。";
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = "開き直す";
+          btn.style.cssText =
+            "min-height:48px;padding:0 32px;border:none;border-radius:9999px;background:#06c755;color:#ffffff;font-size:15px;font-weight:700;cursor:pointer;";
+          btn.addEventListener("click", function () {
+            window.location.reload();
+          });
+          box.appendChild(msg);
+          box.appendChild(btn);
+          document.body.appendChild(box);
+        }
+        window.setTimeout(showBootHelp, 15000);
+      })();
+    </script>
+  </body>
+</html>
