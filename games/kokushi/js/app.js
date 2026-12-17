@@ -40,42 +40,42 @@ const CAST = [
 const CAST_MAP = Object.fromEntries(CAST.map(c => [c.id, c]));
 
 const CHAPTER_META = [
-  { num:1, id:"ch1", label:"第1章", title:"必須の結界", sub:"必須　7科目基礎横断（3話・21問）", bg:"assets/bg/bg_tactics.webp?v=20261217", guides:["gojo","yuji","megumi","nobara"], eps:[
+  { num:1, id:"ch1", label:"第1章", title:"必須の結界", sub:"必須　7科目基礎横断（3話・21問）", bg:"assets/bg/bg_tactics.webp?v=20261217b", guides:["gojo","yuji","megumi","nobara"], eps:[
     { id:"ep1_1", num:"第1話", title:"夜間作戦室と基礎の秤", summary:"二液相の密度比、吸光度と透過率、予防の3段階と受容体の基本を固める。" },
     { id:"ep1_2", num:"第2話", title:"麻酔と輸送の境界線", summary:"麻酔薬、P-糖タンパク質の模式図、初回通過効果、弁膜症と妊娠糖尿病を攻略する。" },
     { id:"ep1_3", num:"第3話", title:"綱領の誓いと領域の完成", summary:"ベロ毒素の合併症、薬局管理者と薬害史、抗菌薬の狭域化と多職種連携を制覇する。" }
   ]},
-  { num:2, id:"ch2", label:"第2章", title:"物理・化学の術式解析", sub:"理論・実践　物理・化学・生薬（3話・21問）", bg:"assets/bg/bg_lab.webp?v=20261217", guides:["kashimo","hakari","takaba","kenjaku"], eps:[
+  { num:2, id:"ch2", label:"第2章", title:"物理・化学の術式解析", sub:"理論・実践　物理・化学・生薬（3話・21問）", bg:"assets/bg/bg_lab.webp?v=20261217b", guides:["kashimo","hakari","takaba","kenjaku"], eps:[
     { id:"ep2_1", num:"第1話", title:"反応速度と錯体の火花", summary:"ドネペジル構造図、反応次数と半減期、モル伝導率、二段階滴定とシスプラチンを撃破する。" },
     { id:"ep2_2", num:"第2話", title:"光と磁場とすべる仮説", summary:"MRIのゼーマン分裂、レボフロキサシンのキラルスイッチ、生薬、熱力学と放射平衡を攻略する。" },
     { id:"ep2_3", num:"第3話", title:"放射平衡と分離の賭け", summary:"原子吸光、逆相HPLC、分子間力と状態関数、光学・GC・E2反応を制して領域を展開する。" }
   ]},
-  { num:3, id:"ch3", label:"第3章", title:"生命と環境の帳", sub:"理論・実践　生物・衛生（3話・21問）", bg:"assets/bg/bg_courtyard.webp?v=20261217", guides:["toge","panda","kamo","miwa"], eps:[
+  { num:3, id:"ch3", label:"第3章", title:"生命と環境の帳", sub:"理論・実践　生物・衛生（3話・21問）", bg:"assets/bg/bg_courtyard.webp?v=20261217b", guides:["toge","panda","kamo","miwa"], eps:[
     { id:"ep3_1", num:"第1話", title:"代謝と免疫の合言葉", summary:"肝代謝と血圧ホルモン、炎症性サイトカイン、細菌とRNA・遺伝子改変マウスを攻略する。" },
     { id:"ep3_2", num:"第2話", title:"統計の推移と食の防衛線", summary:"がん年齢調整死亡率と死亡リスク要因の図問題、トクホ、食中毒、芽胞消毒と室内環境を攻略する。" },
     { id:"ep3_3", num:"第3話", title:"生活環境と呪言の一喝", summary:"フレイル、喫煙の酵素誘導、実効半減期、一酸化炭素、結核菌とビタミン欠乏を完全制覇する。" }
   ]},
-  { num:4, id:"ch4", label:"第4章", title:"薬理の呪力回路", sub:"理論　薬理・作用機序（3話・21問）", bg:"assets/bg/bg_shibuya_night.webp?v=20261217", guides:["nanami","ino","todo","yuki"], eps:[
+  { num:4, id:"ch4", label:"第4章", title:"薬理の呪力回路", sub:"理論　薬理・作用機序（3話・21問）", bg:"assets/bg/bg_shibuya_night.webp?v=20261217b", guides:["nanami","ino","todo","yuki"], eps:[
     { id:"ep4_1", num:"第1話", title:"神経伝達と定時の規律", summary:"ムスカリン受容体、筋弛緩薬、気分安定薬、片頭痛、鼻炎、骨粗鬆症と狭心症を整理する。" },
     { id:"ep4_2", num:"第2話", title:"凝固と代謝の共鳴思考", summary:"抗凝固薬、消化性潰瘍、糖尿病、ホルモン関連薬、抗菌薬、抗悪性腫瘍薬と情報伝達系を攻略する。" },
     { id:"ep4_3", num:"第3話", title:"麻酔・循環と十劃の急所", summary:"自律神経、吸入麻酔薬の分配係数、抗てんかん薬、抗アレルギー薬、心不全・高血圧・抗血小板薬を制覇する。" }
   ]},
-  { num:5, id:"ch5", label:"第5章", title:"製剤と動態の領域", sub:"理論・実践　薬剤・動態・DDS（3話・21問）", bg:"assets/bg/bg_lab.webp?v=20261217", guides:["megumi","choso","kusakabe","toji"], eps:[
+  { num:5, id:"ch5", label:"第5章", title:"製剤と動態の領域", sub:"理論・実践　薬剤・動態・DDS（3話・21問）", bg:"assets/bg/bg_lab.webp?v=20261217b", guides:["megumi","choso","kusakabe","toji"], eps:[
     { id:"ep5_1", num:"第1話", title:"血中濃度と血縁の守り", summary:"アルブミン結合プロット図、血液脳関門、クリアランス計算、併用急落とADC製剤を突破する。" },
     { id:"ep5_2", num:"第2話", title:"溶解と吸入の基本手技", summary:"小児用細粒の同等性、GFR比較、CYP1A2・3A4阻害、溶解度改善、nab製剤と吸入剤を斬る。" },
     { id:"ep5_3", num:"第3話", title:"代謝多型と影の領域", summary:"胃排出速度、分布容積、遺伝子多型、非撹拌水層、TDM、PEGリポソームとPLGA徐放製剤を制覇する。" }
   ]},
-  { num:6, id:"ch6", label:"第6章", title:"病態と治療の反転", sub:"理論・実践　病態・薬物治療（3話・21問）", bg:"assets/bg/bg_hospital.webp?v=20261217", guides:["shoko","utahime","meimei","haibara"], eps:[
+  { num:6, id:"ch6", label:"第6章", title:"病態と治療の反転", sub:"理論・実践　病態・薬物治療（3話・21問）", bg:"assets/bg/bg_hospital.webp?v=20261217b", guides:["shoko","utahime","meimei","haibara"], eps:[
     { id:"ep6_1", num:"第1話", title:"心拍とホルモンの鑑別", summary:"双極性障害、鼻炎、狭心症、敗血症性DIC、心房細動、バセドウ病とTNM分類を攻略する。" },
     { id:"ep6_2", num:"第2話", title:"遠い日の回想と根拠の階層", summary:"高専医務室の回想でメタアナリシス、術後せん妄、腎性貧血、食後高血糖、過活動膀胱、クローン病と褥瘡を学ぶ。" },
     { id:"ep6_3", num:"第3話", title:"救援療法と反転のメス", summary:"大量MTX療法、両心不全、糖尿病性腎症、溶連菌咽頭炎、アトピー、DIHS、腫瘍マーカーを完封する。" }
   ]},
-  { num:7, id:"ch7", label:"第7章", title:"掟と審判の法廷", sub:"理論・実践　法規・制度・倫理（3話・21問）", bg:"assets/bg/bg_court.webp?v=20261217", guides:["higuruma","ijichi","yuji","yuki"], eps:[
+  { num:7, id:"ch7", label:"第7章", title:"掟と審判の法廷", sub:"理論・実践　法規・制度・倫理（3話・21問）", bg:"assets/bg/bg_court.webp?v=20261217b", guides:["higuruma","ijichi","yuji","yuki"], eps:[
     { id:"ep7_1", num:"第1話", title:"倫理の宣言と責任の所在", summary:"ヘルシンキ宣言、法的責任、医療計画、医薬部外品、非臨床試験、総括製造販売責任者と毒劇法を審理する。" },
     { id:"ep7_2", num:"第2話", title:"保険の原則と疑義の根拠", summary:"公費負担医療、公的医療保険、疑義照会、フォローアップ、検査薬販売、再審査と劇薬貯蔵を攻略する。" },
     { id:"ep7_3", num:"第3話", title:"免許の規律と誅伏の審判", summary:"麻薬小売業者間譲渡、調剤基本料、行政処分、個人情報の例外提供、再生医療等製品、管理者義務と劇薬規制を制覇する。" }
   ]},
-  { num:8, id:"ch8", label:"第8章", title:"臨床実務の総力戦", sub:"実践　調剤・服薬指導・緊急対応（3話・21問）", bg:"assets/bg/bg_hospital.webp?v=20261217", guides:["yuta","maki","meimei","sukuna"], eps:[
+  { num:8, id:"ch8", label:"第8章", title:"臨床実務の総力戦", sub:"実践　調剤・服薬指導・緊急対応（3話・21問）", bg:"assets/bg/bg_hospital.webp?v=20261217b", guides:["yuta","maki","meimei","sukuna"], eps:[
     { id:"ep8_1", num:"第1話", title:"百鬼夜行の記憶と検査前管理", summary:"痛風発作、パリペリドン徐放錠、心筋シンチ前休薬、内視鏡・MRI前処置、腎機能低下時スイッチとGERD指導を突破する。" },
     { id:"ep8_2", num:"第2話", title:"第一選択の格付けと現場の判断", summary:"運転手の抗ヒスタミン薬、防風通聖散、COPD吸入、点眼防腐剤、CYP2D6相互作用、胆石疝痛とVCM評価を攻略する。" },
     { id:"ep8_3", num:"第3話", title:"緊急中和と真贋の領域", summary:"トクホ制度、ノロ消毒、ビスホスホネート指導、熱中症予防、レボドパ相互作用、薬剤性腎障害とダビガトラン中和剤を制覇する。" }
@@ -107,11 +107,17 @@ const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
 function getPortraitPath(cid, mood) {
   const c = CAST_MAP[cid] || CAST[0];
   const m = (mood === "smile" || mood === "tense" || mood === "normal") ? mood : "normal";
-  return `assets/chara/${c.id}_${m}.webp?v=20261217`;
+  return `assets/chara/${c.id}_${m}.webp?v=20261217b`;
 }
 function getProblemImgPath(imgField) {
   if (!imgField) return "";
-  return imgField + "?v=20261217";
+  return imgField + "?v=20261217b";
+}
+function questionFigHtml(q) {
+  const imgs = (Array.isArray(q.imgs) && q.imgs.length) ? q.imgs : (q.img ? [q.img] : []);
+  if (!imgs.length && !q.figText) return "";
+  const imgHtml = imgs.map(p => `<img src="${esc(getProblemImgPath(p))}" alt="問題の図" class="zoomable-fig">`).join("");
+  return `<div class="q-fig">${imgHtml}${q.figText ? `<div class="q-fig-text">${esc(q.figText)}</div>` : ""}</div>`;
 }
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -285,7 +291,7 @@ const STORY_CACHE = new Map(); // chNum (1..8) -> chapter object
 async function loadIndexOnly() {
   if (INDEX_LOADED) return true;
   try {
-    const res = await fetch("data/index.json?v=20261217");
+    const res = await fetch("data/index.json?v=20261217b");
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     SCORING_BY_KAI = data.scoring || {};
@@ -324,7 +330,7 @@ async function ensureKaiLoaded(kaiList) {
   if (!missing.length) return true;
   try {
     await Promise.all(missing.map(async kai => {
-      const url = `data/kai-${kai}.json?v=20261217`;
+      const url = `data/kai-${kai}.json?v=20261217b`;
       const res = await fetch(url);
       if (!res.ok) throw new Error(`第${kai}回 HTTP ${res.status}`);
       const d = await res.json();
@@ -341,7 +347,7 @@ async function ensureKaiLoaded(kaiList) {
 async function ensureStoryLoaded(chNum) {
   if (STORY_CACHE.has(chNum)) return STORY_CACHE.get(chNum);
   try {
-    const res = await fetch(`story/chapter-${chNum}.json?v=20261217`);
+    const res = await fetch(`story/chapter-${chNum}.json?v=20261217b`);
     if (!res.ok) throw new Error("HTTP " + res.status);
     const ch = await res.json();
     STORY_CACHE.set(chNum, ch);
@@ -641,7 +647,7 @@ function playFiveBeatUltimate(opts) {
 
   clearUltTimers();
   const bgImg = document.getElementById("ultBgImg");
-  if (bgImg && !bgImg.getAttribute("src")) bgImg.src = "assets/bg/bg_domain.webp?v=20261217";
+  if (bgImg && !bgImg.getAttribute("src")) bgImg.src = "assets/bg/bg_domain.webp?v=20261217b";
   pImg.onerror = () => { pImg.src = FALLBACK_SVG; };
   eImg.onerror = () => { eImg.src = FALLBACK_SVG; };
   pImg.src = pSrc;
@@ -1002,7 +1008,7 @@ function renderTitle() {
 
   app.innerHTML = `
   <section class="title-screen">
-    <picture class="title-bg-pic"><source media="(max-aspect-ratio: 1/1)" srcset="assets/bg/kv_mobile.webp?v=20261217"><img class="title-bg-img" src="assets/bg/kv.webp?v=20261217" alt="国試廻戦 キービジュアル" fetchpriority="high"></picture>
+    <picture class="title-bg-pic"><source media="(max-aspect-ratio: 1/1)" srcset="assets/bg/kv_mobile.webp?v=20261217b"><img class="title-bg-img" src="assets/bg/kv.webp?v=20261217b" alt="国試廻戦 キービジュアル" fetchpriority="high"></picture>
     <div class="title-shade"></div>
     <div class="title-head">
       <div class="title-ruby">KOKUSHI KAISEN</div>
@@ -1100,7 +1106,7 @@ function renderChapters() {
 
   app.innerHTML = `
   <section class="page">
-    <div class="page-bg" style="background-image:url('assets/bg/bg_tactics.webp?v=20261217')"></div>
+    <div class="page-bg" style="background-image:url('assets/bg/bg_tactics.webp?v=20261217b')"></div>
     <div class="page-inner">
       <h2 class="sec-h">本編任務　全8章・24話（重点5回選抜 168問）</h2>
       <div class="ch-grid">${cards}</div>
@@ -1230,7 +1236,7 @@ function renderNovelScene() {
     }
   }
 
-  const bgPath = beat.bg || ep.bg || "assets/bg/bg_tactics.webp?v=20261217";
+  const bgPath = beat.bg || ep.bg || "assets/bg/bg_tactics.webp?v=20261217b";
   const gauge = countEpisodeLinePosition(ep, state.beatIdx, state.lineIdx);
   const gaugePct = Math.min(100, Math.round(gauge.current * 100 / gauge.total));
 
@@ -1565,7 +1571,7 @@ function renderExerciseMenu() {
 
   app.innerHTML = `
   <section class="page">
-    <div class="page-bg" style="background-image:url('assets/bg/bg_shibuya_night.webp?v=20261217')"></div>
+    <div class="page-bg" style="background-image:url('assets/bg/bg_shibuya_night.webp?v=20261217b')"></div>
     <div class="page-inner">
       <h2 class="sec-h">実戦演習・模擬試験</h2>
 
@@ -1881,7 +1887,7 @@ function renderMockConfirm(kai) {
 
   app.innerHTML = `
   <section class="page">
-    <div class="page-bg" style="background-image:url('assets/bg/bg_court.webp?v=20261217')"></div>
+    <div class="page-bg" style="background-image:url('assets/bg/bg_court.webp?v=20261217b')"></div>
     <div class="page-inner" style="max-width:700px">
       <h2 class="sec-h">第${kai}回　本番形式模試</h2>
       <div class="q-card" style="display:flex;flex-direction:column;gap:10px">
@@ -1977,11 +1983,7 @@ function renderMockPlay() {
   const answeredCnt = Object.keys(state.mockAnswers).filter(id => (state.mockAnswers[id] || []).length > 0).length;
   const spk = CAST_MAP["ijichi"];
 
-  const figHtml = (q.img || q.figText) ? `
-    <div class="q-fig">
-      ${q.img ? `<img src="${esc(getProblemImgPath(q.img))}" alt="問題の図" class="zoomable-fig">` : ""}
-      ${q.figText ? `<div class="q-fig-text">${esc(q.figText)}</div>` : ""}
-    </div>` : "";
+  const figHtml = questionFigHtml(q);
 
   const choicesHtml = (q.choices || []).map((txt, idx) => {
     const num = idx + 1;
@@ -2007,10 +2009,10 @@ function renderMockPlay() {
 
   app.innerHTML = `
   <section class="quiz-shell">
-    <div class="page-bg" style="background-image:url('assets/bg/bg_court.webp?v=20261217')"></div>
+    <div class="page-bg" style="background-image:url('assets/bg/bg_court.webp?v=20261217b')"></div>
     <div class="quiz-grid">
       <aside class="quiz-visual">
-        <img class="stage-bg" src="assets/bg/bg_court.webp?v=20261217" alt="">
+        <img class="stage-bg" src="assets/bg/bg_court.webp?v=20261217b" alt="">
         <div class="qv-shade"></div>
         <div class="qv-inner">
           <div class="qv-portrait"><img id="mockSpkImg" src="${esc(getPortraitPath(spk.id, "normal"))}" alt="${esc(spk.name)}"></div>
@@ -2190,7 +2192,7 @@ function renderMockResult() {
 
   const wrongCardsHtml = state.wrongLog.slice(0, 60).map(w => {
     const q = Q_MAP[w.id];
-    const fig = (q.img || q.figText) ? `<div class="q-fig">${q.img ? `<img src="${esc(getProblemImgPath(q.img))}" alt="問題の図" class="zoomable-fig">` : ""}${q.figText ? `<div class="q-fig-text">${esc(q.figText)}</div>` : ""}</div>` : "";
+    const fig = questionFigHtml(q);
     return `
     <div class="q-card" style="margin-bottom:10px">
       <div class="q-badge-row">
@@ -2206,7 +2208,7 @@ function renderMockResult() {
 
   app.innerHTML = `
   <section class="page">
-    <div class="page-bg" style="background-image:url('assets/bg/bg_court.webp?v=20261217')"></div>
+    <div class="page-bg" style="background-image:url('assets/bg/bg_court.webp?v=20261217b')"></div>
     <div class="page-inner" style="max-width:860px">
       <h2 class="sec-h">${esc(state.mockLabel)}　判定結果</h2>
 
@@ -2293,10 +2295,10 @@ async function startBossBattle() {
   if (!validIds.length) return;
 
   const bosses = [
-    { id:"sukuna", name:"両面宿儺", bg:"assets/bg/bg_domain.webp?v=20261217" },
-    { id:"kenjaku", name:"羂索", bg:"assets/bg/bg_lab.webp?v=20261217" },
-    { id:"mahito", name:"真人", bg:"assets/bg/bg_shibuya_night.webp?v=20261217" },
-    { id:"jogo", name:"漏瑚", bg:"assets/bg/bg_tactics.webp?v=20261217" }
+    { id:"sukuna", name:"両面宿儺", bg:"assets/bg/bg_domain.webp?v=20261217b" },
+    { id:"kenjaku", name:"羂索", bg:"assets/bg/bg_lab.webp?v=20261217b" },
+    { id:"mahito", name:"真人", bg:"assets/bg/bg_shibuya_night.webp?v=20261217b" },
+    { id:"jogo", name:"漏瑚", bg:"assets/bg/bg_tactics.webp?v=20261217b" }
   ];
   const boss = bosses[Math.floor(Math.random() * bosses.length)];
   stopMockTimer();
@@ -2378,10 +2380,10 @@ function renderQuizScreen() {
   let spk = pickGuideForQuestion(q, state.qIdx);
   let mood = "normal";
   let bubble = `${q.kamoku || q.kamoku7}の${q.kubun}問題だ。主語と条件を見極めて${need}つ選ぼう。`;
-  let bgPath = "assets/bg/bg_shibuya_night.webp?v=20261217";
+  let bgPath = "assets/bg/bg_shibuya_night.webp?v=20261217b";
 
   if (state.mode === "story" && state.epObj) {
-    bgPath = state.epObj.bg || "assets/bg/bg_tactics.webp?v=20261217";
+    bgPath = state.epObj.bg || "assets/bg/bg_tactics.webp?v=20261217b";
     const qm = (state.epObj.qMeta || {})[q.id];
     if (qm) {
       spk = CAST_MAP[qm.spk] || spk;
@@ -2414,11 +2416,7 @@ function renderQuizScreen() {
 
   const showExVisual = !(state.mode === "exercise" && save.exStoryOn === false);
 
-  const figHtml = (q.img || q.figText) ? `
-    <div class="q-fig">
-      ${q.img ? `<img src="${esc(getProblemImgPath(q.img))}" alt="問題の図" class="zoomable-fig">` : ""}
-      ${q.figText ? `<div class="q-fig-text">${esc(q.figText)}</div>` : ""}
-    </div>` : "";
+  const figHtml = questionFigHtml(q);
 
   const ansSet = new Set(q.ans || []);
   const choicesHtml = (q.choices || []).map((txt, idx) => {
@@ -2895,7 +2893,7 @@ function renderStandardResult() {
 
   const wrongCards = state.wrongLog.map(w => {
     const q = Q_MAP[w.id];
-    const fig = (q.img || q.figText) ? `<div class="q-fig">${q.img ? `<img src="${esc(getProblemImgPath(q.img))}" alt="問題の図" class="zoomable-fig">` : ""}${q.figText ? `<div class="q-fig-text">${esc(q.figText)}</div>` : ""}</div>` : "";
+    const fig = questionFigHtml(q);
     return `
     <div class="q-card" style="margin-bottom:10px">
       <div class="q-badge-row">
@@ -2912,7 +2910,7 @@ function renderStandardResult() {
 
   app.innerHTML = `
   <section class="page">
-    <div class="page-bg" style="background-image:url('assets/bg/bg_tactics.webp?v=20261217')"></div>
+    <div class="page-bg" style="background-image:url('assets/bg/bg_tactics.webp?v=20261217b')"></div>
     <div class="page-inner" style="max-width:780px">
       <h2 class="sec-h">${state.mode === "story" ? "任務の祓除完了" : (state.mode === "boss" ? "特級討伐　戦果" : "実戦演習　結果")}</h2>
       <div class="q-card" style="text-align:center;padding:22px">
@@ -3032,7 +3030,7 @@ function initVariantForQuestion(q, tab) {
 function renderVariantHtml(q) {
   if (!varState.open || varState.qid !== q.id) return "";
   const need = effectiveNeed(q);
-  const figHtml = (q.img || q.figText) ? `<div class="q-fig">${q.img ? `<img src="${esc(getProblemImgPath(q.img))}" alt="問題の図" class="zoomable-fig">` : ""}${q.figText ? `<div class="q-fig-text">${esc(q.figText)}</div>` : ""}</div>` : "";
+  const figHtml = questionFigHtml(q);
   let inner = "";
 
   if (varState.tab === "shuf") {
@@ -3187,7 +3185,7 @@ function renderDrillMenu() {
 
   app.innerHTML = `
   <section class="page">
-    <div class="page-bg" style="background-image:url('assets/bg/bg_courtyard.webp?v=20261217')"></div>
+    <div class="page-bg" style="background-image:url('assets/bg/bg_courtyard.webp?v=20261217b')"></div>
     <div class="page-inner" style="max-width:860px">
       <h2 class="sec-h">正文帳・正誤カード</h2>
 
@@ -3350,11 +3348,7 @@ function renderDrillPlay() {
 function renderSeibunFlashcard() {
   const q = drillState.cards[drillState.idx];
   const total = drillState.cards.length;
-  const figHtml = (q.img || q.figText) ? `
-    <div class="q-fig">
-      ${q.img ? `<img src="${esc(getProblemImgPath(q.img))}" alt="問題の図" class="zoomable-fig">` : ""}
-      ${q.figText ? `<div class="q-fig-text">${esc(q.figText)}</div>` : ""}
-    </div>` : "";
+  const figHtml = questionFigHtml(q);
 
   const seibunArr = (q.exp && Array.isArray(q.exp.seibun)) ? q.exp.seibun : [];
   const frontPrompt = q.stem
@@ -3363,7 +3357,7 @@ function renderSeibunFlashcard() {
 
   app.innerHTML = `
   <section class="page">
-    <div class="page-bg" style="background-image:url('assets/bg/bg_courtyard.webp?v=20261217')"></div>
+    <div class="page-bg" style="background-image:url('assets/bg/bg_courtyard.webp?v=20261217b')"></div>
     <div class="page-inner">
       <div class="flash-card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
@@ -3432,17 +3426,13 @@ function renderOxCard() {
   const card = drillState.cards[drillState.idx];
   const q = card.q;
   const total = drillState.cards.length;
-  const figHtml = (q.img || q.figText) ? `
-    <div class="q-fig">
-      ${q.img ? `<img src="${esc(getProblemImgPath(q.img))}" alt="問題の図" class="zoomable-fig">` : ""}
-      ${q.figText ? `<div class="q-fig-text">${esc(q.figText)}</div>` : ""}
-    </div>` : "";
+  const figHtml = questionFigHtml(q);
   const matchSeibun = ((q.exp && q.exp.seibun) || []).find(s => Array.isArray(s.n) && s.n.includes(card.cnum));
   const isOk = drillState.judged && ((drillState.pick === "O" && card.isTrue) || (drillState.pick === "X" && !card.isTrue));
 
   app.innerHTML = `
   <section class="page">
-    <div class="page-bg" style="background-image:url('assets/bg/bg_courtyard.webp?v=20261217')"></div>
+    <div class="page-bg" style="background-image:url('assets/bg/bg_courtyard.webp?v=20261217b')"></div>
     <div class="page-inner">
       <div class="flash-card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
@@ -3510,7 +3500,7 @@ function renderDrillResult() {
   const total = drillState.cards.length;
   app.innerHTML = `
   <section class="page">
-    <div class="page-bg" style="background-image:url('assets/bg/bg_courtyard.webp?v=20261217')"></div>
+    <div class="page-bg" style="background-image:url('assets/bg/bg_courtyard.webp?v=20261217b')"></div>
     <div class="page-inner" style="max-width:680px">
       <h2 class="sec-h">${esc(drillState.title)}　完了</h2>
       <div class="q-card" style="text-align:center;padding:22px">
@@ -3572,7 +3562,7 @@ function renderCast() {
 
   app.innerHTML = `
   <section class="page">
-    <div class="page-bg" style="background-image:url('assets/bg/bg_tactics.webp?v=20261217')"></div>
+    <div class="page-bg" style="background-image:url('assets/bg/bg_tactics.webp?v=20261217b')"></div>
     <div class="page-inner">
       <h2 class="sec-h">術師名簿（全32名）</h2>
       <div class="cast-grid">${cardsHtml}</div>
@@ -3633,7 +3623,7 @@ function renderProgress() {
 
   app.innerHTML = `
   <section class="page">
-    <div class="page-bg" style="background-image:url('assets/bg/bg_lab.webp?v=20261217')"></div>
+    <div class="page-bg" style="background-image:url('assets/bg/bg_lab.webp?v=20261217b')"></div>
     <div class="page-inner" style="max-width:880px">
       <h2 class="sec-h">学習・演習の進み具合</h2>
 
