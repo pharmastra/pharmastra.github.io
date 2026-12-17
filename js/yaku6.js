@@ -91,7 +91,7 @@ var zuView=el("section","view-section hidden max-w-6xl mx-auto px-4 sm:px-6 py-8
 zuView.id="view-zu";
 zuView.innerHTML=
  '<div class="text-center mb-6"><p class="text-[11px] tracking-[0.34em] text-amber-400/85">薬。シリーズ　出題基準とアプローチ</p>'+
- '<h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">基。　幹と近</h2>'+
+ '<h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">基。　幹と型</h2>'+
  '<p class="font-mincho text-sm sm:text-base text-[#f2d784] tracking-[0.14em] mt-2">全21大項目・82中項目・250小項目・962例示の幹と、アプローチシリーズから、各教材へ渡る。</p></div>';
 var mangaView=document.getElementById("view-manga");
 if(mangaView)mangaView.parentNode.insertBefore(zuView,mangaView);else document.querySelector("main").appendChild(zuView);
@@ -177,10 +177,10 @@ function jumpSet(no,except){
   var wrap=el("span","inline-flex flex-wrap gap-1.5");
   var L=linkOf(no);
   if(except!=="miki")wrap.appendChild(jumpBtn("幹。",function(){gotoMiki(no);}));
-  if(except!=="zou")wrap.appendChild(jumpBtn("図解",function(){gotoZou(no);},!(L.zou&&L.zou.image)));
+  if(except!=="zou")wrap.appendChild(jumpBtn("図解",function(){gotoZou(no);},!zouImages(no).length));
   if(except!=="tan")wrap.appendChild(jumpBtn("単。",function(){gotoTan(no);}));
   if(except!=="koe")wrap.appendChild(jumpBtn("声。",function(){gotoKoe(no);}));
-  if(except!=="setsu")wrap.appendChild(jumpBtn("説。",function(){gotoSetsu(no);},!(L.setsu&&(L.setsu.sora||L.setsu.ame||L.setsu.kasa))));
+  if(except!=="setsu")wrap.appendChild(jumpBtn("説。",function(){gotoSetsu(no);}));
   return wrap;
 }
 
@@ -461,8 +461,8 @@ function renderTan(){
   var sel=el("select","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6] min-h-[44px]");
   sel.innerHTML='<option value="0">すべての大項目</option>'+DATA.mind.majors.map(function(m){
     return '<option value="'+m.no+'">大項目'+m.no+'　'+esc(m.title)+'</option>';}).join("");
-  var search=el("input","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6] placeholder-[#aba290]/60 min-w-[200px] min-h-[44px]");
-  search.type="search";search.placeholder="重要語・小項目・番号で絞り込み";
+  var search=el("input","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6] placeholder-[#aba290]/60 min-w-[240px] min-h-[44px] flex-1 max-w-md");
+  search.type="search";search.placeholder="重要語・番号で検索";
   var prog=el("span","text-xs text-amber-200/90");prog.id="duo-progress";
   tools.appendChild(sel);tools.appendChild(search);tools.appendChild(prog);
   wrap.appendChild(tools);
@@ -665,7 +665,7 @@ function renderKeisan(){
     cat.items.forEach(function(it,i){
       var row=el("div","zu-ex");
       row.appendChild(el("span","no",cat.title+" "+(i+1)));
-      row.appendChild(el("span","txt",it.title?esc(it.title):'<span class="badge-prep">準備中</span>'));
+      row.appendChild(el("span","txt",it.title?esc(it.title):esc(cat.title+' '+(i+1)+'　本文準備中')));
       if(it.note)row.appendChild(el("span","text-[11px] text-[#aba290]",esc(it.note)));
       row.appendChild(roundBtns(keiCheck,it.id,function(){save(K_KEI,keiCheck);}));
       d.appendChild(row);
@@ -730,7 +730,7 @@ function barRow(label){
 }
 function setBar(row,done,total,sub){
   if(!row)return;
-  row.querySelector(".bar-num").textContent=done.toLocaleString()+" ／ "+total.toLocaleString()+"　"+(total?Math.round(done/total*1000)/10:0)+"%";
+  var pct=total?done/total*100:0;row.querySelector(".bar-num").textContent=done.toLocaleString()+" ／ "+total.toLocaleString()+"　"+(done&&pct<0.1?pct.toFixed(2):Math.round(pct*10)/10)+"%";
   row.querySelector(".bar-fill").style.width=(total?done/total*100:0)+"%";
   row.querySelector(".bar-sub").textContent=sub||"";
 }
