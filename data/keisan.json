@@ -286,232 +286,397 @@
   {
    "id": "koshiki",
    "title": "公式",
-   "count": 45,
+   "count": 78,
    "items": [
     {
      "id": "koshiki-01",
-     "title": "",
-     "note": ""
+     "title": "pOHの定義式",
+     "note": "pOH＝−log₁₀[OH⁻]。[OH⁻]は水酸化物イオン濃度(mol/L)、pOHは無次元。keisan-01"
     },
     {
      "id": "koshiki-02",
-     "title": "",
-     "note": ""
+     "title": "pHとpOHの関係式",
+     "note": "pH＝14−pOH。pHとpOHはいずれも無次元(25℃付近の水溶液)。keisan-01"
     },
     {
      "id": "koshiki-03",
-     "title": "",
-     "note": ""
+     "title": "反応式加算時の平衡定数",
+     "note": "K＝K₁×K₂。反応式3＝反応式1＋反応式2のとき、K₁・K₂は各反応の平衡定数、Kは全体の平衡定数。keisan-02"
     },
     {
      "id": "koshiki-04",
-     "title": "",
-     "note": ""
+     "title": "アレニウスの式の対数形",
+     "note": "ln k＝ln A−(Ea/R)×(1/T)。kは反応速度定数、Aは頻度因子、Eaは活性化エネルギー(J/mol)、Rは気体定数(J/(mol・K))、Tは絶対温度(K)、傾き−Ea/Rの単位はK。keisan-03"
     },
     {
      "id": "koshiki-05",
-     "title": "",
-     "note": ""
+     "title": "吸光度と透過率の換算式",
+     "note": "A＝−log₁₀(T/100)＝2−log₁₀T(%)。Aは吸光度(無次元)、Tは透過率(%)。keisan-04"
     },
     {
      "id": "koshiki-06",
-     "title": "",
-     "note": ""
+     "title": "弱酸水溶液のpH近似式",
+     "note": "pH＝(1/2)×(pKa−log₁₀C)。pKaは酸解離指数(無次元)、Cは弱酸のモル濃度(mol/L)、pHは無次元。keisan-05"
     },
     {
      "id": "koshiki-07",
-     "title": "",
-     "note": ""
+     "title": "二相分配係数の定義式",
+     "note": "P＝C有機/C水。Pは分配係数(無次元)、C有機は有機相濃度、C水は水相濃度(同じ濃度単位)。keisan-06"
     },
     {
      "id": "koshiki-08",
-     "title": "",
-     "note": ""
+     "title": "有機相の体積計算式",
+     "note": "V有機＝n有機/C有機。V有機は有機相体積(mL)、n有機は有機相の物質量(mmol)、C有機は有機相濃度(mmol/mL)。keisan-06"
     },
     {
      "id": "koshiki-09",
-     "title": "",
-     "note": ""
+     "title": "価電子総数の算出式",
+     "note": "価電子総数＝各原子の価電子数の和。分子全体の価電子数(個)を足し合わせ、奇数なら不対電子ありと判定する。keisan-07"
     },
     {
      "id": "koshiki-10",
-     "title": "",
-     "note": ""
+     "title": "BMIの計算式",
+     "note": "BMI＝体重(kg)÷[身長(m)]²。体重はkg、身長はmで代入し、BMIの単位はkg/m²。keisan-08"
     },
     {
      "id": "koshiki-11",
-     "title": "",
-     "note": ""
+     "title": "食品の水分活性Awの定義式",
+     "note": "Aw＝P/P₀。Pは食品の水蒸気圧、P₀は同温度の純水の飽和水蒸気圧(同じ圧力単位)、Awは無次元(0＜Aw≦1)。keisan-09"
     },
     {
      "id": "koshiki-12",
-     "title": "",
-     "note": ""
+     "title": "生物濃縮係数BCFの定義式",
+     "note": "BCF＝生物体内濃度÷水中濃度。生物体内濃度と水中濃度を同じ濃度単位(mg/kgやmg/L)にそろえて求め、BCFは無次元。keisan-10"
     },
     {
      "id": "koshiki-13",
-     "title": "",
-     "note": ""
+     "title": "Fick第一法則の膜透過速度式",
+     "note": "dQ/dt＝D×A×K×(C₁−C₂)/L。dQ/dtは透過・放出速度、Dは拡散係数、Aは有効表面積(Sとも表記)、Kは分配係数、C₁−C₂は濃度差(Cin−Cout)、Lは膜厚。keisan-11"
     },
     {
      "id": "koshiki-14",
-     "title": "",
-     "note": ""
+     "title": "球の表面積の公式",
+     "note": "S＝4πr²。Sは球の表面積、rは球の半径、πは円周率。keisan-11"
     },
     {
      "id": "koshiki-15",
-     "title": "",
-     "note": ""
+     "title": "半減回数から半減期を求める式",
+     "note": "t₁/₂＝経過時間÷半減回数。t₁/₂は半減期(hなど経過時間と同じ単位)、半減回数は濃度が1/2になった回数(無次元)。keisan-12"
     },
     {
      "id": "koshiki-16",
-     "title": "",
-     "note": ""
+     "title": "1次速度定数と半減期の関係式",
+     "note": "k(ke)＝ln 2/t₁/₂。k・keは消失速度定数または溶解速度定数(時間⁻¹)、t₁/₂は半減期・半飽和時間(時間)、ln 2は約0.693(0.69)。keisan-12、keisan-39"
     },
     {
      "id": "koshiki-17",
-     "title": "",
-     "note": ""
+     "title": "1次消失の目標濃度到達時間式",
+     "note": "t＝ln(C₀÷C)÷ke。tは到達時間(h)、C₀は初期濃度、Cは目標濃度(同じ濃度単位)、keは消失速度定数(h⁻¹)。keisan-12"
     },
     {
      "id": "koshiki-18",
-     "title": "",
-     "note": ""
+     "title": "定常状態平均濃度からの投与量式",
+     "note": "D＝(Css,av×CLtot×τ)/F。Dは1回投与量(mg/kg)、Css,avは定常状態平均血中濃度(mg/L)、CLtotは全身クリアランス(L/h/kg)、τは投与間隔(h)、Fはバイオアベイラビリティ(無次元)。keisan-13"
     },
     {
      "id": "koshiki-19",
-     "title": "",
-     "note": ""
+     "title": "定速静注の定常状態到達率式",
+     "note": "C(t)/Css＝1−(1/2)^(t/t₁/₂)。C(t)は時間tの血中濃度、Cssは定常状態濃度、tは経過時間、t₁/₂は半減期(tと同じ時間単位)。keisan-14"
     },
     {
      "id": "koshiki-20",
-     "title": "",
-     "note": ""
+     "title": "QALYの定義式",
+     "note": "QALY＝生存年数×QOL効用値。QOL効用値は0〜1(無次元)、QALYは質調整生存年(年相当)。keisan-15"
     },
     {
      "id": "koshiki-21",
-     "title": "",
-     "note": ""
+     "title": "2段階希釈の総合倍率式",
+     "note": "総希釈倍率＝第1段階倍率×第2段階倍率＝原液濃度÷目標濃度。各倍率と濃度の比は無次元(濃度は%など同じ単位)。keisan-16"
     },
     {
      "id": "koshiki-22",
-     "title": "",
-     "note": ""
+     "title": "純度試験の限度値計算式",
+     "note": "限度値(%)＝(標準溶液濃度/試料溶液濃度)×100＝100/総希釈倍率。総希釈倍率は無次元、限度値は%。keisan-16"
     },
     {
      "id": "koshiki-23",
-     "title": "",
-     "note": ""
+     "title": "反応次数ごとの直線プロット",
+     "note": "0次は[A]対t、1次はln[A]対t、2次は1/[A]対tが直線。[A]は反応物濃度、tは時間。単位は0次mol/(L・s)、1次s⁻¹、2次L/(mol・s)。keisan-17"
     },
     {
      "id": "koshiki-24",
-     "title": "",
-     "note": ""
+     "title": "ヘンダーソン・ハッセルバルヒ式",
+     "note": "pH＝pKa＋log₁₀([塩基形]/[酸形])。pHとpKaは無次元、[塩基形]はNH₃やA⁻、[酸形]はNH₄⁺やHAのモル濃度(mol/L)。keisan-18"
     },
     {
      "id": "koshiki-25",
-     "title": "",
-     "note": ""
+     "title": "pKaとpKbの関係式",
+     "note": "pKa＝14−pKb。pKaは酸解離指数、pKbは塩基解離指数(いずれも無次元)。keisan-18"
     },
     {
      "id": "koshiki-26",
-     "title": "",
-     "note": ""
+     "title": "抽出率と体積から分配比を求める式",
+     "note": "D＝(E/Vo)÷((1−E)/Vw)。Dは分配比(無次元)、Eは抽出率(0〜1)、Voは有機相体積、Vwは水相体積(同じ体積単位)。keisan-19"
     },
     {
      "id": "koshiki-27",
-     "title": "",
-     "note": ""
+     "title": "分配比と非解離型分率の関係式",
+     "note": "KD＝D/f₀。KDは真の分配係数、Dは分配比、f₀は分子形(非解離型)分率(いずれも無次元)。keisan-19"
     },
     {
      "id": "koshiki-28",
-     "title": "",
-     "note": ""
+     "title": "2価の硫酸のH⁺物質量換算式",
+     "note": "0.5 mol/L H₂SO₄(2価)1 mL＝H⁺ 1 mmol。H₂SO₄は2価の酸のためモル濃度の2倍がH⁺の物質量(mmol/mL)になる。keisan-20"
     },
     {
      "id": "koshiki-29",
-     "title": "",
-     "note": ""
+     "title": "比吸光度による濃度計算式",
+     "note": "A＝E(1%,1cm)×c(w/v%)×l。Aは吸光度(無次元)、E(1%,1cm)は比吸光度、cは濃度(g/100 mL＝w/v%)、lは光路長(cm)。keisan-21"
     },
     {
      "id": "koshiki-30",
-     "title": "",
-     "note": ""
+     "title": "限度値の質量比計算式",
+     "note": "限度(%)＝(質量/試料)×100。質量と試料は同じ質量単位(g)で代入し、限度値は%。keisan-21"
     },
     {
      "id": "koshiki-31",
-     "title": "",
-     "note": ""
+     "title": "1対1滴定の対応量計算式",
+     "note": "対応量(mg)＝分子量×C(mol/L)×V(mL)。分子量はg/mol、Cは滴定液モル濃度(mol/L)、Vは滴定液体積(mL)。keisan-22"
     },
     {
      "id": "koshiki-32",
-     "title": "",
-     "note": ""
+     "title": "ヨードチンキ中のI₂量計算式",
+     "note": "I₂量＝12.69×b(mg)。bは0.1 mol/L Na₂S₂O₃液の滴定量(mL)、12.69は1 mLあたりのI₂対応量(mg/mL)。keisan-23"
     },
     {
      "id": "koshiki-33",
-     "title": "",
-     "note": ""
+     "title": "ヨードチンキの含量計算式",
+     "note": "含量(%)＝(質量g/5 mL)×100。質量は5 mL中のI₂質量(g)、含量はw/v%。keisan-23"
     },
     {
      "id": "koshiki-34",
-     "title": "",
-     "note": ""
+     "title": "アミドトリゾ酸の沈殿滴定対応量式",
+     "note": "対応量(mg)＝(分子量÷ヨウ素数3)×0.1 mmol。分子量はg/mol、0.1 mmolは0.1 mol/L AgNO₃ 1 mL分の物質量。keisan-24"
     },
     {
      "id": "koshiki-35",
-     "title": "",
-     "note": ""
+     "title": "クロマトグラフィーの理論段数",
+     "note": "N＝16(tR/W)²。Nは理論段数(無次元)、tRは保持時間、Wはピーク幅(同じ時間単位)。keisan-25"
     },
     {
      "id": "koshiki-36",
-     "title": "",
-     "note": ""
+     "title": "クロマトグラフィーの理論段高さ",
+     "note": "H＝L/N。Hは理論段高さ、Lはカラム長(Hと同じ長さ単位)、Nは理論段数(無次元)。keisan-25"
     },
     {
      "id": "koshiki-37",
-     "title": "",
-     "note": ""
+     "title": "クロマトグラフィーの分離度",
+     "note": "Rs＝2(tRB−tRA)/(WA＋WB)。Rsは分離度(無次元、完全分離はRs＞1.5)、tRA・tRBは保持時間、WA・WBはピーク幅(同じ時間単位)。keisan-25"
     },
     {
      "id": "koshiki-38",
-     "title": "",
-     "note": ""
+     "title": "ラインウィーバー・バークの式",
+     "note": "1/v＝(Km/Vmax)×(1/[S])＋1/Vmax。vは反応速度、Vmaxは最大反応速度(nmol/(mL・min))、[S]は基質濃度、Kmはミカエリス定数(nmol/L)。keisan-26"
     },
     {
      "id": "koshiki-39",
-     "title": "",
-     "note": ""
+     "title": "寄与危険度の定義式",
+     "note": "AR＝R₁−R₀。ARは寄与危険度、R₁は曝露群の発症率、R₀は非曝露群の発症率(例では/10万人年)。keisan-27"
     },
     {
      "id": "koshiki-40",
-     "title": "",
-     "note": ""
+     "title": "寄与危険度割合の定義式",
+     "note": "AR%＝((R₁−R₀)/R₁)×100。R₁は曝露群の発症率、R₀は非曝露群の発症率、AR%は%。keisan-27"
     },
     {
      "id": "koshiki-41",
-     "title": "",
-     "note": ""
+     "title": "許容1日摂取量ADIの算出式",
+     "note": "ADI＝NOAEL÷安全係数。NOAELは無毒性量(mg/kg/日)、安全係数は無次元(例では100)、ADIはmg/kg/日。keisan-28"
     },
     {
      "id": "koshiki-42",
-     "title": "",
-     "note": ""
+     "title": "対ADI比の算出式",
+     "note": "対ADI比(%)＝(摂取量÷1人ADI)×100。摂取量と1人ADIはいずれもmg/人/日、対ADI比は%。keisan-28"
     },
     {
      "id": "koshiki-43",
-     "title": "",
-     "note": ""
+     "title": "CO₂濃度からの必要換気量式",
+     "note": "Q＝K/(C−C₀)。Qは必要換気量(m³/h)、Kは室内CO₂発生量(m³/h)、Cは許容濃度、C₀は外気濃度(体積分率に換算)。keisan-29"
     },
     {
      "id": "koshiki-44",
-     "title": "",
-     "note": ""
+     "title": "屋外WBGTの算出式",
+     "note": "屋外WBGT＝0.7×自然湿球温度＋0.2×黒球温度＋0.1×乾球温度。各温度とWBGTの単位はいずれも℃。keisan-30"
     },
     {
      "id": "koshiki-45",
-     "title": "",
-     "note": ""
+     "title": "屋内WBGTの算出式",
+     "note": "屋内WBGT＝0.7×湿球温度＋0.3×黒球温度。各温度とWBGTの単位はいずれも℃。keisan-30"
+    },
+    {
+     "id": "koshiki-46",
+     "title": "増分費用効果比ICERの定義式",
+     "note": "ICER＝(費用A−費用B)/(効果A−効果B)。費用は円(万円)、効果はQALY、ICERの単位は万円/QALY。keisan-31"
+    },
+    {
+     "id": "koshiki-47",
+     "title": "発症1人回避費用の算出式",
+     "note": "発症1人回避費用＝総接種費用÷発症減少人数。総接種費用は万円、発症減少人数は人、結果は万円/人。keisan-32"
+    },
+    {
+     "id": "koshiki-48",
+     "title": "pD₂の定義式",
+     "note": "pD₂＝−log₁₀(EC₅₀)。EC₅₀は50%効果濃度(mol/L)、pD₂は無次元。keisan-33"
+    },
+    {
+     "id": "koshiki-49",
+     "title": "バイオアベイラビリティの式",
+     "note": "F＝AUCpo/AUCiv＝Fa×Fg×Fh。Fはバイオアベイラビリティ、AUCpo・AUCivは経口・静注時の血中濃度時間曲線下面積、Faは吸収率、Fgは小腸粘膜通過率、Fhは肝通過率(いずれも比率)。keisan-34"
+    },
+    {
+     "id": "koshiki-50",
+     "title": "肝通過率と肝抽出率の関係式",
+     "note": "Fh＝1−Eh。Fhは肝通過率、Ehは肝抽出率(いずれも0〜1の無次元)。keisan-34"
+    },
+    {
+     "id": "koshiki-51",
+     "title": "肝クリアランスの算出式",
+     "note": "CLh＝CLtot×(1−fe)。CLhは肝クリアランス、CLtotは全身クリアランス(L/min)、feは尿中未変化体排泄率(無次元)。keisan-35"
+    },
+    {
+     "id": "koshiki-52",
+     "title": "肝抽出率の定義式",
+     "note": "Eh＝CLh/Qh。Ehは肝抽出率(無次元)、CLhは肝クリアランス、Qhは肝血流速度(同じ流量単位L/min)。keisan-35"
+    },
+    {
+     "id": "koshiki-53",
+     "title": "比重瓶による粉体真体積の式",
+     "note": "真体積＝容器体積−水体積。容器体積・水体積・真体積はいずれもmL。keisan-36"
+    },
+    {
+     "id": "koshiki-54",
+     "title": "粉体の真密度の定義式",
+     "note": "真密度＝粉体質量/真体積。粉体質量はg、真体積はmL、真密度はg/mL。keisan-36"
+    },
+    {
+     "id": "koshiki-55",
+     "title": "粉体のみかけ密度の定義式",
+     "note": "みかけの密度＝質量/(真体積＋空隙体積)。質量はg、真体積と空隙体積はcm³、みかけの密度はg/cm³。keisan-37"
+    },
+    {
+     "id": "koshiki-56",
+     "title": "非晶質割合の算出式",
+     "note": "非晶質割合(%)＝(試料の最大質量増加/100%非晶質増加)×100。分子・分母は同じ割合または質量単位、結果は%。keisan-38"
+    },
+    {
+     "id": "koshiki-57",
+     "title": "溶解速度式の対数形",
+     "note": "ln(Cs/(Cs−C))＝k×t(またはk×S×t)。Csは飽和濃度、Cは時間tの濃度、tは時間(min)、Sは有効表面積(cm²)、kは溶解速度定数(min⁻¹またはmin⁻¹・cm⁻²)。keisan-39"
+    },
+    {
+     "id": "koshiki-58",
+     "title": "ストークスの沈降速度式",
+     "note": "v＝d²(ρp−ρ₀)g/(18η)。vは沈降速度、dは粒子径、ρp・ρ₀は粒子・分散媒の密度、gは重力加速度、ηは粘度。沈降時間tは1/vに比例。keisan-40"
+    },
+    {
+     "id": "koshiki-59",
+     "title": "包接複合体の安定度定数K",
+     "note": "K＝y切片/傾き。Kは安定度定数((mol/L)⁻¹)、y切片の単位はh、傾きの単位はh・mol/L。keisan-41"
+    },
+    {
+     "id": "koshiki-60",
+     "title": "包接複合体プロットのy切片式",
+     "note": "y切片＝1/(kf−kc)。y切片はh、kfは遊離薬物の分解速度定数(h⁻¹)、kcは複合体の分解速度定数(h⁻¹)。keisan-41"
+    },
+    {
+     "id": "koshiki-61",
+     "title": "総投与鉄量の計算式",
+     "note": "総投与鉄量＝{2.72×(16−Hb)＋17}×体重。Hbはヘモグロビン値(g/dL)、体重はkg、総投与鉄量はmg。keisan-42"
+    },
+    {
+     "id": "koshiki-62",
+     "title": "総投与量からの必要日数式",
+     "note": "日数＝総量÷日量。総量は総投与鉄量(mg)、日量は1日投与鉄量(mg/日)、日数は日。keisan-42"
+    },
+    {
+     "id": "koshiki-63",
+     "title": "血液透析効率Kt/Vの式",
+     "note": "Kt/V＝−ln(BUNpost÷BUNpre)。BUNpreは透析前、BUNpostは透析後の尿素窒素濃度(同じ濃度単位)、Kt/Vは無次元。keisan-43"
+    },
+    {
+     "id": "koshiki-64",
+     "title": "検査の感度の定義式",
+     "note": "感度＝真陽性÷(真陽性＋偽陰性)。各項目は人数、感度は比率または%。keisan-44"
+    },
+    {
+     "id": "koshiki-65",
+     "title": "検査の特異度の定義式",
+     "note": "特異度＝真陰性÷(偽陽性＋真陰性)。各項目は人数、特異度は比率または%。keisan-44"
+    },
+    {
+     "id": "koshiki-66",
+     "title": "コホート研究の相対危険度式",
+     "note": "相対危険度(RR)＝曝露群発症率÷非曝露群発症率。両発症率は同じ単位(比率や%)、RRは倍率(無次元)。keisan-45"
+    },
+    {
+     "id": "koshiki-67",
+     "title": "オッズ比ORの定義式",
+     "note": "オッズ比(OR)＝(比較群死亡÷生存)÷(基準群死亡÷生存)。各項目は人数、ORは倍率(無次元)。keisan-46"
+    },
+    {
+     "id": "koshiki-68",
+     "title": "輸液ブドウ糖の熱量計算式",
+     "note": "ブドウ糖熱量(kcal)＝液量(mL)×濃度(%)÷100×4 kcal/g。液量はmL、濃度は%、ブドウ糖熱量はkcal。keisan-47"
+    },
+    {
+     "id": "koshiki-69",
+     "title": "NPC/N比の定義式",
+     "note": "NPC/N比＝(総熱量−タンパク質熱量)÷(タンパク質量×0.16)。熱量はkcal、タンパク質量はg、NPC/N比の単位はkcal/g N。keisan-48"
+    },
+    {
+     "id": "koshiki-70",
+     "title": "NDMA発がん増加リスク式",
+     "note": "増加リスク＝基準リスク×(1日摂取量÷VSD)×(服用年数÷70年)。1日摂取量とVSDはng/日、服用年数は年、リスクは無次元。keisan-49"
+    },
+    {
+     "id": "koshiki-71",
+     "title": "アメリカ硬度(総硬度)の式",
+     "note": "総硬度(mg/L)＝Ca×(100.1÷40.1)＋Mg×(100.1÷24.3)。Ca・Mg濃度はmg/L、総硬度はCaCO₃換算のmg/L。keisan-50"
+    },
+    {
+     "id": "koshiki-72",
+     "title": "実効半減期Teffの式",
+     "note": "1÷Teff＝1÷Tp＋1÷Tb(Teff＝Tp×Tb÷(Tp＋Tb))。Teffは実効半減期、Tpは物理学的半減期、Tbは生物学的半減期(いずれも同じ時間単位)。keisan-51"
+    },
+    {
+     "id": "koshiki-73",
+     "title": "過マンガン酸カリウム消費量式",
+     "note": "消費量(mg/L)＝滴定mol数×158×(1,000÷検水量mL)。滴定mol数は資料表記のままで例では0.002 mol/L×5.0 mL(mmol相当)、158はKMnO₄の式量係数、検水量はmL、消費量はmg/L。keisan-52"
+    },
+    {
+     "id": "koshiki-74",
+     "title": "フェニトイン非線形動態の直線式",
+     "note": "v＝Vmax−Km×(v÷Css)。vは投与速度(mg/日)、Cssは定常状態血中濃度(μg/mL)、Vmaxは最大代謝速度(mg/日)、Kmはミカエリス定数(μg/mL)。keisan-53"
+    },
+    {
+     "id": "koshiki-75",
+     "title": "フェニトインKmの傾き算出式",
+     "note": "Km＝Δv÷(−Δ(v÷Css))。Δvは投与速度の差(mg/日)、Δ(v÷Css)はv/Cssの差、Kmはμg/mL。keisan-53"
+    },
+    {
+     "id": "koshiki-76",
+     "title": "主成分量からの製剤量換算式",
+     "note": "1回(日)製剤量＝主成分量÷含有率。主成分量はmg、含有率はmg/mLまたはmg/g、製剤量はmLまたはg。keisan-54"
+    },
+    {
+     "id": "koshiki-77",
+     "title": "総秤取量(全量)の算出式",
+     "note": "全量＝1回量×1日回数×日数。1回量はg、1日回数と日数は回数・日、全量はg。keisan-54"
+    },
+    {
+     "id": "koshiki-78",
+     "title": "点滴持続投与の流速計算式",
+     "note": "流速(mL/h)＝投与量(mg/kg/日)×体重÷調製濃度÷24 h。体重はkg、調製濃度はmg/mL、流速はmL/h。keisan-55"
     }
    ]
   },
