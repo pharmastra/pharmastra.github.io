@@ -661,7 +661,7 @@ function renderKeisan(){
   var box=el("div","space-y-4");box.id="keisan-box";
   box.appendChild(el("div","text-center space-y-1.5",
     '<h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">手書き演習・計算メモ</h3>'+
-    '<p class="text-xs text-[#aba290]">'+DATA.keisan.categories.map(function(c){return c.title+c.count+'件';}).join('、')+'を、手で書いて3周します。件名が入っていない項目は、分類と番号だけを表示します。</p>'));
+    '<p class="text-xs text-[#aba290]">'+DATA.keisan.categories.map(function(c){return c.title+c.count+'件';}).join('、')+'を、手で書いて3周します。</p>'));
   DATA.keisan.categories.forEach(function(cat){
     var d=el("details","zu-major");
     var done=cat.items.filter(function(it){return (keiCheck[it.id]&&keiCheck[it.id].round||0)>=3;}).length;
@@ -867,10 +867,10 @@ function addSettingsButtons(){
 function init(){
   renderTopSummary();addZuPillarCard();addSettingsButtons();arrangeAsobi();renderLifeCovers();
   Promise.all([
-    fetch("data/mindmap.json?v=20261218s").then(function(r){return r.json();}),
-    fetch("data/duo962.json?v=20261218s").then(function(r){return r.json();}),
-    fetch("data/zu-links.json?v=20261218s").then(function(r){return r.json();}).catch(function(){return{items:{}};}),
-    fetch("data/keisan.json?v=20261218s").then(function(r){return r.json();}).catch(function(){return null;})
+    fetch("data/mindmap.json?v=20261218k").then(function(r){return r.json();}),
+    fetch("data/duo962.json?v=20261218k").then(function(r){return r.json();}),
+    fetch("data/zu-links.json?v=20261218k").then(function(r){return r.json();}).catch(function(){return{items:{}};}),
+    fetch("data/keisan.json?v=20261218k").then(function(r){return r.json();}).catch(function(){return null;})
   ]).then(function(res){
     DATA.mind=res[0];DATA.duo=res[1];DATA.links=res[2]||{items:{}};DATA.keisan=res[3];
     DATA.mind.majors.forEach(function(mj){
