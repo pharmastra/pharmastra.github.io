@@ -240,20 +240,10 @@ async function home(){
       }).join('')+'</div></section>'
     +'<div class="stats-strip" aria-label="進捗"><span><b>'+learned.toLocaleString()+'</b> 学習した用語</span><span><b>'+grad.toLocaleString()+'</b> レベル4以上</span><span><b>'+(rate===null?'―':rate+'%')+'</b> 正答率</span><span><b>'+due.toLocaleString()+'</b> 復習の時期</span></div>'
     +flow
-    +'<div class="btnrow"><button class="btn ghost" id="weakBtn">弱点一覧'+(weak?'（'+weak+'語）':'')+'</button><button class="btn ghost" id="exportBtn">進捗を書き出す</button><button class="btn ghost" id="importBtn">進捗を読み込む</button></div>'
-    +'<input type="file" id="importFile" accept=".json,application/json" hidden>';
+    +'<div class="btnrow"><button class="btn ghost" id="weakBtn">弱点一覧'+(weak?'（'+weak+'語）':'')+'</button></div>';
   app.querySelectorAll('[data-slug]').forEach(b=>b.onclick=()=>subjectHome(b.dataset.slug));
   $('#partnerBtn').onclick=()=>partnerScreen();
   $('#weakBtn').onclick=weakScreen;
-  $('#exportBtn').onclick=()=>{
-    const blob=new Blob([JSON.stringify(state)],{type:'application/json'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='対話の解像度_進捗.json';a.click();URL.revokeObjectURL(a.href);
-  };
-  $('#importBtn').onclick=()=>$('#importFile').click();
-  $('#importFile').onchange=e=>{
-    const f=e.target.files[0];if(!f)return;
-    f.text().then(txt=>{try{const s=JSON.parse(txt);if(s&&s.terms){state=s;save();home();}}catch(err){alert('読み込めませんでした。');}});
-  };
   window.scrollTo(0,0);
 }
 
