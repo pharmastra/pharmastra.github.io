@@ -7,9 +7,12 @@ const pick=(a,n)=>shuffle(a).slice(0,n);
 const DAY=86400000;
 let INDEX=null,MEI=null,FUKU=null; const cache={};
 let state=load();
-function load(){try{return JSON.parse(localStorage.getItem('kaizodo_v1'))||{terms:{},diag:{}}}catch(e){return{terms:{},diag:{}}}}
+function load(){try{const s=JSON.parse(localStorage.getItem('kaizodo_v1'))||{};s.terms=s.terms||{};s.diag=s.diag||{};s.learned=s.learned||{};return s;}catch(e){return{terms:{},diag:{},learned:{}}}}
 function save(){localStorage.setItem('kaizodo_v1',JSON.stringify(state));}
 function tstate(key){return state.terms[key]||(state.terms[key]={lv:0,ok:0,ng:0,due:0,last:0});}
+function isLearned(key){return !!(state.learned&&state.learned[key]);}
+function setLearned(key,v){if(!state.learned)state.learned={};if(v)state.learned[key]=Date.now();else delete state.learned[key];save();}
+function learnedCount(slug){return Object.keys(state.learned||{}).filter(k=>!slug||k.startsWith(slug+':')).length;}
 function partner(){return CHARS.find(c=>c.work+'/'+c.id===state.partner)||CHARS[0];}
 function voice(){return VOICES[partner().voice]||VOICES.polite_m;}
 /* ---------- 舞台の背景（作品ごとに20枚、相手ごとに固定） ---------- */
@@ -552,29 +555,136 @@ async function weakScreen(){
   });
   window.scrollTo(0,0);
 }
+let ALLPOOL=null;
+async function getAllPool(){
+  if(ALLPOOL)return ALLPOOL;
+  const idx=await getIndex();
+  const ds=await Promise.all(idx.map(s=>getSubject(s.slug)));
+  ALLPOOL=ds.flatMap(d=>d.flat);
+  return ALLPOOL;
+}
 async function browse(){
   setNav('browse');
   const idx=await getIndex();
-  app.innerHTML='<h1>用語を引く</h1><p class="lead">科目を選んで、用語名で探します。解説は語源・文脈・例文・背景・類比・対比・因果の7つの観点で出ます。</p>'
-    +'<div class="grid">'+idx.map(s=>'<button class="card" data-slug="'+s.slug+'"><span class="subj">'+s.subject+'</span><span class="meta">用語 '+s.count.toLocaleString()+' 語</span></button>').join('')+'</div>'
-    +'<div id="browseBox" style="margin-top:18px"></div>';
-  app.querySelectorAll('[data-slug]').forEach(b=>b.onclick=async()=>{
-    const d=await getSubject(b.dataset.slug);
-    const box=$('#browseBox');
-    box.innerHTML='<input type="search" id="q" placeholder="'+esc(d.subject)+'の用語名で探す" aria-label="用語名で探す"><div id="hits"></div><div id="detail"></div>';
-    const q=$('#q');q.focus();
-    q.oninput=()=>{
-      const v=q.value.trim();
-      const hits=v?d.flat.filter(t=>t.name.includes(v)).slice(0,30):[];
-      $('#hits').innerHTML=hits.length?'<div class="panel">'+hits.map((t,i)=>'<button class="result" data-k="'+esc(t.key)+'"><span class="rname">'+esc(t.name)+'</span><span class="rmeta">'+esc(t.chu||'')+'</span></button>').join('')+'</div>'
-        :(v?'<p class="small">見つかりませんでした。</p>':'');
-      $('#hits').querySelectorAll('[data-k]').forEach(btn=>btn.onclick=()=>{
-        const t=d.flat.find(x=>x.key===btn.dataset.k);
-        $('#detail').innerHTML='<div class="panel"><h2 style="margin-top:0">'+esc(t.name)+(t.marks?' <span class="tag star">'+esc(t.marks)+'</span>':'')+'</h2>'+viewsHtml(t,d.flat)+'</div>';
-        $('#detail').scrollIntoView({behavior:'smooth'});
-      });
+  const total=idx.reduce((a,s)=>a+s.count,0);
+  app.innerHTML='<h1>用語を引く</h1><p class="lead">科目を押すとキーワード一覧が出ます。検索は科目を問わず、全'+total.toLocaleString()+'語から探せます。既習のチェックはこの端末に残ります。</p>'
+    +'<input type="search" id="q" placeholder="全科目のキーワードで探す" aria-label="全科目のキーワードで探す" autocomplete="off">'
+    +'<div class="filtertabs" role="tablist" aria-label="既習の絞り込み">'
+    +[['all','すべて'],['todo','未習'],['done','既習']].map(([v,l])=>'<button class="filtertab'+(v==='all'?' on':'')+'" data-filter="'+v+'" role="tab" aria-selected="'+(v==='all')+'">'+l+'</button>').join('')
+    +'</div>'
+    +'<p class="small center" id="learnSummary"></p>'
+    +'<div class="grid" id="subjGrid">'+idx.map(s=>'<button class="card" data-slug="'+s.slug+'"><span class="subj">'+s.subject+'</span><span class="meta">用語 '+s.count.toLocaleString()+' 語</span><span class="lv" data-learn-count="'+s.slug+'"></span><span class="learnbar"><span data-learn-bar="'+s.slug+'"></span></span></button>').join('')+'</div>'
+    +'<div id="browseBox" style="margin-top:18px"><div class="panel center"><p>科目を選ぶと、その科目のキーワードが一覧で出ます。</p></div></div>';
+  const box=$('#browseBox');
+  let filter='all',current=null,shown=150,query='',searchSeq=0;
+  function refreshCounts(){
+    $('#learnSummary').textContent='既習 '+learnedCount().toLocaleString()+' / '+total.toLocaleString()+' 語';
+    idx.forEach(s=>{
+      const n=learnedCount(s.slug);
+      const c=app.querySelector('[data-learn-count="'+s.slug+'"]');
+      if(c)c.textContent='既習 '+n.toLocaleString()+' / '+s.count.toLocaleString()+' 語';
+      const b=app.querySelector('[data-learn-bar="'+s.slug+'"]');
+      if(b)b.style.width=(s.count?n/s.count*100:0)+'%';
+    });
+    const lh=$('#listLearnCount');
+    if(lh&&current)lh.textContent='既習 '+learnedCount(current.slug).toLocaleString()+' / '+current.count.toLocaleString()+' 語';
+  }
+  function passFilter(t){return filter==='all'||(filter==='done')===isLearned(t.key);}
+  function termRow(t,showSubject){
+    const done=isLearned(t.key);
+    return '<div class="termrow'+(done?' done':'')+'" data-row="'+esc(t.key)+'">'
+      +'<label class="learncheck"><input type="checkbox" data-learn="'+esc(t.key)+'"'+(done?' checked':'')+' aria-label="'+esc(t.name)+'を既習にする"><span aria-hidden="true"></span></label>'
+      +'<button class="term-main" data-open="'+esc(t.key)+'"><span class="rname">'+esc(t.name)+'</span>'
+      +(t.marks?' <span class="tag star">'+esc(t.marks)+'</span>':(t.star?' <span class="tag star">★</span>':''))
+      +'<span class="rmeta">'+(showSubject?esc(t.subject)+'　':'')+esc(t.sho||t.chu||'')+'</span></button></div>';
+  }
+  async function openDetail(t){
+    const d=await getSubject(t.slug);
+    let det=$('#detail');
+    if(!det){box.insertAdjacentHTML('beforeend','<div id="detail"></div>');det=$('#detail');}
+    det.innerHTML='<div class="panel"><div class="detailhead"><h2>'+esc(t.name)+(t.marks?' <span class="tag star">'+esc(t.marks)+'</span>':'')+'</h2>'
+      +'<button class="btn'+(isLearned(t.key)?' primary':'')+'" id="detailLearnBtn">'+(isLearned(t.key)?'既習 ✓':'既習にする')+'</button></div>'
+      +'<p class="small">'+esc(t.subject)+'　'+esc(t.chu||'')+(t.sho?'　'+esc(t.sho):'')+'</p>'
+      +viewsHtml(t,d.flat)+'</div>';
+    $('#detailLearnBtn').onclick=()=>{
+      setLearned(t.key,!isLearned(t.key));
+      syncRow(t.key);refreshCounts();openDetail(t);
     };
+    det.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function syncRow(key){
+    const row=box.querySelector('[data-row="'+CSS.escape(key)+'"]');
+    if(!row)return;
+    const done=isLearned(key);
+    row.classList.toggle('done',done);
+    const cb=row.querySelector('[data-learn]');if(cb)cb.checked=done;
+  }
+  function bindRows(pool){
+    box.querySelectorAll('[data-learn]').forEach(cb=>cb.onchange=()=>{
+      setLearned(cb.dataset.learn,cb.checked);
+      syncRow(cb.dataset.learn);refreshCounts();
+    });
+    box.querySelectorAll('[data-open]').forEach(btn=>btn.onclick=()=>{
+      const t=pool.find(x=>x.key===btn.dataset.open);
+      if(t)openDetail(t);
+    });
+  }
+  function renderSubjectList(){
+    if(!current)return;
+    const list=current.flat.filter(passFilter);
+    const slice=list.slice(0,shown);
+    let lastGroup='',rows='';
+    for(const t of slice){
+      const g=(t.chu||'')+(t.sho?'　'+t.sho:'');
+      if(g&&g!==lastGroup){rows+='<h3 class="termgroup">'+esc(g)+'</h3>';lastGroup=g;}
+      rows+=termRow(t,false);
+    }
+    box.innerHTML='<div class="panel"><div class="listhead"><h2>'+esc(current.subject)+'のキーワード</h2><span class="small" id="listLearnCount"></span></div>'
+      +'<p class="small">'+list.length.toLocaleString()+' 語'+(filter==='todo'?'（未習）':filter==='done'?'（既習）':'')+'　チェックで既習にできます。用語を押すと7つの観点の解説が出ます。</p>'
+      +(rows||'<p class="center">該当する用語はありません。</p>')
+      +(list.length>shown?'<div class="btnrow center"><button class="btn" id="moreBtn">さらに表示する（残り '+(list.length-shown).toLocaleString()+' 語）</button></div>':'')
+      +'</div><div id="detail"></div>';
+    refreshCounts();bindRows(current.flat);
+    const mb=$('#moreBtn');if(mb)mb.onclick=()=>{shown+=300;renderSubjectList();};
+  }
+  async function renderSearch(){
+    const seq=++searchSeq;
+    box.innerHTML='<div class="panel center"><p>全科目から探しています…</p></div>';
+    const pool=await getAllPool();
+    if(seq!==searchSeq||!query)return;
+    const q=query.toLowerCase();
+    const hits=pool.filter(t=>passFilter(t)&&t.name.toLowerCase().includes(q));
+    const slice=hits.slice(0,100);
+    box.innerHTML='<div class="panel"><div class="listhead"><h2>「'+esc(query)+'」の検索結果</h2><span class="small">全科目</span></div>'
+      +'<p class="small">'+hits.length.toLocaleString()+' 語見つかりました。'+(hits.length>100?'先頭100語を表示しています。':'')+'</p>'
+      +(slice.length?slice.map(t=>termRow(t,true)).join(''):'<p class="center">見つかりませんでした。</p>')
+      +'</div><div id="detail"></div>';
+    bindRows(pool);
+  }
+  app.querySelectorAll('#subjGrid [data-slug]').forEach(b=>b.onclick=async()=>{
+    app.querySelectorAll('#subjGrid .card').forEach(c=>c.classList.toggle('on',c===b));
+    query='';$('#q').value='';searchSeq++;
+    box.innerHTML='<div class="panel center"><p>読み込んでいます…</p></div>';
+    current=await getSubject(b.dataset.slug);
+    shown=150;renderSubjectList();
+    box.scrollIntoView({behavior:'smooth',block:'start'});
   });
+  app.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+    filter=b.dataset.filter;
+    app.querySelectorAll('[data-filter]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});
+    shown=150;
+    if(query)renderSearch();else if(current)renderSubjectList();
+  });
+  let timer=null;
+  $('#q').oninput=e=>{
+    clearTimeout(timer);
+    timer=setTimeout(()=>{
+      query=e.target.value.trim();
+      if(query)renderSearch();
+      else{searchSeq++;if(current)renderSubjectList();else box.innerHTML='<div class="panel center"><p>科目を選ぶと、その科目のキーワードが一覧で出ます。</p></div>';}
+    },180);
+  };
+  refreshCounts();
   window.scrollTo(0,0);
 }
 applyScene();
