@@ -259,7 +259,10 @@ function renderZou(){
     var smalls=0,exs=0,imgs=0;
     mj.middles.forEach(function(md){md.smalls.forEach(function(sm){smalls++;sm.examples.forEach(function(ex){exs++;if(linkOf(ex.no).zou&&linkOf(ex.no).zou.image)imgs++;});});});
     var card=el("button","canon-card text-left rounded-sm p-5 group");card.type="button";card.id="zou-card-"+mj.no;
-    card.innerHTML='<div class="flex items-start justify-between gap-2"><span class="text-[11px] text-amber-300/85">大項目'+mj.no+'　'+esc(mj.subject)+'</span>'+
+    var firstEx=mj.middles[0].smalls[0].examples[0];
+    var thumb=(linkOf(firstEx.no).zou||{}).image;
+    card.innerHTML=(thumb?'<img src="'+thumb+'" alt="" loading="lazy" class="w-full h-36 object-cover object-top rounded-sm border border-amber-500/20 mb-3 bg-white">':'')+
+      '<div class="flex items-start justify-between gap-2"><span class="text-[11px] text-amber-300/85">大項目'+mj.no+'　'+esc(mj.subject)+'</span>'+
       (imgs?'<span class="text-[11px] text-emerald-300">図解'+imgs+'枚</span>':'<span class="badge-prep">準備中</span>')+'</div>'+
       '<h4 class="font-mincho text-base text-[#f5efe2] tracking-[0.1em] mt-2 group-hover:text-[#f2d784] transition">'+esc(mj.title)+'</h4>'+
       '<p class="text-[11px] text-[#aba290] mt-1.5">小項目'+smalls+'　例示'+exs+'</p>';
@@ -274,10 +277,12 @@ function zouFigure(no){
   wrap.appendChild(el("h4","font-mincho text-base text-[#f2d784] tracking-[0.1em]","No."+no+"　"+esc(ex?ex.small:"")));
   if(ex)wrap.appendChild(el("p","text-xs sm:text-sm text-[#ede6d6] leading-relaxed",esc(ex.text)));
   if(L.zou&&L.zou.image){
-    var img=el("img","w-full rounded-sm border border-amber-500/30 cursor-zoom-in");
-    img.src=L.zou.image;img.alt="No."+no+"の図解";img.loading="lazy";
-    img.addEventListener("click",function(){openLightbox(L.zou.image,img.alt);});
-    wrap.appendChild(img);
+    (L.zou.images||[L.zou.image]).forEach(function(src,idx){
+      var img=el("img","w-full rounded-sm border border-amber-500/30 cursor-zoom-in bg-white");
+      img.src=src;img.alt="No."+no+"の図解"+(idx+1);img.loading="lazy";
+      img.addEventListener("click",function(){openLightbox(src,img.alt);});
+      wrap.appendChild(img);
+    });
     if(L.zou.caption)wrap.appendChild(el("p","text-[11px] text-[#aba290]",esc(L.zou.caption)));
   }else{
     wrap.appendChild(el("p","text-xs text-[#aba290]",'この例示の図解は <span class="badge-prep">準備中</span> です。幹。の例示文と単。の例文から先に進められます。'));
@@ -301,7 +306,9 @@ function showZouMajor(no){
       var first=sm.examples[0];
       var imgs=sm.examples.filter(function(ex){return linkOf(ex.no).zou&&linkOf(ex.no).zou.image;}).length;
       var card=el("div","rounded-sm border border-amber-500/20 bg-[#070b18]/80 p-3.5 space-y-2");
-      card.innerHTML='<div class="flex items-center justify-between gap-2"><span class="font-mincho text-sm text-[#ede6d6]">'+esc(sm.title)+'</span>'+
+      var sthumb=(linkOf(first.no).zou||{}).image;
+      card.innerHTML=(sthumb?'<img src="'+sthumb+'" alt="" loading="lazy" class="w-full h-32 object-cover object-top rounded-sm border border-amber-500/20 bg-white cursor-zoom-in" data-zou-thumb="'+first.no+'">':'')+
+        '<div class="flex items-center justify-between gap-2"><span class="font-mincho text-sm text-[#ede6d6]">'+esc(sm.title)+'</span>'+
         (imgs?'<span class="text-[11px] text-emerald-300">図解'+imgs+'枚</span>':'<span class="badge-prep">準備中</span>')+'</div>'+
         '<p class="text-[11px] text-[#aba290]">例示'+sm.examples.length+'件　No.'+first.no+'〜</p>';
       var btns=el("div","flex flex-wrap gap-1.5");
