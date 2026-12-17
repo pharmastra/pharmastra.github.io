@@ -228,10 +228,9 @@ async function home(){
     +step(1,'診断','まず3〜5問。易しい順に答えます')
     +step(2,'問いかけ','相手と話しながら、1問ずつ答えます')
     +'<li class="flow-branch"><span class="flow-branch-box"><b>間違えたら</b><span>答えは言わず、問いを狭めます</span></span><span class="flow-branch-box"><b>正解したら</b><span>反対側から突いて、確かめます</span></span></li>'
-    +step(3,'間隔復習','時期が来た用語を、復習版の要点で問い直します')
-    +step(4,'抜き打ち復習','前に終えた用語を予告なく聞き直します。外せばレベルが下がります')
-    +step(5,'卒業試験','全部レベル4以上で、抜き打ち復習に通ると受けられます')
-    +step(6,'弱点一覧','最後に、残った弱点が分かります')
+    +step(3,'抜き打ち復習','前に終えた用語を予告なく聞き直します。外せばレベルが下がります')
+    +step(4,'卒業試験','全部レベル4以上で、抜き打ち復習に通ると受けられます')
+    +step(5,'弱点一覧','最後に、残った弱点が分かります')
     +'</ol></div></section>';
   app.innerHTML='<section class="hero"><div class="chat">'+msgPartner(vline('greet'))+'</div>'
     +'<div class="hero-actions"><span class="hero-label">科目を選んで始める</span><button class="btn ghost hero-partner" id="partnerBtn">対話相手を変える</button></div>'
