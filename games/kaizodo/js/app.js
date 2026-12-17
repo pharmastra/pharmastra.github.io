@@ -221,7 +221,26 @@ async function home(){
   const totNg=Object.values(state.terms).reduce((a,x)=>a+x.ng,0);
   const rate=(totOk+totNg)?Math.round(totOk/(totOk+totNg)*100):null;
   const p=partner();
-  app.innerHTML='<h1>対話の解像度 ― Socratic Tutor ―</h1><p class="lead">先生は答えを言いません。質問は1回に1つ。間違えたら問いが狭くなり、正解しても反対側から揺さぶられます。レベルは別の日の思い出しを含む確認を2回通って初めて上がり、抜き打ちの復習で外せば下がります。</p>'
+  const flow='<section class="panel flow" aria-label="このアプリですること"><h2 class="flow-title">このアプリですること</h2>'
+    +'<ol class="flow-steps">'
+    +'<li class="flow-step"><span class="flow-num">1</span><b>診断</b><span>まず5問で、今どこまで分かっているかを測ります。</span></li>'
+    +'<li class="flow-arrow" aria-hidden="true">→</li>'
+    +'<li class="flow-step"><span class="flow-num">2</span><b>技能地図</b><span>分野ごとにレベル0〜5で示します。4で一人で使え、5で人に教えられます。</span></li>'
+    +'<li class="flow-arrow" aria-hidden="true">→</li>'
+    +'<li class="flow-step"><span class="flow-num">3</span><b>問いかけ</b><span>相手が1回に1つだけ質問します。答えは先に読めません。</span></li>'
+    +'</ol>'
+    +'<div class="flow-branch">'
+    +'<div class="flow-card ng"><b>間違えたら</b><span>答えは言わず、問いを少しずつ狭めます。自分で気づくまで考えます。</span></div>'
+    +'<div class="flow-card ok"><b>正解したら</b><span>反対側からもう一度問われます。本当に分かっているかを確かめます。</span></div>'
+    +'</div>'
+    +'<ol class="flow-steps flow-steps2">'
+    +'<li class="flow-step"><span class="flow-num">4</span><b>間隔復習</b><span>日を空けて抜き打ちで聞き直します。外せばレベルは下がります。</span></li>'
+    +'<li class="flow-arrow" aria-hidden="true">→</li>'
+    +'<li class="flow-step"><span class="flow-num">5</span><b>卒業試験と弱点一覧</b><span>すべてレベル4以上になると卒業試験へ。終わると弱点の一覧が残ります。</span></li>'
+    +'</ol>'
+    +'<p class="flow-note">レベルは、別の日に思い出して答える確認を含め、2回通って初めて上がります。</p></section>';
+  app.innerHTML='<h1>対話の解像度 ― Socratic Tutor ―</h1><p class="lead">答えは先に読めません。相手の問いかけに答えながら、用語の意味を自分の言葉でつかんでいきます。間違えても答えは出ず、問いが少しずつ狭くなります。正解したときは、反対側からもう一度問われます。</p>'
+    +flow
     +'<div class="panel"><div class="chat">'+msgPartner(vline('greet'))+'</div>'
     +'<div class="btnrow"><button class="btn" id="partnerBtn">対話相手を変える</button></div></div>'
     +'<div class="panel stats"><div><b>'+learned.toLocaleString()+'</b><span>学習した用語</span></div><div><b>'+grad.toLocaleString()+'</b><span>レベル4以上</span></div><div><b>'+(rate===null?'―':rate+'%')+'</b><span>正答率</span></div><div><b>'+due.toLocaleString()+'</b><span>復習の時期</span></div></div>'
