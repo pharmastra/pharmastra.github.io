@@ -7,7 +7,7 @@ const pick=(a,n)=>shuffle(a).slice(0,n);
 const DAY=86400000;
 let INDEX=null,MEI=null,FUKU=null; const cache={};
 let state=load();
-function load(){try{const s=JSON.parse(localStorage.getItem('kaizodo_v1'))||{};s.terms=s.terms||{};s.diag=s.diag||{};s.learned=s.learned||{};return s;}catch(e){return{terms:{},diag:{},learned:{}}}}
+function load(){try{const s=JSON.parse(localStorage.getItem('kaizodo_v1'))||{};s.terms=s.terms||{};s.diag=s.diag||{};s.learned=s.learned||{};s.spot=s.spot||{};return s;}catch(e){return{terms:{},diag:{},learned:{},spot:{}}}}
 function save(){localStorage.setItem('kaizodo_v1',JSON.stringify(state));}
 function tstate(key){return state.terms[key]||(state.terms[key]={lv:0,ok:0,ng:0,due:0,last:0});}
 function isLearned(key){return !!(state.learned&&state.learned[key]);}
@@ -152,10 +152,10 @@ async function getSubject(slug){
     flat.push({key:slug+':'+(idx++),slug,subject:d.subject,chu:c.name,sho:s.name,haikei:s.h,name:t[0],star:!!t[1],def:t[2],kaizo:t[3],
       fuku:f,marks:f?f.m:'',short:f?f.s:'',fpage:f?f.p:''});
   })));
-  d.flat=flat;cache[slug]=d;return d;
+  d.flat=flat;d.slug=slug;cache[slug]=d;return d;
 }
 function setNav(name){document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===name));}
-document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const n=b.dataset.nav;if(n==='home')home();else if(n==='map')mapScreen();else if(n==='browse')browse();else weakScreen();});
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const n=b.dataset.nav;if(n==='home')home();else if(n==='map')mapScreen();else if(n==='browse')browse();else if(n==='spot')spotScreen();else weakScreen();});
 $('#brandBtn').onclick=home;
 
 /* ---------- 7つの観点の解説 ---------- */
@@ -229,12 +229,10 @@ async function home(){
     +step(2,'問いかけ','相手と話しながら、1問ずつ答えます')
     +'<li class="flow-branch"><span class="flow-branch-box"><b>間違えたら</b><span>答えは言わず、問いを狭めます</span></span><span class="flow-branch-box"><b>正解したら</b><span>反対側から突いて、確かめます</span></span></li>'
     +step(3,'間隔復習','時期が来た用語を、復習版の要点で問い直します')
-    +step(4,'卒業試験','全部レベル4以上で受けられます')
-    +step(5,'弱点一覧','最後に、残った弱点が分かります')
-    +'</ol>'
-    +'<aside class="flow-map"><span class="flow-map-label">いつでも見られる現在地</span><b>技能地図</b><span>今の力がレベル0〜5で見えます。上の「技能地図」からいつでも開けます。</span></aside>'
-    +'</div>'
-    +'<p class="flow-note">レベルは、別の日に思い出して答える確認を含め、2回通って初めて上がります。</p></section>';
+    +step(4,'抜き打ち復習','前に終えた用語を予告なく聞き直します。外せばレベルが下がります')
+    +step(5,'卒業試験','全部レベル4以上で、抜き打ち復習に通ると受けられます')
+    +step(6,'弱点一覧','最後に、残った弱点が分かります')
+    +'</ol></div></section>';
   app.innerHTML='<h1>対話の解像度 ― Socratic Tutor ―</h1>'
     +flow
     +'<div class="panel"><div class="chat">'+msgPartner(vline('greet'))+'</div>'
@@ -273,12 +271,14 @@ async function subjectHome(slug){
     +(diag?'<button class="btn primary" id="trainBtn">問いかけで鍛える</button><button class="btn" id="diagBtn">診断をやり直す</button>'
           :'<button class="btn primary" id="diagBtn">診断を始める（5問）</button>')
     +(()=>{const g=gradReady(d);return g.ready?'<button class="btn" id="finalBtn">卒業試験（10問）</button>'
-      :'<button class="btn" id="finalBtn" disabled title="全部の中項目がレベル4以上になると開きます">卒業試験（あと'+g.rest.length+'項目がレベル4未満）</button>';})()+'</div></div>'
+      :'<button class="btn" id="finalBtn" disabled title="全部の中項目がレベル4以上で、抜き打ち復習に通ると開きます">卒業試験（'+[g.rest.length?'あと'+g.rest.length+'項目がレベル4未満':'',g.spot?'':'抜き打ち復習が未合格'].filter(Boolean).join('・')+'）</button>';})()
+    +'<button class="btn" id="spotBtn">抜き打ち復習'+(state.spot&&state.spot[slug]&&state.spot[slug].passedAt?'（合格済み）':'')+'</button></div></div>'
     +mapHtml(d)
     +'<div class="btnrow"><button class="btn ghost" id="backBtn">科目へ戻る</button></div>';
   const tb=$('#trainBtn');if(tb)tb.onclick=()=>trainSession(slug);
   $('#diagBtn').onclick=()=>diagSession(slug);
   $('#finalBtn').onclick=()=>finalSession(slug);
+  $('#spotBtn').onclick=()=>spotScreen(slug);
   $('#backBtn').onclick=home;
   window.scrollTo(0,0);
 }
@@ -290,11 +290,14 @@ function chuStats(d,chuName){
   return{n:ts.length,att:att.length,lv:Math.round(avg*10)/10};
 }
 function chuLevel(d,chuName){return chuStats(d,chuName).lv;}
-/* 卒業試験は、全部の中項目がレベル4以上になってから */
+/* 卒業試験は、全部の中項目がレベル4以上で、抜き打ち復習に通ってから */
+function spotTargets(d){return d.flat.filter(t=>{const st=state.terms[t.key];return st&&st.lv>=3&&(st.ok+st.ng)>0;});}
+function spotPassed(slug){return !!(state.spot&&state.spot[slug]&&state.spot[slug].passedAt);}
 function gradReady(d){
   const parts=d.chu.map(c=>({name:c.name,...chuStats(d,c.name)})).filter(x=>x.n>=5);
   const rest=parts.filter(x=>x.att<3||x.lv<4);
-  return{ready:rest.length===0,rest,parts};
+  const spot=spotPassed(d.slug);
+  return{ready:rest.length===0&&spot,rest,parts,spot};
 }
 function mapHtml(d){
   return '<h2>技能地図　'+esc(d.subject)+'</h2><div class="panel">'
@@ -365,7 +368,7 @@ async function runSession(opts){
   await getMei();
   const session={quotes:0};
   let pos=0,score=0;const results=[];
-  const label=mode==='diag'?'診断':mode==='final'?'卒業試験':mode==='review'?'間隔復習':'問いかけ';
+  const label=mode==='diag'?'診断':mode==='final'?'卒業試験':mode==='review'?'間隔復習':mode==='spot'?'抜き打ち復習':'問いかけ';
   function next(){
     if(pos>=queue.length){onDone(score,results,session);return;}
     ask(queue[pos]);
@@ -464,7 +467,7 @@ async function runSession(opts){
             btn.classList.add('right');
             $('#choiceBox').querySelectorAll('.choice').forEach(b=>b.disabled=true);
             /* 正解しても揺さぶる。逆向きの問いを通って初めて確認になる */
-            if(mode!=='final'&&mode!=='diag'){
+            if(mode!=='final'&&mode!=='diag'&&mode!=='spot'){
               const rev=makeQuestion(t,pool,it.type==='term2def'?'def2term':'term2def');
               appendChat(msgPartner(partner().ok+' 本当に？ '+vline('push')+'\n'+rev.body,'smile'));
               renderPush(rev);
@@ -473,8 +476,8 @@ async function runSession(opts){
             finish(true,!wrongOnce,false);
           }else{
             btn.classList.add('wrong');btn.disabled=true;wrongOnce=true;
-            if(mode==='final'||mode==='diag'){
-              finish(false,false,mode==='final');return;
+            if(mode==='final'||mode==='diag'||mode==='spot'){
+              finish(false,false,mode==='final'||mode==='spot');return;
             }
             if(hintStage<hints.length){
               const h=hints[hintStage++];
@@ -511,7 +514,7 @@ async function runSession(opts){
     let tellCount=0;
     $('#tellBtn').onclick=()=>{
       if(finished)return;
-      if(mode==='final'||mode==='diag'){finish(false,false,mode==='final');return;}
+      if(mode==='final'||mode==='diag'||mode==='spot'){finish(false,false,mode==='final'||mode==='spot');return;}
       tellCount++;wrongOnce=true;
       if(tellCount<=2&&hintStage<hints.length){
         const h=hints[hintStage++];
@@ -615,6 +618,56 @@ async function weakReviewSession(){
   if(!weak.length){weakScreen();return;}
   const queue=pick(weak,Math.min(10,weak.length)).map(t=>makeQuestion(t,pool.filter(x=>x.slug===t.slug),t.short?'short':undefined));
   runSession({title:'弱点復習',queue,pool,mode:'review',onDone:(score,results,session)=>resultScreen('弱点復習の結果',score,results.length,results,null,session)});
+}
+
+/* ---------- 抜き打ち復習 ---------- */
+async function spotScreen(focusSlug){
+  setNav('spot');
+  const idx=await getIndex();
+  const rows=[];
+  for(const s of idx){
+    const d=await getSubject(s.slug);
+    const g=gradReady(d);
+    rows.push({s,d,targets:spotTargets(d).length,passed:spotPassed(s.slug),rest:g.rest.length});
+  }
+  app.innerHTML='<h1>抜き打ち復習</h1><p class="lead">前に終えた用語（レベル3以上）を、予告なく聞き直します。ヒントはありません。外せばレベルが下がります。8割以上で合格し、合格が卒業試験の条件になります。</p>'
+    +'<div class="grid">'+rows.map(({s,targets,passed,rest})=>{
+        const can=targets>=5;
+        return '<div class="card spotcard'+(focusSlug===s.slug?' on':'')+'"><span class="subj">'+esc(s.subject)+'</span>'
+          +'<span class="meta">対象はレベル3以上の '+targets.toLocaleString()+' 語</span>'
+          +'<span class="lv">'+(passed?'合格済み':can?'未合格':'対象が5語になると受けられます')
+          +(rest?'　卒業試験まであと'+rest+'項目がレベル4未満':'　レベル条件は満たしています')+'</span>'
+          +'<button class="btn'+(can?' primary':'')+'" data-spot="'+s.slug+'"'+(can?'':' disabled')+'>'+(can?'受ける（'+Math.min(10,targets)+'問）':'まだ受けられません')+'</button></div>';
+      }).join('')+'</div>';
+  app.querySelectorAll('[data-spot]').forEach(b=>b.onclick=()=>spotSession(b.dataset.spot));
+  window.scrollTo(0,0);
+}
+async function spotSession(slug){
+  const d=await getSubject(slug);
+  const targets=spotTargets(d);
+  if(targets.length<5){spotScreen(slug);return;}
+  const queue=pick(targets,Math.min(10,targets.length)).map(t=>makeQuestion(t,d.flat));
+  runSession({title:'抜き打ち復習',queue,pool:d.flat,mode:'spot',slug,onDone:async(score,results,session,quit)=>{
+    if(quit||results.length<queue.length){spotScreen(slug);return;}
+    const passed=score>=Math.ceil(queue.length*0.8);
+    state.spot=state.spot||{};
+    const prev=state.spot[slug]||{};
+    state.spot[slug]={passedAt:passed?Date.now():(prev.passedAt||0),score,total:queue.length,at:Date.now(),attempts:(prev.attempts||0)+1};
+    if(!passed)state.spot[slug].passedAt=0;
+    save();
+    await getMei();
+    const weak=results.filter(r=>!r.ok);
+    app.innerHTML='<h1>抜き打ち復習　'+(passed?'合格':'あと少し')+'</h1><div class="panel">'
+      +'<div class="chat">'+msgPartnerHtml('<p>'+esc(vline('result',{score,total:queue.length})+' '+(passed?'これで卒業試験の条件が1つそろったよ。':'外した用語はレベルが下がったよ。鍛え直して、また受けてね。'))+'</p>'
+      +(passed?quoteInline(takeQuote(session||{quotes:0})):''),passed?'smile':'tense')+'</div>'
+      +(weak.length?'<h2>弱点</h2>'+weak.map(r=>'<p><b>'+esc(r.term.name)+'</b><span class="small">　'+esc(r.term.subject)+'　'+esc(r.term.chu||'')+'</span><br><span class="small">'+esc(r.term.def)+'</span></p>').join('')
+                   :'<p class="center">弱点はありませんでした。</p>')
+      +'<div class="btnrow"><button class="btn primary" id="subjBtn">科目の画面へ</button><button class="btn" id="spotBackBtn">抜き打ち復習へ戻る</button><button class="btn ghost" id="homeBtn">科目へ戻る</button></div></div>';
+    $('#subjBtn').onclick=()=>subjectHome(slug);
+    $('#spotBackBtn').onclick=()=>spotScreen(slug);
+    $('#homeBtn').onclick=home;
+    window.scrollTo(0,0);
+  }});
 }
 
 /* ---------- 弱点・検索 ---------- */

@@ -223,7 +223,7 @@ input[type=search]:focus{border-color:rgba(232,200,119,.65);box-shadow:0 0 0 4px
   .brand-mark{width:36px;height:36px;font-size:17px}
   .topnav{order:2;width:100%;margin-left:0;overflow-x:auto;scrollbar-width:none}
   .topnav::-webkit-scrollbar{display:none}
-  .topnav button{padding:6px 13px;font-size:13.5px;flex:none}
+  .topnav button{padding:6px 10px;font-size:13px;flex:none}
   .wrap{padding:18px 13px 44px}
   .panel{padding:16px 14px;border-radius:16px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
@@ -318,7 +318,7 @@ input[type=search]:focus{border-color:rgba(232,200,119,.65);box-shadow:0 0 0 4px
 /* ---------- ホームの図解 ---------- */
 .flow{padding:20px}
 .flow-title{margin:0 0 16px;text-align:center;font-size:clamp(21px,4vw,27px);color:var(--gold2)}
-.flow-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start}
+.flow-layout{max-width:680px;margin:0 auto}
 .flow-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .flow-step{position:relative;display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(13,19,40,.55)}
 .flow-step:not(:last-child){margin-bottom:22px}
@@ -332,15 +332,10 @@ input[type=search]:focus{border-color:rgba(232,200,119,.65);box-shadow:0 0 0 4px
 .flow-branch-box{display:grid;gap:1px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(13,19,40,.55);text-align:center}
 .flow-branch-box b{font-size:16px;line-height:1.4}
 .flow-branch-box span{font-size:13.5px;line-height:1.6;color:var(--muted)}
-.flow-map{display:grid;gap:6px;padding:16px;border:1px dashed var(--line);border-radius:14px;background:rgba(232,200,119,.06);text-align:center}
-.flow-map-label{font-size:12.5px;letter-spacing:.08em;color:var(--gold)}
-.flow-map b{font-family:var(--serif);font-size:21px;color:var(--gold2)}
-.flow-map span:last-child{font-size:14px;line-height:1.7;color:var(--muted)}
-.flow-note{margin:16px 4px 2px;text-align:center;font-size:13.5px;color:var(--muted)}
 @media(max-width:720px){
   .flow{padding:14px}
-  .flow-layout{grid-template-columns:minmax(0,1fr)}
-  .flow-map{order:2}
   .flow-branch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
   .flow-branch-box{padding:10px 8px}
 }
+.spotcard:active{transform:none}
+.spotcard .btn{margin-top:10px}
