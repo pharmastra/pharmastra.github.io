@@ -2508,7 +2508,7 @@
 
       // ---------- Load Dataset (separate file) ----------
       async function fetchGzipJson(path) {
-        const res = await fetch(path + '?v=20261218a');
+        const res = await fetch(path + '?v=20261218b');
         if (!res.ok) throw new Error(path + ' ' + res.status);
         const ds = new DecompressionStream('gzip');
         return JSON.parse(await new Response(res.body.pipeThrough(ds)).text());
@@ -3197,7 +3197,7 @@ function _bct2(it) {
       function choicesListHtml(it) {
         const c = choicesMap.get(itemKey(it));
         if (!c || !c.texts.length) return '<p class="text-[#aba290]">（選択肢の記録は記載なし）</p>';
-        if (c.texts.every((t) => t.trim() === '（図）') && !(c.figs && c.figs.length)) return '<p class="text-[#aba290]">選択肢は図のため、ここでは表示できません。</p>';
+        if (c.texts.every((t) => t.trim() === '（図）') && !(c.figs && c.figs.length)) return '<p class="text-[#aba290]">選択肢は図のため、ここでは表示できません。各選択肢の内容は、下の選択肢正文集で確認できます。</p>';
         return choiceFigHtml(it) + '<div class="space-y-2">' + c.texts.map((text, idx) => `
           <div class="flex items-start gap-3 p-3 rounded-sm bg-[#0b1022]/80 border border-amber-500/15">
             <span class="font-cinzel text-amber-300 shrink-0">${idx + 1}.</span>
@@ -7911,6 +7911,27 @@ body{padding-bottom:96px}
 .pen-red{border-left:3px solid #f87171;background:rgba(127,29,29,.18);padding:.6rem .8rem;border-radius:2px}
 .pen-blue{border-left:3px solid #60a5fa;background:rgba(30,58,138,.2);padding:.6rem .8rem;border-radius:2px}
 .conan-card{border:1px solid rgba(251,191,36,.45);background:rgba(12,16,32,.9);padding:.8rem;border-radius:2px}
+.y4-box ul{margin:.25rem 0 0;padding:0;list-style:none}
+.y4-head{font-family:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;letter-spacing:.12em;margin-bottom:.35rem}
+.y4-grp+.y4-grp{margin-top:.6rem}
+.y4-tgt{display:inline-block;font-size:11px;color:#f2d784;border:1px solid rgba(242,215,132,.4);padding:0 .45rem;border-radius:2px;margin-bottom:.2rem}
+.y4-mark{padding:.3rem 0 .3rem .6rem;border-left:2px solid transparent;margin:.15rem 0;color:#e7e0d0}
+.y4-li-r{border-left-color:#f87171}.y4-li-b{border-left-color:#60a5fa}
+.y4-line.y4-r{text-decoration:underline;text-decoration-color:#f87171;text-decoration-thickness:2px;text-underline-offset:3px}
+.y4-line.y4-b{text-decoration:underline;text-decoration-color:#60a5fa;text-decoration-thickness:2px;text-underline-offset:3px}
+.y4-circle{border:1.5px solid;border-radius:999px;padding:0 .4rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.y4-circle.y4-r{border-color:#f87171}.y4-circle.y4-b{border-color:#60a5fa}
+.y4-strike{text-decoration:line-through;text-decoration-color:#f87171;text-decoration-thickness:2px;color:#aba290}
+.y4-arrow{color:#f87171}.y4-fix{color:#fca5a5;font-weight:700}
+.y4-note-r{color:#fca5a5}.y4-note-b{color:#93c5fd}
+.y4-badge{display:inline-block;min-width:1.4em;text-align:center;background:#7f1d1d;color:#fff;border-radius:2px;margin-right:.4rem;font-size:11px}
+.y4-li-b .y4-badge{background:#1e3a8a}
+.y4-part{color:#e7e0d0}
+.y4-sub{font-size:11px;color:#f2d784;letter-spacing:.1em;margin:.55rem 0 .15rem;border-bottom:1px solid rgba(242,215,132,.25)}
+.y4-talk{margin:.2rem 0;color:#e7e0d0}.y4-who{color:#f2d784;font-weight:700;margin-right:.1rem}
+.y4-sei{margin:0;padding:0;list-style:none}.y4-sei li{display:flex;gap:.45rem;align-items:flex-start;padding:.3rem 0;border-top:1px solid rgba(245,158,11,.12);color:#e7e0d0}
+.y4-sei li:first-child{border-top:0}.y4-num{color:#fcd34d;font-family:serif;min-width:1em}
+.y4-ok{flex-shrink:0;font-size:10px;color:#14100a;background:#d4af37;border-radius:2px;padding:0 .3rem;margin-top:.15rem}
 </style>
 <script>
 (function(){
@@ -8221,28 +8242,82 @@ document.addEventListener("click",function(ev){
 /* ---------- 解。問。 4部構成レンダラー ---------- */
 (function(){
   var body=document.getElementById("modal-body"); if(!body)return;
+  var cache={}, loading={};
+  window.YAKU_4BU=window.YAKU_4BU||{};
+  function load(ex){
+    if(cache[ex]||loading[ex])return;
+    loading[ex]=true;
+    var f=window.__fetchGzipJson;
+    if(!f){loading[ex]=false;return;}
+    f("data/yonbu/"+ex+".json.gz").then(function(d){
+      cache[ex]=true;Object.assign(window.YAKU_4BU,d);render4bu();
+    }).catch(function(e){console.error("4部構成データの読み込みに失敗",e);}).finally(function(){loading[ex]=false;});
+  }
+  function ansSet(it){
+    var s={};String(it.ans||"").replace(/\d+/g,function(n){s[n]=1;});return s;
+  }
+  function talk(lines){
+    return lines.map(function(l){
+      var m=l.match(/^([^「」]{1,12})「([\s\S]*)」$/);
+      if(m)return '<p class="y4-talk"><span class="y4-who">'+esc(m[1])+'</span>「'+esc(m[2])+'」</p>';
+      return '<p class="y4-talk">'+esc(l)+'</p>';
+    }).join("");
+  }
+  function markHtml(r){
+    var c=r[0],k=r[1],q=r[3],fx=r[4],nt=r[5],red=c==="赤",h="";
+    if(q){
+      if(k==="直す")h+='<span class="y4-strike">'+esc(q)+'</span>'+(fx?' <span class="y4-arrow">→</span> <span class="y4-fix">'+esc(fx)+'</span>':'');
+      else if(k==="囲む")h+='<span class="y4-circle '+(red?"y4-r":"y4-b")+'">'+esc(q)+'</span>';
+      else h+='<span class="y4-line '+(red?"y4-r":"y4-b")+'">'+esc(q)+'</span>';
+    }else if(fx){h+='<span class="y4-fix">'+esc(fx)+'</span>';}
+    if(nt)h+=(h?'<br>':'')+'<span class="'+(red?"y4-note-r":"y4-note-b")+'">'+(q||fx?"":"＋ ")+esc(nt)+'</span>';
+    return '<li class="y4-mark '+(red?"y4-li-r":"y4-li-b")+'">'+h+'</li>';
+  }
   function render4bu(){
-    if(body.querySelector(".yaku-4bu"))return;
     var meta=document.getElementById("modal-meta");
     var m=meta&&meta.textContent.match(/第(\d+)回\s*問(\d+)/);
     if(!m)return;
+    var key=m[1]+"-"+m[2];
+    var old=body.querySelector(".yaku-4bu");
+    if(old){if(old.dataset.key===key)return;old.remove();}
+    var r=window.YAKU_4BU[key];
+    if(!r){load(m[1]);return;}
     var items=(window.__yakuGetItems&&window.__yakuGetItems())||[];
-    var it=items.find(function(x){return String(x.exam)===m[1]&&String(x.qnum)===m[2];});
-    if(!it)return;
-    var src=(window.YAKU_4BU&&window.YAKU_4BU[m[1]+"-"+m[2]])||it;
-    var tensaku=src.tensaku||src.aka||src.redPen;
-    var ao=src.ao||src.bluePen||src.hosoku;
-    var zu=src.zuTensaku||src.figureNote;
-    var conan=src.conan||src.suiri||src.reasoning;
-    var seibun=src.seibun||src.sei;
-    if(!(tensaku||ao||zu||conan))return;
-    var wrap=el("div","yaku-4bu space-y-3");
+    var it=items.find(function(x){return String(x.exam)===m[1]&&String(x.qnum)===m[2];})||{};
+    var ans=ansSet(it);
+    var wrap=el("div","yaku-4bu space-y-3");wrap.dataset.key=key;
     wrap.appendChild(el("h4","font-mincho text-base text-[#f2d784] tracking-[0.14em]","添削と推理"));
-    if(tensaku)wrap.appendChild(el("div","pen-red text-xs sm:text-sm leading-relaxed whitespace-pre-line",'<span class="font-mincho text-red-300">赤ペン　</span>'+esc(tensaku)));
-    if(ao)wrap.appendChild(el("div","pen-blue text-xs sm:text-sm leading-relaxed whitespace-pre-line",'<span class="font-mincho text-blue-300">青ペン　</span>'+esc(ao)));
-    if(zu)wrap.appendChild(el("div","pen-red text-xs sm:text-sm leading-relaxed whitespace-pre-line",'<span class="font-mincho text-red-300">図の添削　</span>'+esc(zu)));
-    if(conan)wrap.appendChild(el("div","conan-card text-xs sm:text-sm leading-relaxed whitespace-pre-line",'<span class="font-mincho text-[#f2d784]">コナンの推理　</span>'+esc(conan)));
-    if(seibun)wrap.appendChild(el("div","rounded-sm border border-amber-500/25 bg-[#0b1022]/90 p-3 text-xs sm:text-sm leading-relaxed whitespace-pre-line",'<span class="font-mincho text-amber-200">選択肢正文集　</span>'+esc(seibun)));
+    // 添削（対象ごとにまとめる）
+    var groups=[],gi={};
+    (r.t||[]).forEach(function(x){var g=x[2]||"問題文";if(!(g in gi)){gi[g]=groups.length;groups.push([g,[]]);}groups[gi[g]][1].push(x);});
+    if(groups.length){
+      var h='<div class="y4-head"><span class="text-red-300">赤ペン</span>と<span class="text-blue-300">青ペン</span>の添削</div>';
+      groups.forEach(function(g){h+='<div class="y4-grp"><div class="y4-tgt">'+esc(g[0])+'</div><ul>'+g[1].map(markHtml).join("")+'</ul></div>';});
+      wrap.appendChild(el("div","pen-red y4-box text-xs sm:text-sm leading-relaxed",h));
+    }
+    if(r.z&&r.z.length){
+      var zh='<div class="y4-head text-red-300">図の添削</div><ul>'+r.z.map(function(z){
+        return '<li class="y4-mark '+(z[0]==="赤"?"y4-li-r":"y4-li-b")+'"><span class="y4-badge">'+esc(z[1])+'</span><span class="y4-part">'+esc(z[2])+'</span><br><span class="'+(z[0]==="赤"?"y4-note-r":"y4-note-b")+'">'+esc(z[3])+'</span></li>';
+      }).join("")+'</ul>';
+      wrap.appendChild(el("div","pen-red y4-box text-xs sm:text-sm leading-relaxed",zh));
+    }
+    var c=r.c||{},parts=[["i","出題意図"],["h","発想"],["y","用語の定義"],["p","要点整理"]],ch="";
+    parts.forEach(function(p){if(c[p[0]]&&c[p[0]].length)ch+='<div class="y4-sub">'+p[1]+'</div>'+talk(c[p[0]]);});
+    if(ch)wrap.appendChild(el("div","conan-card y4-box text-xs sm:text-sm leading-relaxed",'<div class="y4-head text-[#f2d784]">コナンの推理</div>'+ch));
+    if(r.s&&r.s.length){
+      var sh='<div class="y4-head text-amber-200">選択肢正文集</div><ol class="y4-sei">'+r.s.map(function(x){
+        var lab=ans[x[0]]?"正答":(x[1]==="採点除外"||x[1]==="解なし"?x[1]:"");
+        return '<li><span class="y4-num">'+esc(x[0])+'</span>'+(lab?'<span class="y4-ok">'+esc(lab)+'</span>':'')+'<span>'+esc(x[2])+'</span></li>';
+      }).join("")+'</ol>';
+      wrap.appendChild(el("div","rounded-sm border border-amber-500/25 bg-[#0b1022]/90 p-3 y4-box text-xs sm:text-sm leading-relaxed",sh));
+      // 選択肢が図の問題は、正解の欄に正文を添える
+      var sei={};r.s.forEach(function(x){sei[x[0]]=x[2];});
+      body.querySelectorAll("div,p,span").forEach(function(n){
+        if(n.children.length||n.dataset.y4)return;
+        var mm=n.textContent.match(/^(\d+)\. 選択肢\1の図$/);
+        if(mm&&sei[mm[1]]){n.textContent=mm[1]+". 選択肢"+mm[1]+"の図（"+sei[mm[1]]+"）";n.dataset.y4="1";}
+      });
+    }
     body.appendChild(wrap);
   }
   new MutationObserver(function(){render4bu();}).observe(body,{childList:true});
