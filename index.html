@@ -7830,12 +7830,23 @@ function _bct2(it) {
         if (nudge) nudge.classList.add('hidden');
       });
 
-      // Location Switch
+      // Location Switch（推薦文の案内ごとに、遷移先名入りのボタンを出す）
       const LOC_INFO = {
-        home: { text: '自宅・車向け　移動中は聴。の音声、朝夜は話。の音読例文が合います。', view: 'yomi', pillar: 'hanashi', sub: 'tan' },
-        cafe: { text: 'カフェ向け　解。で赤ペン・青ペン精読、苦手な章は読。の描。で整理できます。', view: 'archive', pillar: 'kai', sub: 'toi' },
-        library: { text: '図書館・自習室向け　解。の書。と計算メモ、遊。の通し演習が合います。', view: 'archive', pillar: 'kai', sub: 'sho' },
-        gap: { text: 'スキマ数分向け　遊。の60秒正誤スプリントで選択肢を高速に回せます。', view: 'trial', pillar: 'asobi', sub: 'shi' }
+        home: { text: '自宅・車向け　移動中は聴。① 声。の音声、朝夜は話。① 単。の音読例文が合います。', actions: [
+          { label: '聴。① 声。を開く →', view: 'kiku', pillar: 'kiku', sub: 'koe' },
+          { label: '話。① 単。を開く →', view: 'yomi', pillar: 'hanashi', sub: 'tan' }
+        ] },
+        cafe: { text: 'カフェ向け　解。① 問。で赤ペン・青ペン精読、苦手な章は読。① 描。で整理できます。', actions: [
+          { label: '解。① 問。を開く →', view: 'archive', pillar: 'kai', sub: 'toi' },
+          { label: '読。① 描。を開く →', view: 'manga', pillar: 'yomu', sub: 'e' }
+        ] },
+        library: { text: '図書館・自習室向け　解。③ 書。と計算メモ、遊。① 試。の通し演習が合います。', actions: [
+          { label: '解。③ 書。を開く →', view: 'archive', pillar: 'kai', sub: 'sho' },
+          { label: '遊。① 試。を開く →', view: 'trial', pillar: 'asobi', sub: 'shi' }
+        ] },
+        gap: { text: 'スキマ数分向け　遊。① 試。の60秒正誤スプリントで選択肢を高速に回せます。', actions: [
+          { label: '遊。① 試。の60秒スプリントを開く →', view: 'trial', pillar: 'asobi', sub: 'shi', target: 'sprint-start-btn' }
+        ] }
       };
       document.querySelectorAll('.loc-btn').forEach((b) => {
         b.style.minHeight = '44px';
@@ -7854,22 +7865,37 @@ function _bct2(it) {
             const msg = document.createElement('span');
             msg.textContent = info.text;
             box.appendChild(msg);
-            const open = document.createElement('button');
-            open.type = 'button';
-            open.id = 'loc-open-btn';
-            open.textContent = '今すぐ開く →';
-            open.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:150px;margin:8px 0 2px 10px;padding:10px 22px;border-radius:999px;border:1px solid rgba(251,191,36,.85);background:rgba(245,158,11,.22);color:#f2d784;font-weight:700;font-size:14px;cursor:pointer;touch-action:manipulation;position:relative;z-index:5;-webkit-tap-highlight-color:transparent;';
-            open.addEventListener('click', (ev) => {
-              ev.preventDefault();
-              ev.stopPropagation();
-              const navBtn = document.querySelector('.nav-link[data-nav="' + info.view + '"]') || document.querySelector('[data-nav="' + info.view + '"]');
-              if (navBtn) navBtn.click();
-              setTimeout(() => {
-                if (window.YakuSubtabs) window.YakuSubtabs.select(info.pillar, info.sub);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }, 80);
+            const row = document.createElement('span');
+            row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;';
+            info.actions.forEach((act) => {
+              const open = document.createElement('button');
+              open.type = 'button';
+              open.className = 'loc-open-btn';
+              open.dataset.view = act.view;
+              open.dataset.pillar = act.pillar;
+              open.dataset.sub = act.sub;
+              open.textContent = act.label;
+              open.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid rgba(251,191,36,.85);background:rgba(245,158,11,.22);color:#f2d784;font-weight:700;font-size:14px;cursor:pointer;touch-action:manipulation;position:relative;z-index:5;-webkit-tap-highlight-color:transparent;';
+              open.addEventListener('click', (ev) => {
+                ev.preventDefault();
+                ev.stopPropagation();
+                const navBtn = document.querySelector('.nav-link[data-nav="' + act.view + '"]') || document.querySelector('[data-nav="' + act.view + '"]');
+                if (navBtn) navBtn.click();
+                setTimeout(() => {
+                  if (window.YakuSubtabs) window.YakuSubtabs.select(act.pillar, act.sub);
+                }, 120);
+                setTimeout(() => {
+                  const st = window.YakuSubtabs && window.YakuSubtabs.state[act.pillar];
+                  const target = (act.target && document.getElementById(act.target)) || (st && st.bar) || document.getElementById('subpanel-' + act.pillar + '-' + act.sub);
+                  if (target) {
+                    const y = target.getBoundingClientRect().top + window.scrollY - 76;
+                    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+                  }
+                }, 500);
+              });
+              row.appendChild(open);
             });
-            box.appendChild(open);
+            box.appendChild(row);
           }
         });
       });
@@ -8318,6 +8344,7 @@ function _bct2(it) {
 })();
 </script>
 <style>
+.hidden{display:none!important}
 .subtab-panel.hidden{display:none!important}
 .subtab-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:0 0 1.5rem}
 .subtab-btn{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.14em;padding:.55rem 1.25rem;font-size:.85rem;border-radius:2px;border:1px solid rgba(245,158,11,.25);background:rgba(13,17,34,.8);color:#aba290;cursor:pointer;transition:all .15s;min-height:44px}
