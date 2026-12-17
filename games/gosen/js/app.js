@@ -13,7 +13,7 @@ var CHARA = {
   heiji:{name:"服部平次", img:"assets/chara/heiji-normal.webp", smile:"assets/chara/heiji-smile.webp", tense:"assets/chara/heiji-tense.webp"},
   kazuha:{name:"遠山和葉", img:"assets/chara/kazuha-normal.webp", smile:"assets/chara/kazuha-smile.webp", tense:"assets/chara/kazuha-tense.webp"},
   agasa:{name:"阿笠博士", img:"assets/chara/agasa-normal.webp", smile:"assets/chara/agasa-smile.webp", tense:"assets/chara/agasa-tense.webp"},
-  ayumi:{name:"吉田歩美", img:"assets/chara/ayumi-normal.webp", smile:"assets/chara/ayumi-smile.webp", tense:"assets/chara/ayumi-tense.webp", pos:"50% 30%"},
+  ayumi:{name:"吉田歩美", img:"assets/chara/ayumi-normal.webp?v=20261217b", smile:"assets/chara/ayumi-smile.webp?v=20261217b", tense:"assets/chara/ayumi-tense.webp?v=20261217b", pos:"50% 30%"},
   mitsuhiko:{name:"円谷光彦", img:"assets/chara/mitsuhiko-normal.webp", smile:"assets/chara/mitsuhiko-smile.webp", tense:"assets/chara/mitsuhiko-tense.webp"},
   genta:{name:"小嶋元太", img:"assets/chara/genta-normal.webp", smile:"assets/chara/genta-smile.webp", tense:"assets/chara/genta-tense.webp"},
   amuro:{name:"安室透", img:"assets/chara/amuro-normal.webp", smile:"assets/chara/amuro-smile.webp", tense:"assets/chara/amuro-tense.webp"},
@@ -25,7 +25,7 @@ var CHARA = {
   megure:{name:"目暮警部", img:"assets/chara/megure-normal.webp", smile:"assets/chara/megure-smile.webp", tense:"assets/chara/megure-tense.webp"},
   takagi:{name:"高木刑事", img:"assets/chara/takagi-normal.webp", smile:"assets/chara/takagi-smile.webp", tense:"assets/chara/takagi-tense.webp"},
   sato:{name:"佐藤刑事", img:"assets/chara/sato-normal.webp", smile:"assets/chara/sato-smile.webp", tense:"assets/chara/sato-tense.webp"},
-  yusaku:{name:"工藤優作", img:"assets/chara/yusaku-normal.webp", smile:"assets/chara/yusaku-smile.webp", tense:"assets/chara/yusaku-tense.webp", pos:"68% 30%"},
+  yusaku:{name:"工藤優作", img:"assets/chara/yusaku-normal.webp?v=20261217b", smile:"assets/chara/yusaku-smile.webp?v=20261217b", tense:"assets/chara/yusaku-tense.webp?v=20261217b", pos:"68% 30%"},
   eri:{name:"妃英理", img:"assets/chara/eri-normal.webp", smile:"assets/chara/eri-smile.webp", tense:"assets/chara/eri-tense.webp"},
   okiya:{name:"沖矢昴", img:"assets/chara/okiya-normal.webp", smile:"assets/chara/okiya-smile.webp", tense:"assets/chara/okiya-tense.webp"},
   shukichi:{name:"羽田秀吉", img:"assets/chara/shukichi-normal.webp", smile:"assets/chara/shukichi-smile.webp", tense:"assets/chara/shukichi-tense.webp"}
