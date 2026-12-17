@@ -37,6 +37,10 @@ var style=el("style",null,[
 ".kw-chip{display:inline-block;padding:.1rem .55rem;border-radius:999px;border:1px solid rgba(251,146,60,.5);background:rgba(124,45,18,.25);font-size:.72rem}",
 ".stage-card{border:1px solid rgba(245,158,11,.25);background:rgba(11,16,34,.9);border-radius:2px;padding:1rem}",
 ".cover-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}",
+".zou-thumb{display:block;margin:0 auto .75rem;width:auto;max-width:100%;height:20rem;object-fit:contain;background:#fff}",
+".zou-thumb-small{display:block;margin:0 auto;width:auto;max-width:100%;height:18rem;object-fit:contain;background:#fff}",
+".zou-page{display:block;margin:0 auto;width:100%;max-width:44rem;height:auto;object-fit:contain;background:#fff}",
+".zou-lightbox{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff}",
 "@media (prefers-reduced-motion:reduce){.bar-fill{transition:none}}"
 ].join("\n"));
 document.head.appendChild(style);
@@ -130,6 +134,13 @@ function jumpBtn(label,fn,prep){
   b.addEventListener("click",fn);return b;
 }
 function linkOf(no){return (DATA.links.items||{})[no]||{};}
+function zouImages(no){var z=linkOf(no).zou||{};return z.images&&z.images.length?z.images:(z.image?[z.image]:[]);}
+function zouPageCount(examples){return examples.reduce(function(n,ex){return n+zouImages(ex.no).length;},0);}
+function exampleRange(examples){
+  if(!examples.length)return "";
+  var first=examples[0].no,last=examples[examples.length-1].no;
+  return "No."+first+(first===last?"":"〜"+last);
+}
 function gotoZou(no){goView("zu");selectSub("zu","zou");showZouExample(no);}
 function gotoTan(no){
   goView("yomi");selectSub("hanashi","tan");
@@ -170,9 +181,14 @@ function renderMiki(){
   var host=zuPanels.miki;host.innerHTML="";
   var head=el("div","text-center space-y-2");
   head.innerHTML='<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">幹。　出題基準マインドマップ</h3>'+
-   '<p class="text-xs text-[#aba290] leading-relaxed">例示ごとに方法別の3周チェックと、像。単。声。説。への近道を付けています。</p>'+
+   '<p class="text-xs text-[#aba290] leading-relaxed">例示ごとに3周チェックを付け、像。単。声。説。へ直接移動できます。</p>'+
    '<p id="zu-progress" class="text-xs text-amber-200/90"></p>';
   host.appendChild(head);
+  var book=el("a","block max-w-2xl mx-auto text-center rounded-sm border border-amber-400/50 bg-amber-500/10 px-5 py-4 hover:border-amber-300 transition");
+  book.href="zu/幹_出題基準マインドマップ.pdf";book.target="_blank";book.rel="noopener";
+  book.innerHTML='<span class="font-mincho text-base sm:text-lg text-[#f2d784] tracking-[0.12em]">マインドマップ本体を開く</span>'+
+    '<span class="block text-[11px] text-[#aba290] mt-1">出題基準マインドマップ　全104ページ　全体マップ、大項目マップ、中項目マップ、小項目マップを収録しています。</span>';
+  host.appendChild(book);
   var subjects=["すべて"];
   DATA.mind.majors.forEach(function(m){if(subjects.indexOf(m.subject)<0)subjects.push(m.subject);});
   var tags=el("div","flex flex-wrap justify-center gap-2");
@@ -212,9 +228,11 @@ function renderZuTree(){
     var majorEl=el("details","zu-major");
     var exCount=0,smallCount=0;
     mj.middles.forEach(function(md){md.smalls.forEach(function(sm){smallCount++;exCount+=sm.examples.length;});});
+    var majorExamples=[];
+    mj.middles.forEach(function(md){md.smalls.forEach(function(sm){majorExamples=majorExamples.concat(sm.examples);});});
     majorEl.appendChild(el("summary",null,
       '<span class="text-amber-300/85 text-sm">大項目'+mj.no+'</span><span>'+esc(mj.title)+'</span>'+
-      '<span class="text-[11px] text-[#aba290]">'+esc(mj.subject)+'　小項目'+smallCount+'　例示'+exCount+'</span>'));
+      '<span class="text-[11px] text-[#aba290]">'+esc(mj.subject)+'　小項目'+smallCount+'　例示'+exCount+'件　'+exampleRange(majorExamples)+'</span>'));
     var any=false;
     mj.middles.forEach(function(md){
       var midEl=el("details","zu-mid");
@@ -227,7 +245,7 @@ function renderZuTree(){
         if(!rows.length)return;
         any=true;
         var smEl=el("details","zu-small");
-        smEl.appendChild(el("summary","text-[13px] text-[#ede6d6]",esc(sm.title)+'<span class="text-[11px] text-[#aba290]">例示'+rows.length+'</span>'));
+        smEl.appendChild(el("summary","text-[13px] text-[#ede6d6]",esc(sm.title)+'<span class="text-[11px] text-[#aba290]">例示'+rows.length+'件　'+exampleRange(rows)+'</span>'));
         rows.forEach(function(ex){
           var row=el("div","zu-ex");row.id="zu-ex-"+ex.no;
           row.appendChild(el("span","no","No."+ex.no));
@@ -252,20 +270,20 @@ function renderZou(){
   var host=zuPanels.zou;host.innerHTML="";
   host.appendChild(el("div","text-center space-y-2",
     '<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">像。　マインドマップ図解版</h3>'+
-    '<p class="text-xs text-[#aba290]">大項目と小項目ごとの図解カードです。図解は順に収めていきます。</p>'));
+    '<p class="text-xs text-[#aba290]">出題基準マインドマップ図解版の全962例示を収録しています。大項目を選ぶと、小項目ごとに図解の全体を開けます。</p>'));
   zouDetail=el("div","stage-card hidden");zouDetail.id="zou-detail";host.appendChild(zouDetail);
   var grid=el("div","grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4");
   DATA.mind.majors.forEach(function(mj){
-    var smalls=0,exs=0,imgs=0;
-    mj.middles.forEach(function(md){md.smalls.forEach(function(sm){smalls++;sm.examples.forEach(function(ex){exs++;if(linkOf(ex.no).zou&&linkOf(ex.no).zou.image)imgs++;});});});
+    var smalls=0,exs=0,imgs=0,majorExamples=[];
+    mj.middles.forEach(function(md){md.smalls.forEach(function(sm){smalls++;exs+=sm.examples.length;imgs+=zouPageCount(sm.examples);majorExamples=majorExamples.concat(sm.examples);});});
     var card=el("button","canon-card text-left rounded-sm p-5 group");card.type="button";card.id="zou-card-"+mj.no;
     var firstEx=mj.middles[0].smalls[0].examples[0];
     var thumb=(linkOf(firstEx.no).zou||{}).image;
-    card.innerHTML=(thumb?'<img src="'+thumb+'" alt="" loading="lazy" class="w-full h-36 object-cover object-top rounded-sm border border-amber-500/20 mb-3 bg-white">':'')+
+    card.innerHTML=(thumb?'<img src="'+thumb+'" alt="大項目'+mj.no+'の図解の表紙" loading="lazy" class="zou-thumb rounded-sm border border-amber-500/20">':'')+
       '<div class="flex items-start justify-between gap-2"><span class="text-[11px] text-amber-300/85">大項目'+mj.no+'　'+esc(mj.subject)+'</span>'+
-      (imgs?'<span class="text-[11px] text-emerald-300">図解'+imgs+'枚</span>':'<span class="badge-prep">準備中</span>')+'</div>'+
+      (imgs?'<span class="text-[11px] text-emerald-300">図解'+imgs+'ページ</span>':'<span class="badge-prep">準備中</span>')+'</div>'+
       '<h4 class="font-mincho text-base text-[#f5efe2] tracking-[0.1em] mt-2 group-hover:text-[#f2d784] transition">'+esc(mj.title)+'</h4>'+
-      '<p class="text-[11px] text-[#aba290] mt-1.5">小項目'+smalls+'　例示'+exs+'</p>';
+      '<p class="text-[11px] text-[#aba290] mt-1.5">小項目'+smalls+'　例示'+exs+'件　'+exampleRange(majorExamples)+'</p>';
     card.addEventListener("click",function(){showZouMajor(mj.no);});
     grid.appendChild(card);
   });
@@ -276,12 +294,17 @@ function zouFigure(no){
   var wrap=el("div","space-y-3");
   wrap.appendChild(el("h4","font-mincho text-base text-[#f2d784] tracking-[0.1em]","No."+no+"　"+esc(ex?ex.small:"")));
   if(ex)wrap.appendChild(el("p","text-xs sm:text-sm text-[#ede6d6] leading-relaxed",esc(ex.text)));
-  if(L.zou&&L.zou.image){
-    (L.zou.images||[L.zou.image]).forEach(function(src,idx){
-      var img=el("img","w-full rounded-sm border border-amber-500/30 cursor-zoom-in bg-white");
-      img.src=src;img.alt="No."+no+"の図解"+(idx+1);img.loading="lazy";
+  var images=zouImages(no);
+  if(images.length){
+    wrap.appendChild(el("p","text-[11px] text-emerald-300","図解"+images.length+"ページ　画像をタップすると拡大します"));
+    images.forEach(function(src,idx){
+      var fig=el("figure","space-y-1.5");
+      var img=el("img","zou-page rounded-sm border border-amber-500/30 cursor-zoom-in");
+      img.src=src;img.alt="No."+no+"の図解 "+(idx+1)+"ページ目";img.loading="lazy";
       img.addEventListener("click",function(){openLightbox(src,img.alt);});
-      wrap.appendChild(img);
+      fig.appendChild(img);
+      fig.appendChild(el("figcaption","text-center text-[11px] text-[#aba290]","図解 "+(idx+1)+" ／ "+images.length+"ページ"));
+      wrap.appendChild(fig);
     });
     if(L.zou.caption)wrap.appendChild(el("p","text-[11px] text-[#aba290]",esc(L.zou.caption)));
   }else{
@@ -295,6 +318,22 @@ function showZouExample(no){
   zouDetail.classList.remove("hidden");zouDetail.innerHTML="";
   zouDetail.appendChild(zouFigure(no));flash(zouDetail);
 }
+function showZouSmall(majorNo,middleTitle,smallTitle){
+  var mj=DATA.mind.majors.filter(function(m){return m.no===majorNo;})[0];if(!mj||!zouDetail)return;
+  var md=mj.middles.filter(function(m){return m.title===middleTitle;})[0];if(!md)return;
+  var sm=md.smalls.filter(function(s){return s.title===smallTitle;})[0];if(!sm)return;
+  zouDetail.classList.remove("hidden");zouDetail.innerHTML="";
+  var back=jumpBtn("大項目"+mj.no+"へ戻る",function(){showZouMajor(mj.no);});
+  zouDetail.appendChild(back);
+  zouDetail.appendChild(el("h4","font-mincho text-lg text-[#f5efe2] tracking-[0.12em] mt-3",esc(sm.title)));
+  zouDetail.appendChild(el("p","text-xs text-[#aba290] mt-1","大項目"+mj.no+"　"+esc(mj.title)+"　"+esc(md.title)+"　例示"+sm.examples.length+"件　"+exampleRange(sm.examples)+"　図解"+zouPageCount(sm.examples)+"ページ"));
+  sm.examples.forEach(function(ex){
+    var section=el("div","border-t border-amber-500/20 pt-5 mt-5");
+    section.appendChild(zouFigure(ex.no));
+    zouDetail.appendChild(section);
+  });
+  flash(zouDetail);
+}
 function showZouMajor(no){
   var mj=DATA.mind.majors.filter(function(m){return m.no===no;})[0];if(!mj||!zouDetail)return;
   zouDetail.classList.remove("hidden");zouDetail.innerHTML="";
@@ -304,16 +343,18 @@ function showZouMajor(no){
     var grid=el("div","grid grid-cols-1 sm:grid-cols-2 gap-3");
     md.smalls.forEach(function(sm){
       var first=sm.examples[0];
-      var imgs=sm.examples.filter(function(ex){return linkOf(ex.no).zou&&linkOf(ex.no).zou.image;}).length;
+      var imgs=zouPageCount(sm.examples);
       var card=el("div","rounded-sm border border-amber-500/20 bg-[#070b18]/80 p-3.5 space-y-2");
       var sthumb=(linkOf(first.no).zou||{}).image;
-      card.innerHTML=(sthumb?'<img src="'+sthumb+'" alt="" loading="lazy" class="w-full h-32 object-cover object-top rounded-sm border border-amber-500/20 bg-white cursor-zoom-in" data-zou-thumb="'+first.no+'">':'')+
+      card.innerHTML=(sthumb?'<img src="'+sthumb+'" alt="'+esc(sm.title)+'の図解の表紙" loading="lazy" class="zou-thumb-small rounded-sm border border-amber-500/20 cursor-zoom-in" data-zou-thumb="'+first.no+'">':'')+
         '<div class="flex items-center justify-between gap-2"><span class="font-mincho text-sm text-[#ede6d6]">'+esc(sm.title)+'</span>'+
-        (imgs?'<span class="text-[11px] text-emerald-300">図解'+imgs+'枚</span>':'<span class="badge-prep">準備中</span>')+'</div>'+
-        '<p class="text-[11px] text-[#aba290]">例示'+sm.examples.length+'件　No.'+first.no+'〜</p>';
+        (imgs?'<span class="text-[11px] text-emerald-300">図解'+imgs+'ページ</span>':'<span class="badge-prep">準備中</span>')+'</div>'+
+        '<p class="text-[11px] text-[#aba290]">例示'+sm.examples.length+'件　'+exampleRange(sm.examples)+'</p>';
       var btns=el("div","flex flex-wrap gap-1.5");
-      btns.appendChild(jumpBtn("図解を見る",function(){showZouExample(first.no);},!imgs));
+      btns.appendChild(jumpBtn("図解をすべて見る",function(){showZouSmall(mj.no,md.title,sm.title);},!imgs));
       btns.appendChild(jumpBtn("幹。で開く",function(){gotoMiki(first.no);}));
+      var thumbImg=card.querySelector("[data-zou-thumb]");
+      if(thumbImg)thumbImg.addEventListener("click",function(){showZouSmall(mj.no,md.title,sm.title);});
       card.appendChild(btns);grid.appendChild(card);
     });
     zouDetail.appendChild(grid);
@@ -322,7 +363,7 @@ function showZouMajor(no){
 }
 function openLightbox(src,alt){
   var box=el("div","fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4 cursor-zoom-out");
-  var img=el("img","max-w-full max-h-full rounded-sm");img.src=src;img.alt=alt||"";
+  var img=el("img","zou-lightbox rounded-sm");img.src=src;img.alt=alt||"";
   box.appendChild(img);
   box.addEventListener("click",function(){box.remove();});
   document.body.appendChild(box);
@@ -340,7 +381,7 @@ function renderTan(){
   var old=document.getElementById("duo962-wrap");if(old)old.remove();
   var wrap=el("div","space-y-3 text-left");wrap.id="duo962-wrap";
   wrap.appendChild(el("p","text-xs text-[#aba290] leading-relaxed text-center",
-    "出題基準マインドマップDUO例文集の全962文です。オレンジの重要語を赤シートで伏せ、声に出して覚えます。例文は読みがな表記です。"));
+    "出題基準マインドマップDUO例文集の全962文です。重要語を赤シートで伏せ、声に出して覚えます。例文は読みがなで表記しています。"));
   var tools=el("div","flex flex-wrap justify-center gap-2 items-center");
   var sel=el("select","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6] min-h-[44px]");
   sel.innerHTML='<option value="0">すべての大項目</option>'+DATA.mind.majors.map(function(m){
@@ -422,7 +463,7 @@ function renderKoeShelf(){
   if(!shelf){shelf=el("div","orb-frame p-5 space-y-3");panel.appendChild(shelf);}
   shelf.id="duo-audio-shelf";shelf.innerHTML="";
   shelf.appendChild(el("h3","font-mincho text-base text-[#f2d784]","DUO例文集962文の音声"));
-  shelf.appendChild(el("p","text-[11px] text-[#aba290] leading-relaxed","話。① 単。の962文を大項目ごとに収めた音声です。話者と倍速を選んで、連続再生できます。"));
+  shelf.appendChild(el("p","text-[11px] text-[#aba290] leading-relaxed","話。① 単。の962文を大項目ごとに収めた音声です。話者と再生速度を選んで、連続再生できます。"));
   var tools=el("div","flex flex-wrap gap-2 items-center");
   [["ryusei","青山龍星"],["metan","四国めたん"]].forEach(function(v){
     var b=el("button","tag-chip"+(duoVoice===v[0]?" on":""),v[1]);b.type="button";b.dataset.voice=v[0];
@@ -470,7 +511,7 @@ function renderSetsuBasic(){
   if(document.getElementById("setsu-basic"))return;
   var box=el("div","orb-frame p-5 sm:p-6 space-y-4");box.id="setsu-basic";
   box.innerHTML='<div class="text-center space-y-1.5"><h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">基本書の空・雨・傘　全962例示</h3>'+
-   '<p class="text-xs text-[#aba290] leading-relaxed">出題基準の例示ごとに、事実の空、解釈の雨、行動の傘の順で自分の言葉で説明します。</p></div>';
+   '<p class="text-xs text-[#aba290] leading-relaxed">出題基準の例示ごとに、事実である空、解釈である雨、行動である傘の順に、自分の言葉で説明します。</p></div>';
   var tools=el("div","flex flex-wrap justify-center gap-2 items-center");
   var input=el("input","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-sm text-[#ede6d6] w-28 min-h-[44px]");
   input.id="setsu-no-input";input.type="number";input.min="1";input.max="962";input.value="1";input.setAttribute("aria-label","例示番号");
@@ -540,7 +581,7 @@ function renderKeisan(){
   var box=el("div","space-y-4");box.id="keisan-box";
   box.appendChild(el("div","text-center space-y-1.5",
     '<h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">手書き演習・計算メモ</h3>'+
-    '<p class="text-xs text-[#aba290]">計算37型・公式45・数値67・書き分け17を、手で書いて3周します。</p>'));
+    '<p class="text-xs text-[#aba290]">計算37型、公式45、数値67、書き分け17を、手で書いて3周します。</p>'));
   DATA.keisan.categories.forEach(function(cat){
     var d=el("details","zu-major");
     var done=cat.items.filter(function(it){return (keiCheck[it.id]&&keiCheck[it.id].round||0)>=3;}).length;
@@ -634,7 +675,7 @@ function renderTopSummary(){
   var top=document.getElementById("view-top");if(!top)return;
   if(document.getElementById("top-summary"))return;
   var pillarH=null;
-  $$("h2",top).forEach(function(h){if(h.textContent.indexOf("六つの柱")>=0||h.textContent.indexOf("五つの柱")>=0)pillarH=h;});
+  $$("h2",top).forEach(function(h){if(h.textContent.indexOf("六つの柱")>=0)pillarH=h;});
   var box=el("div","max-w-5xl mx-auto px-4 sm:px-6 pt-10");
   box.id="top-summary";
   var panel=el("div","orb-frame p-5 sm:p-7 space-y-5");
