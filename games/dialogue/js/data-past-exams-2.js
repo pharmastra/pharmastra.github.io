@@ -1,0 +1,6292 @@
+window.__LG_PAST_EXAMS__.push(
+{exam:106,qs:[{no:1,subj:"物化生",fine:"物理",label:"【第106回】問1",stem:`テーマ　図の装置が用いられる日本薬局方の一般試験法
+次の選択肢のうち、正解はどれか。
+
+【図の内容（言葉による定義）】
+図の装置は、二股の枝管のあるフラスコにリービッヒ冷却器と受器を接続した構成で、液体を加熱して生じた蒸気を冷やして集める装置である。`,choices:["図の装置は、融点測定法ではなく、沸点測定法及び蒸留試験法で用いられる","図の装置（クライゼンフラスコ、リービッヒ冷却器等）は、沸点測定法及び蒸留試験法で用いられる","図の装置は、凝固点測定法ではなく、沸点測定法及び蒸留試験法で用いられる","図の装置は、屈折率測定法（アッベ屈折計等）ではなく、沸点測定法及び蒸留試験法で用いられる","図の装置は、比重及び密度測定法（振動式密度計やピクノメーター等）ではなく、沸点測定法及び蒸留試験法で用いられる"],answer:2,notType:!1,teach:`【解き方】
+装置の特徴的要素をピックアップする。フラスコ部に二股の枝管（クライゼン管の構造）があり、そこからリービッヒ冷却器、受器へと接続されている構成は「蒸留」を行うための典型的なガラス器具系である。日本薬局方の一般試験法において蒸留操作を用いるのは「沸点測定法及び蒸留試験法」に限定される。
+
+【必要な知識】
+用語の解像度
+沸点測定法及び蒸留試験法は、生薬のエッセンシャルオイルや揮発性有機溶媒の蒸留範囲（沸点範囲）を測定するための試験法。
+出題意図と背景
+機器分析だけでなく、伝統的な日局一般試験法の装置構成を正しく理解しているかを確認する。
+出題された内容
+クライゼンフラスコおよびリービッヒ冷却器を備えた蒸留装置の模式図。
+よく出る誤りの形
+融点測定法（毛細管と温度計を用いる装置）や凝固点測定法（冷却バスと攪拌棒を備えた重層管）と混同させ易い。
+取り違えやすい組を比べる
+融点測定法は、毛細管を用いる。
+沸点測定法及び蒸留試験法は、クライゼンフラスコとリービッヒ冷却器を用いる。
+凝固点測定法は、二重管（試薬管と保護管）と冷却試薬を用いる。`,phone:"装置の特徴的要素をピックアップする。",aud:[15,33,17,19,16]},{no:2,subj:"物化生",fine:"物理",label:"【第106回】問2",stem:`テーマ　接頭辞、ppm、％
+次の選択肢のうち、正解はどれか。`,choices:["1 m は 1×10^9 nm である","1 kg は 1×10^12 ng である","1 mg/kg は 1 ppm である","1％ は 1×10^4 ppm である","1 nmol/100 mL は 1×10^4 pmol/L である"],answer:4,notType:!1,teach:`【解き方】
+接頭辞の定義を正確に暗記しておく必要がある。
+k（キロ）= 10³、m（ミリ）= 10⁻³、μ（マイクロ）= 10⁻⁶、n（ナノ）= 10⁻⁹、p（ピコ）= 10⁻¹²。
+また、1 ppm = 1/1,000,000 = 10⁻⁶ = 10⁻⁴ % であること、水溶液において 1 mg/L ≈ 1 ppm、1 mg/kg = 1 ppm であることを基準にして計算する。
+
+【必要な知識】
+* 用語の解像度
+   * ppmは、Parts Per Million（100万分の1）。
+* 出題意図と背景
+   * 薬量計算や環境衛生で必須となる単位換算の基本能力の確認。
+* 出題された内容
+   * 各単位の指数関係（mとnm、kgとng、mg/kgとppm、％とppm、nmol/100 mLとpmol/L）。
+* よく出る誤りの形
+   * ppm（10⁻⁶）とppb（10⁻⁹）の混同、体積と重量の単位換算ミス。
+* 取り違えやすい組を比べる
+   * 1％ = 10,000 ppm = 10⁴ ppm
+   * 1 ppm = 1 mg/kg = 1 mg/L（水溶液の場合）`,phone:"接頭辞の定義を正確に暗記しておく必要がある。k（キロ）= 10³、m（ミリ）= 10⁻³、μ（マイクロ）= 10⁻⁶、n（ナノ）= 10⁻⁹、p（ピコ）= 10⁻¹²。",aud:[19,16,17,34,14]},{no:3,subj:"物化生",fine:"物理",label:"【第106回】問3",stem:`テーマ　パラメーター
+次の選択肢のうち、正解はどれか。`,choices:["試料に含まれる分析対象物の検出可能な最小量または最小濃度を示すパラメーターは、検出限界である","測定値の群が真の値に近接する度合いを示すパラメーターは、真度である","均一な試料から選んだ複数の採取物に対する一連の測定値の互いの近接の度合いを示すパラメーターは、精度である","試料中の分析対象物の量（または濃度）に直接比例する測定値を与える能力を示すパラメーターは、直線性である","共存物質が存在する試料中で、分析対象物を正確に測定する能力を示すパラメーターは、特異性である"],answer:5,notType:!1,teach:`【解き方】
+定義文中のキーワードに着目する。「共存物質が存在する中」でも「目的の分析対象物を正確に測定する能力」というキーワードは、「特異性（Specificity）」を指す。他成分からの干渉を受けずに目的物のみを識別できる能力を意味する。
+
+【必要な知識】
+* 用語の解像度
+   * 特異性（Specificity）は、不純物、分解物、配合成分などの共存下で、分析対象物を正確に測定できる能力。
+   * 真度（Accuracy）は、測定値の平均値が真の値に近づく度合い。
+   * 精度（Precision）は、一連の測定値の相互の一致の度合い（ばらつきの小ささ）。
+* 出題意図と背景
+   * 医薬品品質管理における分析手法の信頼性評価基準の理解。
+* 出題された内容
+   * 共存物質存在下での測定能力＝特異性。
+* よく出る誤りの形
+   * 特異性と選択性（Selectivity）の混同、真度（偏りのなさ）と精度（ばらつきのなさ）の誤用。
+* 取り違えやすい組を比べる
+   * 真度は、真の値とのズレ（系統誤差）。
+   * 精度は、データのばらつき（偶然誤差）。
+   * 特異性は、他成分の干渉に対する強さ。`,phone:"定義文中のキーワードに着目する。他成分からの干渉を受けずに目的物のみを識別できる能力を意味する。",aud:[13,17,16,17,37]},{no:4,subj:"物化生",fine:"物理",label:"【第106回】問4",stem:`テーマ　共有結合、イオン結合、水素結合など
+次の選択肢のうち、正解はどれか。`,choices:["塩化水素（気体）のH原子とCl原子の間の結合は、共有結合である","塩化水素（気体）のH原子とCl原子の間の結合は、イオン結合ではなく、共有結合である","塩化水素（気体）のH原子とCl原子の間の結合は、水素結合ではなく、共有結合である","塩化水素（気体）のH原子とCl原子の間の結合は、金属結合ではなく、共有結合である","塩化水素（気体）のH原子とCl原子の間の結合は、疎水結合ではなく、共有結合である"],answer:1,notType:!1,teach:`【解き方】
+塩化水素（HCl）は、水素原子（非金属）と塩素原子（非金属）からなる分子である。非金属元素どうしが互いに電子を出し合って共有する結合は「共有結合」である。電気陰性度の差があるため極性共有結合となるが、結合種別としては共有結合に分類される。
+
+【必要な知識】
+* 用語の解像度
+   * 共有結合は、非金属原子間で電子対を共有して形成される強力な化学結合。
+* 出題意図と背景
+   * 物質の巨視的性質（沸点、溶解性等）を理解するための微視的な結合概念の定着。
+* 出題された内容
+   * HClにおけるH-Cl間の結合分類。
+* よく出る誤りの形
+   * 水溶液中で電離して H+ と Cl- になることから「イオン結合」と勘違いする誤り。
+* 取り違えやすい組を比べる
+   * 共有結合は、非金属＋非金属（例えばHCl, H2O）。
+   * イオン結合は、金属＋非金属（例えばNaCl）。
+   * 水素結合は、F, O, N に結合したHと、別のF, O, N上の非共有電子対との分子間力。`,phone:"塩化水素（HCl）は、水素原子（非金属）と塩素原子（非金属）からなる分子である。電気陰性度の差があるため極性共有結合となるが、結合種別としては共有結合に分類される。",aud:[37,17,15,16,15]},{no:5,subj:"物化生",fine:"物理",label:"【第106回】問5",stem:`テーマ　Coulomb's Law
+次の選択肢のうち、誤っているものはどれか。`,choices:["イオン間にはたらくクーロン力は、媒質の比誘電率に反比例する","イオン間にはたらくクーロン力は、イオン間の距離の2乗に反比例する（「距離に反比例する」は誤り）","イオン間にはたらくクーロン力は、イオンのもつ電荷の大きさに比例する","イオン間にはたらくクーロン力は、同じ符号の電荷をもつイオン間では斥力となる","イオン間にはたらくクーロン力は、比誘電率が最も小さい真空中（比誘電率＝1）で最も強くなる"],answer:2,notType:!0,teach:`【解き方】
+クーロン力の公式 F = 1/(4πε₀ εr) × (|q₁ q₂|)/r² を思い浮かべる。
+
+・電荷の大きさ q₁, q₂ の積に「比例」
+・媒質の比誘電率 εr に「反比例」
+・距離 r の「2乗に反比例」
+したがって、選択肢2の「距離に反比例する」という記述は「2乗」が抜けているため誤りである。
+
+【必要な知識】
+* 用語の解像度
+   * クーロン力は、2つの点電荷間に働く静電気力。
+* 出題意図と背景
+   * 薬物のイオン化や生体膜・受容体との相互作用に関与する静電相互作用の定量的理解。
+* 出題された内容
+   * クーロン力における距離、電荷、比誘電率との比例・反比例関係。
+* よく出る誤りの形
+   * 距離の2乗反比例を「距離に反比例」と誤認する落とし穴。
+* 取り違えやすい組を比べる
+   * 距離に反比例えば、線電荷の作る電場など。
+   * 距離の2乗に反比例えば、点電荷間のクーロン力、万有引力。`,phone:"クーロン力の公式 F = 1/(4πε₀ εr) × (|q₁ q₂|)/r² を思い浮かべる。",aud:[16,33,15,18,18]},{no:6,subj:"物化生",fine:"化学",label:"【第106回】問6",stem:`テーマ　第1級、第2級、第3級
+次の選択肢のうち、正解はどれか。`,choices:["イソブチルアミンは、第1級アミンである","sec-ブチルアミンは、第1級アミンである","プロピルメチルアミンは、第2級アミンである","プロピオンアミドは、アミド（第1級アミド）であり、アミンではない","N-メチルプロピオンアミドは、アミド（第2級アミド）であり、アミンではない"],answer:3,notType:!1,teach:`【解き方】
+窒素原子（N）に結合している炭素原子（アルキル基またはアリール基）の数をカウントする。
+・炭素が1個は、第1級アミン（R-NH₂）
+・炭素が2個は、第2級アミン（R₁-NH-R₂）
+・炭素が3個は、第3級アミン（R₁-N(R₂)-R₃）
+なお、窒素がカルボニル基（C=O）に直接結合しているものは「アミド」であり、アミンとは区別される。
+
+【必要な知識】
+* 用語の解像度
+   * 第2級アミンは、窒素原子に2つの炭素鎖が結合している化合物構造。
+* 出題意図と背景
+   * 医薬品の構造式中に現れる官能基の級数を正しく識別する基礎力の確認。
+* 出題された内容
+   * プロピルメチルアミンの構造識別。
+* よく出る誤りの形
+   * アルコールの級数（炭素の級数で判定）とアミンの級数（Nに結合する炭素の数で判定）の混同。sec-ブチルアミンはアルキル基が2級だが、Nには炭素が1つしか結合していないため1級アミン。
+* 取り違えやすい組を比べる
+   * sec-ブチルアミンは、第1級アミン（2級アルキル基をもつ1級アミン）。
+   * プロピルメチルアミンは、第2級アミン（Nにプロピル基とメチル基の2つが結合）。`,phone:"窒素原子（N）に結合している炭素原子（アルキル基またはアリール基）の数をカウントする。",aud:[15,17,30,19,19]},{no:7,subj:"物化生",fine:"化学",label:"【第106回】問7",stem:`テーマ　カルボニル化合物の反応性比較
+次の選択肢のうち、正解はどれか。`,choices:["アセトアルデヒドは、塩化アセチルよりも求核剤に対する反応性が低い","無水酢酸は、塩化アセチルよりも求核剤に対する反応性が低い","アセトンは、アセトアルデヒドや塩化アセチルよりも求核剤に対する反応性が低い","塩化アセチルは、提示されたカルボニル化合物の中で求核剤に対する反応性が最も高い","酢酸エチルは、塩化アセチルよりも求核剤に対する反応性が低い"],answer:4,notType:!1,teach:`【解き方】
+カルボニル炭素の求核攻撃に対する反応性は、カルボニル炭素の正電荷の大きさ（電子不足度）と、脱離基の脱離能によって決まる。
+反応性の一般的な高さの順序は、
+酸塩化物 ＞ 酸無水物 ＞ アルデヒド ＞ ケトン ＞ エステル ＞ アミド
+選択肢中で最も反応性が高いのは、強烈な電子吸引性をもつ塩素原子が結合した酸塩化物である「塩化アセチル」である。
+
+【必要な知識】
+* 用語の解像度
+   * 酸塩化物（カルボン酸塩化物）は、カルボニル基に塩素が結合した極めて反応性の高いカルボン酸誘導体。
+* 出題意図と背景
+   * 薬物合成反応や生体内の高エネルギー化合物（アシルCoA等）の反応性を有機化学的に理解する。
+* 出題された内容
+   * 各カルボニル化合物の求核反応性比較。
+* よく出る誤りの形
+   * アルデヒドと酸塩化物の優劣誤認、ケトンがアルデヒドより反応性が高いと誤認するパターン。
+* 取り違えやすい組を比べる
+   * 塩化アセチル（CH₃COCl）は、最高の反応性（Clの誘起効果と高い脱離能）。
+   * アセトアルデヒド（CH₃CHO）は、アルデヒドであり、酸塩化物・酸無水物よりは低い。`,phone:"この問題で問われているのは「カルボニル化合物の反応性比較」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[20,15,16,32,17]},{no:8,subj:"物化生",fine:"化学",label:"【第106回】問8",stem:`テーマ　エナンチオマー、メソ体、ラセミ体、物理的性質
+次の選択肢のうち、誤っているものはどれか。`,choices:["Aは(+)-酒石酸である","A（(+)体）とB（(-)体）はエナンチオマーの関係にあるため、融点は同じである","AとBの等量混合物は光学活性を示さないラセミ体である","AとBの比旋光度の絶対値は同じである（符号のみ反対）","A及びB以外に存在する立体異性体はメソ体1つのみである（「2つ存在する」は誤り）"],answer:5,notType:!0,teach:`【解き方】
+酒石酸（HOOC-CH(OH)-CH(OH)-COOH）は、2つの不斉炭素をもつ化合物である。
+通常、2ⁿ 個（2² = 4 個）の立体異性体が考えられるが、分子内に対称面をもつ「メソ体（(2R,3S)-酒石酸）」が存在するため、光学不斉を示す異性体は (+)-酒石酸（A）と (-)-酒石酸（B）の対（エナンチオマー）のみである。
+したがって、酒石酸の立体異性体は (+)-体、(-)-体、メソ体の「合計3種類（AおよびB以外にはメソ体1種類のみ）」しか存在しない。選択肢5の「立体異性体が2つ存在する」は誤りとなる。
+
+【必要な知識】
+* 用語の解像度
+   * メソ体は、分子内に不斉炭素原子を2個以上もつが、分子内対称面をもつため光学活性を示さない（旋光度がゼロの）非対称性をもたない化合物。
+* 出題意図と背景
+   * 医薬品の立体異性体（エナンチオマー、ジアステレオマー、メソ体）の性質と数の関係の正確な把握。
+* 出題された内容
+   * 酒石酸の対照異性体（AとB）に対する異性体総数とメソ体の存在。
+* よく出る誤りの形
+   * 2²=4 種類あると思い込み、AとB以外の異性体が2種類存在すると誤認する。
+* 取り違えやすい組を比べる
+   * エナンチオマー（AとB）は、融点、比旋光度の絶対値は等しい。旋光度の符号のみ反対。
+   * メソ体は、AやBとはジアステレオマーの関係にあり、物理的性質（融点等）が異なる。`,phone:"酒石酸（HOOC-CH(OH)-CH(OH)-COOH）は、2つの不斉炭素をもつ化合物である。通常、2ⁿ 個（2² = 4 個）の立体異性体が考えられるが、分子内に対称面をもつ「メソ体（(2R,3S)-酒石酸）」が存在するため、光学不斉を示す異性体は (+)-酒石酸（A）と (-)-酒石酸（B）の対（エナンチオマー）のみである。",aud:[13,15,15,15,42]},{no:9,subj:"物化生",fine:"化学",label:"【第106回】問9",stem:`テーマ　Saponification
+次の選択肢のうち、正解はどれか。
+
+【図の内容（言葉による定義）】
+反応機構の図の矢印は次のとおり。矢印ア：水酸化物イオンの酸素原子から、エステルのカルボニル炭素へ向かう矢印。矢印イ：カルボニル基の炭素−酸素二重結合から、酸素原子へ向かう矢印。矢印ウ：四面体中間体の炭素−酸素（アルコキシ基）結合から、その酸素原子へ向かう矢印。矢印エ：アルコキシドイオンの酸素原子から、生成したカルボン酸の水素原子へ向かう矢印。矢印オ：四面体中間体の負電荷をもつ酸素原子から、炭素−酸素結合へ向かう矢印。`,choices:["矢印アは、水酸化物イオンによるカルボニル炭素への求核攻撃を示している","矢印イは、カルボニル基のπ電子の酸素原子上への移動を示している","矢印ウは、アルコキシドイオンの脱離を示している","矢印エは、脱離したアルコキシドイオンが生成したカルボン酸からプロトンを引き抜く「塩基の働き」を示している","矢印オは、酸素上の孤立電子対によるカルボニル基の再生（共鳴・戻り）を示している"],answer:4,notType:!1,teach:`【解き方】
+問題文が求めるのは「塩基の働き（プロトン引き抜き）」を示す矢印である。
+反応の最終段階において、生成したカルボン酸は非常に強い酸性を示し、脱離した強塩基であるアルコキシドイオン（RO⁻）によってプロトン（H⁺）が引き抜かれてカルボキシレートアニオンとアルコールになる。
+この「アルコキシドがカルボン酸のプロトンを引き抜く」過程を示している矢印（エ）が、直接的に「塩基としてのプロトン引き抜き」を表している。
+
+【必要な知識】
+* 用語の解像度
+   * プロトン引き抜きは、塩基が非共有電子対を用いて酸から水素イオン（H⁺）を奪う反応。
+* 出題意図と背景
+   * 曲がり矢印（電子対の移動）を用いた有機反応機構の厳密な読解能力の確認。
+* 出題された内容
+   * エステル塩基性加水分解における各矢印（ア〜オ）の反応ステップの解釈。
+* よく出る誤りの形
+   * 矢印ア（OH- のカルボニル炭素への求核攻撃）を「塩基の働き」と混同する（これは「求核剤」としての働き）。
+* 取り違えやすい組を比べる
+   * 求核攻撃（矢印ア）は、電子対を炭素に提供して結合を作る（求核性）。
+   * プロトン引き抜き（矢印エ）は、電子対をプロトンに提供してH⁺を奪う（塩基性）。`,phone:"問題文が求めるのは「塩基の働き（プロトン引き抜き）」を示す矢印である。",aud:[14,13,15,44,14]},{no:10,subj:"物化生",fine:"化学",label:"【第106回】問10",stem:`テーマ　偽アルドステロン症
+次の選択肢のうち、正解はどれか。`,choices:["ジゴキシン様構造をもつ強心配糖体は、カンゾウの偽アルドステロン症の原因物質ではない","カンゾウに含まれ偽アルドステロン症の原因となる成分は、グリチルリチン酸である","ゲニポシドは、サンシシに含まれるイリドイド配糖体であり、偽アルドステロン症の原因物質ではない","ルチンは、フラボノイド配糖体であり、偽アルドステロン症の原因物質ではない","センノシドは、センナやダイオウに含まれるアントラキノン誘導体であり、偽アルドステロン症の原因物質ではない"],answer:2,notType:!1,teach:`【解き方】
+「カンゾウ（甘草）に含まれ、過剰摂取により低カリウム血症や浮腫を伴う偽アルドステロン症を引き起こす成分」というキーワードから、即座に「グリチルリチン酸（Glycyrrhizic acid）」を導出する。
+グリチルリチン酸は、オレアナン型トリテルペンであるグリチルレチン酸にグルクロン酸2分子が結合した構造をもっている。
+
+【必要な知識】
+* 用語の解像度
+   * グリチルリチン酸は、カンゾウの甘味主成分。体内で代謝されてグリチルレチン酸となり、11β-HSD2（11β-ヒドロキシステロイド脱水素酵素2型）を阻害することでコルチゾールによる強固なミネラルコルチコイド作用を発現させ、偽アルドステロン症を引き起こす。
+* 出題意図と背景
+   * 漢方処方の安全管理において最も頻出する副作用原因成分の構造理解。
+* 出題された内容
+   * グリチルリチン酸の構造識別とカンゾウへの帰属。
+* よく出る誤りの形
+   * ゲニポシド（サンシシの成分、腸内細菌でゲニピンとなり腸管静脈硬化症に関与）やセンノシド（センナの大腸刺激性瀉下成分）との混同。
+* 取り違えやすい組を比べる
+   * グリチルリチン酸は、カンゾウ / トリテルペン配糖体 / 偽アルドステロン症。
+   * ゲニポシドは、サンシシ / イリドイド配糖体 / 腸管静脈硬化症。
+   * ルチンは、ソフォラ花等 / フラボノイド配糖体 / 毛細血管補強。`,phone:"この問題で問われているのは「偽アルドステロン症」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[18,32,18,17,15]},{no:11,subj:"物化生",fine:"生物",label:"【第106回】問11",stem:`テーマ　胃の模式図における各部位の名称
+次の選択肢のうち、正解はどれか。`,choices:["模式図の1が指す部位は、食道との境界部である噴門である","模式図の2が指す部位は、上部の隆起部位である胃底部である","模式図の3が指す部位は、胃の中央部である胃体部（小弯側）である","模式図の4が指す部位は、十二指腸への出口である幽門である","模式図の5が指す部位は、十二指腸である"],answer:4,notType:!1,teach:`【解き方】
+胃の各解剖部位の位置関係を正しく把握しているかを問うている。
+・食道から胃への入り口は、噴門（1）
+・食道接合部より上方に膨らんだ部分は、胃底部（2）
+・胃の中央主要部 胃体部（3）
+・胃から十二指腸への出口（括約筋が存在する部分）は、幽門（4）
+・十二指腸（5）
+問題で指示された十二指腸への出口領域は「幽門」に該当する。
+
+【必要な知識】
+用語の解像度
+幽門（Pylorus）は、胃の出口に位置し、幽門括約筋によって十二指腸への内容物の送出を調節する部位。
+出題意図と背景
+薬物の吸収部位や胃排泄速度（Gastric Emptying Rate）に影響を与える解剖構造の基礎知識。
+出題された内容
+胃の模式図における幽門の正確な位置。
+よく出る誤りの形
+噴門（入口）と幽門（出口）の位置逆転。
+胃底部が胃の一番下にあると勘違いする誤り（実際は一番上の隆起部）。
+取り違えやすい組を比べる
+噴門は、食道との境界（上部）。
+幽門は、十二指腸との境界（下部）。`,fig:{svg:'<svg viewBox="0 0 340 226" role="img" aria-label="胃の模式図（1から5の部位）"><path d="M206 8 L206 44 C170 34 128 44 112 78 C96 112 104 158 134 182 C162 204 210 202 240 178 L252 162 L322 176 L328 148 L262 136 C268 108 258 76 232 58 L232 8 Z" fill="#ffe4e6" stroke="#475569" stroke-width="1.5" fill="none"/><circle cx="219" cy="52" r="9" fill="#0284c7"/><text x="219" y="56" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text><circle cx="146" cy="58" r="9" fill="#0284c7"/><text x="146" y="62" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text><circle cx="168" cy="128" r="9" fill="#0284c7"/><text x="168" y="132" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text><circle cx="250" cy="152" r="9" fill="#0284c7"/><text x="250" y="156" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text><circle cx="298" cy="158" r="9" fill="#0284c7"/><text x="298" y="162" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text><text x="196" y="222" font-size="11" fill="#1e293b">胃の模式図</text></svg>'},phone:"胃の各解剖部位の位置関係を正しく把握しているかを問うている。",aud:[20,14,17,31,18]},{no:12,subj:"物化生",fine:"生物",label:"【第106回】問12",stem:`テーマ　皮質3層・髄質
+次の選択肢のうち、正解はどれか。`,choices:["副腎皮質の束状層からは、主にコルチゾールが分泌される","アルドステロンは、副腎皮質の球状層から分泌される","テストステロンは、主に精巣（ライディッヒ細胞）から分泌される（副腎網状層からはDHEA等が分泌される）","ノルアドレナリンは、副腎髄質から分泌される","アドレナリンは、副腎髄質から分泌される"],answer:1,notType:!1,teach:`【解き方】
+副腎の構造と分泌ホルモンの対応は、
+・副腎皮質
+・球状層は、アルドステロン（電解質コルチコイド）
+・束状層は、コルチゾール（糖質コルチコイド）
+・網状層は、DHEAなどの副腎アンドロゲン（性ホルモン）
+・副腎髄質は、アドレナリン、ノルアドレナリン
+したがって、束状層から分泌されるのは「コルチゾール」である。
+
+【必要な知識】
+* 用語の解像度
+   * 束状層は、副腎皮質の中小層を占め、ACTH（副腎皮質刺激ホルモン）の刺激を受けてコルチゾールを分泌する。
+* 出題意図と背景
+   * ステロイドホルモンの合成・分泌部位および内分泌疾患（クッシング症候群やアジソン病など）理解のための解剖生理基礎。
+* 出題された内容
+   * 副腎皮質束状層から分泌される代表ホルモン。
+* よく出る誤りの形
+   * 球状層（アルドステロン）と束状層（コルチゾール）の取り違え。
+* 取り違えやすい組を比べる
+   * 球状層 → アルドステロン
+   * 束状層 → コルチゾール
+   * 網状層 → アンドロゲン`,phone:"副腎の構造と分泌ホルモンの対応は、",aud:[34,14,19,18,15]},{no:13,subj:"物化生",fine:"生物",label:"【第106回】問13",stem:"タンパク質で作られた線維性の構造物の上皮細胞内外の分布を図で示した。矢印で示した構造が微小管である図はどれか。1つ選べ。図中の灰色の丸は、細胞核を示す。",choices:["図中の1","図中の2","図中の3","図中の4","図中の5"],answer:2,notType:!1,teach:`【解き方】
+図中の各線維構造の局在を評価する。・細胞膜直下や微絨毛に密に存在するのは、アクチンフィラメント（1）・核の近傍にある中心体（MTOC）から細胞周辺部へ放射状に伸びているのは、微小管（2）・細胞同士の結合（デスモソーム）をつなぎ強固なネットワークを形成するのは、中間径フィラメント（3）したがって、放射状構造を示す2が「微小管」である。
+
+【必要な知識】
+1. 用語の解像度 
+2. 微小管（Microtubule）は、チューブリンα/β ヘテロ二量体から形成される外径約25 nmの管状構造。中心体から細胞全体へと伸長し、器官輸送や染色体移動のレールとなる。
+3. 出題意図と背景
+4. 抗がん剤（パクリタキセル、ビンクリスチン等）の作用標的である微小管の形態的理解。
+5. 出題された内容`,phone:"図中の各線維構造の局在を評価する。・細胞膜直下や微絨毛に密に存在するのは、アクチンフィラメント（1）・核の近傍にある中心体（MTOC）から細胞周辺部へ放射状に伸びているのは、微小管（2）・細胞同士の結合（デスモソーム）をつなぎ強固なネットワークを形成するのは、中間径フィラメント（。",aud:[14,42,14,14,16],fig:{svg:'<svg viewBox="0 0 993 1491" role="img" aria-label="第106回 問13の図"><image href="data:image/webp;base64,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" width="993" height="1491"/></svg>'}},{no:14,subj:"物化生",fine:"生物",label:"【第106回】問14",stem:`テーマ　Michaelis-Mentenの速度論に従う酵素の基質濃度と反応速度の関係
+次の選択肢のうち、正解はどれか。`,choices:["Michaelis-Mentenの速度論に従う酵素の [S] と v の関係は、原点を通り Vmax に漸近する飽和型の双曲線となる","直線的に無限に増加するグラフは、酵素の飽和現象を反映していないため誤りである","シグモイド型の曲線は、アロステリック酵素の基質応答を示すものであり、通常のMichaelis-Menten型ではない","途中で反応速度が減少するグラフは、基質阻害などが存在する場合であり、純粋なMichaelis-Mentenの式には従わない","直線的に一定値に達する折れ線グラフは、物理的な結合モデルと一致しない"],answer:1,notType:!1,teach:`【解き方】
+ミカエリス・メンテンの式は、
+v = (Vmax [S])/(Km + [S])
+・基質濃度 [S] が非常に低いときは、v は [S] に比例する（1次反応様）。
+・基質濃度 [S] が十分に高いときは、v は最大反応速度 Vmax に飽和・漸近する（0次反応様）。
+・v = 1/2 Vmax を与える基質濃度が Km となる。
+この定義に合致する飽和型の双曲線（ハイパーボラ）を描いているグラフ1が正しい曲線である。
+
+【必要な知識】
+用語の解像度
+ミカエリス・メンテン式は、単一の酵素-基質複合体を介した触媒反応における速度論的モデル。
+出題意図と背景
+薬物代謝酵素の飽和現象や薬動力学（PK）の基礎となるグラフ視覚的理解。
+出題された内容
+[S] に対する v の典型的な双曲線グラフの同定。
+よく出る誤りの形
+シグモイド型曲線（S字状は、アロステリック酵素の説明）と双曲線（ミカエリス・メンテン式）の混同。
+取り違えやすい組を比べる
+ミカエリス・メンテン型は、飽和型双曲線（1）。
+アロステリック型は、S字状（シグモイド）曲線（通常は協同性をもつ酵素）。`,fig:{svg:'<svg viewBox="0 0 340 96" role="img" aria-label="基質濃度と反応速度の関係を示す5つのグラフ"><g transform="translate(0,6)"><line x1="6" y1="56" x2="60" y2="56" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="6" y1="56" x2="6" y2="4" stroke="#475569" stroke-width="1.5" fill="none"/><path d="M6 54 Q18 18 58 10" stroke="#0284c7" stroke-width="2.2" fill="none"/></g><g transform="translate(68,6)"><line x1="6" y1="56" x2="60" y2="56" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="6" y1="56" x2="6" y2="4" stroke="#475569" stroke-width="1.5" fill="none"/><path d="M6 54 L58 6" stroke="#0284c7" stroke-width="2.2" fill="none"/></g><g transform="translate(136,6)"><line x1="6" y1="56" x2="60" y2="56" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="6" y1="56" x2="6" y2="4" stroke="#475569" stroke-width="1.5" fill="none"/><path d="M6 54 C24 52 34 14 58 8" stroke="#0284c7" stroke-width="2.2" fill="none"/></g><g transform="translate(204,6)"><line x1="6" y1="56" x2="60" y2="56" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="6" y1="56" x2="6" y2="4" stroke="#475569" stroke-width="1.5" fill="none"/><path d="M6 54 Q28 2 44 16 Q52 28 58 40" stroke="#0284c7" stroke-width="2.2" fill="none"/></g><g transform="translate(272,6)"><line x1="6" y1="56" x2="60" y2="56" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="6" y1="56" x2="6" y2="4" stroke="#475569" stroke-width="1.5" fill="none"/><path d="M6 54 L32 10 L58 10" stroke="#0284c7" stroke-width="2.2" fill="none"/></g><text x="26" y="86" font-size="11" fill="#1e293b">1</text><text x="94" y="86" font-size="11" fill="#1e293b">2</text><text x="162" y="86" font-size="11" fill="#1e293b">3</text><text x="230" y="86" font-size="11" fill="#1e293b">4</text><text x="298" y="86" font-size="11" fill="#1e293b">5</text></svg>'},phone:"ミカエリス・メンテンの式は、 v = (Vmax [S])/(Km + [S])",aud:[49,13,13,12,13]},{no:15,subj:"物化生",fine:"生物",label:"【第106回】問15",stem:`テーマ　カビや酵母
+次の選択肢のうち、正解はどれか。`,choices:["真菌は、原核生物ではなく、真核生物である","真菌は、耐久体である芽胞（細菌が形成）を形成するのではなく、胞子（有性胞子・無性胞子）により繁殖する","真菌の細胞壁の主成分は、セルロースではなく、キチン、β-グルカン、マンナンなどである","真菌は、コレステロールではなく、エルゴステロールを細胞膜成分として合成する","真菌は真核生物であり、80Sリボソームを有する"],answer:5,notType:!1,teach:`【解き方】
+真菌（Fungi）の基本特徴は、
+・真核生物である（核膜をもつ核、線維状染色体）。
+・リボソームは真核生物型の「80S」（40S＋60S）である。
+・細胞壁の主成分は「キチン、β-グルカン、マンナン」である。
+・細胞膜の主要ステロールは「エルゴステロール」である。
+・増殖・生殖は「胞子（胞子形成）」や出芽で行う（細菌の芽胞とは異なる）。
+したがって、選択肢5の「80Sリボソームを有する」が正しい記述である。
+
+【必要な知識】
+* 用語の解像度
+   * 80Sリボソームは、真核生物（真菌、植物、動物）の細胞質に存在するタンパク質合成系。細菌（原核生物）は70Sリボソームを持つ。
+* 出題意図と背景
+   * 抗真菌薬（エルゴステロール合成阻害やβ-グルカン合成阻害）および抗菌薬の選択毒性のメカニズムの基盤知識。
+* 出題された内容
+   * 真菌の構造的特徴（真核、80Sリボソーム、エルゴステロール、キチン細胞壁）。
+* よく出る誤りの形
+   * 細菌の「芽胞（Endospore）」と真菌の「胞子（Spore）」の用語混同。
+   * 真菌の細胞壁成分を植物の「セルロース」や細菌の「ペプチドグリカン」と取り違える。
+* 取り違えやすい組を比べる
+   * 真菌は、真核生物 / 80Sリボソーム / エルゴステロール / キチン・β-グルカン細胞壁。
+   * 細菌は、原核生物 / 70Sリボソーム / コレステロール・エルゴステロールなし（一部例外） / ペプチドグリカン細胞壁。`,phone:"真菌（Fungi）の基本特徴は、",aud:[13,15,13,13,46]},{no:16,subj:"衛生",fine:"衛生",label:"【第106回】問16",stem:`テーマ　世界保健機関
+次の選択肢のうち、正解はどれか。`,choices:["出生率は一般的な人口統計指標であり、WHOが特に指定して推奨する主要国際保健指標の筆頭ではない","年齢調整死亡率は国ごとの死亡率比較に用いられるが、WHOが直接提示する基本推奨指標（PMI等）の問とは異なる","有病率は疾病の負荷を示す指標である","平均寿命は保健水準の総合指標だが、WHO推奨の基礎比較指標としてはPMIが特記される","PMI（50歳以上死亡割合）は、WHOが推奨している保健水準の評価指標である"],answer:5,notType:!1,teach:`【解き方】
+WHOが各国の保健統計・衛生状態の国際比較のために推奨している代表的な指標（WHO推奨健康指標）には、「50歳以上死亡割合（Proportionate Mortality Indicatorは、PMI）」、「乳児死亡率」、「粗死亡率」などがある。特にPMIは50歳以上で死亡する人の割合を示し、その国の医療・保健水準が高いほど値が高くなる（長寿国ほど高い）。
+
+【必要な知識】
+* 用語の解像度
+   * PMI（50歳以上死亡割合）は、全死亡者のうち50歳以上の死亡者が占める割合（％）。保健衛生水準の優れた国ほど100％に近くなる。
+* 出題意図と背景
+   * 国際的な公衆衛生評価指標の正しい認識。
+* 出題された内容
+   * WHO推奨の健康指標としてのPMI。
+* よく出る誤りの形
+   * 平均寿命や出生率など、一般的な人口統計指標と「WHOが特定して推奨する国際比較指標」との区別。
+* 取り違えやすい組を比べる
+   * PMI（50歳以上死亡割合）は、人口年齢構成の影響を受けにくく、発展途上国を含めた国際比較に適したWHO推奨指標。`,phone:"WHOが各国の保健統計・衛生状態の国際比較のために推奨している代表的な指標（WHO推奨健康指標）には、「50歳以上死亡割合（Proportionate Mortality Indicatorは、PMI）」、「乳児死亡率」、「粗死亡率」などがある。",aud:[13,16,14,11,46]},{no:17,subj:"衛生",fine:"衛生",label:"【第106回】問17",stem:`テーマ　科学的根拠の強さ
+次の選択肢のうち、正解はどれか。`,choices:["提示された疫学研究のうち、最もエビデンスレベルが高いものは無作為化比較試験（RCT）である","横断的研究のエビデンスレベルは、無作為化比較試験やコホート研究よりも低い","症例対照研究のエビデンスレベルは、無作為化比較試験やコホート研究よりも低い","コホート研究は観察研究の中でエビデンスレベルが高いが、介入研究である無作為化比較試験よりは低い","症例報告は個別の経験記述であり、疫学研究の中でエビデンスレベルが最も低い部類に属する"],answer:1,notType:!1,teach:`【解き方】
+疫学研究のエビデンスレベルの順序（高い順）
+
+1. システマティックレビュー / メタアナリシス
+2. 無作為化比較試験（RCTは、Randomized Controlled Trial）
+3. コホート研究（前向き）
+4. 症例対照研究（後ろ向き）
+5. 横断的研究
+6. 症例報告（ケースレポート）
+選択肢の中で最もエビデンスレベルが高いのは「無作為化比較試験（RCT）」である。
+
+【必要な知識】
+* 用語の解像度
+   * 無作為化比較試験（RCT）は、対象者をランダムに介入群と対照群に割り振って比較する介入研究。未知の交絡因子の影響を均等化できるため高い因果関係の証明力をもつ。
+   * 出題意図と背景
+   * 根拠に基づく医療（EBM）の実践に必要な臨床研究デザインの評価能力。
+   * 出題された内容
+   * 提示された疫学手法の中で最高の科学的根拠をもつものの選択。
+   * よく出る誤りの形
+   * 観察研究の中で最高度のコホート研究をRCTより上位と勘違いする誤り。
+   * 取り違えやすい組を比べる
+   * RCT（介入研究）は、ランダム化により交絡因子を最小化できる（最高レベル）。
+   * コホート研究（観察研究）は、時間を追って追跡するが介入はしない。`,phone:"この問題で問われているのは「科学的根拠の強さ」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[38,16,15,14,17]},{no:18,subj:"衛生",fine:"衛生",label:"【第106回】問18",stem:`テーマ　悪性腫瘍
+次の選択肢のうち、正解はどれか。`,choices:["肺がんの主要原因は喫煙やアスベストなどであり、ヘリコバクター・ピロリ感染との関連性は低い","肝がんの主要原因はB型・C型肝炎ウイルス感染やアルコールなどであり、ヘリコバクター・ピロリ感染ではない","ヘリコバクター・ピロリ感染との関連性が最も高いがんは、胃がんである","大腸がんの主要原因は高脂質食や遺伝的要因などであり、ヘリコバクター・ピロリ感染ではない","子宮がん（特に子宮頸がん）の主要原因はヒトパピローマウイルス（HPV）感染である"],answer:3,notType:!1,teach:`【解き方】
+細菌であるヘリコバクター・ピロリ（Helicobacter pylori）の持続感染は、慢性胃炎から胃萎縮を引き起こし、「胃がん」の発症リスクを飛躍的に高めることが立証されている（IARCグループ1の発がん性物質）。
+各がんの代表的原因は、
+・胃がんは、ヘリコバクター・ピロリ
+・肝がんは、B型・C型肝炎ウイルス（HBV/HCV）
+・子宮頸がんは、ヒトパピローマウイルス（HPV）
+・大腸がんは、生活習慣、大腸ポリープ等
+
+【必要な知識】
+* 用語の解像度
+   * ヘリコバクター・ピロリは、ウレアーゼを産生して胃酸を中和し、胃粘膜に生息する微好気性グラム陰性螺旋菌。胃がんや消化性潰瘍、MALTリンパ腫の主要原因。
+   * 出題意図と背景
+   * 日本人に多い胃がんの予防策としての除菌治療の重要性の理解。
+   * 出題された内容
+   * ピロリ菌感染と胃がんの絶対的関連性。
+   * よく出る誤りの形
+   * 肝がん（HBV/HCV）や子宮頸がん（HPV）などのウイルス原因がんとピロリ菌（細菌）の混同。
+   * 取り違えやすい組を比べる
+   * ピロリ菌 → 胃がん
+   * HCV/HBV → 肝がん
+   * HPV → 子宮頸がん
+   * EBウイルス → 上咽頭がん、Burkittリンパ腫`,phone:"この問題で問われているのは「悪性腫瘍」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,15,34,15,20]},{no:19,subj:"衛生",fine:"衛生",label:"【第106回】問19",stem:`テーマ　先天性代謝異常等検査
+次の選択肢のうち、正解はどれか。`,choices:["ホモシスチン尿症の年間発見数は、クレチン症よりもはるかに少ない","フェニルケトン尿症は代表的な代謝異常症だが、年間発見数はクレチン症よりもはるかに少ない","メープルシロップ尿症の年間発見数は、クレチン症よりもはるかに少ない","新生児マススクリーニング対象疾患のうち、年間の発見数が最も多いものはクレチン症（先天性甲状腺機能低下症）である","ガラクトース血症の年間発見数は、クレチン症よりもはるかに少ない"],answer:4,notType:!1,teach:`【解き方】
+日本の新生児マススクリーニング（タンデムマス法導入後含む）において、年間発見数が圧倒的に最も多い対象疾患は「クレチン症（先天性甲状腺機能低下症）」である（およそ3,000人に1人程度の頻度）。
+次いで先天性副腎過形成症やフェニルケトン尿症などが続くが、クレチン症が群を抜いて最多である。
+
+【必要な知識】
+* 用語の解像度
+   * クレチン症（先天性甲状腺機能低下症）は、甲状腺ホルモンの合成・分泌低下により、知能障害や身体発達遅延をきたす疾患。早期にレボチロキシン補充を行えば正常な発達が可能。
+   * 出題意図と背景
+   * 早期発見・治療が不可欠な小児内分泌・代謝疾患の疫学頻度の把握。
+   * 出題された内容
+   * 新生児マススクリーニング対象疾患の中で最も発見数が多い疾患。
+   * よく出る誤りの形
+   * アミノ酸代謝異常症の代表であるフェニルケトン尿症を最多と誤認するパターン（頻度は数万人に1人程度と低い）。
+   * 取り違えやすい組を比べる
+   * クレチン症は、年間発見数最多（約3,000人に1人）。
+   * フェニルケトン尿症は、比較的稀（約6万〜8万人に1人）。`,phone:"次いで先天性副腎過形成症やフェニルケトン尿症などが続くが、クレチン症が群を抜いて最多である。",aud:[18,19,17,30,16]},{no:20,subj:"衛生",fine:"衛生",label:"【第106回】問20",stem:`テーマ　2015年版
+次の選択肢のうち、正解はどれか。`,choices:["炭水化物の平均摂取量は、目標量（50〜65％エネルギー）の範囲内におおむね収まっている","日本人の飽和脂肪酸の平均摂取量は、食事摂取基準における目標量（上限）よりも多い","コレステロールは2015年版基準から目標量（上限値）の設定が撤廃（目安量・目標量の記載なし）されているため、比較として該当しない","カリウムの平均摂取量は、目標量よりも少ない（不足している）","食物繊維の平均摂取量は、目標量よりも少ない（不足している）"],answer:2,notType:!1,teach:`【解き方】
+日本人の食生活において、目標量（上限または下限）に対して実際の平均摂取量がオーバー（過剰）している、あるいは目標量を満たしていない項目を分析する。
+・飽和脂肪酸は、目標量の上限（7.0％エネルギー以下）に対し、現代の日本人の平均摂取量はこれを「超えて（多く）」過剰摂取傾向にある。
+・食塩（ナトリウム）は、目標量上限（男性8.0 g未満、女性7.0 g未満等）を超えて過剰摂取。
+・カリウム、食物繊維は、目標量の下限に達しておらず「不足」している。
+したがって、平均摂取量が目標量（上限基準）よりも多いのは「飽和脂肪酸」である。
+
+【必要な知識】
+* 用語の解像度
+   * 飽和脂肪酸は、肉類の油脂や乳脂に多く含まれ、過剰摂取はLDLコレステロール上昇および脂質異常症・心疾患リスクを高める。目標量は脂肪エネルギー割合として上限が設定されている。
+   * 出題意図と背景
+   * 生活習慣病予防に向けた栄養指導の根拠となる国民の栄養摂取実態の把握。
+   * 出題された内容
+   * 実際の平均摂取量が目標量を超えている栄養素の同定。
+   * よく出る誤りの形
+   * 食物繊維やカリウムを「摂取量が多い」と取り違える（これらは目標量に対し「不足」している）。
+   * 取り違えやすい組を比べる
+   * 飽和脂肪酸・食塩は、平均摂取量が目標量（上限）より「多い」（過剰）。
+   * カリウム・食物繊維は、平均摂取量が目標量（下限）より「少ない」（不足）。`,phone:"日本人の食生活において、目標量（上限または下限）に対して実際の平均摂取量がオーバー（過剰）している、あるいは目標量を満たしていない項目を分析する。",aud:[14,44,15,13,14]},{no:21,subj:"衛生",fine:"衛生",label:"【第106回】問21",stem:`テーマ　イニシエーションとプロモーション
+次の選択肢のうち、正解はどれか。`,choices:["TPAは、主に皮膚がんのプロモーターである","食塩は、主に胃がんのプロモーターである","デオキシコール酸は、大腸がんのプロモーターである","フェノバルビタールは、主に肝臓がんのプロモーターである","TCDD（2,3,7,8-テトラクロロジベンゾ-p-ジオキシン）は、多臓器（肝臓等）の発がんを促進するプロモーターである"],answer:3,notType:!1,teach:`【解き方】
+各プロモーターと標的臓器の対応は、
+・TPA（12-O-テトラデカノイルホルボール-13-アセタート）は、皮膚
+・食塩は、胃
+・デオキシコール酸（二次胆汁酸）は、大腸
+・フェノバルビタールは、肝臓
+・TCDD（ダイオキシン類）は、肝臓など
+大腸がんのプロモーターとして作用するのは、高脂質食により分泌が亢進した一次胆汁酸が腸内細菌によって代謝されて生じる「デオキシコール酸」である。
+
+【必要な知識】
+* 用語の解像度
+   * デオキシコール酸（Deoxycholic acid）は、コレステロールから肝臓で作られたコール酸（一次胆汁酸）が、腸内細菌の7α-脱ヒドロキシ化反応を受けて生成する二次胆汁酸。大腸粘膜を刺激してプロモーターとして働く。
+   * 出題意図と背景
+   * 食習慣（高脂質食）が大腸がん発症リスクを高める生化学的・衛生学的メカニズムの理解。
+   * 出題された内容
+   * 大腸がんのプロモーター＝デオキシコール酸。
+   * よく出る誤りの形
+   * TPA（皮膚発がんプロモーターの代表）を大腸と勘違いする誤り。
+   * 取り違えやすい組を比べる
+   * デオキシコール酸は、大腸がんプロモーター。
+   * 食塩（高濃度塩分）は、胃がんプロモーター。
+   * TPAは、皮膚がんプロモーター。
+   * フェノバルビタールは、肝臓がんプロモーター。`,phone:"この問題で問われているのは「イニシエーションとプロモーション」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,19,33,14,17]},{no:22,subj:"衛生",fine:"衛生",label:"【第106回】問22",stem:`テーマ　メトヘモグロビン血症
+次の選択肢のうち、正解はどれか。`,choices:["パラコートの中毒では、活性酸素による肺線維症や急性肺傷害が主徴であり、メトヘモグロビン血症が主ではない","ベンゼンの代謝物は造血幹細胞を障害し、再生不良性貧血や白血病を引き起こす","四塩化炭素の代謝物（CCl₃•）は、強烈な中枢神経抑制や肝障害（小胞体脂質過酸化）を引き起こす","アニリンは体内でフェニルヒドロキシルアミンに代謝され、主としてメトヘモグロビン血症を引き起こす","n-ヘキサンの代謝物（2,5-ヘキサンジオン）は、末梢神経障害（多発性神経炎）を引き起こす"],answer:4,notType:!1,teach:`【解き方】
+メトヘモグロビン血症（Methemoglobinemia）を引き起こす代表的化合物は、
+アニリン、ニトロベンゼン、重炭酸塩、亜硝酸塩など。
+アニリンは体内で代謝されて「N-フェニルヒドロキシルアミン」となり、これがヘモグロビン中の Fe²⁺ を Fe³⁺ （メトヘモグロビン）へ強力に酸化する。メトヘモグロビンは酸素輸送能力を持たないため、組織の酸素欠乏（チアノーゼ）を引き起こす。
+
+【必要な知識】
+* 用語の解像度
+   * メトヘモグロビンは、ヘム鉄が3価（Fe³⁺）に酸化された状態のヘモグロビン。酸素結合能を失う。
+   * 出題意図と背景
+   * 産業中毒・環境毒性学における特異的毒性メカニズムの理解。
+   * 出題された内容
+   * アニリン代謝物によるメトヘモグロビン血症。
+   * よく出る誤りの形
+   * n-ヘキサン（2,5-ヘキサンジオンにより多発性神経炎を起こす）やパラコート（肺線維症）の毒性との混同。
+   * 取り違えやすい組を比べる
+   * アニリンは、代謝物N-フェニルヒドロキシルアミンによるメトヘモグロビン血症。
+   * ベンゼンは、代謝物（エポキシド、フェノール等）による骨髄障害・白血病。
+   * n-ヘキサンは、代謝物2,5-ヘキサンジオンによる末梢神経障害。`,phone:"この問題で問われているのは「メトヘモグロビン血症」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,13,12,45,16]},{no:23,subj:"衛生",fine:"衛生",label:"【第106回】問23",stem:`テーマ　オゾン層破壊および地球温暖化
+次の選択肢のうち、正解はどれか。`,choices:["メタンは強力な温室効果ガスであるが、オゾン層破壊作用は有しない","六フッ化硫黄（SF6）は温室効果ガスであるが、塩素を含まないためオゾン層破壊作用は有しない","パーフルオロカーボン（PFC）は温室効果ガスであるが、塩素を含まないためオゾン層破壊作用は有しない","ハイドロクロロフルオロカーボン（HCFC）は、塩素原子を含んでおりオゾン層破壊作用を有するとともに、強い温室効果をもつ","ハイドロフルオロカーボン（HFC）は温室効果ガス（代替フロン）であるが、塩素を含まないためオゾン層破壊作用は有しない"],answer:4,notType:!1,teach:`【解き方】
+物質の性質を整理する。
+・オゾン層破壊作用をもつ条件は、分子内に「塩素（Cl）や臭素（Br）」を含んでいること。
+・温室効果ガスは、赤外線を吸収する性質をもつ。
+1) メタンは、強力な温室効果ガスだが、オゾン層破壊作用（塩素）はない。
+2) 六フッ化硫黄（SF₆）、3) パーフルオロカーボン（PFC）、5) ハイドロフルオロカーボン（HFC）は、フッ素化合物で温室効果ガスだが、塩素を含まないため「オゾン層破壊作用はない」。
+4) ハイドロクロロフルオロカーボン（HCFC）は、分子内に「クロロ（塩素）」を含むため、オゾン層破壊作用と温室効果の「両方」をもつ。
+
+【必要な知識】
+* 用語の解像度
+   * HCFC（指定フロン）は、水素、塩素、フッ素、炭素からなる化合物。CFCよりオゾン層破壊係数は低いが、塩素を含むため依然としてオゾン層を破壊し、かつ温室効果も持つ。
+   * 出題意図と背景
+   * モントリオール議定書や京都議定書・キガリ改定に基づく環境規制対象物質の性質の正しい理解。
+   * 出題された内容
+   * 温室効果とオゾン層破壊の双方の能力をもつガス＝HCFC。
+   * よく出る誤りの形
+   * HFC（代替フロン）にオゾン層破壊能力があると誤認する（HFCは塩素を含まないためオゾン層破壊能力はゼロ）。
+   * 取り違えやすい組を比べる
+   * HCFCは、オゾン層破壊性あり（Clを含む）＋ 温室効果あり。
+   * HFCは、オゾン層破壊性なし（Clを含まない）＋ 温室効果あり。`,phone:"この問題で問われているのは「オゾン層破壊および地球温暖化」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,18,19,32,15]},{no:24,subj:"衛生",fine:"衛生",label:"【第106回】問24",stem:`テーマ　Cl₂, HClO, ClO⁻
+次の選択肢のうち、正解はどれか。`,choices:["水道水の塩素消毒において、殺菌力が最も強いものは次亜塩素酸（HClO）である","次亜塩素酸イオン（ClO-）の殺菌力は、次亜塩素酸（HClO）よりも大幅に弱い（約1/80〜1/100）","塩化物イオン（Cl-）には消毒・殺菌作用はない","モノクロラミン（NH2Cl）は結合残留塩素であり、次亜塩素酸（HClO）よりも殺菌力が弱い","ジクロラミン（NHCl2）は結合残留塩素であり、次亜塩素酸（HClO）よりも殺菌力が弱い"],answer:1,notType:!1,teach:`【解き方】
+塩素を水に溶かすと以下の平衡が成立する。
+Cl₂ + H₂O ⇄ HClO + H⁺ + Cl⁻
+HClO ⇄ H⁺ + ClO⁻
+ここで生じる HClO（次亜塩素酸）と ClO⁻（次亜塩素酸イオン）を「遊離残留塩素」と呼ぶ。
+殺菌力の強さの比較は、
+次亜塩素酸（HClO） ＞ 次亜塩素酸イオン（ClO⁻） ＞ 結合残留塩素（クロラミンは、NH₂Cl, NHCl₂ 等）
+HClO の殺菌力は ClO⁻ の約80〜100倍と非常に強力である。したがって、殺菌力が最も強いのは「HClO」である。
+
+【必要な知識】
+* 用語の解像度
+   * 遊離残留塩素は、水中に存在する HClO と ClO⁻。電気的に中性な HClO は細菌の細胞膜を容易に透過できるため、極めて高い殺菌作用を示す。
+   * 出題意図と背景
+   * 水道水の安全確保およびpH変動による殺菌効率への影響に関する基礎理論。
+   * 出題された内容
+   * 各塩素形態の殺菌力の比較（HClO が最強）。
+   * よく出る誤りの形
+   * 完全電離した ClO⁻ の方が殺菌力が強いと誤認する、またはクロラミン（結合型）と混同する。
+   * 取り違えやすい組を比べる
+   * HClO（次亜塩素酸）は、殺菌力が最強（中性分子で膜透過性が高い）。
+   * ClO⁻（次亜塩素酸イオン）は、殺菌力は HClO の約1/100。
+   * NH₂Cl（モノクロラミン）は、結合残留塩素。殺菌力は弱いが持続性が高い。`,phone:"塩素を水に溶かすと以下の平衡が成立する。Cl₂ + H₂O ⇄ HClO + H⁺ + Cl⁻ HClO ⇄ H⁺ + ClO⁻ ここで生じる HClO（次亜塩素酸）と ClO⁻（次亜塩素酸イオン）を「遊離残留塩素」と呼ぶ。",aud:[39,13,16,18,14]},{no:25,subj:"衛生",fine:"衛生",label:"【第106回】問25",stem:`テーマ　感染性廃棄物の区分は、産業廃棄物と一般廃棄物の違い
+次の選択肢のうち、正解はどれか。`,choices:["医療用マスクは感染性のリスクがあるため、非感染性の産業廃棄物として扱うのは誤りである","感染性リスクをもつため、通常の事業系一般廃棄物ではなく感染性分類が必要である","指定感染症の治療・検査時に使用された医療用マスクを滅菌せずに廃棄する際の分類は、感染性一般廃棄物である","特別管理産業廃棄物のうち感染性を有するものは「感染性産業廃棄物」であり、マスク等の繊維・紙製品は「感染性一般廃棄物」に分類される","注射針やプラスチック製品等は感染性産業廃棄物となるが、マスクやガーゼは感染性一般廃棄物に分類される"],answer:3,notType:!1,teach:`【解き方】
+医療機関から出る「感染性廃棄物」の法的区分
+
+   1. 感染性産業廃棄物は、血液等の付着した注射針、採血管、破損したガラス製器具、合成樹脂性の医療機器（プラスチック製注射器、輸液チューブなど）。
+   2. 感染性一般廃棄物は、血液等が付着したガーゼ、脱脂綿、包帯、紙おむつ、使用済みマスクや紙製品など（事業系一般廃棄物のうち感染性を有するもの）。
+指定感染症等の検査・診療で使用された「医療用マスク（不織布・紙製等）」を滅菌せずに廃棄する場合、その分類は「感染性一般廃棄物」に該当する。
+
+【必要な知識】
+* 用語の解像度
+      * 感染性一般廃棄物は、医療機関等から排出される廃棄物のうち、形状が脱脂綿、ガーゼ、包帯、マスク、紙おむつ等の一般廃棄物に相当するもので、人に感染症を微小させるおそれがあるもの。
+      * 出題意図と背景
+      * 薬局や医療現場において必須となる適切な医療廃棄物の分別・管理能力の確認。
+      * 出題された内容
+      * 使用済み医療用マスクの感染性廃棄物としての正確な分類。
+      * よく出る誤りの形
+      * プラスチック成分が含まれるからといって一律に「産業廃棄物」として分類してしまう誤り。
+      * 取り違えやすい組を比べる
+      * 感染性一般廃棄物は、ガーゼ、脱脂綿、マスク、紙おむつなど。
+      * 感染性産業廃棄物は、注射針、メス、プラスチック製シリンジ、血液バッグなど。`,phone:"医療機関から出る「感染性廃棄物」の法的区分",aud:[14,16,38,15,17]},{no:26,subj:"薬理",fine:"薬理",label:"【第106回】問26",stem:`テーマ　完全刺激薬の化学修飾において、親和性向上かつ内活性非変化の条件
+次の選択肢のうち、正解はどれか。`,choices:["親和性が高まった化合物Bの濃度-反応曲線は、最大反応率が維持されたまま右方移動するのではなく、左方へ平行移動する","親和性が高まり内活性が変わらない化合物Bの濃度-反応曲線は、最大反応率が100％に保持されたまま左方へ平行移動した曲線（2）となる","最大反応率が低下する曲線は、内活性が低下した場合や非競合的阻害剤が共存する場合に認められる現象である","最大反応率が低下しつつ右方移動する曲線は、非競合的阻害や非可逆的遮断に伴う作用低下を表す","元の曲線aと完全に一致する曲線は、親和性も内活性も変化しなかった場合のものである"],answer:2,notType:!1,teach:`【解き方】
+受容体親和性の増大はEC50値の低下（より低濃度で効くこと）を意味し、濃度-反応曲線を左方に平行移動させる。内活性が変わらなければ最大反応率（100％）は維持される。
+
+【必要な知識】
+用語の解像度 受容体親和性は薬物と受容体の結合の強さ（Kdの逆数）、内活性（固有活性）は受容体を活性化させる能力（0から1）。
+出題の意図と背景は、受容体薬理学の基盤となる容量-反応曲線の幾何学的変化を正しく評価できるかを問う。
+出題された内容は、完全刺激薬の化学修飾において、親和性向上かつ内活性非変化の条件。
+よく出る誤りの形は、親和性の向上を最大反応の増加（縦軸の上方移動）と誤解させる選択肢。
+取り違えやすい組を比べると、親和性増加は左方移動。内活性低下（部分刺激薬化）は最大反応低下（下がりながらの移動）。非競合的拮抗薬の共存は最大反応低下。`,fig:{svg:'<svg viewBox="0 0 340 214" role="img" aria-label="アゴニストの用量-反応曲線"><line x1="48" y1="176" x2="330" y2="176" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="48" y1="176" x2="48" y2="14" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="48" y1="30" x2="330" y2="30" stroke="#e2e8f0" stroke-width="1"/><path d="M52 170 C108 168 128 38 184 31 C232 26 282 28 326 28" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3" fill="none"/><path d="M52 170 C84 168 100 38 142 31 C196 25 272 28 326 28" stroke="#0284c7" stroke-width="2.2" fill="none"/><path d="M52 170 C150 168 176 38 226 31 C262 27 300 28 326 28" stroke="#d97706" stroke-width="2.2" fill="none"/><path d="M52 170 C108 168 132 102 188 98 C238 94 288 96 326 96" stroke="#059669" stroke-width="2.2" fill="none"/><path d="M52 170 C158 168 186 102 236 98 C272 95 304 96 326 96" stroke="#7c3aed" stroke-width="2.2" fill="none"/><text x="6" y="34" font-size="11" fill="#1e293b">100%</text><text x="120" y="58" font-size="11" fill="#1e293b">2</text><text x="160" y="58" font-size="11" fill="#1e293b">a・5</text><text x="238" y="58" font-size="11" fill="#1e293b">1</text><text x="206" y="88" font-size="11" fill="#1e293b">3</text><text x="262" y="122" font-size="11" fill="#1e293b">4</text><text x="52" y="196" font-size="11" fill="#1e293b">反応</text><text x="216" y="196" font-size="11" fill="#1e293b">アゴニスト濃度（log）</text></svg>'},phone:"受容体親和性の増大はEC50値の低下（より低濃度で効くこと）を意味し、濃度-反応曲線を左方に平行移動させる。",trap:1,aud:[22,45,11,11,11]},{no:27,subj:"薬理",fine:"薬理",label:"【第106回】問27",stem:`テーマ　ラベタロールの反射性頻脈抑制に関わる具体的受容体作用
+次の選択肢のうち、正解はどれか。`,choices:["ラベタロールのα1受容体遮断作用は末梢血管を拡張させて血圧を低下させるが、反射性頻脈を直接抑える機序ではない","ラベタロールは心臓のβ1受容体を遮断することにより、血圧低下に伴う反射性心拍数増加（反射性頻脈）の発生を抑制する","β2受容体遮断作用は気管支収縮などの副作用に関与し、頻脈抑制の主機序ではない","α2受容体刺激は交感神経末梢からのノルアドレナリン遊離を抑制するが、ラベタロールの主要な直接的頻脈抑制機序はβ1遮断である","β2受容体刺激は血管拡張や気管支拡張を引き起こす作用であり、本薬の頻脈抑制とは無関係である"],answer:2,notType:!1,teach:`【解き方】
+ラベタロールはα1、β1、β2遮断作用を持つが、降圧時に起こる反射性頻脈を直接抑えるのは心臓のβ1受容体遮断である。
+
+【必要な知識】
+* 用語の解像度 反射性頻脈は、末梢血管抵抗の低下に伴う血圧下降を受容した受圧反射により、交感神経系が心臓を刺激して起こる。
+* 出題の意図と背景は、α1受容体遮断による降圧作用と、それに伴う反射性頻脈を自身のβ1受容体遮断作用で相殺する薬理学的利点の理解。
+* 出題された内容は、ラベタロールの反射性頻脈抑制に関わる具体的受容体作用。
+* よく出る誤りの形は、血管拡張（α1遮断）そのものが頻脈を抑えると錯覚させる記述。
+* 取り違えやすい組を比べると、α1遮断＝血管拡張（血圧低下・反射性頻脈誘発要因）。β1遮断＝心機能抑制（反射性頻脈の抑制因子）。`,phone:"出題の意図は、α1受容体遮断による降圧作用と、それに伴う反射性頻脈を自身のβ1受容体遮断作用で相殺する薬理学的利点の理解。",trap:1,aud:[24,44,9,10,13]},{no:28,subj:"薬理",fine:"薬理",label:"【第106回】問28",stem:`テーマ　A型ボツリヌス毒素の特定の作用部位と阻害様式
+次の選択肢のうち、正解はどれか。`,choices:["ロクロニウムは運動終板のニコチンN2受容体を競合的に遮断して骨格筋を弛緩させる","スキサメトニウムはニコチンN2受容体を過剰刺激して持続的脱分極を起こし、骨格筋を弛緩させる","ダントロレンは骨格筋の筋小胞体リアノジン受容体を遮断し、Ca2+遊離を抑制して弛緩させる","A型ボツリヌス毒素は運動神経終末からのアセチルコリン遊離を非可逆的に阻害して骨格筋弛緩作用を示す","チザニジンは中枢性のα2受容体を刺激して多単反射を抑制し、中枢性筋弛緩作用を示す"],answer:4,notType:!1,teach:`【解き方】
+運動神経終末からのアセチルコリン（ACh）遊離の非可逆的阻害という記述から、ボツリヌス毒素を即座に同定する。
+
+【必要な知識】
+* 用語の解像度 A型ボツリヌス毒素はSNAP-25などのSNAP/SNAREタンパク質を切断し、exocytosisによるACh小胞の膜融合・遊離を非可逆的に阻害する。
+* 出題の意図と背景は、骨格筋に作用する各種筋弛緩薬（神経筋接合部後膜、小胞体、中枢、神経終末）の機序区別。
+* 出題された内容は、A型ボツリヌス毒素の特定の作用部位と阻害様式。
+* よく出る誤りの形は、ダントロレン（筋小胞体からのCa2+遊離阻害）やロクロニウム（競争的ACh受容体遮断）との混同。
+* 取り違えやすい組を比べると、ボツリヌス毒素＝ACh遊離阻害。ロクロニウム＝ニコチン受容体競合遮断。スキサメトニウム＝持続的脱分極。ダントロレン＝リアノジン受容体遮断。`,phone:"出題の意図は、骨格筋に作用する各種筋弛緩薬（神経筋接合部後膜、小胞体、中枢、神経終末）の機序区別。",trap:3,aud:[10,14,26,38,12]},{no:29,subj:"薬理",fine:"薬理",label:"【第106回】問29",stem:`テーマ　モルヒネ中毒による呼吸抑制を中枢性遮断で解除する薬物
+次の選択肢のうち、正解はどれか。`,choices:["ドキサプラムは呼吸中枢および頸動脈小体を直接刺激する中枢性呼吸興奮薬である","ナルデメジンは末梢性オピオイドμ受容体遮断薬であり、中枢に移行せず便秘を改善する","ナロキソンは中枢神経でオピオイドμ受容体を遮断し、モルヒネが引き起こす急性呼吸抑制を急速に改善する","ナルフラフィンはオピオイドκ受容体作動薬であり、難治性の痒みを抑制する","フルマゼニルはベンゾジアゼピン受容体拮抗薬であり、ベンゾジアゼピン系薬による過鎮静・呼吸抑制を解除する"],answer:3,notType:!1,teach:`【解き方】
+「中枢でオピオイドμ受容体を遮断」「モルヒネの呼吸抑制を改善」というキーワードから、中枢移行性のある競合的拮抗薬ナロキソンを選ぶ。
+
+【必要な知識】
+* 用語の解像度 ナロキソンは中枢移行性が高く、モルヒネ等のオピオイドによる急性中毒（呼吸抑制）の特効的拮抗薬。
+* 出題の意図と背景は、同じオピオイド拮抗薬でも、中枢移行性の違い（ナロキソン vs ナルデメジン）を区別できているかを問う。
+* 出題された内容は、モルヒネ中毒による呼吸抑制を中枢性遮断で解除する薬物。
+* よく出る誤りの形は、末梢特異的オピオイド拮抗薬（ナルデメジン）を中枢作用薬として選ばせる誤り。
+* 取り違えやすい組を比べると、ナロキソン＝中枢移行あり（呼吸抑制改善）。ナルデメジン＝中枢移行なし（オピオイド誘発性便秘症改善）。`,phone:"この問題で問われているのは「モルヒネ中毒による呼吸抑制を中枢性遮断で解除する薬物」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",trap:2,aud:[12,23,46,10,9]},{no:30,subj:"薬理",fine:"薬理",label:"【第106回】問30",stem:`テーマ　イストラデフィリンの受容体ターゲットと臨床適応
+次の選択肢のうち、正解はどれか。`,choices:["アポモルヒネはドパミンD2受容体を刺激する速効性の注射薬であり、off症状のレスキューに用いられる","アマンタジンはドパミン遊離促進作用やNMDA受容体拮抗作用を有する薬物である","ブロモクリプチンは麦角系のドパミン受容体刺激薬である","イストラデフィリンはアデノシンA2A受容体を遮断し、レボドパ含有製剤治療下でのwearing-off現象を改善する","ロチゴチンは非麦角系のドパミン受容体作動性貼付剤である"],answer:4,notType:!1,teach:`【解き方】
+「wearing-off現象の改善」「アデノシンA2A受容体遮断薬」の二重指定により、イストラデフィリンを即座に同定する。
+
+【必要な知識】
+* 用語の解像度 イストラデフィリンは線条体のアデノシンA2A受容体を選択的に遮断し、間接路の過剰な抑制を抑えて運動機能を改善する。
+* 出題の意図と背景は、ドパミン補充療法で発生する日内変動（wearing-off）に対する、非ドパミン作動性アプローチの理解。
+* 出題された内容は、イストラデフィリンの受容体ターゲットと臨床適応。
+* よく出る誤りの形は、ドパミン受容体刺激薬（ブロモクリプチン、ロチゴチン等）を非ドパミン作動薬と誤認させる記述。
+* 取り違えやすい組を比べると、イストラデフィリン＝A2A遮断。アマンタジン＝ドパミン遊離促進・NMDA受容体拮抗。アポモルヒネ＝ドパミン受容体刺激（皮下注）。`,phone:"この問題で問われているのは「イストラデフィリンの受容体ターゲットと臨床適応」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",trap:3,aud:[9,12,23,45,11]},{no:31,subj:"薬理",fine:"薬理",label:"【第106回】問31",stem:`テーマ　エトドラクのCOX-2高選択的阻害特性
+次の選択肢のうち、正解はどれか。`,choices:["エトドラクはCOX-1と比較してCOX-2に対する選択性が高く、胃腸障害の副作用が比較的少ない","ジクロフェナクはCOX-1およびCOX-2の両方を強力に阻害する非選択的NSAIDsである","ロキソプロフェンは前駆体（プロドラッグ）であり、代謝後に非選択的にCOXを阻害する","スリンダクはインデン酢酸系のプロドラッグであり、非選択的COX阻害作用を示す","オキサプロジンはプロピオン酸系の非選択的COX阻害薬である"],answer:1,notType:!1,teach:`【解き方】
+選択肢の中で、明確にCOX-2への選択性が高い（COX-1阻害比率が低い）NSAIDsを選択する。エトドラクおよびセレコキシブがこれに該当する。
+
+【必要な知識】
+* 用語の解像度 COX-1は消化管粘膜の保護に関与し、COX-2は炎症部位で誘導される。COX-2選択的阻害薬は消化管障害が軽減される。
+* 出題の意図と背景は、非ステロイド性抗炎症薬（NSAIDs）における副作用軽減の分子設計アプローチ。
+* 出題された内容は、エトドラクのCOX-2高選択的阻害特性。
+* よく出る誤りの形は、ロキソプロフェンやジクロフェナクのような非選択的COX阻害薬をCOX-2選択的とみなす誤解。
+* 取り違えやすい組を比べると、エトドラク・メロキシカム・セレコキシブ＝COX-2選択的。ロキソプロフェン・インドメタシン＝非選択的（COX-1阻害強）。`,phone:"出題の意図は、非ステロイド性抗炎症薬（NSAIDs）における副作用軽減の分子設計アプローチ。",trap:3,aud:[47,10,22,11,10]},{no:32,subj:"薬理",fine:"薬理",label:"【第106回】問32",stem:`テーマ　カルシトリオール
+次の選択肢のうち、正解はどれか。`,choices:["カルシトリオールはカルシトニン受容体を刺激するのではなく、ビタミンD受容体に結合する","カルシトリオールは血中Ca濃度の上昇などを介して副甲状腺からのPTH分泌を抑制（抑える）する","カルシトリオールは腎遠位尿細管におけるCaの再吸収を促進する","カルシトリオールは小腸管腔からのカルシウム吸収を促進する","カルシトリオールはオステオカルシンのカルボキシ化を阻害するのではなく、その合成を促進する（カルボキシ化にはビタミンKが必要）"],answer:4,notType:!1,teach:`【解き方】
+活性型ビタミンD3（カルシトリオール）の主たる生理作用は、小腸からのカルシウムおよびリンの吸収促進である。
+
+【必要な知識】
+* 用語の解像度 カルシトリオールは小腸上皮細胞内のビタミンD受容体（VDR）に結合し、カルビンジン（カルシウム結合タンパク質）等の発現を誘導してCa吸収を促す。
+* 出題の意図と背景は、骨・カルシウム代謝調節ホルモン（PTH、カルシトニン、ビタミンD3）の標的器官と作用の整理。
+* 出題された内容は、カルシトリオールの小腸における具体的機能。
+* よく出る誤りの形は、PTH分泌を「促進」すると誤認させる記述（正しくは高Ca血症によりネガティブフィードバックでPTH分泌抑制）。
+* 取り違えやすい組を比べると、カルシトリオール＝腸管Ca吸収促進、PTH分泌抑制。PTH＝骨吸収促進、腎Ca再吸収促進、活性型ビタミンD3合成促進。カルシトニン＝血中Ca低下。`,phone:"この問題で問われているのは「カルシトリオール」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",trap:2,aud:[10,25,10,44,11]},{no:33,subj:"薬理",fine:"薬理",label:"【第106回】問33",stem:`テーマ　ニトログリセリンの直下シグナル分子であるsGCの活性化
+次の選択肢のうち、正解はどれか。`,choices:["ニトログリセリンの抗狭心症作用は、アデニル酸シクラーゼ（AC）の活性化ではなくグアニル酸シクラーゼの活性化による","ニトログリセリンは膜結合型グアニル酸シクラーゼではなく、可溶性グアニル酸シクラーゼを活性化する","ニトログリセリンは生体内でNOを遊離し、可溶性グアニル酸シクラーゼを活性化してcGMPを増加させる","PDE3阻害はミルリノンやオルプリノンなどの強心薬の機序である","PDE5を阻害（非活性化）するのがシルデナフィル等であり、ニトログリセリンはPDE5を活性化しない"],answer:3,notType:!1,teach:`【解き方】
+ニトログリセリン → 血管平滑筋でNO放出 → 可溶性グアニル酸シクラーゼ（sGC）活性化 → cGMP増大 → 脱リン酸化による血管拡張。この一連のシグナル伝達系を特定する。
+
+【必要な知識】
+* 用語の解像度 可溶性グアニル酸シクラーゼ（sGC）はヘム構造を持ち、NOが結合することでGTPからcGMPへの変換を触媒する。
+* 出題の意図と背景は、狭心症治療薬の分子メカニズム（NOドナーの標的酵素）の理解。
+* 出題された内容は、ニトログリセリンの直下シグナル分子であるsGCの活性化。
+* よく出る誤りの形は、アデニル酸シクラーゼ（AC）やホスホジエステラーゼ（PDE）活性化とのすり替え。
+* 取り違えやすい組を比べると、ニトログリセリン＝sGC活性化。シルデナフィル＝PDE5阻害。ミルリノン＝PDE3阻害。`,phone:"この一連のシグナル伝達系を特定する。",trap:1,aud:[24,10,42,11,13]},{no:34,subj:"薬理",fine:"薬理",label:"【第106回】問34",stem:`テーマ　下垂体後葉由来の陣痛促進薬の特定
+次の選択肢のうち、正解はどれか。`,choices:["オキシトシンは脳下垂体後葉ホルモンであり、妊娠末期の子宮平滑筋を強力に収縮させて分娩を誘発・促進する","エルゴメトリンは麦角アルカロイド誘導体であり、下垂体後葉ホルモンではない","エストラジオールは卵胞ホルモン（女性ホルモン）であり、下垂体後葉ホルモンではない","ジノプロストンはプロスタグランジンE2製剤であり、下垂体後葉ホルモンではない","プロゲステロンは黄体ホルモンであり、子宮平滑筋を弛緩（妊娠維持）させる方向に働く"],answer:1,notType:!1,teach:`【解き方】
+「脳下垂体後葉ホルモン薬」「妊娠末期の子宮平滑筋収縮」の条件を満たすオキシトシンを即答する。
+
+【必要な知識】
+* 用語の解像度 オキシトシンは視床下部で合成され下垂体後葉から分泌されるペプチドホルモン。エストロゲン存在下で妊娠末期の子宮平滑筋に強く作用して収縮させる。
+* 出題の意図と背景は、子宮運動に作用する薬物の起源（下垂体後葉 vs 麦角アルカロイド vs プロスタグランジン）の区別。
+* 出題された内容は、下垂体後葉由来の陣痛促進薬の特定。
+* よく出る誤りの形は、エルゴメトリン（麦角系）やジノプロストン（PGE2）を下垂体性ホルモンと混同させる誤り。
+* 取り違えやすい組を比べると、オキシトシン＝下垂体後葉ホルモン。エルゴメトリン＝麦角アルカロイド。ジノプロストン＝PGE2誘導体。`,phone:"出題の意図は、子宮運動に作用する薬物の起源（下垂体後葉 vs 麦角アルカロイド vs プロスタグランジン）の区別。",aud:[40,16,15,15,14]},{no:35,subj:"薬理",fine:"薬理",label:"【第106回】問35",stem:`テーマ　H2受容体遮断薬・PPI
+次の選択肢のうち、正解はどれか。`,choices:["H+, K+-ATPaseを阻害して強力に酸分泌を抑えるのは、オメプラゾールやボノプラザンなどである","ラフチジンは胃壁細胞のヒスタミンH2受容体を遮断することにより、胃酸分泌を抑制する","M1受容体を選択的に遮断して酸分泌を抑えるのはピレンゼピンである","EP受容体を「刺激」して粘膜保護や酸抑制を行うのはミソプロストールである","ガストリン遊離を直接抑制する機序はラフチジンの一次的な胃酸分泌抑制機序ではない"],answer:2,notType:!1,teach:`【解き方】
+ラフチジンは「〜チジン」の語尾からヒスタミンH2受容体遮断薬に分類され、壁細胞のH2受容体を遮断して胃酸分泌を抑制する。
+
+【必要な知識】
+* 用語の解像度 ラフチジンはH2遮断作用に加え、仙骨神経刺激やカプサイシン感作受容体（TRPV1）を介した胃粘膜保護作用（CGRP遊離促進）も併せ持つ。
+* 出題の意図と背景は、抗潰瘍薬の薬効群命名規則（-tidine ＝ H2遮断薬）の定着度確認。
+* 出題された内容は、ラフチジンの基本機序（H2受容体遮断）。
+* よく出る誤りの形は、PPI（-prazole）のH+, K+-ATPase阻害やムスカリン受容体遮断との混同。
+* 取り違えやすい組を比べると、ラフチジン・ファモチジン＝H2遮断。オメプラゾール・ボノプラザン＝酸分泌抑制（酵素阻害/P-CAB）。`,phone:"出題の意図は、抗潰瘍薬の薬効群命名規則（-tidine ＝ H2遮断薬）の定着度確認。",trap:1,aud:[22,49,11,9,9]},{no:36,subj:"薬理",fine:"薬理",label:"【第106回】問36",stem:`テーマ　NK1、5-HT3、D2
+次の選択肢のうち、正解はどれか。`,choices:["H1受容体遮断薬（ジフェンヒドラミンなど）は動意病（乗り物酔い）に伴う嘔吐に用いられる","D2受容体遮断薬（メトクロプラミドやドンプリドンなど）はCTZのD2受容体を遮断して制吐作用を示す","アプレピタントは中枢のタキキニンNK1受容体を遮断し、サブスタンスPの結合を妨げることで強力な制吐作用を示す","5-HT3受容体遮断薬（グラニセトロンなど）は抗がん剤投与直後の急性嘔吐に有効である","オピオイドμ受容体刺激はむしろ嘔吐中枢やCTZを刺激して副作用としての悪心・嘔吐を引き起こす"],answer:3,notType:!1,teach:`【解き方】
+アプレピタント（およびホスアプレピタント）は、サブスタンスPが結合するタキキニンNK1受容体を遮断する制吐薬である。
+
+【必要な知識】
+* 用語の解像度 抗悪性腫瘍薬（シスプラチン等）投与に伴う遅発性の嘔吐に対して、サブスタンスPのNK1受容体結合を阻害することで高い制吐効果を発揮する。
+* 出題の意図と背景は、がん化学療法における吐き気コントロール薬の多様な作用受容体の鑑別。
+* 出題された内容は、アプレピタントの標的分子（NK1受容体）。
+* よく出る誤りの形は、グラニセトロン（5-HT3遮断）やメトクロプラミド（D2遮断）の標的との入れ替え。
+* 取り違えやすい組を比べると、アプレピタント＝NK1遮断（遅発性吐き気に強い）。グラニセトロン＝5-HT3遮断（急性吐き気に強い）。`,phone:"出題の意図は、がん化学療法における吐き気コントロール薬の多様な作用受容体の鑑別。",trap:4,aud:[8,12,44,23,13]},{no:37,subj:"薬理",fine:"薬理",label:"【第106回】問37",stem:`テーマ　抗酸化作用、胆汁酸吸着等
+次の選択肢のうち、正解はどれか。`,choices:["ロミタピドは微小体トリグリセリド転送タンパク質（MTP）を阻害し、VLDL合成を抑制する","コレスチラミンは腸管内で胆汁酸を吸着して糞便中へ排泄し、コレステロールの胆汁酸への異化を促進する","クロフィブラートはPPARαを刺激し、トリグリセリドの分解を促進するフィブラート系薬物である","エゼチミブは小腸の小腸コレステロールトランスポーター（NPC1L1）を阻害して吸収を抑える","プロブコールは胆汁酸中へのコレステロール排泄促進とともに強力な抗酸化作用を示し、抗動脈硬化作用を発揮する"],answer:5,notType:!1,teach:`【解き方】
+血清コレステロール低下作用に加えて「強固な抗酸化作用」を持ち、LDLの酸化を防いで抗動脈硬化作用を発揮するプロブコールを選ぶ。
+
+【必要な知識】
+* 用語の解像度 プロブコールはコレステロール異化排泄促進作用と強力な抗酸化作用を持ち、酸化LDLの形成を抑制して黄色腫退縮・動脈硬化抑制をもたらす。
+* 出題の意図と背景は、単なる脂質数値の低下だけでなく、動脈硬化病変に対する直接的アプローチ（抗酸化）を有する薬物の性質理解。
+* 出題された内容は、プロブコールの二大特徴（コレステロール低下＋抗酸化作用）。
+* よく出る誤りの形は、エゼチミブ（NPC1L1阻害）やコレスチラミン（胆汁酸結合）の抗酸化作用の欠如を見落とす誤り。
+* 取り違えやすい組を比べると、プロブコール＝コレステロール排泄促進＋抗酸化作用（QT延長に注意）。エゼチミブ＝小腸コレステロールトランスポーター（NPC1L1）阻害。`,phone:"出題の意図は、単なる脂質数値の低下だけでなく、動脈硬化病変に対する直接的アプローチ（抗酸化）を有する薬物の性質理解。",trap:4,aud:[12,11,10,23,44]},{no:38,subj:"薬理",fine:"薬理",label:"【第106回】問38",stem:`テーマ　ドルゾラミドの炭酸脱水酵素阻害による房水産生抑制作用
+次の選択肢のうち、正解はどれか。`,choices:["ピロカルピンはムスカリンM3受容体を刺激して毛様体筋を収縮させ、主流出路（線維柱帯）からの房水流出を促進する","ブナゾシンはα1受容体を遮断して、葡萄膜強膜流出路（副流出路）からの房水流出を促進する","ビマトプロストはプロスタグランジンF2α誘導体であり、葡萄膜強膜流出路からの房水流出を促進する","リパスジルはRhoキナーゼ（ROCK）を阻害して線維柱帯細胞の細胞骨格を変化させ、房水流出を促進する","ドルゾラミドは毛様体の炭酸脱水酵素を阻害し、房水の産生を抑制することによって眼圧を低下させる"],answer:5,notType:!1,teach:`【解き方】
+「眼房水産生の抑制」「炭酸脱水酵素阻害薬」から、ドルゾラミド（またはブリンゾラミド）を同定する。
+
+【必要な知識】
+* 用語の解像度 毛様体上皮の炭酸脱水酵素（CA）を阻害すると、HCO3-の生成が抑えられ、それに伴う水分の流出（房水産生）が減少し眼圧が低下する。
+* 出題の意図と背景は、緑内障における房水動態（産生抑制 vs 流出促進）と各薬物のターゲット酵素・受容体の整理。
+* 出題された内容は、ドルゾラミドの炭酸脱水酵素阻害による房水産生抑制作用。
+* よく出る誤りの形は、リパスジル（ROCK阻害）やビマトプロスト（PG誘導体は、流出促進）との機構のすり替え。
+* 取り違えやすい組を比べると、ドルゾラミド＝炭酸脱水酵素阻害（房水産生抑制）。リパスジル＝ROCK阻害（主流出路流出促進）。ビマトプロスト＝FP受容体刺激（副流出路流出促進）。`,phone:"出題の意図は、緑内障における房水動態（産生抑制 vs 流出促進）と各薬物のターゲット酵素・受容体の整理。",aud:[13,17,18,13,39]},{no:39,subj:"薬理",fine:"薬理",label:"【第106回】問39",stem:`テーマ　抗体医薬
+次の選択肢のうち、正解はどれか。`,choices:["EGFRを標的とする抗体医薬にはセツキシマブやパニツムマブなどがある","HER2を標的とする抗体医薬にはトラスツズマブやペルツズマブなどがある","mTORを標的とする低分子薬にはエベロリムスやテムシロリムスなどがある","VEGF（リガンド）を標的として結合・中和する抗体医薬はベバシズマブである","ラムシルマブは血管内皮増殖因子受容体2型（VEGFR-2）に結合し、がんの血管新生を阻害する"],answer:5,notType:!1,teach:`【解き方】
+ラムシルマブ（Ramucirumab）は、血管内皮増殖因子受容体2型（VEGFR-2）に対するヒト型モノクローナル抗体である。
+
+【必要な知識】
+* 用語の解像度 VEGFR-2に特異的に結合してVEGF-A, C, Dの結合を阻害し、腫瘍血管の内皮細胞増殖や管腔形成（血管新生）を強力に抑制する。
+* 出題の意図と背景は、血管新生阻害薬におけるリガンド抗体（ベバシズマブ）と受容体抗体（ラムシルマブ）の分子ターゲットの区別。
+* 出題された内容は、ラムシルマブの結合分子（VEGFR-2）。
+* よく出る誤りの形は、VEGFそのものを捕獲するベバシズマブや、HER2（トラスツズマブ）、EGFR（セツキシマブ）との混同。
+* 取り違えやすい組を比べると、ラムシルマブ＝VEGFR-2（受容体）を阻害。ベバシズマブ＝VEGF（リガンド）を捕獲。`,phone:"この問題で問われているのは「抗体医薬」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",trap:2,aud:[11,27,13,11,38]},{no:40,subj:"薬理",fine:"薬理",label:"【第106回】問40",stem:`テーマ　AChE
+次の選択肢のうち、正解はどれか。`,choices:["ベタネコールはカルバモイル基とβ位メチル基を有するため、コリンエステラーゼにより分解を受けない","カルバコールはカルバモイル基を有するため、コリンエステラーゼによる加水分解に対して強い耐性を示す","メタコリンはβ位にメチル基を有するため、アセチルコリンよりもコリンエステラーゼ分解を受けにくい","アセチルコリンは未修飾のアセチル基とコリンからなり、コリンエステラーゼにより最も急速に加水分解される","ピロカルピンはコリンエステル構造自体を持たないアルカロイドであり、コリンエステラーゼで分解されない"],answer:4,notType:!1,teach:`【解き方】
+カルバモイル基（-CO-NH2）を持つカルバコールやベタネコールは分解されにくい。β位にメチル基を持つメタコリンも耐性が増す。何も置飾のないアセチルコリン（ACh）が最も加水分解を受けやすい。
+
+【必要な知識】
+* 用語の解像度 アセチル基のエステル結合はAChEにより極めて速やかに加水分解（半減期数ミリ秒）される。カルバモイル化されたエステルはAChEとの再解離が遅いため水解耐性を持つ。
+* 出題の意図と背景は、化学構造（カルバモイル基・β位メチル基）が薬物代謝酵素耐性に与える立体・電子影響の理解。
+* 出題された内容は、直接作用型コリン作動薬のAChE分解感受性の比較。
+* よく出る誤りの形は、カルバコールやベタネコールを加水分解を受けやすいと誤認するパターン。
+* 取り違えやすい組を比べると、アセチルコリン＝AChE分解「大」、Mus/Nic同等。ベタネコール＝AChE分解「無（耐性）」、Mus選択的。`,phone:"カルバモイル基（-CO-NH2）を持つカルバコールやベタネコールは分解されにくい。β位にメチル基を持つメタコリンも耐性が増す。",trap:1,aud:[24,12,11,42,11]},{no:41,subj:"薬剤",fine:"薬剤",label:"【第106回】問41",stem:`テーマ　単純拡散を規定する支配的推進力（濃度勾配）
+次の選択肢のうち、正解はどれか。`,choices:["単純拡散による薬物の細胞膜透過は、膜両側の薬物濃度勾配に従って高濃度側から低濃度側へ移動する","単純拡散は担体を介さないため飽和現象を示さず、Michaelis-Menten式には従わない（直線関係）","単純拡散にトランスポーター（輸送担体）は関与しない","単純拡散は熱運動に基づく物理現象であり、ATPの加水分解エネルギーを利用しない","単純拡散は脂質二重層を介した溶質の透過であり、タンパク質ごとの取り込み（エンドサイトーシス等）とは異なる"],answer:1,notType:!1,teach:`【解き方】
+受動輸送の一種である単純拡散は、エネルギー不要で、担体（トランスポーター）を介さず、膜両側の「濃度勾配に従って」移動する。
+
+【必要な知識】
+* 用語の解像度 Fickの拡散第一法則（dQ/dt = -D・A・dP/dx）に従い、透過速度は膜両側の薬物濃度差に直接比例する。飽和現象は生じない。
+* 出題の意図と背景は、膜透過メカニズム（単純拡散、促進入性輸送、能動輸送、胞飲作用）の基礎物理化学的ルールの定着。
+* 出題された内容は、単純拡散を規定する支配的推進力（濃度勾配）。
+* よく出る誤りの形は、飽和性（Michaelis-Menten式）やATPエネルギー依存性を単純拡散の性質とする記述。
+* 取り違えやすい組を比べると、単純拡散＝非飽和・濃度勾配依存・エネルギー不要。能動輸送＝飽和あり・逆勾配輸送可能・ATP消費。`,phone:"出題の意図は、膜透過メカニズム（単純拡散、促進入性輸送、能動輸送、胞飲作用）の基礎物理化学的ルールの定着。",trap:2,aud:[44,24,10,11,11]},{no:42,subj:"薬剤",fine:"薬剤",label:"【第106回】問42",stem:`テーマ　各種経口剤形と坐剤における肝通過回避能力の比較
+次の選択肢のうち、正解はどれか。`,choices:["経口徐放錠は小腸から吸収されるため、強力な肝初回通過効果を受ける","口腔内崩壊錠は口の中で崩壊するが結局は唾液とともに飲み込まれて小腸から吸収されるため、肝初回通過効果を受ける","腸溶錠は腸内で溶解し小腸から吸収されるため、肝初回通過効果を回避できない","経口ゼリー剤は飲み込まれて消化管から吸収されるため、肝初回通過効果を受ける","坐剤（直腸適用）は、下部直腸から吸収されることで門脈を通らずに systemic circulation（全身循環）へ至り、肝初回通過効果を回避できる"],answer:5,notType:!1,teach:`【解き方】
+坐剤（特に下部直腸からの吸収）は、中・下直腸静脈経由で門脈を経ずに下大静脈へ入るため、肝初回通過効果を部分的に回避できる。
+
+【必要な知識】
+* 用語の解像度 直腸上部からの吸収は門脈へ入るが、直腸下部からの吸収は下直腸静脈・内腸骨静脈を経て全身循環に入るため肝通過を回避する。
+* 出題の意図と背景は、剤形設計による薬物代謝回避および全身移行率（バイオアベイラビリティ）向上の工夫。
+* 出題された内容は、各種経口剤形と坐剤における肝通過回避能力の比較。
+* よく出る誤りの形は、口腔内崩壊錠や経口ゼリーを「肝初回通過回避できる」と勘違いする誤り（飲み込むため小腸で吸収され門脈へ行く）。
+* 取り違えやすい組を比べると、坐剤・舌下錠・経皮吸収製剤＝肝初回通過回避可能。口腔内崩壊錠・経口徐放錠＝小腸吸収のため回避不可。`,phone:"坐剤（特に下部直腸からの吸収）は、中・下直腸静脈経由で門脈を経ずに下大静脈へ入るため、肝初回通過効果を部分的に回避できる。",trap:2,aud:[12,28,14,15,31]},{no:43,subj:"薬剤",fine:"薬剤",label:"【第106回】問43",stem:`テーマ　血漿容積と組織容積および濃度比を用いたVdの公式
+次の選択肢のうち、正解はどれか。`,choices:["Vp・Cp ＋ Vt・Ct は体内全薬物量 X を表す式であり、分布容積 Vd そのものではない","分布容積 Vd を表す正しい式は Vd ＝ Vp ＋ Vt・(Ct/Cp) である","濃度比が Cp/Ct と逆転しており、組織への分配の強さが正しく反映されない","組織部分の容積を加算すべきところを引き算にしており誤りである","引き算かつ濃度比が逆転しており誤りである"],answer:2,notType:!1,teach:`【解き方】
+全身の薬物量 X = Vd・Cp = Vp・Cp + Vt・Ct。両辺を Cp で割ると Vd = Vp + Vt・(Ct / Cp) と導出される。
+
+【必要な知識】
+* 用語の解像度 分布容積（Vd）は薬物が血漿中濃度と同じ濃度で全身に分布したと仮定したの見かけの容積。血漿容積Vp、組織容積Vt、各濃度Ct, Cpの関係で表される。
+* 出題の意図と背景は、体内薬物動態パラメータ（Vd）の生理学的モデルに基づく定義式の正確な導出・選別。
+* 出題された内容は、血漿容積と組織容積および濃度比を用いたVdの公式。
+* よく出る誤りの形は、Ct/Cp の比率を Cp/Ct と逆にする誤りや、引き算にする誤り。
+* 取り違えやすい組を比べると、Vd = Vp + Vt・(Ct/Cp) ＝ Vp + Vt・(fu / fut)（fuは血漿中非結合形分率、futは組織内非結合形分率）。`,phone:"全身の薬物量 X = Vd・Cp = Vp・Cp + Vt・Ct。",trap:3,aud:[10,46,24,9,11]},{no:44,subj:"薬剤",fine:"薬剤",label:"【第106回】問44",stem:`テーマ　チザニジン・テオフィリン等
+次の選択肢のうち、正解はどれか。`,choices:["エスシタロプラムは主としてCYP2C19およびCYP3A4で代謝され、CYP1A2への強い阻害作用はない","セルトラリンは多様なCYPで代謝されるが、チザニジンの代謝を致命的に阻害するCYP1A2強阻害薬ではない","パロキセチンは主にCYP2D6を強力に阻害するSSRIである","フルボキサミンはCYP1A2を強力に阻害するため、チザニジンの代謝を抑えて著しい血中濃度上昇を招く（併用禁忌）","ミルナシプランはSNRIであり、CYP分子種に対する顕著な阻害作用を持たない"],answer:4,notType:!1,teach:`【解き方】
+チザニジンは主にCYP1A2で代謝されるため、強力なCYP1A2阻害薬であるフルボキサミン（SSRI）との併用は急激な血中濃度上昇・血圧低下を引き起こし併用禁忌である。
+
+【必要な知識】
+* 用語の解像度 フルボキサミンはCYP1A2を強力に阻害する。チザニジンのAUCを数十倍に増大させ、著しい低血圧や鎮静を引き起こすため厳重禁忌。
+* 出題の意図と背景は、臨床で極めて重要な併用禁忌（CYP1A2阻害に基づく相互作用）の知識。
+* 出題された内容は、チザニジンの代謝酵素（CYP1A2）を阻害する代表的SSRIの特定。
+* よく出る誤りの形は、他のSSRI（パロキセチンは、CYP2D6阻害、セルトラリン等）をCYP1A2阻害薬と勘違いする誤り。
+* 取り違えやすい組を比べると、フルボキサミン＝CYP1A2強阻害。パロキセチン＝CYP2D6強阻害。`,phone:"この問題で問われているのは「チザニジン・テオフィリン等」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",trap:3,aud:[12,11,21,44,12]},{no:45,subj:"薬剤",fine:"薬剤",label:"【第106回】問45",stem:`テーマ　選択肢の中からグルクロン酸抱合と腸内脱抱合による腸肝循環を示す薬物の選別
+次の選択肢のうち、正解はどれか。`,choices:["アルベカシンは水溶性が高く、ほとんど代謝を受けずに未変化体のまま腎臓から排泄される","イソニアジドは肝臓でN-アセチル化代謝を受け、主に尿中へ排泄される","エナラプリルはエステラーゼで脱エステル化されて活性体エナラプリラトとなり、主に腎臓から排泄される","オセルタミビルはエステラーゼで加水分解され、活性代謝物として腎排泄される","モルヒネは肝臓でグルクロン酸抱合を受け胆汁中に排泄された後、腸内細菌のβ-グルクロニダーゼにより脱抱合されて再吸収（腸肝循環）される"],answer:5,notType:!1,teach:`【解き方】
+モルヒネは肝臓でグルクロン酸抱合（モルヒネ-6-グルクロニド等）を受け、胆汁中に排泄された後、腸内細菌のβ-グルクロニダーゼで脱抱合されて遊離型となり、再吸収（腸肝循環）される。
+
+【必要な知識】
+* 用語の解像度 腸肝循環は薬物（またはその抱合体）が胆汁中に排泄され、腸管内で解離・再吸収されて血中半減期の延長や二峰性の血中濃度パターンを示す現象。
+* 出題の意図と背景は、代表的な腸肝循環薬物（モルヒネ、インドメタシン、ワルファリン等）の運命理解。
+* 出題された内容は、選択肢の中からグルクロン酸抱合と腸内脱抱合による腸肝循環を示す薬物の選別。
+* よく出る誤りの形は、水溶性で未変化体のまま腎排泄されるアミノグリコシド系（アルベカシン）などを腸肝循環すると誤認する記述。
+* 取り違えやすい組を比べると、モルヒネ＝脂溶性高・グルクロン酸抱合後胆汁排泄・腸肝循環あり。アルベカシン＝水溶性・未変化体腎排泄。`,phone:"出題の意図は、代表的な腸肝循環薬物（モルヒネ、インドメタシン、ワルファリン等）の運命理解。",trap:1,aud:[22,13,12,11,42]},{no:46,subj:"薬剤",fine:"薬剤",label:"【第106回】問46",stem:`テーマ　線形モデルにおいて投与量に伴って値が大きくなる項目
+次の選択肢のうち、正解はどれか。`,choices:["tmax（最高血中濃度到達時間）は吸消失速度定数のみで決定され、線形動態では投与量に依存せず一定である","消失速度（dX/dt = ke ・ X）は、体内薬物量 X に直接比例するため、投与量に比例して変化（増大）する","消失速度定数 (ke) は各薬物固有の比例定数であり、線形動態では投与量によらず一定である","消失半減期 (t1/2 = 0.693 / ke) は定数のみで構成されるため、投与量によらず一定である","全身クリアランス (CL = ke ・ Vd) は線形動態では投与量によらず一定である"],answer:2,notType:!1,teach:`【解き方】
+線形動態（一次反応速度式）では、速度定数 (ke)、半減期 (t1/2)、クリアランス (CL)、tmax は「投与量によらず一定」である。一方、速度そのもの（消失速度 v = ke ・ X）は「投与量（体内量X）に直接比例」して変化する。
+
+【必要な知識】
+* 用語の解像度 線形パラメータ（定数）と動態量（速度や濃度）の区別。消失速度 dX/dt = -ke ・ X であり、X（投与量に比例）が増えれば消失速度も増大する。
+* 出題の意図と背景は、線形薬物動態の本質（定数成分と比例成分の明確な判別）の理解確認。
+* 出題された内容は、線形モデルにおいて投与量に伴って値が大きくなる項目。
+* よく出る誤りの形は、消失速度定数 (ke) や半減期が量に応じて変化すると錯覚させる非線形モデルとの混同。
+* 取り違えやすい組を比べると、消失速度（mg/h）＝量に比例して変化。消失速度定数（1/h）＝一定。全身クリアランス（L/h）＝一定。`,phone:"線形動態（一次反応速度式）では、速度定数 (ke)、半減期 (t1/2)、クリアランス (CL)、tmax は「投与量によらず一定」である。",trap:3,aud:[13,35,27,13,12]},{no:47,subj:"薬剤",fine:"薬剤",label:"【第106回】問47",stem:`テーマ　目的とするCssを達成するための維持注入速度の算出し
+次の選択肢のうち、正解はどれか。`,choices:["投与速度 10 mg/h では、Css ＝ 10 / 40 ＝ 0.25 mg/L となり、目標の 0.50 mg/L に達しない","k0 ＝ CL × Css ＝ 40 L/h × 0.50 mg/L ＝ 20 mg/h であり、目標濃度を維持するための正確な投与速度である","30 mg/h では Css ＝ 0.75 mg/L となり過大となる","40 mg/h では Css ＝ 1.0 mg/L となり過大となる","80 mg/h は CL を Css で除算した誤計算による数値である"],answer:2,notType:!1,teach:`【解き方】
+定常状態においては「投与速度 ＝ 消失速度」が成立する。公式は、k0 ＝ CL × Css。
+与えられた値は、CL ＝ 40 L/h、Css ＝ 0.50 mg/L。
+計算は、k0 ＝ 40 × 0.50 ＝ 20 mg/h。正答は「20」である選択肢2。
+
+【必要な知識】
+* 用語の解像度 点滴静注時の定常状態血中濃度 Css は、注入速度 k0 を全身クリアランス CL で割ることで得られる（Css = k0 / CL）。
+* 出題の意図と背景は、TDM（薬物血中濃度モニタリング）の基本となる点滴速度計算の正確性。
+* 出題された内容は、目的とするCssを達成するための維持注入速度の算出し。
+* よく出る誤りの形は、クリアランスをCssで割ってしまう計算ミス（40 / 0.50 = 80）。
+* 取り違えやすい組を比べると、維持量（k0）＝ CL × Css。初回負荷量（Vd × Css）。`,phone:"定常状態においては「投与速度 ＝ 消失速度」が成立する。公式は、k0 ＝ CL × Css。",trap:5,aud:[11,34,12,15,28]},{no:48,subj:"薬剤",fine:"薬剤",label:"【第106回】問48",stem:`テーマ　経口MRTと静注MRTの差からMATを算出する思考
+次の選択肢のうち、正解はどれか。`,choices:["1.0 h は単純な減算ミスまたは誤った加減算による値である","1.5 h は正しくないモーメント計算に基づく値である","平均吸収時間 MAT ＝ MRT(経口) － MRT(静注) ＝ 6.0 － 4.0 ＝ 2.0 h である","10.0 h は両者を加算してしまった誤り（6.0 + 4.0 = 10.0）である","24.0 h は両者を乗算してしまった誤り（6.0 × 4.0 = 24.0）である"],answer:3,notType:!1,teach:`【解き方】
+非静脈内投与（経口）の平均滞留時間 MRT(po) は、静脈内投与の MRT(iv) に平均吸収時間 MAT を足したものになる。
+公式は、MRT(po) ＝ MRT(iv) ＋ MAT
+したがって、MAT ＝ MRT(po) － MRT(iv) ＝ 6.0 h － 4.0 h ＝ 2.0 h。正答は選択肢3。
+
+【必要な知識】
+* 用語の解像度 MRTは薬物分子が体内に滞留する平均時間。経口投与では「吸収にかかる平均時間（MAT）」が足し合わされる。
+* 出題の意図と背景は、モデル依存しないモーメント解析概念の理解と加算性の活用。
+* 出題された内容は、経口MRTと静注MRTの差からMATを算出する思考。
+* よく出る誤りの形は、静注と経口の値を掛け合わせたり割ったりする誤った試行。
+* 取り違えやすい組を比べると、MAT ＝ MRT(経口) － MRT(静注)。MIT（溶出時間）が含まれる場合は MRT(経口) ＝ MRT(静注) ＋ MAT ＋ MIT。`,phone:"出題の意図は、モデル依存しないモーメント解析概念の理解と加算性の活用。",aud:[15,15,41,14,15]},{no:49,subj:"薬剤",fine:"薬剤",label:"【第106回】問49",stem:`テーマ　Higuchiモデル特有の累積放出プロファイル（平方根法則）
+次の選択肢のうち、正解はどれか。`,choices:["一定速度で直線的に放出されるプロファイル（0次放出）は、膜制御型や浸透圧ポンプ型製剤で見られる","放出速度が途中で加速する下に凸の曲線は、通常の徐放マトリックスの放出挙動とは異なる","S字状（シグモイド）の放出曲線は、崩壊遅延や多層構造コーティング膜の溶解に伴う挙動である","エチルセルロースマトリックスからの薬物放出はHiguchi式（時間にともない速度低下）に従い、上に凸の累積放出曲線（4）を示す","初期に大量放出（バースト）した後に完全に平坦化する挙動は、表面付着薬物の即放と骨格の非溶解を表す"],answer:4,notType:!1,teach:`【解き方】
+不溶性高分子（エチルセルロース）マトリックスに分散した薬物の放出量は、時間の平方根（tの0.5乗）に比例する（Higuchi式はQ = k・t^0.5）。累積放出率のグラフは時間とともに傾きが平坦になる「上に凸の曲線（4）」をとる。
+
+【必要な知識】
+用語の解像度 Higuchi式では、時間が経つほどマトリックス内部の拡散距離が長くなるため、放出速度（dQ/dt）は低下していく。
+出題の意図と背景は、徐放性製剤の数理モデル（0次放出 vs Higuchiモデル）のグラフ的理解。
+出題された内容は、Higuchiモデル特有の累積放出プロファイル（平方根法則）。
+よく出る誤りの形は、0次放出（恒常的速度で直線的に出るグラフ1）との混同。
+取り違えやすい組を比べると、浸透圧ポンプ型＝0次放出（直線的）。マトリックス型（Higuchi）＝√tに比例（上に凸の曲線上昇）。`,fig:{svg:'<svg viewBox="0 0 340 96" role="img" aria-label="累積放出プロファイルを示す5つのグラフ"><g transform="translate(0,6)"><line x1="6" y1="56" x2="60" y2="56" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="6" y1="56" x2="6" y2="4" stroke="#475569" stroke-width="1.5" fill="none"/><path d="M6 54 L58 8" stroke="#0284c7" stroke-width="2.2" fill="none"/></g><g transform="translate(68,6)"><line x1="6" y1="56" x2="60" y2="56" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="6" y1="56" x2="6" y2="4" stroke="#475569" stroke-width="1.5" fill="none"/><path d="M6 54 Q42 50 58 6" stroke="#0284c7" stroke-width="2.2" fill="none"/></g><g transform="translate(136,6)"><line x1="6" y1="56" x2="60" y2="56" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="6" y1="56" x2="6" y2="4" stroke="#475569" stroke-width="1.5" fill="none"/><path d="M6 54 C24 52 34 14 58 8" stroke="#0284c7" stroke-width="2.2" fill="none"/></g><g transform="translate(204,6)"><line x1="6" y1="56" x2="60" y2="56" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="6" y1="56" x2="6" y2="4" stroke="#475569" stroke-width="1.5" fill="none"/><path d="M6 54 Q14 12 58 8" stroke="#0284c7" stroke-width="2.2" fill="none"/></g><g transform="translate(272,6)"><line x1="6" y1="56" x2="60" y2="56" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="6" y1="56" x2="6" y2="4" stroke="#475569" stroke-width="1.5" fill="none"/><path d="M6 54 L16 10 L58 10" stroke="#0284c7" stroke-width="2.2" fill="none"/></g><text x="26" y="86" font-size="11" fill="#1e293b">1</text><text x="94" y="86" font-size="11" fill="#1e293b">2</text><text x="162" y="86" font-size="11" fill="#1e293b">3</text><text x="230" y="86" font-size="11" fill="#1e293b">4</text><text x="298" y="86" font-size="11" fill="#1e293b">5</text></svg>'},phone:"この問題で問われているのは「Higuchiモデル特有の累積放出プロファイル（平方根法則）」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",trap:1,aud:[21,12,9,47,11]},{no:50,subj:"薬剤",fine:"薬剤",label:"【第106回】問50",stem:`テーマ　高分子粘度プロットにおける極限粘度のグラフ読解
+次の選択肢のうち、正解はどれか。`,choices:["還元粘度対濃度プロットの濃度 0 への外挿値（y切片）を読み取ると 1.0 × 10^-6 mL/g となり、これが極限粘度 [η] である","1.5 は濃度 0.02 g/mL における還元粘度の値であり、極限粘度ではない","2.0 は濃度 0.04 g/mL における還元粘度の値である","2.5 は濃度 0.06 g/mL における還元粘度の値である","3.0 は濃度 0.08 g/mL における還元粘度の値である"],answer:1,notType:!1,teach:`【解き方】
+還元粘度（ηsp/c）を縦軸、高分子濃度（c）を横軸にとり、濃度 c → 0 へ外挿したときの y切片の値が「極限粘度 [η]」である。
+グラフ上の直線が（c = 0.02, 1.5）、（c = 0.04, 2.0）、（c = 0.06, 2.5）を通る場合、傾きは (2.0 - 1.5) / 0.02 = 25。
+y切片（c = 0）＝ 1.5 - (25 × 0.02) ＝ 1.0。正答は 1.0 を示す選択肢1。
+
+【必要な知識】
+用語の解像度 極限粘度 [η] ＝ lim (c→0) (ηsp / c)。高分子の固有の分子量や形態を反映する極限値。
+出題の意図と背景は、物理薬剤学における粘度パラメータの定義と、直線グラフの外挿・切片読み取り能力。
+出題された内容は、高分子粘度プロットにおける極限粘度のグラフ読解。
+よく出る誤りの形は、特定の濃度（例えば0.04g/mL）における還元粘度の値（2.0など）をそのまま極限粘度と答えてしまう誤り。
+取り違えやすい組を比べると、相対粘度（ηr）、比粘度（ηsp = ηr - 1）、還元粘度（ηsp / c）、極限粘度（[η] = c→0の切片）。`,fig:{svg:'<svg viewBox="0 0 340 214" role="img" aria-label="還元粘度対濃度プロット"><line x1="50" y1="176" x2="326" y2="176" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="50" y1="176" x2="50" y2="12" stroke="#475569" stroke-width="1.5" fill="none"/><line x1="50" y1="123" x2="320" y2="20" stroke="#0284c7" stroke-width="2"/><line x1="50" y1="123" x2="118" y2="97" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 3"/><circle cx="50" cy="123" r="4" fill="#dc2626"/><circle cx="118" cy="97" r="3.5" fill="#0284c7"/><circle cx="185" cy="71" r="3.5" fill="#0284c7"/><circle cx="253" cy="45" r="3.5" fill="#0284c7"/><circle cx="320" cy="20" r="3.5" fill="#0284c7"/><text x="56" y="116" font-size="11" fill="#1e293b">1.0（y切片）</text><text x="52" y="12" font-size="11" fill="#1e293b">還元粘度（×10^-6 mL/g）</text><text x="24" y="26" font-size="11" fill="#1e293b">3</text><text x="24" y="75" font-size="11" fill="#1e293b">2</text><text x="24" y="127" font-size="11" fill="#1e293b">1</text><text x="38" y="180" font-size="11" fill="#1e293b">0</text><text x="104" y="192" font-size="11" fill="#1e293b">0.02</text><text x="172" y="192" font-size="11" fill="#1e293b">0.04</text><text x="240" y="192" font-size="11" fill="#1e293b">0.06</text><text x="306" y="192" font-size="11" fill="#1e293b">0.08</text><text x="238" y="208" font-size="11" fill="#1e293b">濃度（g/mL）</text></svg>'},phone:"グラフ上の直線が（c = 0.02, 1.5）、（c = 0.04, 2.0）、（c = 0.06, 2.5）を通る場合、傾きは (2.0 - 1.5) / 0.02 = 25。y切片（c = 0）＝ 1.5 - (25 × 0.02) ＝ 1.0。",trap:3,aud:[37,13,26,10,14]},{no:51,subj:"薬剤",fine:"薬剤",label:"【第106回】問51",stem:`テーマ　拡張係数 S の不等式を用いた固液界面張力上限の計算
+次の選択肢のうち、正解はどれか。`,choices:["256 mN/m は条件を満たすが、拡張濡れが成立する「最大値」ではない","440 mN/m は最大値の計算結果として不適切である","拡張濡れの成立条件 S ＝ γS － γL － γSL ≧ 0 より、γSL ≦ 585 － 73 ＝ 512 mN/m となり、最大値は 512 mN/m である","585 mN/m は固体の表面張力 γS そのものの数値である","658 mN/m は γS と γL を単純加算した誤った値（585 + 73）である"],answer:3,notType:!1,teach:`【解き方】
+拡張濡れが成立する条件は、拡張係数 S ≧ 0 である。
+公式は、S ＝ γS － (γL ＋ γSL) ≧ 0
+変形するとは、γSL ≦ γS － γL
+与えられた値は、固体表面張力 γS ＝ 585 mN/m、水の表面張力 γL ＝ 73 mN/m。
+計算は、γSL ≦ 585 － 73 ＝ 512 mN/m。最大値は 512 mN/m（選択肢3）。
+
+【必要な知識】
+* 用語の解像度 濡れには付着濡れ（接触角θ<180°）、浸漬濡れ（θ<90°）、拡張濡れ（θ=0°）があり、拡張濡れは水滴が薄く広がる現象。
+* 出題の意図と背景は、界面化学における表面張力・界面張力と濡れの熱力学的条件の理解。
+* 出題された内容は、拡張係数 S の不等式を用いた固液界面張力上限の計算。
+* よく出る誤りの形は、γS と γL を足してしまう計算ミス（585 + 73 = 658）。
+* 取り違えやすい組を比べると、拡張濡れ＝S = γS - γL - γSL ≧ 0。Youngの式＝γS = γSL + γL・cosθ。`,phone:"拡張濡れが成立する条件は、拡張係数 S ≧ 0 である。公式は、S ＝ γS － (γL ＋ γSL) ≧ 0 変形するとは、γSL ≦ γS － γL 与えられた値は、固体表面張力 γS ＝ 585 mN/m、水の表面張力 γL ＝ 73 mN/m。",trap:5,aud:[9,11,47,11,22]},{no:52,subj:"薬剤",fine:"薬剤",label:"【第106回】問52",stem:`テーマ　ポビドンの構造化学的特徴（ピロリドン構造）
+次の選択肢のうち、正解はどれか。`,choices:["示された構造はN-ビニル-2-ピロリドンの重合体であるポビドン（ポリビニルピロリドン）である","ヒプロメロース（HPMC）はセルロースのヒドロキシプロピルエーテルおよびメチルエーテルである","メチルセルロース（MC）はセルロースの水酸基の一部をメチル化した高分子である","カルメロース（CMC）はセルロースにカルボキシメチル基を導入した高分子である","アラビアゴムは多糖類を主成分とする天然高分子である"],answer:1,notType:!1,teach:`【解き方】
+構造式中のラクタム環（5員環のラクタム＝2-ピロリドン）とN-ビニル基の重合体構造から、ポビドン（ポリビニルピロリドンは、PVP）を特定する。
+
+【必要な知識】
+用語の解像度 ポビドンはN-ビニル-2-ピロリドンの重合体。水およびエタノールに可溶な結合剤・懸濁化剤・分散剤。
+出題の意図と背景は、製剤添加剤として汎用される合成高分子の構造式識別。
+出題された内容は、ポビドンの構造化学的特徴（ピロリドン構造）。
+よく出る誤りの形は、セルロース誘導体（ヒプロメロース、MC、CMC）などの糖骨格高分子との混同。
+取り違えやすい組を比べると、ポビドン＝ピロリドン環を持つ合成高分子。カルメロース＝セルロース骨格にカルボキシメチル基。`,phone:"出題の意図は、製剤添加剤として汎用される合成高分子の構造式識別。",aud:[46,15,14,13,12]},{no:53,subj:"薬剤",fine:"薬剤",label:"【第106回】問53",stem:`テーマ　クリーム剤の構成様式（乳化半固形）
+次の選択肢のうち、正解はどれか。`,choices:["軟膏剤は、薬物を基剤に溶解又は分散させた半固形の製剤であり、「乳化した」という点は必須定義ではない","クリーム剤は、水中油型（O/W）又は油中水型（W/O）に乳化した半固形の皮膚に適用する製剤である","ゲル剤は、水性液体又は油性液体を増粘・ゲル化させた半固形の製剤である","ローション剤は、薬物を水性液に溶解又は乳化・懸濁させた液状の皮膚適用製剤である","リニメント剤は、皮膚にすり込んで用いる液状又はドロドロした液状の製剤である"],answer:2,notType:!1,teach:`【解き方】
+「水中油型（O/W）又は油中水型（W/O）に乳化した半固形の皮膚適用製剤」という日局の定義から、クリーム剤を即答する。
+
+【必要な知識】
+* 用語の解像度 クリーム剤は乳化型半固形製剤。油脂性基剤主体の「軟膏剤」や、水性/油性液体を増粘させた「ゲル剤」と定義上明確に区別される。
+* 出題の意図と背景は、日本薬局方通則・製剤総則における製剤定義の正確な把握。
+* 出題された内容は、クリーム剤の構成様式（乳化半固形）。
+* よく出る誤りの形は、軟膏剤（疎水性/親水性基剤に溶解・分散させた半固形）を乳化物と誤認する誤り。
+* 取り違えやすい組を比べると、クリーム剤＝乳化した半固形。軟膏剤＝基剤に溶解・分散した半固形。ゲル剤＝水性/油性液体のクロスリンク等の半固形。`,phone:"出題の意図は、日本薬局方通則・製剤総則における製剤定義の正確な把握。",trap:1,aud:[22,44,10,11,13]},{no:54,subj:"薬剤",fine:"薬剤",label:"【第106回】問54",stem:`テーマ　プレフィルドシリンジの構造特性と外観
+次の選択肢のうち、正解はどれか。
+
+【図の内容（言葉による定義）】
+図の容器は、キャップ・筒身・プランジャー（押子）から構成され、あらかじめ薬液が充填されていて、そのまま投与できる注射器型の容器である。`,choices:["アンプルは、溶融封入されたガラス製の小型液状注射剤容器である","カートリッジは、専用の注射器（ペン型投与器など）に装着して用いる薬液充填済みの管状容器である","ダブルバッグは、複数の小袋が隔壁で仕切られ、使用時に開通・混合する点滴バッグである","図に示された、あらかじめシリンジ内に薬液が充填されプランジャーを備えた容器はプレフィルドシリンジである","バイアルは、ゴム栓をアルミキャップで固定したガラス製又はプラスチック製の注射剤容器である"],answer:4,notType:!1,teach:`【解き方】
+あらかじめ薬液が充填され、キャップ、筒身、プランジャー（押子）から構成され、そのまま投与できる注射器型の容器図は「プレフィルドシリンジ」である。
+
+【必要な知識】
+用語の解像度 プレフィルドシリンジ製剤は、医療事故防止（吸い上げ間違い防止）・無菌性確保・緊急時迅速投与を目的としたあらかじめ薬液が充填されたシリンジ。
+出題の意図と背景は、医療現場における安全・迅速投与を支える特殊容器製剤の判別。
+出題された内容は、プレフィルドシリンジの構造特性と外観。
+よく出る誤りの形は、専用投与器にセットして用いる「カートリッジ」との区別。
+取り違えやすい組を比べると、プレフィルドシリンジ＝シリンジと薬液が一体化。カートリッジ＝自己注射用ペンデバイス等にセットする薬液管。`,phone:"出題の意図は、医療現場における安全・迅速投与を支える特殊容器製剤の判別。",trap:2,aud:[12,22,11,44,11]},{no:55,subj:"薬剤",fine:"薬剤",label:"【第106回】問55",stem:`テーマ　EPR効果を狙ったドキシル注の製剤的特徴
+次の選択肢のうち、正解はどれか。`,choices:["ドキシル注はドキソルビシンをPEG修飾リポソームに内包させた製剤であり、血中滞留性向上とEPR効果による腫瘍集積（受動的ターゲティング）を利用している","パルクス注はアルプロスタジルの脂肪乳剤（リポPGE1）であり、炎症部位や血管障害部位への指向性を持つ","オンパットロ点滴静注はsiRNAを包含した脂質ナノ粒子（LNP）であり、主に肝臓の肝細胞へターゲティングされる","アムビゾームはアムホテリシンBの脂質リポソーム製剤であるが、真菌感染細胞壁への親和性を利用するものでEPR効果主体の腫瘍受動ターゲティングではない","リメタゾン静注はデキサメタゾンパルミチン酸エステルの脂肪乳剤であり、ステロイドの炎症部位集積を目的とする"],answer:1,notType:!1,teach:`【解き方】
+図に示された「PEG修飾リポソーム」「血管透過性亢進による腫瘍組織への集積（EPR効果）」を利用した抗悪性腫瘍製剤は、ドキシル注（ドキソルビシン塩酸塩リポソーム製剤）である。
+
+【必要な知識】
+用語の解像度 PEG修飾（ペグ化）により網内系（RES）での捕獲を回避し、血中滞留性を高めることで、腫瘍組織の未熟な血管壁の隙間から漏れ出させて選択的に集積させる（EPR効果）。
+出題の意図と背景は、受動的ターゲティングの代表的テクノロジー（PEG化リポソーム＋EPR効果）の臨床応用製剤の同定。
+出題された内容は、EPR効果を狙ったドキシル注の製剤的特徴。
+よく出る誤りの形は、単なる脂質乳剤（パルクス、リメタゾン）や、肝細胞を標的とする脂質ナノ粒子（オンパットロ）との混同。
+取り違えやすい組を比べると、ドキシル＝PEG修飾リポソーム（EPR効果・腫瘍集積）。オンパットロ＝LNP（ApoEを介した肝細胞ターゲティング）。`,phone:"この問題で問われているのは「EPR効果を狙ったドキシル注の製剤的特徴」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",trap:3,aud:[49,11,21,10,9]},{no:56,subj:"病態",fine:"病態",label:"【第106回】問56",stem:`テーマ　溶血性貧血では赤血球の過剰破壊により、肝前性黄疸（間接ビリルビン優位）を呈する
+次の選択肢のうち、正解はどれか。`,choices:["肝硬変では、肝細胞の障害や毛細胆管の破壊により、主に直接ビリルビンが優位に上昇する","アルコール性肝障害では、肝細胞障害および微小胆管障害により、主に直接ビリルビンが優位に上昇する","溶血性貧血では、赤血球の破壊亢進により多量の非抱合型ビリルビンが産生されるため、血中間接ビリルビン値が直接ビリルビン値に比べて優位に上昇する","胆石症では、総胆管の閉塞（後肝性黄疸）により、排泄できなくなった直接ビリルビンが優位に上昇する","膵頭部がんでは、下部胆管の圧迫・閉塞により後肝性黄疸を呈し、直接ビリルビンが優位に上昇する"],answer:3,notType:!1,teach:`【解き方】
+赤血球の破壊増加（溶血）によりヘモグロビン由来の間接ビリルビンが大量に生成されると、肝臓でのグルクロン酸抱合処理能力を超えて血中に入り込むため、間接ビリルビン優位の高ビリルビン血症となる。一方、肝細胞障害や胆道閉塞では、抱合を受けた後の直接ビリルビンが血液中に逆流・鬱滞するため、直接ビリルビン優位となる。
+
+【必要な知識】
+用語の解像度 間接ビリルビンは非結合型（脂溶性・蛋白結合型）であり、肝臓でグルクロン酸抱合を受けて直接ビリルビン（水溶性）に変換される。
+出題の意図と背景は、黄疸の病態生理と、病変部位（前肝性、肝性、後肝性）による検査値の変化を識別できるか。
+出題された内容は、溶血性貧血では赤血球の過剰破壊により、肝前性黄疸（間接ビリルビン優位）を呈する。
+よく出る誤りの形は、閉塞性黄疸や肝実質障害で間接ビリルビンが上昇すると錯覚させる出題。
+取り違えやすい組を比べると、
+・間接ビリルビン優位（肝前性）は、溶血性貧血、吉川症候群（Crigler-Najjar症候群）、Gilbert症候群。
+・直接ビリルビン優位（肝性・後肝性）は、肝硬変、胆石症、膵頭部がん、Dubin-Johnson症候群。`,phone:"出題の意図は、黄疸の病態生理と、病変部位（前肝性、肝性、後肝性）による検査値の変化を識別できるか。",aud:[14,16,39,15,16]},{no:57,subj:"病態",fine:"病態",label:"【第106回】問57",stem:`テーマ　AST、ALT、ALP、γ-GTP、ChE、アルブミン
+次の選択肢のうち、正解はどれか。`,choices:["ALP（アルカリフォスファターゼ）は、主に胆管上皮に存在し、胆汁鬱滞や骨代謝異常の指標となる","コリンエステラーゼ（ChE）は、肝臓で合成されて血中に分泌されるため、肝臓のタンパク質合成能の指標となる","CK（クレアチンキナーゼ）は、骨格筋や心筋、平滑筋に多く含まれ、筋肉損傷の指標となる","γ-GTPは、胆管上皮や肝細胞に存在し、アルコール性肝障害や胆汁鬱滞の指標となる","LDH（乳酸脱水素酵素）は、全身の細胞に広く存在し、組織損傷による逸脱酵素として上昇する"],answer:2,notType:!1,teach:`【解き方】
+肝臓の機能を評価する指標は「肝細胞脱落・逸脱酵素（AST, ALT）」「胆汁停滞酵素（ALP, γ-GTP）」「タンパク質合成能指標（ChE, アルブミン, 凝固因子）」に大別される。本問では合成能を示す項目を選択する。
+
+【必要な知識】
+用語の解像度 コリンエステラーゼ（ChE）は肝臓で合成され血中に分泌される酵素であり、肝機能低下時に血中濃度が低下する。
+出題の意図と背景は、各臨床検査値が「解剖学的・生理学的に何を反映しているか」の分類理解。
+出題された内容は、コリンエステラーゼ（ChE）は肝実質におけるタンパク質合成能力の指標となる。
+よく出る誤りの形は、ChEを逸脱酵素と誤認させる。逸脱酵素は肝障害時に「上昇」するが、合成能指標（ChEやアルブミン）は肝障害時に「低下」する。
+取り違えやすい組を比べると、
+・肝合成能指標は、ChE、アルブミン、プロトロンビン時間（PT）。
+・胆汁停滞指標は、ALP、γ-GTP、ビリルビン。
+・肝細胞障害（逸脱酵素）は、AST、ALT、LDH。`,phone:"肝臓の機能を評価する指標は「肝細胞脱落・逸脱酵素（AST, ALT）」「胆汁停滞酵素（ALP, γ-GTP）」「タンパク質合成能指標（ChE, アルブミン, 凝固因子）」に大別される。",trap:5,aud:[10,49,10,9,22]},{no:58,subj:"病態",fine:"病態",label:"【第106回】問58",stem:`テーマ　口もぐもぐ
+次の選択肢のうち、正解はどれか。`,choices:["高熱は、抗精神病薬の重大な副作用である悪性症候群（Neuroleptic Malignant Syndrome）の典型的な症状である","手指関節のこわばりは、関節リウマチなどに特徴的な症状である","遅発性ジスキネジアの典型的な症状は、無意識に口をもぐもぐさせる、舌を突き出すなどの口唇・顔面の不随意運動である","筋肉痛は、横紋筋融解症や悪性症候群などで見られる症状である","じっと座っていられない症状は、静坐不能とよばれるアカシジアの特徴である"],answer:3,notType:!1,teach:`【解き方】
+錐体外路症状の名称と特徴的症状を正確に対比させる。アカシジア＝静坐不能（じっとできない）、パーキンソニズム＝震え・固縮、悪性症候群＝高熱・筋強直、遅発性ジスキネジア＝口周囲の不随意運動（口もぐもぐ、舌突き出し）。
+
+【必要な知識】
+用語の解像度 遅発性ジスキネジア（tardive dyskinesia）は、ドパミン受容体遮断薬の長期間投与により受容体が過敏症を起こし、口唇や舌などに無意識の不随意運動が生じる病態。
+出題の意図と背景は、中枢神経系薬物の重大な副作用を早期発見するための徴候の理解。
+出題された内容は、遅発性ジスキネジアの典型的な早期発現徴候は「無意識に口をもぐもぐさせる（口唇・舌の不随意運動）」。
+よく出る誤りの形は、アカシジア（座っていられない）やパーキンソニズム（振戦）と症状を混ぜて出題する。
+取り違えやすい組を比べると、
+・遅発性ジスキネジアは、口もぐもぐ、舌出し、顔面の歪み。
+・アカシジアは、静坐不能、足がムズムズして落ち着かない。
+・悪性症候群は、高熱、無動、高度の筋強直、CK上昇。`,phone:"錐体外路症状の名称と特徴的症状を正確に対比させる。",trap:5,aud:[11,10,45,10,24]},{no:59,subj:"病態",fine:"病態",label:"【第106回】問59",stem:`テーマ　静止時振戦、筋固縮、無動・徐動、姿勢反射障害
+次の選択肢のうち、正解はどれか。`,choices:["口渇は、抗コリン薬などの副作用や糖尿病の症状としてみられる","立ちくらみ（起立性低血圧）は自律神経症状として見られることもあるが、パーキンソン様症状の核心的運動徴候としては小刻み歩行が挙げられる","小刻み歩行は、黒質ストリアタ系のドパミン神経低下に伴うパーキンソン様症状の典型的な運動障害である","体重増加は、一部の非定型抗精神病薬などの代謝系副作用で見られる","勃起障害（ED）は自律神経障害の一種であり、パーキンソン様運動症状の定義には含まれない"],answer:3,notType:!1,teach:`【解き方】
+パーキンソン病・パーキンソン様症状における歩行の特徴は「小刻み歩行」「前傾姿勢」「突進現象」「腕振りの消失」である。
+
+【必要な知識】
+用語の解像度 小刻み歩行は、歩幅が狭く足の裏をすりながら歩くパーキンソン病に特徴的な運動症状である。
+出題の意図と背景は、ドパミン神経系の低下に伴う運動機能障害の具体的症状の把握。
+出題された内容は、小刻み歩行はパーキンソン様症状の一つである。
+よく出る誤りの形は、自律神経症状（立ちくらみ、口渇）や抗精神病薬の代謝系副作用（体重増加）と運動症状を混同させる。
+取り違えやすい組を比べると、
+・パーキンソン病の運動症状は、小刻み歩行、静止時振戦、鉛管様・歯車様固縮、無動。
+・パーキンソン病の自律神経症状は、便秘、脂漏顔、起立性低血圧（立ちくらみも生じ得るが、本問の主徴分類として運動症状である小刻み歩行が正解）。`,phone:"この問題で問われているのは「静止時振戦、筋固縮、無動・徐動、姿勢反射障害」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",trap:4,aud:[11,9,48,21,11]},{no:60,subj:"病態",fine:"病態",label:"【第106回】問60",stem:`テーマ　続発性副甲状腺機能低下症の治療には活性型ビタミンD3製剤であるアルファカルシドールが用いられる
+次の選択肢のうち、正解はどれか。`,choices:["アルファカルシドールは活性型ビタミンD3前駆体であり、腸管からのカルシウム吸収を促進するため続発性副甲状腺機能低下症の治療に用いられる","エルカトニンはウナギカルシトニン誘導体であり、破骨細胞を抑制して血中カルシウムを低下させるため、副甲状腺機能低下症には使用しない","チアマゾールはペルオキシダーゼを阻害する抗甲状腺薬であり、バセドウ病（甲状腺機能亢進症）に用いられる","ブロモクリプチンはドパミンD2受容体刺激薬であり、高プロラクチン血症や高血圧、パーキンソン病に用いられる","プレドニゾロンは合成副腎皮質ステロイドであり、抗炎症・免疫抑制目的で用いられる"],answer:1,notType:!1,teach:`【解き方】
+副甲状腺機能低下症＝PTH分泌低下＝血中Ca低下、リン上昇。補正するために「カルシウム製剤」や「活性型ビタミンD3製剤（アルファカルシドール、カルシトリオール）」を使用する。
+
+【必要な知識】
+用語の解像度 アルファカルシドールは肝臓で25位が水酸化されて活性型ビタミンD3（カルシトリオール）となり、腸管からのCa吸収を促進する。
+出題の意図と背景は、内分泌疾患とその病態に基づいた適切な治療薬の対応関係理解。
+出題された内容は、続発性副甲状腺機能低下症の治療には活性型ビタミンD3製剤であるアルファカルシドールが用いられる。
+よく出る誤りの形は、降カルシトニン製剤（エルカトニンは、血中Ca低下作用）や抗甲状腺薬（チアマゾール）を混乱させる。
+取り違えやすい組を比べると、
+・アルファカルシドールは、血中Caを上昇させる（副甲状腺機能低下症、骨粗鬆症）。
+・エルカトニンは、血中Caを低下させる（骨粗鬆症の痛み、高カルシウム血症）。
+・チアマゾールは、バセドウ病（甲状腺機能亢進症）治療薬。`,phone:"副甲状腺機能低下症＝PTH分泌低下＝血中Ca低下、リン上昇。",trap:2,aud:[50,22,10,9,9]},{no:61,subj:"病態",fine:"病態",label:"【第106回】問61",stem:`テーマ　RARα
+次の選択肢のうち、正解はどれか。`,choices:["イマチニブはBCR-ABLチロシンキナーゼ阻害薬であり、慢性骨髄性白血病（CML）やGISTに用いられる","シクロスポリンはカルシニューリン阻害薬であり、臓器移植後の拒絶反応抑制や再生不良性貧血等に用いられる","シクロホスファミドはアルキル化薬であり、悪性リンパ腫や各種がん、免疫抑制治療に用いられる","トレチノイン（全トランス型レチノイン酸は、ATRA）は、白血病細胞の分化を誘導し、急性前骨髄球性白血病（APL）の寛解導入療法に用いられる","メトトレキサートは葉酸代謝拮抗薬であり、急性リウマチや急性白血病の維持療法等に用いられる"],answer:4,notType:!1,teach:`【解き方】
+病名「急性前骨髄球性白血病（APL）」およびキーワード「分化誘導」から、ただちに「トレチノイン（ATRA）」を導出する。染色体微小欠失・転座 t(15;17) により形成される PML-RARA 融合タンパク質に作用する。
+
+【必要な知識】
+用語の解像度 トレチノイン（ATRA）は、前骨髄球の段階で分化障害を起こしている白血病細胞を成熟顆粒球へと分化誘導してアポトーシスに導く。
+出題の意図と背景は、造血器腫瘍における分子標的治療・分化誘導療法の代表的薬物の理解。
+出題された内容は、トレチノインは白血病細胞の分化を誘導し、急性前骨髄球性白血病（APL）の寛解導入に用いられる。
+よく出る誤りの形は、慢性骨髄性白血病（CML）の治療薬であるイマチニブ（BCR-ABL阻害）とターゲットをすり替える。
+取り違えやすい組を比べると、
+・トレチノインは、APL（PML-RARA）の分化誘導。
+・イマチニブは、CML（BCR-ABL）のチロシンキナーゼ阻害。`,phone:"染色体微小欠失・転座 t(15;17) により形成される PML-RARA 融合タンパク質に作用する。",trap:1,aud:[24,13,11,40,12]},{no:62,subj:"病態",fine:"病態",label:"【第106回】問62",stem:`テーマ　5α還元酵素阻害薬
+次の選択肢のうち、正解はどれか。`,choices:["アナストロゾールはアロマターゼ阻害薬であり、閉経後乳がんの治療に用いられる","クロニジンは中枢性α2受容体刺激薬であり、高血圧症の治療に用いられる","クロルフェニラミンは第一世代抗ヒタミン薬であり、アレルギー性疾患の治療に用いられる（抗コリン作用により前立腺肥大症には禁忌）","シルデナフィルはPDE5阻害薬であり、勃起不全（ED）や肺動脈性高血圧症に用いられる（前立腺肥大症に適応があるのはタダラフィル）","デュタステリドは5α還元酵素を阻害してジヒドロテストステロンの産生を抑え、前立腺を縮小させるため前立腺肥大症の治療に用いられる"],answer:5,notType:!1,teach:`【解き方】
+前立腺肥大症の薬物治療は、①排尿抵抗を減らすα1受容体遮断薬（タムスロシンなど）、②前立腺腺体容量を縮小させる5α還元酵素阻害薬（デュタステリドなど）が基本。本問ではデュタステリドが該当する。
+
+【必要な知識】
+用語の解像度 デュタステリドは1型および2型の5α還元酵素を阻害し、テストステロンからジヒドロテストステロン（DHT）への変換を抑制して前立腺を縮小させる。
+出題の意図と背景は、前立腺肥大症の病態生理（機能的閉塞と機械的閉塞）に合わせた治療薬の分類。
+出題された内容は、デュタステリドは5α還元酵素阻害薬であり、前立腺肥大症の治療に用いられる。
+よく出る誤りの形は、アロマターゼ阻害薬（アナストロゾールは、乳がん治療薬）やPDE5阻害薬の適用（シルデナフィルは、勃起不全、タダラフィルなら前立腺肥大症にも適応あり）との混同。`,phone:"出題の意図は、前立腺肥大症の病態生理（機能的閉塞と機械的閉塞）に合わせた治療薬の分類。",trap:4,aud:[13,12,12,22,41]},{no:63,subj:"病態",fine:"病態",label:"【第106回】問63",stem:`テーマ　急性膵炎の診断には、血清リパーゼ活性の上昇が極めて有用である
+次の選択肢のうち、正解はどれか。`,choices:["アルブミンは肝臓でのタンパク合成や栄養状態の指標であり、膵炎の特異的診断指標ではない","CRP（C反応性蛋白）は汎用性の高いい汎用的な炎症反応指標であり、膵炎の重症度判定には使われるが膵特異的な診断指標ではない","LDHは全身の細胞に含まれる酵素であり、組織損傷で上昇するが膵炎への特異性は低い","BUN（尿素窒素）は腎機能や脱水の指標であり、膵炎の診断指標ではない","リパーゼは膵臓特異性が高い消化酵素であり、血清リパーゼ活性の上昇は急性膵炎の診断に極めて有用である"],answer:5,notType:!1,teach:`【解き方】
+膵臓から分泌される消化酵素（アミラーゼ、リパーゼ）の血中上昇は急性膵炎の決定的な診断指標となる。特にリパーゼは膵特異性が高い。
+
+【必要な知識】
+用語の解像度 リパーゼは脂肪分解酵素であり、膵臓にほぼ特異的に存在する。急性膵炎では発症早期から血中リパーゼ活性が顕著に上昇し、持続時間もアミラーゼより長い。
+出題の意図と背景は、主要な消化器疾患における特異的バイオマーカーの把握。
+出題された内容は、急性膵炎の診断には、血清リパーゼ活性の上昇が極めて有用である。
+よく出る誤りの形は、汎用的な炎症反応指標（CRP）や組織損傷指標（LDH）を「膵炎の特異的指標」として選ばせる誤誘導。`,phone:"膵臓から分泌される消化酵素（アミラーゼ、リパーゼ）の血中上昇は急性膵炎の決定的な診断指標となる。特にリパーゼは膵特異性が高い。",trap:2,aud:[10,23,13,13,41]},{no:64,subj:"病態",fine:"病態",label:"【第106回】問64",stem:`テーマ　ジメンヒドリナートは動揺病（乗物酔い）による嘔気の予防に用いられる
+次の選択肢のうち、正解はどれか。`,choices:["ATP（アデノシン三リン酸）は、代謝改善薬としてメニエール病等のめまいの改善に用いられるが、動揺病予防の第一選択ではない","イソソルビドは高浸透圧利尿薬であり、メニエール病や水腫性内耳疾患の治療に用いられる","エチゾラムはチエノジアゼピン系抗不安薬・催眠立入薬である","ジフェニドールは前庭神経路の調節作用を持ちめまいに用いられるが、動揺病の事前予防の代表薬としてはジメンヒドリナートが優先される","ジメンヒドリナートは抗ヒスタミン作用および抗コリン作用を併せ持ち、動揺病（乗物酔い）による嘔気の予防に用いられる"],answer:5,notType:!1,teach:`【解き方】
+動揺病（乗物酔い）の予防・治療には、前庭神経系や前庭窓からの過剰な刺激伝達を抑える「抗ヒスタミン薬（ジメンヒドリナート、メクリジン）」や「抗コリン薬（スコポラミン）」が用いられる。
+
+【必要な知識】
+用語の解像度 ジメンヒドリナートは、ジフェンヒドラミンと8-クロロフィリンの復塩であり、中枢性のH1受容体遮断および抗コリン作用により前庭器官の前庭神経核への過剰刺激を抑制する。
+出題の意図と背景は、前庭感覚異常（めまい・動揺病）に対する薬物の適用理解。
+出題された内容は、ジメンヒドリナートは動揺病（乗物酔い）による嘔気の予防に用いられる。
+よく出る誤りの形は、めまい治療薬のジフェニドール（内耳循環改善等）や抗不安薬のエチゾラムとの用途の混同。`,phone:"出題の意図は、前庭感覚異常（めまい・動揺病）に対する薬物の適用理解。",trap:3,aud:[12,8,21,12,47]},{no:65,subj:"病態",fine:"病態",label:"【第106回】問65",stem:`テーマ　空気感染、飛沫感染、接触感染、血液感染
+次の選択肢のうち、正解はどれか。`,choices:["インフルエンザウイルスは、主に飛沫感染および接触感染により伝播する","HIV（ヒト免疫不全ウイルス）は、血液、血液製剤、性行為、母乳などを通じた体液感染（血液・体液感染）である","ポリオウイルス（脊髄性小児麻痺ウイルス）は、主に糞口感染（経口感染）により伝播する","風しんウイルスは、主に飛沫感染により伝播する","麻しんウイルスは、結核菌や水痘・帯状疱疹ウイルスとともに空気感染（飛沫核感染）する代表的な病原体である"],answer:5,notType:!1,teach:`【解き方】
+空気感染（飛沫核感染）を起こす代表的病原体は「麻しん（はしか）」「水痘（みずぼうそう）」「結核」の3つ（頭文字をとって「マ・ミ・ケ」）。これらを最優先で記憶して回答する。
+
+【必要な知識】
+用語の解像度 空気感染は、飛沫の水分が蒸発した飛沫核（5μm未満）が空中を浮遊し、長距離を移動して吸入される感染形態。N95マスク等の呼吸器防護具が必要。
+出題の意図と背景は、院内感染対策および公衆衛生における感染経路別予防策の理解。
+出題された内容は、麻しんウイルスは空気感染する病原体である。
+よく出る誤りの形は、インフルエンザ（飛沫感染）や風しん（飛沫感染）を空気感染と錯覚させる。`,phone:"空気感染（飛沫核感染）を起こす代表的病原体は「麻しん（はしか）」「水痘（みずぼうそう）」「結核」の3つ（頭文字をとって「マ・ミ・ケ」）。これらを最優先で記憶して回答する。",trap:1,aud:[25,13,10,10,42]},{no:66,subj:"病態",fine:"病態",label:"【第106回】問66",stem:`テーマ　単純ヘルペス、帯状疱疹
+次の選択肢のうち、正解はどれか。`,choices:["ガンシクロビルは、主にサイトメガロウイルス（CMV）感染症の治療に用いられる","ザナミビルはノイラミニダーゼ阻害薬であり、A型およびB型インフルエンザウイルス感染症の治療に用いられる","バラシクロビル塩酸塩はアシクロビルのプロドラッグであり、帯状疱疹や単純疱疹の治療に用いられる","ラルテグラビルはインテグラーゼ阻害薬であり、HIV感染症の治療に用いられる","リトナビルはプロテアーゼ阻害薬であり、HIV感染症の治療や他薬のブースターとして用いられる"],answer:3,notType:!1,teach:`【解き方】
+帯状疱疹の治療には、水痘・帯状疱疹ウイルス（VZV）に有効な核酸アナログ系抗ウイルス薬（アシクロビル、バラシクロビル、ファムシクロビル）やアメナメビルを用いる。本問では選択肢の中のバラシクロビル塩酸塩を選ぶ。
+
+【必要な知識】
+用語の解像度 バラシクロビルはアシクロビルのバリンエステル前駆体（プロドラッグ）であり、経口吸収性が大幅に改善されている。体内変換後にウイルスDNAポリメラーゼを阻害する。
+出題の意図と背景は、代表的な抗ウイルス薬の標的ウイルスと適応症の一致。
+出題された内容は、バラシクロビル塩酸塩は帯状疱疹の治療薬として用いられる。
+よく出る誤りの形は、インフルエンザ治療薬（ザナミビル）、CMV治療薬（ガンシクロビル）、HIV治療薬（ラルテグラビル、リトナビル）の適応の交雑。`,phone:"出題の意図は、代表的な抗ウイルス薬の標的ウイルスと適応症の一致。",trap:4,aud:[12,11,41,25,11]},{no:67,subj:"病態",fine:"病態",label:"【第106回】問67",stem:`テーマ　エストロゲン曝露期間の延長
+次の選択肢のうち、正解はどれか。`,choices:["初経年齢が早いと、生涯にわたるエストロゲンへの曝露期間が長くなるため、乳がんの発症危険因子となる","初産年齢が早いことは、乳がんの発症リスクを低下させる因子である（高齢初産が危険因子）","出産歴があることは、妊娠に伴う無月経期間によりエストロゲン曝露が減るため、乳がんの発症リスクを低下させる","授乳歴があることは、排卵およびエストロゲン分泌が抑制されるため、乳がんの発症リスクを低下させる","閉経年齢が遅いことが危険因子であり、閉経年齢が早いことはリスクを低下させる"],answer:1,notType:!1,teach:`【解き方】
+乳がん（主にエストロゲン受容体陽性）は、生涯におけるエストロゲンに曝露される期間が長いほど発症リスクが高まる。初経が早い、閉経が遅い、未出産、未授乳、高齢初産などがリスク要因となる。
+
+【必要な知識】
+用語の解像度 エストロゲン曝露期間とは、月経周期に伴うエストロゲンの分泌に晒される生涯の総時間のこと。妊娠・授乳期間中や閉経後はエストロゲン分泌の波が抑えられる。
+出題の意図と背景は、悪性腫瘍の疫学的危険因子とホルモン依存性腫瘍の発生機序の理解。
+出題された内容は、初経年齢が早いことは、生涯エストロゲン曝露期間を延長させるため乳がん発症の危険因子である。
+よく出る誤りの形「初産年齢が早い」「出産歴がある」「授乳歴がある」をリスクとして誤認させる（これらはすべてリスク低下因子）。`,phone:"初経が早い、閉経が遅い、未出産、未授乳、高齢初産などがリスク要因となる。",aud:[35,16,17,16,16]},{no:68,subj:"病態",fine:"病態",label:"【第106回】問68",stem:`テーマ　低カリウム血症
+次の選択肢のうち、正解はどれか。`,choices:["甘草による偽アルドステロン症で主として観察される典型的な電解質異常はカリウムの低下である","甘草に含まれるグリチルリチンにより偽アルドステロン症が生じると、腎遠位尿細管でのカリウム排泄が促進され低カリウム血症をきたす","偽アルドステロン症では、ナトリウムの再吸収が促進されるため、ナトリウム貯留（高ナトリウム傾向）や水貯留が起こる","マグネシウム異常は偽アルドステロン症の直接的な主指標ではない","リン異常は偽アルドステロン症の直接的な主指標ではない"],answer:2,notType:!1,teach:`【解き方】
+甘草（主成分は、グリチルリチン）→ 11β-HSD2阻害 → コルチゾールがミネラルコルチコイド受容体を刺激 → アルドステロン作用増強（偽アルドステロン症）→ ナトリウム貯留（高Na、浮腫、血圧上昇）およびカリウム排泄促進（低K血症、ミオパチー）。
+
+【必要な知識】
+用語の解像度 偽アルドステロン症は、血中アルドステロン値は上昇していないにもかかわらず、アルドステロン過剰と同様の症状（低カリウム血症、高血圧、浮腫）を呈する状態。
+出題の意図と背景は、頻用される漢方製剤の安全管理に必要な副作用機序の把握。
+出題された内容は、甘草の副作用（偽アルドステロン症）として低カリウム血症に注意が必要である。
+よく出る誤りの形は、低ナトリウム血症や高カリウム血症など、電解質の増減を逆にして出題する。`,phone:"出題の意図は、頻用される漢方製剤の安全管理に必要な副作用機序の把握。",trap:1,aud:[24,41,12,13,10]},{no:69,subj:"病態",fine:"病態",label:"【第106回】問69",stem:`テーマ　Drug Safety Update
+次の選択肢のうち、正解はどれか。`,choices:["COCHRANE LIBRARYは、シス stematic review（システマティック・レビュー）を中心とした根拠に基づく医療（EBM）のデータベースである","DRUG SAFETY UPDATE（DSUは、医薬品安全対策情報）は、添付文書の使用上の注意の改訂情報等を掲載し、毎月発行される情報資料である","INTERVIEW FORM（医薬品インタビューフォーム）は、日本病院薬剤師会が作成要領を定め、製薬企業が発行する医薬品の医療・薬学詳細情報資料である","PHYSICIANS' DESK REFERENCE（PDR）は、米国の医薬品添付文書集である","RISK MANAGEMENT PLAN（RMPは、医薬品リスク管理計画）は、開発から販売後まで一貫した安全対策を実施するための計画書である"],answer:2,notType:!1,teach:`【解き方】
+毎月発行され、添付文書の改訂情報などをまとめて医療機関に配布される情報誌の名称「医薬品安全対策情報」は、英語で「Drug Safety Update（DSU）」と呼ばれる。
+
+【必要な知識】
+用語の解像度 DRUG SAFETY UPDATE（DSU）は、日本製薬団体連合会が発行する医療用医薬品の「使用上の注意」の改訂情報を集約した月刊の情報冊子。
+出題の意図と背景は、医療現場で利用される主要な医薬品情報（DI）ソースの把握。
+出題された内容は、図中の「ア」に該当する毎月発行の医薬品安全性情報は「DRUG SAFETY UPDATE（DSU）」である。
+よく出る誤りの形は、他のDIツール（インタビューフォーム、RMP、コクラン・ライブラリー）の定義との混同。`,phone:"出題の意図は、医療現場で利用される主要な医薬品情報（DI）ソースの把握。",trap:3,aud:[9,50,21,8,12]},{no:70,subj:"病態",fine:"病態",label:"【第106回】問70",stem:`テーマ　t検定はパラメトリック法に分類される仮説検定法である
+次の選択肢のうち、正解はどれか。`,choices:["Mann-WhitneyのU検定は、2群の代表値（中央値）の差を比較するノンパラメトリック検定法である","t検定は、母集団が正規分布に従うことを前提として平均値の差を比較するパラメトリック検定法である","カイ二乗検定（χ²検定）は、名義尺度データの定性的な比率や関連性を検定するノンパラメトリック検定法である","フィッシャーの直接確率検定は、サンプルサイズが小さい場合の2×2分割表における比率の差を調べるノンパラメトリック検定法である","ログランク検定は、生存曲線（Kaplan-Meier法など）の群間差を比較するノンパラメトリック検定法である"],answer:2,notType:!1,teach:`【解き方】
+データが母集団の正規分布を仮定できる場合に用いるのが「パラメトリック検定（t検定、分散分析など）」。正規分布を仮定しない（順位や比率など）のが「ノンパラメトリック検定（Mann-WhitneyのU検定、カイ二乗検定、ログランク検定など）」。
+
+【必要な知識】
+用語の解像度 パラメトリック検定は母集団の平均値や分散などのパラメータ（統計量）を前提とした検定手法。
+出題の意図と背景は、医学統計・薬学研究における適切な検定手法の選択能力。
+出題された内容は、t検定はパラメトリック法に分類される仮説検定法である。
+よく出る誤りの形は、カイ二乗検定やMann-WhitneyのU検定をパラメトリック検定と誤認させる。`,phone:"出題の意図は、医学統計・薬学研究における適切な検定手法の選択能力。",trap:1,aud:[28,34,14,12,12]},{no:71,subj:"法規",fine:"法規",label:"【第106回】問71",stem:`テーマ　ジュネーブ宣言、ヘルシンキ宣言、リスボン宣言、オタワ憲章など
+次の選択肢のうち、正解はどれか。`,choices:["医師の専門職としての倫理・誓いは「ジュネーブ宣言」（1948年）に規定されている","ヘルスプロモーションの基本理念は「オタワ憲章」（1986年）に規定されている","ヒトを対象とする医学研究の倫理原則は「ヘルシンキ宣言」（1964年）に規定されている","プライマリヘルスケアの推進は「アルマ・アタ宣言」（1978年）に規定されている","1981年の世界医師会総会で採択されたリスボン宣言は、「患者の権利」に関する宣言である"],answer:5,notType:!1,teach:`【解き方】
+世界医師会（WMA）の主要宣言のキーワードを暗記しておく。
+・ジュネーブ宣言 ＝ 医師の倫理・誓い
+・ヘルシンキ宣言 ＝ ヒト対象の医学研究
+・リスボン宣言 ＝ 患者の権利
+
+【必要な知識】
+用語の解像度 リスボン宣言（1981年採択）は「患者の権利に関する世界医師会宣言」であり、自己決定権やセカンドオピニオンの権利、情報を受ける権利などを明記している。
+出題の意図と背景は、生命倫理および医療倫理の基盤となる歴史的宣言の理解。
+出題された内容は、1981年に出されたリスボン宣言は「患者の権利」に関する宣言である。
+よく出る誤りの形は、ヘルシンキ宣言（研究倫理）やジュネーブ宣言（医師の倫理）とリスボン宣言の内容を入れ替えて出題する。`,phone:"世界医師会（WMA）の主要宣言のキーワードを暗記しておく。",aud:[12,16,15,13,44]},{no:72,subj:"法規",fine:"法規",label:"【第106回】問72",stem:`テーマ　登録年月日は薬剤師法第6条に基づく薬剤師名簿の登録事項である
+次の選択肢のうち、正解はどれか。`,choices:["現住所は、薬剤師名簿の法定登録事項ではない（届出事項ではあるが名簿記載事項とは異なる）","卒業大学名は、薬剤師名簿の法定登録事項ではない","勤務先名は、薬剤師名簿の法定登録事項ではない","認定薬剤師の資格は、薬剤師名簿の法定登録事項ではない","登録年月日（および登録番号、氏名、生年月日、本籍地都道府県名など）は、薬剤師名簿に登録すべき事項として薬剤師法に定められている"],answer:5,notType:!1,teach:`【解き方】
+薬剤師名簿の登録事項（法令で定められた項目）を正確に把握する。登録番号、登録年月日、本籍地都道府県名、氏名、生年月日、薬剤師国家試験合格の年月、処分に関する事項などが含まれる。「現住所」や「勤務先」は含まれない点に注意する。
+
+【必要な知識】
+用語の解像度 薬剤師名簿は厚生労働省に備え付けられる公的帳簿。住所や勤務先は変更頻度が高いため名簿の法定登録事項ではない。
+出題の意図と背景は、薬剤師の身分登録に関する法的ルールの正確な知識。
+出題された内容は、登録年月日は薬剤師法第6条に基づく薬剤師名簿の登録事項である。
+よく出る誤りの形は、現住所、勤務先、卒業大学名、認定資格などを登録事項と誤認させる。`,phone:"薬剤師名簿の登録事項（法令で定められた項目）を正確に把握する。「現住所」や「勤務先」は含まれない点に注意する。",trap:2,aud:[14,26,12,13,35]},{no:73,subj:"法規",fine:"法規",label:"【第106回】問73",stem:`テーマ　調剤の目的
+次の選択肢のうち、正解はどれか。`,choices:["口頭や指示書のみでは原則調剤を行えず、法規上は「処方せん」が必要である","カルテ（診療録）は医療機関内保存文書であり、調剤の直接根拠文書（処方せん）とは異なる","薬剤師法第23条に基づき、薬剤師は医師、歯科医師又は獣医師の「処方せん」によらなければ販売・授与目的の調剤を行ってはならない","診断書は病状の証明文書であり、調剤の根拠とはならない","診療方針は治療計画の概要であり、調剤の根拠とはならない"],answer:3,notType:!1,teach:`【解き方】
+薬剤師法第23条「薬剤師は、医師、歯科医師又は獣医師の処方せんによらなければ、販売又は授与の目的で調剤してはならない」という根幹条文の語句を正しく選ぶ。
+
+【必要な知識】
+用語の解像度 処方せんは、医師等が患者の薬物療法に必要な指示を記載して薬剤師に交付する公的法文書。
+出題の意図と背景は、薬剤師が調剤を行う前提となる業務独占・業務制限規定の確認。
+出題された内容は、薬剤師法第23条において調剤の根拠となる文書は「処方せん」である。
+よく出る誤りの形「指示」「カルテ」「診断書」などの類似語句への差替え。`,phone:"出題の意図は、薬剤師が調剤を行う前提となる業務独占・業務制限規定の確認。",aud:[13,15,41,13,18]},{no:74,subj:"法規",fine:"法規",label:"【第106回】問74",stem:`テーマ　医薬品の臨床試験の実施の基準に関する省令
+次の選択肢のうち、正解はどれか。`,choices:["GCP省令に基づき、治験実施医療機関の長は、治験を行うことの適否についてあらかじめ治験審査委員会（IRB）の意見を聴かなければならない","治験責任医師は治験を実務上統括する立場であるが、IRBへ意見を聴き承認を得る手続き主体は医療機関の長である","治験依頼者（製薬企業など）は治験プロトコール作成や治験薬提供を行うが、医療機関側IRBへの事前諮問主体は医療機関の長である","被験者の代表はIRBの審議や説明同意に関与し得るが、諮問の義務主体ではない","PMDAの審査役は医薬品適合性調査や承認審査を行う機関であり、医療機関内の治験適否諮問の主体ではない"],answer:1,notType:!1,teach:`【解き方】
+治験審査委員会（IRB）の設置・意見聴取を行う義務者は「治験実施医療機関の長」である。医療機関の長がIRBに意見を聴き、その意見に基づいて治験の実施・継続等の決定を行う。
+
+【必要な知識】
+用語の解像度 治験実施医療機関の長は、治験の実施の適否についてIRBの意見を事前に聴き、審査結果の文書通知を受けて治験の実施を承認または却下する責任を負う。
+出題の意図と背景は、GCP省令におけるガバナンスと被験者保護プロセスの理解。
+出題された内容は、GCPにおいて治験実施の適否について治験審査委員会の意見を聴かなければならない者は「治験実施医療機関の長」である。
+よく出る誤りの形は、治験責任医師や治験依頼者がIRBに意見を聴くと勘違いさせる。`,phone:"医療機関の長がIRBに意見を聴き、その意見に基づいて治験の実施・継続等の決定を行う。",trap:2,aud:[40,24,12,12,12]},{no:75,subj:"法規",fine:"法規",label:"【第106回】問75",stem:`テーマ　採血法・血液法
+次の選択肢のうち、正解はどれか。`,choices:["ワクチン製剤の供給確保も重要であるが、「国内自給確保」が明文で法律の基本理念とされているのは血液製剤である","「安全な血液製剤の安定供給の確保等に関する法律」において、血液製剤の国内自給の確保および安全な供給が基本理念として規定されている","麻薬製剤は麻薬及び向精神薬取締法で厳重に管理されるが、国内自給を直接の基本理念とする規定はない","漢方製剤の生薬原料は海外依存が高いものもあるが、本基本理念の対象ではない","抗生物質製剤も本基本理念の対象ではない"],answer:2,notType:!1,teach:`【解き方】
+法律名「安全な血液製剤の安定供給の確保等に関する法律（血液法）」に示されている通り、善意の献血による「国内自給の確保」と「安全性の確保」を基本理念としているのは「血液製剤」である。
+
+【必要な知識】
+用語の解像度 血液製剤の国内自給確保は、他国の血液事情や感染症のリスクを排除し、国内献血によって医療に必要な血液を賄うことを目指す基本原則。
+出題の意図と背景は、主要な医薬品関連法規の制定目的と基本理念の把握。
+出題された内容は、国内自給確保の基本理念が法律で規定されているのは血液製剤である。
+よく出る誤りの形は、ワクチンや抗生物質など、輸入依存性が懸念される他の製剤と入れ替えて出題する。`,phone:"出題の意図は、主要な医薬品関連法規の制定目的と基本理念の把握。",trap:5,aud:[11,39,11,14,25]},{no:76,subj:"法規",fine:"法規",label:"【第106回】問76",stem:`テーマ　麻薬処方箋により調剤された麻薬を譲り渡すことを業とする者は「麻薬小売業者」である
+次の選択肢のうち、正解はどれか。`,choices:["麻薬製造業者は、麻薬を製造・加工して麻薬元卸売業者等に譲り渡す者である","麻薬卸売業者は、麻薬小売業者や麻薬管理者等に麻薬を譲り渡す者である","麻薬小売業者は、都道府県知事の免許を受け、麻薬処方箋により調剤された麻薬を患者等に譲り渡すことを業とする者である","麻薬施用者は、都道府県知事の免許を受け、医療の目的で麻薬を施用し、または施用のため交付（処方）する医師・歯科医師・獣医師である","麻薬管理者は、麻薬設置医療機関において麻薬の管理を一元的に行う者である"],answer:3,notType:!1,teach:`【解き方】
+麻薬関係者の定義を整理する。
+・麻薬卸売業者は、麻薬小売り業者等に麻薬を譲り渡す。
+・麻薬小売業者は、麻薬処方箋により調剤された麻薬を譲り渡す（免許を受けた薬局の開設者）。
+・麻薬施用者は、麻薬を施用・処方する（医師、歯科医師、獣医師）。
+・麻薬管理者は、麻薬設置医療機関で麻薬を管理する。
+
+【必要な知識】
+用語の解像度 麻薬小売業者は都道府県知事の免許を受けて、麻薬処方箋に基づき調剤された麻薬を譲り渡すことを業とする。
+出題の意図と背景は、麻薬管理法における各資格者の権限と責任の範囲の正確な理解。
+出題された内容は、麻薬処方箋により調剤された麻薬を譲り渡すことを業とする者は「麻薬小売業者」である。
+よく出る誤りの形は、麻薬施用者や麻薬管理者が調剤麻薬の販売主体であるかのように混同させる。`,phone:"出題の意図は、麻薬管理法における各資格者の権限と責任の範囲の正確な理解。",trap:2,aud:[11,24,40,14,11]},{no:77,subj:"法規",fine:"法規",label:"【第106回】問77",stem:`テーマ　地方厚生局長許可
+次の選択肢のうち、正解はどれか。`,choices:["患者が自らの疾病治療のために麻薬を携帯して出国または入国する場合、あらかじめ地方厚生（支）局長の許可を受ける必要がある","向精神薬は、麻薬と異なり一定量（1か月分等）以下であれば許可を受けることなく携帯輸出入が可能である","あへんを携帯しての輸出入は原則禁止されており、本規定（許可による携帯）の対象とは異なる","覚醒剤は、医療用であっても患者本人が携帯して輸出入することは法律上一切認められていない","大麻は麻薬草等に該当し、自他治療目的を問わず携帯輸出入は厳しく禁止・規制されている"],answer:1,notType:!1,teach:`【解き方】
+自己の治療目的であっても、海外渡航時に携帯輸出入する際に「地方厚生（支）局長の許可」が事前に必要となるのは「麻薬」である。（※覚醒剤は携帯持ち込み・持ち出しが一切禁止。向精神薬は一定量以下なら許可不要）。
+
+【必要な知識】
+用語の解像度 麻薬を携帯して出国・入国する場合は、事前に地方厚生局長に申請して許可書を得る必要がある。覚醒剤は医療用であっても携帯輸出入不可。
+出題の意図と背景は、国際渡航時における麻薬・向精神薬等の厳格な水際取締規定の知識。
+出題された内容は、患者が自らの治療のために麻薬を海外旅行に携帯する場合は、地方厚生（支）局長の許可が必要である。
+よく出る誤りの形は、向精神薬（量に関わらず許可必要と誤認）や覚醒剤（許可があれば携帯可能と誤認）との対比。`,phone:"（※覚醒剤は携帯持ち込み・持ち出しが一切禁止。向精神薬は一定量以下なら許可不要）。",trap:2,aud:[49,20,10,10,11]},{no:78,subj:"法規",fine:"法規",label:"【第106回】問78",stem:`テーマ　社会保険、公的扶助、社会福祉、公衆衛生
+次の選択肢のうち、正解はどれか。`,choices:["生活保護は、社会保障制度の4本柱のうち「公的扶助」に該当する","児童福祉は、社会保障制度の4本柱のうち「社会福祉」に該当する","年金（公的年金）は、社会保障制度の4本柱のうち「社会保険」に該当する","感染症予防は、社会保障制度の4本柱のうち「公衆衛生」に該当する","学校教育は教育制度（文教政策）に属するものであり、日本の社会保障制度の枠組みには含まれない"],answer:5,notType:!1,teach:`【解き方】
+日本の社会保障制度の4本柱
+
+1. 社会保険（医療、年金、介護、雇用、労災）
+2. 公的扶助（生活保護）
+3. 社会福祉（児童福祉、障害者福祉、高齢者福祉など）
+4. 公衆衛生（感染症予防、環境衛生など）
+文部科学省管轄の「学校教育」は社会保障制度の枠組みには含まれない。
+
+【必要な知識】
+用語の解像度 社会保障制度は、国民の「安心」や「生活の安定」を国家が支える仕組み。教育は文教政策・公共サービスであり社会保障制度の4領域とは別枠。
+出題の意図と背景は、日本の社会保障体系の全体像の理解。
+出題された内容は、学校教育は社会保障制度の4本柱に含まれない。
+よく出る誤りの形は、公衆衛生（感染症予防）や児童福祉を「社会保障に含まれない」と誤解させる。`,phone:"出題の意図は、日本の社会保障体系の全体像の理解。",trap:4,aud:[15,11,11,29,34]},{no:79,subj:"法規",fine:"法規",label:"【第106回】問79",stem:`テーマ　薬価基準、調剤基本料、薬学管理料、請求ルート
+次の選択肢のうち、正解はどれか。`,choices:["薬剤料は実際に薬局が購入した納入価格ではなく、厚生労働大臣が定める「薬価基準」の価格に基づいて算定する","調剤基本料は、薬局の処方箋受付回数や特定医療機関からの集中率、地域支援体制等に応じて複数の区分（調剤基本料1、2、3など）が設定されている","保険薬局の調剤報酬は、調剤技術料、薬学管理料、薬剤料、特定保険医療材料料などで構成されており、薬学管理料が含まれる","調剤報酬の請求（診療報酬明細書・レセプトの送付）は、厚生労働大臣に直接行うのではなく、審査支払機関（支払基金や国保連）に対して行う","調剤報酬の点数は薬局が独自に定めることはできず、厚生労働大臣が告示する「調剤報酬点数表」に従って算定する"],answer:3,notType:!1,teach:`【解き方】
+調剤報酬点数表の構造を正しく把握する。調剤報酬＝「調剤技術料（調剤基本料＋調剤料など）」＋「薬学管理料」＋「薬剤料」＋「特定保険医療材料料」。
+・薬剤料は納入価格ではなく公的に定められた「薬価基準」で算定。
+・請求先は「審査支払機関（社会保険診療報酬支払基金・国民健康保険団体連合会）」。
+
+【必要な知識】
+用語の解像度 薬学管理料は、服薬指導、情報提供、重複投薬・相互作用防止など、薬剤師による専門的な薬学的管理に対して算定される評価区分。
+出題の意図と背景は、調剤報酬制度の基本構造と算定ルールの理解。
+出題された内容は、保険薬局の調剤報酬には「薬学管理料」が含まれる。
+よく出る誤りの形は、薬剤料を実際の購入納入価格で請求できるとする誤りや、請求先を厚生労働大臣とする誤り。`,phone:"調剤報酬点数表の構造を正しく把握する。",trap:1,aud:[23,11,48,9,9]},{no:80,subj:"法規",fine:"法規",label:"【第106回】問80",stem:`テーマ　地域連携薬局、専門医療機関連携薬局、健康サポート薬局
+次の選択肢のうち、正解はどれか。`,choices:["保険薬局は、健康保険法に基づき保険調剤を行う指定を受けた薬局のことである","薬剤師会会営薬局は、地域の薬剤師会が設立・運営する薬局であり、法令上の機能区分定義ではない","健康サポート薬局は、かかりつけ機能に加えて、地域住民の主体的な健康の保持増進への取組を積極的に支援する機能を有する薬局として薬機法等で定義されている","地域包括支援センターは、介護保険法に基づき設置される地域ケアの中核機関（公的施設）である","ドラッグストアは一般的な店舗形態の呼び名であり、法令上の機能区分定義ではない"],answer:3,notType:!1,teach:`【解き方】
+法令上の定義文「患者が継続して利用するために必要な機能及び個人の主体的な健康の保持増進への取組を積極的に支援する機能を有する薬局」という文言から「健康サポート薬局」を即答する。
+
+【必要な知識】
+用語の解像度 健康サポート薬局は、厚生労働大臣が定める基準を満たし、かかりつけ薬剤師・薬局の機能に加えて、地域住民の主体的な健康維持・増進（セルフメディケーション）を積極的に支援する薬局。
+出題の意図と背景は、地域包括ケアシステムにおける薬局の役割と法的区分の理解。
+出題された内容は、健康サポート薬局は法令上、地域住民の主体的な健康保持増進への取組を支援する機能を持つ薬局と定義されている。
+よく出る誤りの形は、地域連携薬局（医療機関等との連携機能）や一般的な保険薬局の定義との混同。`,phone:"出題の意図は、地域包括ケアシステムにおける薬局の役割と法的区分の理解。",trap:5,aud:[11,10,49,10,20]},{no:81,subj:"実務",fine:"実務",label:"【第106回】問81",stem:`テーマ　チーム医療における医療者同士の関係性として最も適切なものは「協働」である
+次の選択肢のうち、正解はどれか。`,choices:["独立は各職種が個別バラバラに業務を行い連携しない状態であり、チーム医療の関係性として不適切である","依存は他職種に過度に頼り自職種の専門的責任を果たさない状態であり、不適切である","チーム医療における医療者同士の関係性は、患者中心の医療を実現するために互いの専門性を尊重し協力する「協働」が最も適切である","主従は特定の職種が他を下位に従わせる関係であり、対等な連携を目指すチーム医療に反する","競合は職種間での対立や争いを生む状態であり、チーム医療として不適切である"],answer:3,notType:!1,teach:`【解き方】
+現代のチーム医療における医療従事者間の対等かつ専門性を尊重し合った関係を表すキーワードは「協働（コラボレーション）」である。「主従」や「依存」といった上下・従属関係は適切ではない。
+
+【必要な知識】
+用語の解像度 協働（Collaboration）とは、医師、薬剤師、看護師、その他の医療職種が相互の専門性を認め合い、対等な立場で共通の医療目標に向けて協力・分担すること。
+出題の意図と背景は、地域包括ケアやチーム医療における多職種連携の理念の把握。
+出題された内容は、チーム医療における医療者同士の関係性として最も適切なものは「協働」である。
+よく出る誤りの形「主従関係」や「独立（連携なし）」を正解のように見せる誤誘導。`,phone:"現代のチーム医療における医療従事者間の対等かつ専門性を尊重し合った関係を表すキーワードは「協働（コラボレーション）」である。「主従」や「依存」といった上下・従属関係は適切ではない。",aud:[16,14,40,14,16]},{no:82,subj:"実務",fine:"実務",label:"【第106回】問82",stem:`テーマ　病棟業務、薬剤部業務
+次の選択肢のうち、正解はどれか。`,choices:["麻薬施用者として麻薬を患者に施用・処方するのは医師・歯科医師の業務である","患者に設置された点滴の物理的な交換や投与ラインの管理は主に看護師の業務である","人工呼吸器等の生命維持管理装置の操作や保守管理は臨床工学技士や医師等の業務である","入院患者の過去の薬物アレルギー歴や副作用歴、持参薬の把握・確認は、病棟常駐薬剤師が行うべき最も適切な業務の一つである","摂食・嚥下機能の評価や訓練指導は言語聴覚士（ST）や看護師等の専門業務である"],answer:4,notType:!1,teach:`【解き方】
+各職種の業務独占・専門範囲を整理する。
+・アレルギー歴の確認・持参薬確認 ＝ 薬剤師の主要病棟業務
+・麻薬施用 ＝ 医師、歯科医師
+・点滴の交換・投与管理 ＝ 看護師
+・人工呼吸器の操作 ＝ 臨床工学技士、医師
+・嚥下訓練・指導 ＝ 言語聴覚士、看護師など
+
+【必要な知識】
+用語の解像度 病棟薬剤業務実施加算の要件でもある「入院患者の薬物アレルギー歴、副作用歴、持参薬の確認」は、医療安全上薬剤師が主導して行うべき重要業務。
+出題の意図と背景は、病棟における薬剤師の専門的職務範囲の適切な理解。
+出題された内容は、入院患者の薬物アレルギー歴の確認は、病棟に常駐する薬剤師が狙いを持って行うべき業務である。
+よく出る誤りの形は、看護師の業務（点滴交換）や臨床工学技士の業務（ME機器操作）を薬剤師の業務として提示する。`,phone:"各職種の業務独占・専門範囲を整理する。",aud:[14,15,14,46,11]},{no:83,subj:"実務",fine:"実務",label:"【第106回】問83",stem:`テーマ　DNAR、事前指示書、リビングウィルなど
+次の選択肢のうち、正解はどれか。`,choices:["DNARは、すべての医療行為や緩和ケアを中止することではない","DNARは、医師が独断で決定するものではなく、本人や家族・代理人の意向を尊重して決定される","DNARは、積極的安楽死（致死薬の投与など）を指すものではない","DNARは、脳死判定の同意を意味するものではない","DNAR（Do Not Attempt Resuscitation）は、がんの終末期等において、患者本人または適切な代理人の同意に基づき、心停止時に二次心肺蘇生措置（心臓マッサージや人工呼吸等）を行わないことを指す"],answer:5,notType:!1,teach:`【解き方】
+DNAR＝Do Not Attempt Resuscitation（心肺蘇生措置を行わないこと）。終末期医療などにおいて、患者本人や家族等の事前意思決定に基づき、心停止時に気管挿入や胸外圧迫などの蘇生処置を行わない指示。
+
+【必要な知識】
+用語の解像度 DNARは、無益な心肺蘇生による患者の苦痛延長を避けるため、事前の同意のもとで気管挿管や心臓マッサージ、除細動などを差し控えること。他の通常の治療や緩和ケアまで中止することを意味するのではない。
+出題の意図と背景は、臨床現場で頻出する生命倫理用語および患者選択権の理解。
+出題された内容は、DNARとは、終末期において本人あるいは代理人の同意を得て二次心肺蘇生措置を行わないことである。
+よく出る誤りの形「すべての治療を即座に中止すること」や「医師の独断で蘇生を拒否すること」という誤った解釈。`,phone:"終末期医療などにおいて、患者本人や家族等の事前意思決定に基づき、心停止時に気管挿入や胸外圧迫などの蘇生処置を行わない指示。",aud:[14,14,16,14,42]},{no:84,subj:"実務",fine:"実務",label:"【第106回】問84",stem:`テーマ　心理的防衛機制、行動変容、アサーションなど
+次の選択肢のうち、正解はどれか。`,choices:["行動変容は、個人の生活習慣や行動パターンが意識的に変化していくプロセスを指す","がんの宣告などにより生じる過度の不安や苦痛から精神の安定を保とうとして、無意識に働く心の調整機構を「心理的防衛機制」という","健康信念（ヘルスビリーフモデル）は、個人の健康行動の決定に関連する信念・受け止め方を説明するモデルである","アサーションは、相手を尊重しつつ自分の意見や感情を適切に表現するコミュニケーション技法である","エンパワーメントは、患者自身が自らの健康や治療決定に対して主体的な力を獲得するプロセスを支援することである"],answer:2,notType:!1,teach:`【解き方】
+「重い病気の告知などの強い精神的ストレスや不安に対し、無意識に心の平穏を保とうとする適応反応」という説明から「心理的防衛機制（防衛制）」を導出する。
+
+【必要な知識】
+用語の解像度 心理的防衛機制（Defense Mechanism）は、フロイトが提唱した概念。受け入れがたい現実や不安・抑圧から心を守るため、無意識に働く心理的メカニズム（抑圧、否認、投射、代償など）。
+出題の意図と背景は、がん患者や重症患者の心理状態を理解し、適切なコミュニケーションを行うための基礎知識。
+出題された内容は、がん宣告等で抱く不安を軽減しようと無意識に示す反応は「心理的防衛機制」である。
+よく出る誤りの形は、アサーション（適切な自己主張）やエンパワーメント（患者の力を引き出す）などの心理・行動概念と混ぜる。`,phone:"「重い病気の告知などの強い精神的ストレスや不安に対し、無意識に心の平穏を保とうとする適応反応」という説明から「心理的防衛機制（防衛制）」を導出する。",trap:5,aud:[10,45,10,13,22]},{no:85,subj:"実務",fine:"実務",label:"【第106回】問85",stem:`テーマ　トルバプタン投与中は、血清ナトリウム値の急激な上昇や異常に注意しモニタリングする必要がある
+次の選択肢のうち、正解はどれか。`,choices:["トルバプタンはバソプレシンV2受容体拮抗薬であり、水利尿作用によって急激な高ナトリウム血症をきたす恐れがあるため、血清ナトリウム値の監視が不可欠である","カナグリフロジンはSGLT2阻害薬であり、注意すべきは低血糖、脱水、尿路感染症等であり、主たる監視対象は血糖や体液量である","スボレキサントはオレキシン受容体拮抗薬（睡眠薬）であり、血清ナトリウム値の定期的モニタリングは求められない","リナグリプチンはDPP-4阻害薬であり、血糖値の監視が中心となる","プレガバリンは神経因性疼痛治療薬であり、浮腫やめまいなどに注意するが、血清ナトリウムの直接的特定モニタリング薬ではない"],answer:1,notType:!1,teach:`【解き方】
+トルバプタン（サムスカ）は、バソプレシンV2受容体拮抗薬（水利尿薬）であり、水のみを排泄させるため、急激な水抜けにより「高ナトリウム血症」を引き起こす危険がある。したがって血清ナトリウム値の観察が必須。
+
+【必要な知識】
+用語の解像度 トルバプタンは電解質排泄を伴わない水利尿作用を持つため、投与初期に急速な水移動が起きると急激な高ナトリウム血症を発症し、橋中心壊死等の重大な神経障害のリスクがある。
+出題の意図と背景は、特定保健指導や副作用モニタリングにおいて、血清電解質管理が最も厳重に必要な薬物の把握。
+出題された内容は、トルバプタン投与中は、血清ナトリウム値の急激な上昇や異常に注意しモニタリングする必要がある。
+よく出る誤りの形は、SGLT2阻害薬（カナグリフロジン）やDPP-4阻害薬（リナグリプチン）などの糖尿病薬でのナトリウム管理誤認。`,phone:"出題の意図は、特定保健指導や副作用モニタリングにおいて、血清電解質管理が最も厳重に必要な薬物の把握。",trap:4,aud:[47,9,11,22,11]},{no:86,subj:"実務",fine:"実務",label:"【第106回】問86",stem:`テーマ　ブルーレター
+次の選択肢のうち、正解はどれか。`,choices:["低カルシウム血症は、デノスマブなどで問題となる副作用である","高ビリルビン血症は、本件のラモトリギンのブルーレター発出の主たる原因ではない","間質性肺疾患は、ゲフィチニブや小柴胡湯などのブルーレター発出で有名な副作用である","腎機能障害は、本件のラモトリギンのブルーレター発出の主たる原因ではない","抗てんかん薬ラモトリギンは、重篤な皮膚障害（SJS、TEN、薬物性過敏症症候群など）の発現に関して安全性速報（ブルーレター）が発出され、警告欄に明記されている"],answer:5,notType:!1,teach:`【解き方】
+ラモトリギン（ラミクタール）は、皮膚粘膜眼症候群（SJS）や中毒性表皮壊死融解症（TEN）等の重篤な「皮膚障害」に関する安全性速報（ブルーレター）が出され、添付文書の「警告」欄に記載された。
+
+【必要な知識】
+用語の解像度 ラモトリギンは抗エピレプティカ（抗てんかん薬）および双極性障害治療薬。用法・用量を超えた投与やバルプロ酸との併用時の減量不備により、重篤な皮疹・皮膚障害を発症するリスクが高まる。
+出題の意図と背景は、医薬品の安全対策履歴および「警告」記載レベルの重要副作用の把握。
+出題された内容は、ラモトリギンにおいて安全性速報を契機に警告欄に追記された重篤な副作用は「皮膚障害」である。
+よく出る誤りの形は、間質性肺疾患（ゲフィチニブ等）や低カルシウム血症と副作用をすり替える。`,phone:"出題の意図は、医薬品の安全対策履歴および「警告」記載レベルの重要副作用の把握。",trap:3,aud:[13,13,23,10,41]},{no:87,subj:"実務",fine:"実務",label:"【第106回】問87",stem:`テーマ　薬物血中濃度モニタリング
+次の選択肢のうち、正解はどれか。`,choices:["ヘマトクリット値は、貧血や多血症の評価に用いられる指標である","PT-INR値は、抗凝固薬ワルファリンの作用モニターに用いられる指標である","ジゴキシンは有効治療域が狭く中毒を起こしやすいため、安全性および有効性を確保するために「薬物血中濃度」のモニタリング（TDM）を実施する","尿中C-ペプチド値は、膵β細胞のインスリン分泌能を評価する指標である","血清尿酸値は、高尿酸血症や痛風の評価に用いられる指標である"],answer:3,notType:!1,teach:`【解き方】
+ジゴキシンは有効治療域（0.5〜1.0 ng/mL程度）と中毒域（2.0 ng/mL以上）が非常に狭い強心薬（安全域が狭い薬物）であるため、安全確保のために「薬物血中濃度」のモニタリングが不可欠である。
+
+【必要な知識】
+用語の解像度 ジゴキシン中毒では、不整脈（徐脈、期外収縮など）、消化器症状（悪心・嘔吐）、視覚異常（黄視症）が現れる。TDMの代表的対象薬物。
+出題の意図と背景は、安全域の狭い薬物（特定薬剤治療管理料対象薬）の適切なリスクマネジメント。
+出題された内容は、ジゴキシン投与中の安全性確保のためには「薬物血中濃度」のモニタリングが最も推奨される。
+よく出る誤りの形は、ワルファリンのモニタリング指標（PT-INR）と混同させる。`,phone:"出題の意図は、安全域の狭い薬物（特定薬剤治療管理料対象薬）の適切なリスクマネジメント。",trap:2,aud:[10,23,43,12,12]},{no:88,subj:"実務",fine:"実務",label:"【第106回】問88",stem:`テーマ　DPIとpMDI
+次の選択肢のうち、正解はどれか。`,choices:["容器をよく振るのは、懸濁型が多い加圧噴霧式定量吸入器（pMDI）であり、ドライパウダー吸入器（DPI）では原則振らない","吸入器を口に咥える「直前」に、無理のない範囲でしっかりと息を吐き出す必要がある","DPIは自己の吸入力で粉末薬剤を微粒子化して肺へ届けるため、吸入時は「勢いよく強く深いく」息を吸い込む必要がある","吸入完了後は、薬剤を気道・肺に定着させるために「数秒間息を止める」指導を行う","DPIの操作・セット時や吸入時は、薬剤のこぼれを防ぐため容器を水平に保ち、下や逆さに向けない"],answer:3,notType:!1,teach:`【解き方】
+DPI（ドライパウダー吸入器は、粉末吸入剤）とpMDI（加圧噴霧式定量吸入器は、エアゾール）の操作法を明確に区別する。
+・DPIは、自発呼吸の吸気流速で粉末を粉砕・吸入するため、「吸入前にしっかり息を吐き出し、吸入時は強く速く深いく吸い込む」。容器を振る必要はない。
+・pMDIは、噴射に合わせて「ゆっくり深く吸う」。使用前に振る。
+
+【必要な知識】
+用語の解像度 DPI（Dry Powder Inhaler）は患者自身の吸入力（吸気流速）によって粉末製剤を肺深部に到達させるため、勢いよく強く吸い込むことが必須となる。
+出題の意図と背景は、患者に対する吸入指導の正確な手技理解。
+出題された内容は、DPIの使用法では「吸入時は勢いよく深く息を吸い込む」ことが正解である。
+よく出る誤りの形は、pMDIの手技（容器を振る、ゆっくり吸う）をDPIの手技として誤って選択させる。`,phone:"DPI（ドライパウダー吸入器は、粉末吸入剤）とpMDI（加圧噴霧式定量吸入器は、エアゾール）の操作法を明確に区別する。",trap:1,aud:[22,12,47,10,9]},{no:89,subj:"実務",fine:"実務",label:"【第106回】問89",stem:`テーマ　動脈硬化をきたしている脂質異常症患者において、n-3系多価不飽和脂肪酸の制限を行ってはならない（推奨される）
+次の選択肢のうち、正解はどれか。`,choices:["禁煙は、動脈硬化性疾患の最大の予防・改善策として強く推奨される","魚油等に豊富なn-3系多価不飽和脂肪酸（EPA・DHA）はトリグリセリド低下作用や心血管保護作用を持つため、摂取制限ではなく「積極的な摂取」が推奨される","LDLコレステロール高値の患者では、コレステロールの摂取制限が指導される","高血圧予防および心血管リスク低減のため、塩分（食塩）の摂取制限（6g/日未満等）が推奨される","高トリグリセリド血症や動脈硬化の予防のため、過度の飲酒制限（節酒）が推奨される"],answer:2,notType:!1,teach:`【解き方】
+問題文「実施すべきでない生活習慣」を答える否定問。
+n-3系多価不飽和脂肪酸（EPA、DHAなど）は、トリグリセリド（TG）の低下や心血管イベントの抑制効果があり、積極的な摂取が推奨される。したがって「n-3系多価不飽和脂肪酸の摂取制限」を行うことは誤りであり、本問の実施すべきでない選択肢として正解となる。
+
+【必要な知識】
+用語の解像度 n-3系多価不飽和脂肪酸（青魚の油脂成分など）は血中中性脂肪を低下させ動脈硬化を予防する。飽和脂肪酸やコレステロールは摂取制限が推奨される。
+出題の意図と背景は、動脈硬化性疾患予防ガイドラインに基づく非薬物療法（生活習慣改善）の理解。
+出題された内容は、動脈硬化をきたしている脂質異常症患者において、n-3系多価不飽和脂肪酸の制限を行ってはならない（推奨される）。
+よく出る誤りの形は、制限すべきもの（コレステロール、飽和脂肪酸、塩分、アルコール）と、摂取推奨されるもの（n-3系脂肪酸、食物繊維）の混乱。`,phone:"問題文「実施すべきでない生活習慣」を答える否定問。",trap:3,aud:[10,44,23,12,11]},{no:90,subj:"実務",fine:"実務",label:"【第106回】問90",stem:`テーマ　お薬手帳は、複数の医療機関を受診する患者の服薬情報を一元的・継続的に把握するためのツールである
+次の選択肢のうち、正解はどれか。`,choices:["トレーシングレポート（服薬情報等提供書）は、薬剤師が患者からの聞き取り情報等を評価し、緊急性を要さない処方提案等を処方医へフィードバックする情報伝達文書である","調剤明細書は、算定された調剤報酬の内訳を患者に提示する会計書類である","お薬手帳は、複数の医療機関や薬局を利用する患者であっても、服用薬を一元化・継続的に記録し把握するために最も有効に活用されるツールである","診療情報提供書は、医師が他の医師や医療機関へ患者を紹介・引き継ぐ際に診療経過等を記載する指示・報告文書（紹介状）である","クリティカルパスは、特定の疾患や手術に対して標準的な治療・看護スケジュールを時間軸に沿ってまとめた医療計画表である"],answer:3,notType:!1,teach:`【解き方】
+「複数の医療機関を利用する患者」「服薬情報を一元的に把握する」という記述に対応するツールは「お薬手帳」である。
+
+【必要な知識】
+用語の解像度 お薬手帳は、患者が処方されたすべての薬剤の履歴（重複投与、相互作用、アレルギー歴等）を異なる医療機関・薬局間で共有・一元管理するための媒体。
+出題の意図と背景は、かかりつけ薬剤師・薬局機能の中核となる情報連携ツールの把握。
+出題された内容は、お薬手帳は、複数の医療機関を受診する患者の服薬情報を一元的・継続的に把握するためのツールである。
+よく出る誤りの形は、トレーシングレポート（薬局から医師へのフィードバック文書）やクリティカルパス（医療計画表）との機能の混同。`,phone:"出題の意図は、かかりつけ薬剤師・薬局機能の中核となる情報連携ツールの把握。",trap:1,aud:[23,10,45,12,10]}]},
+{exam:107,qs:[{no:1,subj:"物化生",fine:"物理",label:"【第107回】問1",stem:`テーマ　0.010 mol/L NaOH水溶液のpH計算
+次の選択肢のうち、正解はどれか。`,choices:["0.010 mol/L の強酸水溶液のpHは1である","0.010 mol/L の強酸水溶液のpHは2である","純水および中性水溶液のpHは7である","0.010 mol/L 水酸化ナトリウム水溶液のpHは12である","0.10 mol/L 水酸化ナトリウム水溶液のpHは13である"],answer:4,notType:!1,teach:`【解き方】
+水酸化ナトリウムは強塩基であり完全電離するため、水酸化物イオン濃度[OH-]からpOHを求め、pH + pOH = 14 の関係式を用いてpHを算出する。
+
+【必要な知識】
+* 用語の解像度 pHは水素イオン濃度の逆数の常用対数。pOHは水酸化物イオン濃度の逆数の常用対数。Kwは水のイオン積（25℃で1.0 × 10^-14）。
+* 出題の意図と背景は、強塩基水溶液の液性を定量的に評価できる基本計算力の確認。
+* 出題された内容は、0.010 mol/L NaOH水溶液のpH計算。
+* よく出る誤りの形は、[OH-]から求めたpOHの値をそのままpHとして選択してしまう誤り。
+* 取り違えやすい組を比べると、弱塩基のpH計算（電離定数KaやKb、平方根計算が必要）と強塩基のpH計算（完全電離として計算可能）の違い。`,phone:"出題の意図は、強塩基水溶液の液性を定量的に評価できる基本計算力の確認。",aud:[18,14,15,34,19]},{no:2,subj:"物化生",fine:"物理",label:"【第107回】問2",stem:`テーマ　アンモニア合成反応（発熱反応）における平衡の移動方向
+次の選択肢のうち、正解はどれか。`,choices:["発熱反応であるため、系の温度を下げると熱を発生させる右側へ平衡が移動する","系の圧力を下げると、気体分子数が増加する左側へ平衡が移動する","系に水素ガスを加えると、水素を消費する右側へ平衡が移動する","エンタルピー変化が負（ΔfH° = -46.1 kJ/mol）であるため、この反応は発熱反応である","この反応の平衡定数は、温度変化に伴って変化するため系の温度に依存する"],answer:1,notType:!1,teach:`【解き方】
+与えられた生成熱の符号（ΔfH° = -46.1 kJ/mol）から本反応が発熱反応であることを読み取り、温度、圧力、濃度変化に対する平衡移動の方向をルシャトリエの原理に従って判定する。
+
+【必要な知識】
+* 用語の解像度 ルシャトリエの原理とは、外力が加わった際にその影響を和らげる方向に平衡が移動する法則。
+* 出題の意図と背景は、化学平衡の移動条件および温度依存性の理解度を問う。
+* 出題された内容は、アンモニア合成反応（発熱反応）における平衡の移動方向。
+* よく出る誤りの形は、発熱反応（ΔH < 0）と吸熱反応（ΔH > 0）の定義の取り違え。
+* 取り違えやすい組を比べると、平衡定数Kの性質。温度変化でのみ変化し、圧力や強度の変化、触媒の添加では変化しない。`,phone:"与えられた生成熱の符号（ΔfH° = -46.1 kJ/mol）から本反応が発熱反応であることを読み取り、温度、圧力、濃度変化に対する平衡移動の方向をルシャトリエの原理に従って判定する。",aud:[40,14,17,14,15]},{no:3,subj:"物化生",fine:"物理",label:"【第107回】問3",stem:"図は、電位の基準となる標準水素電極の模式図である。図中の空欄アにあてはまる数値はどれか。1つ選べ。なお、1 atmは1.013×10^5 Paを表す。",choices:["0","0.1","1","7","14"],answer:3,notType:!1,teach:`【解き方】
+標準水素電極（SHE）の絶対的な定義数値を正確に記憶しているかが問われる。水素ガスの分圧は1 atm（または1 bar）、水素イオンの活量は1である。
+
+【必要な知識】
+1. 用語の解像度 標準水素電極（Standard Hydrogen Electrode、SHE）は、すべての電極位の基準（0 V）となる電極。
+2. 出題の意図と背景は電化学における基本参照電極の定義の定着度を確認する。
+3. 出題された内容は、標準水素電極を構成する条件におけるH+の活量の値。
+4. よく出る誤りの形は中性水溶液のpHである7や、標準的な塩酸濃度と勘違いして0.1などを選択してしまうミス。
+5. 取り違えやすい組を比べると、標準状態における活量（1）と、実際の液相中のモル濃度（必ずしも1 mol/Lと一致しない）の違い。`,phone:"標準水素電極（SHE）の絶対的な定義数値を正確に記憶しているかが問われる。水素ガスの分圧は1 atm（または1 bar）、水素イオンの活量は1である。",aud:[14,14,42,14,16],fig:{svg:'<svg viewBox="0 0 991 781" role="img" aria-label="第107回 問3の図"><image href="data:image/webp;base64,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" width="991" height="781"/></svg>'}},{no:4,subj:"物化生",fine:"物理",label:"【第107回】問4",stem:`テーマ　0.10 mol/L Na2SO4存在下でのBaSO4の溶解度計算
+次の選択肢のうち、正解はどれか。`,choices:["1.0 × 10^-19 mol/L は、溶解度積の2乗などの誤った計算過程で生じる数値である","1.0 × 10^-11 mol/L は、Na2SO4の濃度計算を誤った場合に得られる数値である","0.10 mol/L 硫酸ナトリウム存在下における硫酸バリウムの溶解度は 1.0 × 10^-9 mol/L である","1.0 × 10^-5 mol/L は、純水に対する硫酸バリウムの溶解度である","1.0 × 10^-4 mol/L は、イオン強度計算を誤った場合に生じる数値である"],answer:3,notType:!1,teach:`【解き方】
+0.10 mol/L の硫酸ナトリウム水溶液中では、SO4^2- イオンがあらかじめ 0.10 mol/L 存在する。BaSO4の溶解度を s とおくと、[Ba2+] = s、[SO4^2-] = 0.10 + s ≒ 0.10 と近似できるため、Ksp = s × 0.10 から s を算出する。
+
+【必要な知識】
+* 用語の解像度 溶解度積（Ksp）は難溶性塩の飽和溶液中におけるイオン濃度の積の一定値。共通イオン効果により共通イオンが存在すると溶解度は著しく低下する。
+* 出題の意図と背景は、共通イオン効果の概念理解と数値計算能力の評価。
+* 出題された内容は、0.10 mol/L Na2SO4存在下でのBaSO4の溶解度計算。
+* よく出る誤りの形は、純水への溶解度（√Ksp = 1.0 × 10^-5）と混同する誤り。
+* 取り違えやすい組を比べると、純水中の溶解度（1.0 × 10^-5 mol/L）と共通イオン存在下の溶解度（1.0 × 10^-9 mol/L）の比較。`,phone:"BaSO4の溶解度を s とおくと、[Ba2+] = s、[SO4^2-] = 0.10 + s ≒ 0.10 と近似できるため、Ksp = s × 0.10 から s を算出する。",trap:4,aud:[14,9,41,24,12]},{no:5,subj:"物化生",fine:"物理",label:"【第107回】問5",stem:`テーマ　GC/MS用かLC/MS用か
+次の選択肢のうち、正解はどれか。`,choices:["エレクトロスプレーイオン化（ESI）法は、LC/MSで主として用いられる大気圧イオン化法である","化学イオン化（CI）法は、主にGC/MSで用いられるソフトなイオン化法である","高速原子衝撃（FAB）法は、キセノンなどの高速原子を照射するイオン化法であり、主に単体マトリックス試料の直接測定に用いられる","電子イオン化（EI）法は、主にGC/MSで用いられるハードなイオン化法である","マトリックス支援レーザー脱離イオン化（MALDI）法は、主にTOF-MSと組み合わせて高分子化合物の分析に用いられる"],answer:1,notType:!1,teach:`【解き方】
+液相から気相イオンを生成する液体クロマトグラフィー/質量分析法（LC/MS）に直接結合可能なイオン化法（ESI、APCIなど）と、気相イオン化法（EI、CIなど）を明確に区別する。
+
+【必要な知識】
+* 用語の解像度 エレクトロスプレーイオン化（ESI）法は、高電圧を印加して霧化・イオン化させる大気圧イオン化法の一種で、高極性・高分子量化合物に適用される。
+* 出題の意図と背景は、機器分析における適切なイオン化法の選択知識を評価。
+* 出題された内容は、LC/MSに適したイオン化法の選択。
+* よく出る誤りの形は、GC/MSで常用されるEI法やCI法を選択してしまうミス。
+* 取り違えやすい組を比べると、EI法・CI法（GC/MS用、揮発性・熱安定性物質向け）と ESI法・APCI法（LC/MS用、難揮発性・熱不安定性物質向け）。`,phone:"液相から気相イオンを生成する液体クロマトグラフィー/質量分析法（LC/MS）に直接結合可能なイオン化法（ESI、APCIなど）と、気相イオン化法（EI、CIなど）を明確に区別する。",aud:[42,14,16,13,15]},{no:6,subj:"物化生",fine:"化学",label:"【第107回】問6",stem:"3-メチルブタ-2-エン-1-オール（IUPAC命名法）はどれか。1つ選べ。",choices:["図中の1","図中の2","図中の3","図中の4","図中の5"],answer:5,notType:!1,teach:`【解き方】
+命名「3-メチルブタ-2-エン-1-オール」を解体する。主鎖は炭素4個（ブタン）、2位に二重結合（ブタ-2-エン）、1位にヒドロキシ基（1-オール）、3位にメチル基が存在する構造を特定する。
+
+【必要な知識】
+1. 用語の解像度 IUPAC命名法の優先順位に従い、官能基（-OH）が含まれる最も長い炭素鎖を主鎖とし、官能基の位置番号が最小になるよう番号付けを行う。
+2. 出題の意図と背景は基本的な有機化合物のIUPAC命名法と構造解析能力の確認。
+3. 出題された内容は、3-メチルブタ-2-エン-1-オールの正しい構造の選択。
+4. よく出る誤りの形は炭素の番号付けをOH基側からではなく反対側から行ってしまう誤り。
+5. 取り違えやすい組を比べると、位置異性体（2-メチルブタ-2-エン-1-オール等）との構造の識別。`,phone:"命名「3-メチルブタ-2-エン-1-オール」を解体する。主鎖は炭素4個（ブタン）、2位に二重結合（ブタ-2-エン）、1位にヒドロキシ基（1-オール）、3位にメチル基が存在する構造を特定する。",aud:[14,14,14,16,42],fig:{svg:'<svg viewBox="0 0 989 257" role="img" aria-label="第107回 問6の図"><image href="data:image/webp;base64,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" width="989" height="257"/></svg>'}},{no:7,subj:"物化生",fine:"化学",label:"【第107回】問7",stem:`テーマ　価電子反発理論
+次の選択肢のうち、正解はどれか。`,choices:["メチルカチオン（CH3+）は、価電子が6個でsp2混成軌道をとり、平面三角形構造をもつ","メチルアニオン（CH3-）は、非共有電子対を1つもち、三角錐型の構造をもつ","三フッ化ホウ素（BF3）は、価電子が6個でsp2混成軌道をとり、平面三角形構造をもつ","メタン（CH4）は、sp3混成軌道をとり、正四面体構造をもつ","ホルムアルデヒド（HCHO）は、炭素原子がsp2混成軌道をとり、平面三角形構造をもつ"],answer:2,notType:!1,teach:`【解き方】
+中心原子の非共有電子対（孤立電子対）と共有電子対の数をカウントする。中心の炭素原子に非共有電子対が1対あり、3つの水素と結合しているカルバニオン（CH3-）は三角錐型となる。
+
+【必要な知識】
+* 用語の解像度 VSEPR理論において、4つの電子対（3つの結合対＋1つの非共有電子対）を持つ種は四面体配置をとるが、幾何形状としては三角錐型となる。
+* 出題の意図と背景は、化学結合の立体化学および電子配置の理解度の検証。
+* 出題された内容は、三角錐型構造をとる化学種の同定。
+* よく出る誤りの形は、カルボカチオン（CH3+は、sp2混成、平面三角形）とカルバニオン（CH3-は、sp3混成、三角錐型）の形状の混同。
+* 取り違えやすい組を比べると、CH3+（平面三角形）と CH3-（三角錐型）の電子構造と形状の違い。`,phone:"中心原子の非共有電子対（孤立電子対）と共有電子対の数をカウントする。中心の炭素原子に非共有電子対が1対あり、3つの水素と結合しているカルバニオン（CH3-）は三角錐型となる。",trap:1,aud:[25,35,13,14,13]},{no:8,subj:"物化生",fine:"化学",label:"【第107回】問8",stem:"次の2つの薬物に関する記述のうち、正しいのはどれか。1つ選べ。",choices:["エナンチオマーの関係にある。","ジアステレオマーの関係にある。","構造異性体の関係にある。","融点が同じである。","比旋光度［α］20Dの絶対値が同じである。"],answer:2,notType:!1,teach:`【解き方】
+キニジンとキニーネは複数の不斉炭素原子を持つ。提示された構造式において、一部の不斉中心（8位、9位）の配置が逆転しており、すべてが鏡像関係にあるわけではないため、ジアステレオマー（エピマー）であると判別する。
+
+【必要な知識】
+1. 用語の解像度 ジアステレオマーは鏡像関係にない立体異性体。物理的性質（融点、溶解度、比旋光度の絶対値など）が互いに異なる。
+2. 出題の意図と背景は天然物アルカロイドの立体化学的関係の理解と物理的性質の相違の把握。
+3. 出題された内容は、キニジンとキニーネの立体異性体関係。
+4. よく出る誤りの形は鏡像異性体（エナンチオマー）と誤認し、比旋光度の絶対値や融点が等しいと判断してしまう誤り。
+5. 取り違えやすい組を比べると、エナンチオマー（物理的性質が同じで旋光性の符号のみ反対）と ジアステレオマー（物理的性質が異なる）。`,phone:"キニジンとキニーネは複数の不斉炭素原子を持つ。提示された構造式において、一部の不斉中心（8位、9位）の配置が逆転しており、すべてが鏡像関係にあるわけではないため、ジアステレオマー（エピマー）であると判別する。",aud:[14,42,14,14,16],fig:{svg:'<svg viewBox="0 0 946 665" role="img" aria-label="第107回 問8の図"><image href="data:image/webp;base64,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" width="946" height="665"/></svg>'}},{no:9,subj:"物化生",fine:"化学",label:"【第107回】問9",stem:`テーマ　または価電子数
+次の選択肢のうち、正解はどれか。`,choices:["一酸化炭素（CO）の総価電子数は10個であり、すべての電子は対を形成している","一酸化窒素（NO）の総価電子数は11個であり、不対電子を1つもつ","三酸化硫黄（SO3）の総価電子数は24個であり、すべての電子は対を形成している","酸素分子（O2）は基底状態において不対電子を2つもつ","窒素分子（N2）の総価電子数は10個であり、すべての電子は対を形成している"],answer:2,notType:!1,teach:`【解き方】
+各分子の総価電子数を計算する。総価電子数が奇数になる分子は必ず少なくとも1つの不対電子を持つ。NO（窒素5 + 酸素6 = 11個）はラジカル構造をとる。
+
+【必要な知識】
+* 用語の解像度 一酸化窒素（NO）は11個の価電子を持つ奇数電子分子であり、非共有電子対になれない不対電子を1つ保持している（自由基・ラジカル）。
+* 出題の意図と背景は、分子軌道およびルイス構造式におけるラジカル分子の判別能力を問う。
+* 出題された内容は、不対電子を1つ持つラジカル分子の選択。
+* よく出る誤りの形は、O2は偶数電子系だが基底状態で2つの不対電子（ジラジカル）を持つ特殊例であり、1つの不対電子を持つ分子としてNOを選べないミス。
+* 取り違えやすい組を比べると、NO（不対電子1個）と O2（基底状態トリプレットで不対電子2個）。`,phone:"各分子の総価電子数を計算する。総価電子数が奇数になる分子は必ず少なくとも1つの不対電子を持つ。",trap:4,aud:[11,34,13,28,14]},{no:10,subj:"物化生",fine:"化学",label:"【第107回】問10",stem:`テーマ　トリプトファン由来アルカロイド（レセルピン）の構造識別
+次の選択肢のうち、正解はどれか。`,choices:["モルヒネは、チロシン（フェニルアラニン）に由来するイソキノリン系アルカロイドである","アトロピンは、オルニチンに由来するトロパン系アルカロイドである","エリスロマイシン等はポリケチド経路等により生合成されるマクロライド系化合物である","レセルピンは、トリプトファンに由来するインドールアルカロイドである","ベルベリンは、チロシンに由来するイソキノリン系アルカロイドである"],answer:4,notType:!1,teach:`【解き方】
+トリプトファン由来のアルカロイドは「インドール骨格」を保持している。提示された選択肢の構造式からインドール環（ベンゼン環とピロール環が縮合した構造）を含む化合物（レセルピン）を見つけ出す。
+
+【必要な知識】
+用語の解像度 トリプトファン由来アルカロイドには、レセルピン、エルゴタミン、ビンクリスチンなどがあり、インドール骨格を有する。
+出題の意図と背景は、主要アルカロイドの骨格構造と生合成前駆体アミノ酸の対応知識を確認。
+出題された内容は、トリプトファン由来アルカロイド（レセルピン）の構造識別。
+よく出る誤りの形は、オルニチン由来（トロパン骨格は、アトロピン）やチロシン由来（モルヒネ、ベルベリン）との混同。
+取り違えやすい組を比べると、トリプトファン由来（インドール骨格）と チロシン由来（イソキノリン骨格）。`,phone:"出題の意図は、主要アルカロイドの骨格構造と生合成前駆体アミノ酸の対応知識を確認。",trap:2,aud:[12,26,14,38,10]},{no:11,subj:"物化生",fine:"生物",label:"【第107回】問11",stem:`テーマ　LHサージ
+次の選択肢のうち、正解はどれか。`,choices:["黄体形成ホルモン（LH）は、排卵直前に急激に分泌量が増加（LHサージ）し、排卵を誘発する","オキシトシンは、視床下部で産生され下垂体後葉から分泌される子宮筋収縮・射乳促進ホルモンである","プロラクチンは、下垂体前葉から分泌され乳汁補給・産生を促進するホルモンである","ヒト絨毛性性腺刺激ホルモン（hCG）は、胎盤から分泌され黄体を維持するホルモンである","プロゲステロンは、排卵後の黄体から分泌され基礎体温を上昇させ子宮内膜を維持するホルモンである"],answer:1,notType:!1,teach:`【解き方】
+月経周期において、エストロゲンの正のフィードバックにより排卵直前に下垂体前葉から黄体形成ホルモン（LH）が大量分泌される現像（LHサージ）を即座に連想する。
+
+【必要な知識】
+* 用語の解像度 黄体形成ホルモン（LH）サージとは、排卵直前に起こるLHの急激な分泌ピークであり、これが刺激となって成熟胞状卵胞から排卵が誘発される。
+* 出題の意図と背景は、女性性周期における内分泌調節メカニズムの理解度を問う。
+* 出題された内容は、排卵を誘発するLHサージを引き起こすホルモンの名称。
+* よく出る誤りの形は、排卵後の黄体期に分泌が高まるプロゲステロン（黄体ホルモン）との選択誤り。
+* 取り違えやすい組を比べると、卵胞刺激ホルモン（FSHは、卵胞の発育を促進）と 黄体形成ホルモン（LHは、排卵を誘発）。`,phone:"出題の意図は、女性性周期における内分泌調節メカニズムの理解度を問う。",trap:5,aud:[39,11,13,12,25]},{no:12,subj:"物化生",fine:"生物",label:"【第107回】問12",stem:`テーマ　オルニチンの正しい構造式の判別
+次の選択肢のうち、正解はどれか。`,choices:["オルニチンは 2,5-ジアミノペンタン酸 の構造をもつアミノ酸である","炭素鎖が6本のジアミノ酸はリシン（2,6-ジアミノヘキサン酸）である","アルギニンは、グアニジノ基をもつ塩基性アミノ酸である","尿素は、H2N-CO-NH2 の構造をもつ窒素排泄物である","ウラシルは、RNAに含まれるピリミジン塩基である"],answer:1,notType:!1,teach:`【解き方】
+オルニチンの化学名は「2,5-ジアミノペンタン酸」。主鎖の炭素が5個で、2位（α位）と5位（δ位）にアミノ基を持つ非タンパク構成アミノ酸の構造式を選択する。
+
+【必要な知識】
+用語の解像度 オルニチンは尿素回路（オルニチン回路）を構成するアミノ酸であり、アルギナーゼによってアルギニンから尿素が脱離することで生成する。
+出題の意図と背景は、主要な代謝中間体および非タンパク構成アミノ酸の構造理解。
+出題された内容は、オルニチンの正しい構造式の判別。
+よく出る誤りの形は、炭素が1本多いリシン（2,6-ジアミノヘキサン酸）や、シトルリン、アルギニンとの構造的混同。
+取り違えやすい組を比べると、オルニチン（炭素鎖5本）と リシン（炭素鎖6本、タンパク質構成アミノ酸）。`,phone:"出題の意図は、主要な代謝中間体および非タンパク構成アミノ酸の構造理解。",trap:2,aud:[47,22,11,10,10]},{no:13,subj:"物化生",fine:"生物",label:"【第107回】問13",stem:`テーマ　前駆体mRNAからイントロンを除去し成熟mRNAを生成する過程の名称
+次の選択肢のうち、正解はどれか。`,choices:["転写は、DNAの塩基配列を相補的な前駆体mRNAに読み写す過程である","逆転写は、RNAを金型として相補的DNA（cDNA）を合成する過程である","前駆体mRNAからイントロンが除かれてエキソンが連結する反応はスプライシングである","RNA干渉は、小分子二重鎖RNAにより標的mRNAの分解や翻訳抑制が起こる現象である","翻訳は、成熟mRNAの塩基配列に従ってリボソームでタンパク質が合成される過程である"],answer:3,notType:!1,teach:`【解き方】
+DNAから転写された直後の一次転写産物（前駆体mRNA）から、非翻訳領域である「イントロン」が除去され、翻訳領域である「エキソン」が連結される反応を「スプライシング」と特定する。
+
+【必要な知識】
+用語の解像度 スプライシング（Splicing）は真核生物の核内で行われるmRNA前駆体の切断・再結合反応。
+出題の意図と背景は、遺伝情報発現プロセスにおける転写後修飾の正確な知識の確認。
+出題された内容は、前駆体mRNAからイントロンを除去し成熟mRNAを生成する過程の名称。
+よく出る誤りの形は、DNAからRNAへの「転写」そのものや、RNAからタンパク質への「翻訳」との用語混同。
+取り違えやすい組を比べると、転写（DNA→前駆体mRNA）と スプライシング（前駆体mRNA→成熟mRNA）。`,phone:"出題の意図は、遺伝情報発現プロセスにおける転写後修飾の正確な知識の確認。",trap:5,aud:[11,12,43,12,22]},{no:14,subj:"物化生",fine:"生物",label:"【第107回】問14",stem:`テーマ　紡錘体微小管が結合する構造体A（動原体）の名称
+次の選択肢のうち、正解はどれか。`,choices:["紡錘体は、中心体から伸びる微小管の全体構造を指す","中心体は、微小管の形成中心であり、分裂期の細胞の両極に位置する","核小体は、リボソームRNAの合成やリボソームサブユニットの組み立てを行う核内の構造である","分裂後期において娘染色体に紡錘体微小管が結合する構造体Aは動原体である","収縮環は、細胞質分裂時にアクチンとミオシンにより形成される環状構造である"],answer:4,notType:!1,teach:`【解き方】
+有糸分裂の分裂期（M期）において、着色体の中央部（着色体中心節付近）に形成され、紡錘体微小管が直接結合するタンパク質複合体を「動原体（キネトコア）」と同定する。
+
+【必要な知識】
+用語の解像度 動原体（Kinetochore）は、クロマチンのセントロメア領域上に形成される巨大なタンパク質複合体であり、紡錘体微小管と結合して娘染色体を極へ引き寄せる。
+出題の意図と背景は、細胞分裂期の染色体分配機構に関する構造的理解。
+出題された内容は、紡錘体微小管が結合する構造体A（動原体）の名称。
+よく出る誤りの形は、微小管の伸長起点である「中心体」や、細胞質分裂に関与する「収縮環」との取り違え。
+取り違えやすい組を比べると、中心体（微小管形成の中心、極に位置する）と 動原体（染色体上にあり微小管が結合する）。`,phone:"有糸分裂の分裂期（M期）において、着色体の中央部（着色体中心節付近）に形成され、紡錘体微小管が直接結合するタンパク質複合体を「動原体（キネトコア）」と同定する。",trap:2,aud:[10,22,12,46,10]},{no:15,subj:"物化生",fine:"生物",label:"【第107回】問15",stem:`テーマ　細菌、ウイルス、リケッチア、真菌、原虫等
+次の選択肢のうち、正解はどれか。`,choices:["梅毒の病原体は梅毒トレポネーマ（スピロヘータ類・細菌）である","熱帯熱マラリアの病原体は熱帯熱マラリア原虫（原虫）である","オンコセルカ症の病原体は回虫類であるオンコセルカ（線虫・寄生虫）である","ツツガムシ病の病原体は Orientia tsutsugamushi（リケッチア）である","日本脳炎の病原体は日本脳炎ウイルス（ウイルス）である"],answer:4,notType:!1,teach:`【解き方】
+病原体の微生物学的分類を整理しておく。「ツツガムシ病」の病原体である Orientia tsutsugamushi がリケッチア（細胞内寄生性細菌）であることを選ぶ。
+
+【必要な知識】
+* 用語の解像度 リケッチアは人工培地では生育できない絶対細胞内寄生性の極小細菌。ダニやシラミなどの節足動物を媒介として伝播する。
+* 出題の意図と背景は、各種主要感染症の病原体分類の正確な記憶を確認。
+* 出題された内容は、リケッチアを病原体とする感染症の特定。
+* よく出る誤りの形は、梅毒（スピロヘータは、細菌）、マラリア（原虫）、日本脳炎（ウイルス）などの異なった病原体種との混乱。
+* 取り違えやすい組を比べると、リケッチア（ツツガムシ病、日本紅斑熱）と クラミジア（トラコーマ等）や スピロヘータ（梅毒）。`,phone:"病原体の微生物学的分類を整理しておく。",trap:5,aud:[10,12,13,40,25]},{no:16,subj:"衛生",fine:"衛生",label:"【第107回】問16",stem:`テーマ　Body Mass Index
+次の選択肢のうち、正解はどれか。`,choices:["身長(m) / 体重(kg) は、BMIの正しい算出式ではない","身長(m) / [体重(kg)]^2 は、分子と分母が逆転している","体重(kg) / 身長(m) は、2乗されていないためBMIの式ではない","[体重(kg)]^2 / 身長(m) は、BMIの正しい算出式ではない","BMIは、体重(kg) / [身長(m)]^2 によって算出される"],answer:5,notType:!1,teach:`【解き方】
+BMIの公式「体重(kg) ÷ [身長(m)]^2」を正しく記憶しているか確認する。単位が身長は「メートル(m)」、体重は「キログラム(kg)」である点に注目する。
+
+【必要な知識】
+* 用語の解像度 BMI（Body Mass Index）はヒトの肥満度を表す体格指数。日本肥満学会の基準では 18.5未満が低体重、18.5以上25未満が普通体重、25以上が肥満。
+* 出題の意図と背景は、公衆衛生・疫学調査における基本的な身体計測指標の定義の確認。
+* 出題された内容は、BMI算出式の選択。
+* よく出る誤りの形は、身長の単位をcmで計算してしまうミスや、分母と分子の逆転。
+* 取り違えやすい組を比べると、BMI（体重/身長^2）と ローレル指数（体重/身長^3 × 10, 児童用）。`,phone:"BMIの公式「体重(kg) ÷ [身長(m)]^2」を正しく記憶しているか確認する。単位が身長は「メートル(m)」、体重は「キログラム(kg)」である点に注目する。",trap:2,aud:[13,26,12,11,38]},{no:17,subj:"衛生",fine:"衛生",label:"【第107回】問17",stem:`テーマ　植物性毒 vs 動物性/魚介毒
+次の選択肢のうち、正解はどれか。`,choices:["アコニチンは、トリカブトに含まれる植物性の自然毒である","ソラニンは、ジャガイモの芽や緑化部分に含まれる植物性の自然毒である","アミグダリンは、ウメやアンズなどの青い果実や種子に含まれるシアン配糖体（植物性自然毒）である","テトロドトキシンは、フグなどの魚介類がもつ動物性の自然毒である","チャコニンは、ソラニンと同様にジャガイモに含まれるステロイドアルカロイド配糖体（植物性自然毒）である"],answer:4,notType:!1,teach:`【解き方】
+選択肢の中で唯一の魚介類自然毒（フグ毒）である「テトロドトキシン」を選択する。他の選択肢はすべて植物性自然毒である。
+
+【必要な知識】
+* 用語の解像度 テトロドトキシンはフグやツムギハゼなどが持つ強力な神経毒（電圧依存性Na+チャネル遮断薬）。
+* 出題の意図と背景は、衛生分野における食中毒原因物質の起源（植物・動物）の区別。
+* 出題された内容は、魚介類に由来する自然毒の特定。
+* よく出る誤りの形は、ジャガイモの芽（ソラニン、チャコニン）やトリカブト（アコニチン）などの植物毒との混同。
+* 取り違えやすい組を比べると、魚介性自然毒（テトロドトキシン、シガトキシン等）と 植物性自然毒（アコニチン、アミグダリン等）。`,phone:"出題の意図は、衛生分野における食中毒原因物質の起源（植物・動物）の区別。",aud:[13,16,13,42,16]},{no:18,subj:"衛生",fine:"衛生",label:"【第107回】問18",stem:`テーマ　用途名併記が必要な添加物8カテゴリー
+次の選択肢のうち、正解はどれか。`,choices:["香料は、一括名での表示が認められている食品添加物である","甘味料は、食品表示法に基づき「用途名」と「物質名」を併記して表示する必要がある","調味料は、一括名での表示が認められている食品添加物である","乳化剤は、一括名での表示が認められている食品添加物である","pH調整剤は、一括名での表示が認められている食品添加物である"],answer:2,notType:!1,teach:`【解き方】
+用途名と物質名を併記しなければならない8大用途（甘味料、着色料、保存料、増粘剤/安定剤/ゲル化剤、防かび剤、抗酸化剤、発色剤、漂白剤）の頭文字やリストを想起し、合致する「甘味料」を選ぶ。
+
+【必要な知識】
+* 用語の解像度 用途名併記添加物は、消費者の選択やアレルギー・安全性への関心が高い特定の8用途について「用途名は、物質名」（例えば甘味料（アスパルテーム））の形で表示が義務付けられている。
+* 出題の意図と背景は、食品表示制度における添加物表示ルールの理解。
+* 出題された内容は、用途名と物質名の併記が要求される添加物区分。
+* よく出る誤りの形は、一括名表示が認められている香料、乳化剤、調味料、pH調整剤などを用途名併記と誤解するパターン。
+* 取り違えやすい組を比べると、用途名併記（甘味料、保存料等8種）と 一括名表示可能（香料、乳化剤、調味料、pH調整剤、膨脹剤等）。`,phone:"出題の意図は、食品表示制度における添加物表示ルールの理解。",trap:5,aud:[11,30,16,15,28]},{no:19,subj:"衛生",fine:"衛生",label:"【第107回】問19",stem:`テーマ　精白米＝リシン、小麦粉＝リシン、トウモロコシ＝トリプトファンまたはリシン等
+次の選択肢のうち、正解はどれか。`,choices:["バリンは分岐鎖アミノ酸（BCAA）であり、精白米の第一制限アミノ酸ではない","精白米における第一制限アミノ酸はリシンである","ロイシンは分岐鎖アミノ酸（BCAA）であり、精白米の第一制限アミノ酸ではない","イソロイシンは分岐鎖アミノ酸（BCAA）であり、精白米の第一制限アミノ酸ではない","トリプトファンは、トウモロコシなどの制限アミノ酸として知られるが、精白米の第一制限アミノ酸はリシンである"],answer:2,notType:!1,teach:`【解き方】
+穀類（精白米や小麦）において最も不足しやすく、アミノ酸スコアを規定している「第一制限アミノ酸」が「リシン（リシン）」であることを即答できるようにしておく。
+
+【必要な知識】
+* 用語の解像度 制限アミノ酸とは、食品中の必須アミノ酸のうち、アミノ酸評点パターンと比較して最も充足率が低いアミノ酸のこと。第一制限アミノ酸がその食品のアミノ酸スコアを決定する。
+* 出題の意図と背景は、栄養学における主要食品のアミノ酸バランス評価の基本知識。
+* 出題された内容は、精白米における第一制限アミノ酸の同定。
+* よく出る誤りの形は、ほかの分岐鎖アミノ酸（バリン、ロイシン、イソロイシン）などを選んでしまう誤り。
+* 取り違えやすい組を比べると、精白米の第一制限アミノ酸（リシン）と トウモロコシの第一制限アミノ酸（トリプトファン/リシン）。`,phone:"出題の意図は、栄養学における主要食品のアミノ酸バランス評価の基本知識。",trap:4,aud:[14,36,11,25,14]},{no:20,subj:"衛生",fine:"衛生",label:"【第107回】問20",stem:`テーマ　食品の腐敗を防ぐ方法として「誤っているもの」の排除
+次の選択肢のうち、誤っているものはどれか。`,choices:["くん煙は、燻煙成分（フェノール類等）の殺菌作用と乾燥により食品の保存性を高める","冷凍保存は、低温に保つことで微生物の増殖と酵素反応を抑制する","加湿は食品の水分活性を高め、微生物の増殖を促進するため保存方法として誤りである","加熱は、微生物を殺菌し酵素を失活させることで腐敗を防ぐ","保存料の添加は、微生物の増殖を抑制して食品の保存性を向上させる"],answer:3,notType:!0,teach:`【解き方】
+食品中の水分活性を高め微生物の増殖を著しく促進してしまう「加湿」が、腐敗防止策として不適切（誤り）であることを論理的に見抜く。
+
+【必要な知識】
+* 用語の解像度 食品の腐敗防止（保存性を高める処理）は、微生物の増殖条件（水分、温度、酸素、pH等）をコントロールすることによって行われる。乾燥（水分活性低下）、低温度維持、加熱殺菌、保存料添加などが有効。
+* 出題の意図と背景は、食品衛生における保存処理技術と微生物制御理論の理解。
+* 出題された内容は、食品の腐敗を防ぐ方法として「誤っているもの」の排除。
+* よく出る誤りの形は、問題文の「誤っているものを選べ」という否定条件を見落とすミス。
+* 取り違えやすい組を比べると、乾燥（水分活性を下げ微生物増殖を抑制＝正解の保存法）と 加湿（水分活性を上げ増殖促進＝誤った保存法）。`,phone:"出題の意図は、食品衛生における保存処理技術と微生物制御理論の理解。",aud:[13,15,43,14,15]},{no:21,subj:"衛生",fine:"衛生",label:"【第107回】問21",stem:`テーマ　近年増加傾向を示している薬物取締法規（大麻取締法）の識別
+次の選択肢のうち、正解はどれか。`,choices:["覚醒剤取締法違反の検挙人数は、薬物事犯全体の中で最多を占めるが近年は減少傾向にある","近年増加傾向にあり、若年層での乱用拡大が問題視されている法律Bは大麻取締法である","麻薬及び向精神薬取締法違反の検挙人数は、覚醒剤や大麻と比較して少数で推移している","あへん法違反の検挙人数は、極めて少ない水準で推移している","毒物及び劇物取締法違反（トルエン乱用等）の検挙人数は、近年著しく減少している"],answer:2,notType:!1,teach:`【解き方】
+近年の日本における薬物検挙人数統計において、覚醒剤取締法違反が全体として減少〜横ばい傾向にある中、若年層を中心に検挙人数が著しく増加傾向を示している「大麻取締法」のグラフラインを特定する。
+
+【必要な知識】
+用語の解像度 大麻取締法違反による検挙人数は、近年（2010年代半ば〜2020年代）増加の一途をたどっており、特に青少年層での乱用拡大が重大な社会問題となっている。
+出題の意図と背景は、最新の薬物事犯統計および社会衛生上の重要動向の把握。
+出題された内容は、近年増加傾向を示している薬物取締法規（大麻取締法）の識別。
+よく出る誤りの形は、全体の中で依然として最多を占めるが減少傾向にある「覚醒剤取締法」と「増加傾向にある法律」の混同。
+取り違えやすい組を比べると、覚醒剤取締法（検挙人数最多だが減少傾向）と 大麻取締法（近年急激に増加傾向）。`,phone:"出題の意図は、最新の薬物事犯統計および社会衛生上の重要動向の把握。",trap:1,aud:[22,45,11,11,11]},{no:22,subj:"衛生",fine:"衛生",label:"【第107回】問22",stem:`テーマ　リスク評価、リスク管理、リスクコミュニケーション
+次の選択肢のうち、正解はどれか。`,choices:["リスク評価は、化学物質の危害性を科学的に特定・評価するプロセスである","リスク管理は、リスク評価に基づき適切な政策や規制・対策を選択・実施するプロセスである","関係者間で情報および意見を共有し相互に意思疎通を図るプロセスはリスクコミュニケーションである","安全データシート（SDS）制度は、事業者間で化学物質の危険性有害性情報を伝達する制度である","マニフェスト制度は、産業廃棄物の処理を委託する際にマニフェスト伝票を用いて適正処理を確認・管理する制度である"],answer:3,notType:!1,teach:`【解き方】
+問題文にある「消費者、事業者、行政担当者などのステークホルダー間で情報や意見を共有し、相互に意思疎通を図る」というキーワードから、即座に「リスクコミュニケーション」の定義であると判断する。
+
+【必要な知識】
+* 用語の解像度 リスク分析（Risk Analysis）は、①リスク評価（科学的予測）、②リスク管理（施策・規制の実施）、③リスクコミュニケーション（情報・意見の共有と対話）の3つの要素で構成される。
+* 出題の意図と背景は、化学物質や食品の安全管理におけるリスクアナリシス体系の用語理解。
+* 出題された内容は、関係者間での情報・意見交換を意味する概念（リスクコミュニケーション）の同定。
+* よく出る誤りの形は、科学的データを評価する「リスク評価」や政策を決定・執行する「リスク管理」との用語の取り違え。
+* 取り違えやすい組を比べると、リスク評価（科学的測定） vs リスク管理（政策決定） vs リスクコミュニケーション（対話・共有）。`,phone:"出題の意図は、化学物質や食品の安全管理におけるリスクアナリシス体系の用語理解。",aud:[14,14,44,14,14]},{no:23,subj:"衛生",fine:"衛生",label:"【第107回】問23",stem:`テーマ　2-ナフチルアミン等
+次の選択肢のうち、正解はどれか。`,choices:["エポキシ化は、ベンゼンや多環芳香族炭化水素（ベンゾ[a]ピレン等）の初期代謝活性化で見られる反応である","2-ナフチルアミンがニトレニウムイオンに代謝的活性化される最初の反応はN-ヒドロキシ化である","グルクロン酸抱合は、一般に解毒代謝経路として機能する第II相抱合反応である","硫酸抱合は、N-ヒドロキシ化体に続いて起こる第II相反応であり、エステル架橋を形成して離脱を容易にする","アセチル抱合は、N-ヒドロキシ体に続いて起こることがある第II相抱合反応である"],answer:2,notType:!1,teach:`【解き方】
+2-ナフチルアミンなどの芳香族アミンが体内で代謝されて究極発がん物質であるニトレニウムイオンを生成する際、第I相反応としてチトクロムP450（CYP1A2等）により最初に「N-ヒドロキシ化」を受ける経路を特定する。
+
+【必要な知識】
+* 用語の解像度 芳香族アミンの代謝活性化は、2-ナフチルアミン → N-ヒドロキシアミン体（N-ヒドロキシ化） → 硫酸抱合またはアセチル抱合 → 離脱基の脱離によりアルキル化能を持つ「ニトレニウムイオン（究極発がん物質）」が生成。
+* 出題の意図と背景は、環境毒性学・化学発がんにおける相I代謝反応と活性化機構の理解。
+* 出題された内容は、2-ナフチルアミンからニトレニウムイオンが生じる初期代謝反応。
+* よく出る誤りの形は、初期反応であるN-ヒドロキシ化ではなく、その後に続く抱合反応（硫酸抱合等）を選んでしまう誤り。
+* 取り違えやすい組を比べると、N-ヒドロキシ化（第I相は、初期の活性化反応）と 硫酸抱合・アセチル抱合（第II相は、活性中間体への変換）。`,phone:"出題の意図は、環境毒性学・化学発がんにおける相I代謝反応と活性化機構の理解。",trap:5,aud:[10,45,12,11,22]},{no:24,subj:"衛生",fine:"衛生",label:"【第107回】問24",stem:`テーマ　健康項目
+次の選択肢のうち、正解はどれか。`,choices:["カドミウムの健康環境基準値は「0.003 mg/L 以下」と設定されている","ヒ素の健康環境基準値は「0.01 mg/L 以下」と設定されている","アルキル水銀の健康環境基準値は「検出されないこと」と定められている","トリクロロエチレンの健康環境基準値は「0.01 mg/L 以下」と設定されている","硝酸性窒素及び亜硝酸性窒素の健康環境基準値は「10 mg/L 以下」と設定されている"],answer:3,notType:!1,teach:`【解き方】
+人の健康の保護に関する環境基準のうち、基準値が「検出されないこと」と厳格に規定されている物質は「全シアン」「PCB」「アルキル水銀」の3つ（※近年一部改正・追加議論あり）であることを知識として引き出し、選択肢から「アルキル水銀」を選ぶ。
+
+【必要な知識】
+* 用語の解像度 水質汚濁の健康項目において、アルキル水銀、PCB、全シアンは毒性が極めて強いか生体濃縮性が著しいため、定量限界以下であることを意味する「検出されないこと（0.1 μg/L未満等の測定限界値以下）」が基準とされる。
+* 出題の意図と背景は、環境衛生における水質環境基準の定量的基準設定値の暗記確認。
+* 出題された内容は、基準値が「検出されないこと」と定められている水汚染物質。
+* よく出る誤りの形は、数値基準（カドミウムは0.003 mg/L, ヒ素は0.01 mg/L, トリクロロエチレンは0.01 mg/L など）が設定されている物質を選択してしまうエラー。
+* 取り違えやすい組を比べると、検出されないこと（アルキル水銀、全シアン、PCB）と 数値基準が存在する物質（カドミウム、ヒ素、トリクロロエチレン等）。`,phone:"出題の意図は、環境衛生における水質環境基準の定量的基準設定値の暗記確認。",trap:4,aud:[12,12,36,28,12]},{no:25,subj:"衛生",fine:"衛生",label:"【第107回】問25",stem:`テーマ　感染性廃棄物を含む
+次の選択肢のうち、正解はどれか。`,choices:["事業系一般廃棄物は、事業活動に伴って生じた廃棄物のうち産業廃棄物以外のものを指す","家庭系一般廃棄物は、一般家庭の日常の生活に伴って生じた廃棄物である","特別管理一般廃棄物は、家庭から排出されるPCB使用家電や感染性一般廃棄物などを指す","医療機関から排出される注射針（未使用を含む）は特別管理産業廃棄物に該当する","医療機関で使用される鋭利な注射針は、危険防止及び感染防護の観点から非感染性廃棄物としては扱われず特別管理産業廃棄物となる"],answer:4,notType:!1,teach:`【解き方】
+医療機関（事業活動）から排出され、使用/未使用に関わらず鋭利な器材である注射針は感染性の懸念（あるいは鋭利物としての危険性）から「感染性廃棄物」として取り扱われ、法的区分としては「特別管理産業廃棄物」に該当することを導く。
+
+【必要な知識】
+* 用語の解像度 特別管理産業廃棄物は、産業廃棄物のうち爆発性、毒性、感染性その他の人の健康又は生活環境に被害を生ずるおそれがある物質。医療機関から出る注射針や血液付着物は「感染性産業廃棄物」として特別管理産業廃棄物に分類される。未使用であっても注射針は鋭利物として同様に扱われる。
+* 出題の意図と背景は、廃棄物処理法における医療廃棄物の適切な分類知識の定着度確認。
+* 出題された内容は、医療機関から出される未使用注射針の廃棄物区分。
+* よく出る誤りの形は、事業活動に伴わない「家庭系廃棄物」や「一般廃棄物」、あるいは単なる「非感染性廃棄物」とみなす誤認。
+* 取り違えやすい組を比べると、特別管理産業廃棄物（医療機関からの注射針・感染性廃棄物）と 特別管理一般廃棄物（一般家庭からの感染性廃棄物など）。`,phone:"出題の意図は、廃棄物処理法における医療廃棄物の適切な分類知識の定着度確認。",aud:[14,14,16,43,13]},{no:26,subj:"薬理",fine:"薬理",label:"【第107回】問26",stem:`テーマ　GABAA受容体はCl-チャネル内蔵型受容体である
+次の選択肢のうち、正解はどれか。`,choices:["アセチルコリンNM受容体は、Na+やK+などを透過させる陽イオンチャネル内蔵型受容体である","γ-アミノ酪酸GABAA受容体は、Cl-チャネル内蔵型受容体である","セロトニン5-HT3受容体は、Na+やK+などを透過させる陽イオンチャネル内蔵型受容体である","グルタミン酸NMDA受容体は、Na+やCa2+などを透過させる陽イオンチャネル内蔵型受容体である","ATP P2X受容体は、Na+やCa2+などを透過させる陽イオンチャネル内蔵型受容体である"],answer:2,notType:!1,teach:`【解き方】
+イオンチャネル内蔵型受容体の透過イオン種（Na+、Ca2+、Cl-など）を暗記知識として整理しておく。抑制性シグナルに関与するCl-チャネル内蔵型受容体はGABAA受容体およびストリキニーネ感受性グリシン受容体である点を素早く同定する。
+
+【必要な知識】
+* 用語の解像度 イオンチャネル内蔵型受容体は、配偶体（リガンド）結合により直接チャネルが開口する生体分子。Cl-が細胞内に流入すると膜位が過分極し、神経興奮が抑制される。
+* 出題の意図と背景は、主要な神経伝達物質受容体の構造分類および通過イオンの正確な理解を問う。
+* 出題された内容は、GABAA受容体はCl-チャネル内蔵型受容体である。
+* よく出る誤りの形は、アセチルコリンNM受容体や5-HT3受容体をCl-チャネルと混同させる。これらは陽イオン（Na+、K+等）チャネル内蔵型である。
+* 取り違えやすい組を比べると、
+GABAA受容体は、Cl-内蔵型（抑制性）
+GABAB受容体は、Gタンパク質共役型（Gi/o共役）
+NM受容体 / 5-HT3受容体 / NMDA受容体 / P2X受容体は、陽イオン（Na+、Ca2+等）内蔵型（興奮性）`,phone:"出題の意図は、主要な神経伝達物質受容体の構造分類および通過イオンの正確な理解を問う。",trap:1,aud:[27,35,11,16,11]},{no:27,subj:"薬理",fine:"薬理",label:"【第107回】問27",stem:`テーマ　Daleの反転
+次の選択肢のうち、正解はどれか。`,choices:["フェントラミンはα1受容体刺激作用ではなく、α1受容体遮断作用を示す","フェントラミンはα1受容体を遮断することにより、アドレナリンによるα1受容体刺激性の血管収縮（昇圧）を阻害し、β2受容体刺激性の血管拡張（降圧）を顕在化させる","フェントラミンはβ1受容体刺激作用を持たない","フェントラミンはβ1受容体遮断作用を持たない","フェントラミンはβ2受容体遮断作用を持たない"],answer:2,notType:!1,teach:`【解き方】
+アドレナリンはα1（血管収縮→血圧上昇）、β1（心機能亢進→血圧上昇）、β2（血管拡張→血圧低下）の刺激作用を持つ。α1遮断薬であるフェントラミンを前処置すると、α1による昇圧作用が消失し、β2刺激による降圧作用のみが顕在化して血圧が低下する（アドレナリン反転）。したがって、フェントラミンの機序はα1受容体遮断である。
+
+【必要な知識】
+* 用語の解像度 アドレナリン反転とは、α受容体遮断薬の存在下でアドレナリンを静注した際、本来の昇圧作用とは逆に降圧作用が引き起こされる現象。
+   * 出題の意図と背景は、自律神経系作用薬の受容体サブタイプへの親和性と、血管平滑筋の反応原理の理解を問う。
+   * 出題された内容は、フェントラミンは非選択的α受容体遮断薬であり、α1受容体を遮断する。
+   * よく出る誤りの形は、フェントラミンをβ受容体遮断薬やα受容体刺激薬と取り違えさせる。
+   * 取り違えやすい組を比べると、
+フェントラミンは、α1・α2遮断（アドレナリン反転を引き起こす）
+プロプラノロールは、β1・β2遮断（アドレナリン投与時の昇圧作用を増強・持続させる）`,phone:"出題の意図は、自律神経系作用薬の受容体サブタイプへの親和性と、血管平滑筋の反応原理の理解を問う。",trap:1,aud:[27,38,12,12,11]},{no:28,subj:"薬理",fine:"薬理",label:"【第107回】問28",stem:`テーマ　メピバカインは電位依存性Na+チャネルを遮断する
+次の選択肢のうち、正解はどれか。`,choices:["メピバカインはATP感受性K+チャネル刺激作用を持たない","メピバカインはアセチルコリンNN受容体遮断作用を主機序としない","メピバカインは電位依存性Na+チャネルを遮断することで、神経伝達を遮断し局所麻酔作用を示す","メピバカインはセロトニン5-HT1A受容体遮断作用を主機序としない","メピバカインは電位依存性T型Ca2+チャネル遮断作用を主機序としない"],answer:3,notType:!1,teach:`【解き方】
+メピバカイン、リドカイン、プロカインなどの局所麻酔薬は、いずれも神経細胞膜の「電位依存性Na+チャネル」を内側から遮断し、活動電位の発生と伝導を抑制する。
+
+【必要な知識】
+* 用語の解像度 電位依存性Na+チャネル遮断により、神経刺激伝達に必要な脱分極が阻止され、局所麻酔・鎮痛効果が発揮される。
+      * 出題の意図と背景は、代表的な局所麻酔薬の分子標的の認識を問う。
+      * 出題された内容は、メピバカインは電位依存性Na+チャネルを遮断する。
+      * よく出る誤りの形は、K+チャネル刺激やCa2+チャネル遮断など、他のイオンチャネル機序を誤りとして配置する。
+      * 取り違えやすい組を比べると、
+メピバカインは、電位依存性Na+チャネル遮断（局所麻酔）
+エトサクシミドは、T型Ca2+チャネル遮断（全般欠神発作）
+スルホニル尿素薬は、ATP感受性K+チャネル閉鎖（インスリン分泌促進）`,phone:"出題の意図は、代表的な局所麻酔薬の分子標的の認識を問う。",trap:5,aud:[13,10,40,13,24]},{no:29,subj:"薬理",fine:"薬理",label:"【第107回】問29",stem:`テーマ　ノルアドレナリン作動性・特異的セロトニン作動性抗うつ薬
+次の選択肢のうち、正解はどれか。`,choices:["ミルタザピンはシナプス前膜のアドレナリンα2受容体を遮断することにより、セロトニンおよびノルアドレナリンの遊離を促進し、シナプス間隙の濃度を高める","ミルタザピンはセロトニン5-HT2A受容体を遮断（刺激ではない）する","ミルタザピンはセロトニン5-HT3受容体を遮断（刺激ではない）する","ミルタザピンはモノアミン酸化酵素（MAO）阻害作用を持たない","ミルタザピンはセロトニンおよびノルアドレナリンの再取り込み阻害作用をほとんど持たない"],answer:1,notType:!1,teach:`【解き方】
+ミルタザピンはNaSSAに分類される。自己受容体およびシナプス前α2ヘテロ受容体を遮断（α2遮断）することにより、ノルアドレナリンおよびセロトニンの遊離を促進（増加）させる。
+
+【必要な知識】
+* 用語の解像度 シナプス前膜のアドレナリンα2受容体は、神経伝達物質の遊離を抑えるブレーキ（ネガティブフィードバック）として働く。これを遮断するとブレーキが解除され、再取り込み阻害とは異なるメカニズムでモノアミン遊離量が増加する。
+         * 出題の意図と背景は、抗うつ薬の多様な作用機序（SSRI、SNRI、NaSSA）の区別。
+         * 出題された内容は、ミルタザピンはα2受容体を遮断して、セロトニンとノルアドレナリンの分泌を増大させる。
+         * よく出る誤りの形は、再取り込み阻害（SNRIの作用）やMAO阻害と混同させる。
+         * 取り違えやすい組を比べると、
+ミルタザピンは、アドレナリンα2受容体遮断（NaSSA）
+ミルナシプラン / デュロキセチンは、セロトニン・ノルアドレナリン再取り込み阻害（SNRI）`,phone:"出題の意図は、抗うつ薬の多様な作用機序（SSRI、SNRI、NaSSA）の区別。",trap:5,aud:[41,11,12,11,25]},{no:30,subj:"薬理",fine:"薬理",label:"【第107回】問30",stem:`テーマ　ガバペンチンの標的は電位依存性Ca2+チャネルである
+次の選択肢のうち、正解はどれか。`,choices:["ガバペンチンは電位依存性Ca2+チャネルのα2δサブユニットに結合し、神経末端からの興奮性伝達物質の放出を抑制する","ガバペンチンの主要な作用点は電位依存性Na+チャネルではない","シナプス小胞タンパク質SV2Aに結合するのはレベチラセタムである","ガバペンチンはγ-アミノ酪酸GABAA受容体に直接作用しない","ガバペンチンはグルタミン酸AMPA受容体を直接の作用点としない"],answer:1,notType:!1,teach:`【解き方】
+ガバペンチン（およびプレガバリン）は構造上GABAに類似しているがGABA受容体には直接作用せず、電位依存性Ca2+チャネルのα2δ（アルファ2デルタ）サブユニットに結合してCa2+流入を抑制し、興奮性神経伝達物質の遊離を抑える。
+
+【必要な知識】
+* 用語の解像度 電位依存性Ca2+チャネルα2δサブユニットへの結合がガバペンチノイド（ガバペンチン、プレガバリン）の主作用機序。
+            * 出題の意図と背景は、構造類似性と実際の作用標的のギャップに関する知識の確認。
+            * 出題された内容は、ガバペンチンの標的は電位依存性Ca2+チャネルである。
+            * よく出る誤りの形は、名前（ガバ〜）に惑わされてGABAA受容体直接刺激やGABA transaminase阻害を選択してしまう誤り。
+            * 取り違えやすい組を比べると、
+ガバペンチンは、電位依存性Ca2+チャネル（α2δサブユニット）結合
+レベチラセタムは、シナプス小胞タンパク質SV2A結合
+バルプロ酸 / フェニトインは、電位依存性Na+チャネル遮断など`,phone:"出題の意図は、構造類似性と実際の作用標的のギャップに関する知識の確認。",trap:3,aud:[50,9,21,10,10]},{no:31,subj:"薬理",fine:"薬理",label:"【第107回】問31",stem:`テーマ　免疫抑制薬
+次の選択肢のうち、正解はどれか。`,choices:["シクロホスファミドはDNAをアルキル化することで免疫抑制作用・抗悪性腫瘍作用を示す","アザチオプリンは体内で6-メルカプトプリンになり、プリン合成を阻害して免疫抑制作用を示す","レフルノミドはジヒドロオロト酸脱水素酵素を阻害し、ピリミジン合成を抑制する","バシリキシマブはIL-2受容体α鎖（CD25）に対するモノクローナル抗体である","シクロスポリンはシクロフィリンと結合後、カルシニューリンを阻害してT細胞からのIL-2産生を抑制する"],answer:5,notType:!1,teach:`【解き方】
+カルシニューリン（脱リン酸化酵素）を阻害してIL-2などのサイトカイン産生を抑制する免疫抑制薬は「シクロスポリン」と「タクロリムス」である。
+
+【必要な知識】
+* 用語の解像度 カルシニューリンはNFATを脱リン酸化して核内移行させ、IL-2遺伝子転写を誘導する酵素。これを阻害することでT細胞活性化を強力に抑制する。
+               * 出題の意図と背景は、免疫抑制薬の分類および分子機序の把握。
+               * 出題された内容は、シクロスポリンはカルシニューリン阻害薬である。
+               * よく出る誤りの形は、アルキル化薬（シクロホスファミド）、代謝抗進薬（アザチオプリン、レフルノミド）、抗体医薬（バシリキシマブ）との混同。
+               * 取り違えやすい組を比べると、
+シクロスポリン / タクロリムスは、カルシニューリン阻害薬
+バシリキシマブは、IL-2受容体（CD25）抗体
+レフルノミドは、ピリミジン合成酵素（DHODH）阻害薬`,phone:"出題の意図は、免疫抑制薬の分類および分子機序の把握。",trap:4,aud:[9,11,9,23,48]},{no:32,subj:"薬理",fine:"薬理",label:"【第107回】問32",stem:`テーマ　テリパラチドの作用点は副甲状腺ホルモン受容体である
+次の選択肢のうち、正解はどれか。`,choices:["ヒドロキシアパタイトに結合して骨吸収を抑えるのはビスホスホネート系薬剤である","オステオカルシンは骨形成マーカーとなるタンパク質であり、テリパラチドの直接の受容体（作用点）ではない","カルシトニン受容体に作用するのはエルカトニンなどである","テリパラチドは副甲状腺ホルモン受容体を刺激し、間欠投与によって骨形成を促進する","エストロゲン受容体に作用するのはエストラジオールやラロキシフェンなどである"],answer:4,notType:!1,teach:`【解き方】
+テリパラチドは「ヒト副甲状腺ホルモン（PTH）のN末端側34個の転写領域ペプチド（遺伝子組換え）」であり、副甲状腺ホルモン受容体（PTH1受容体）に結合して骨形成を促進する。
+
+【必要な知識】
+* 用語の解像度 PTHの持続投与は骨吸収を促進するが、テリパラチドの皮下注射（間欠投与）は骨芽細胞のアポトーシスを抑制し骨形成を促進する。
+                  * 出題の意図と背景は、骨粗しょう症治療薬の分子標的の理解。
+                  * 出題された内容は、テリパラチドの作用点は副甲状腺ホルモン受容体である。
+                  * よく出る誤りの形は、ビスホスホネート（ヒドロキシアパタイト結合）、カルシトニン、エストロゲン受容体製剤（SERMなど）との混同。
+                  * 取り違えやすい組を比べると、
+テリパラチドは、副甲状腺ホルモン受容体刺激（間欠投与で骨形成促進）
+エルカトニンは、カルシトニン受容体刺激（骨吸収抑制、痛み改善）
+ラロキシフェンは、エストロゲン受容体（SERM、骨のEST受容体を刺激）`,phone:"出題の意図は、骨粗しょう症治療薬の分子標的の理解。",aud:[13,14,12,44,17]},{no:33,subj:"薬理",fine:"薬理",label:"【第107回】問33",stem:`テーマ　アテノロールは心機能低下作用を介して労作性狭心症を予防する
+次の選択肢のうち、正解はどれか。`,choices:["硝酸イソソルビドはNOを遊離して静脈系を中心に血管を拡張させ、心臓の前負荷を軽減して狭心症発作を改善する","チクロピジンはADP受容体を遮断して血小板凝集を抑える抗血小板薬である","ピモベンダンはCa2+感作作用およびPDE3阻害作用により心筋収縮力を高める強心薬である","アテノロールは選択的β1受容体遮断薬であり、心筋収縮力および心拍数を低下させ労作性狭心症発作を予防する","デノパミンは選択的β1受容体刺激薬であり、心筋収縮力を増加させる強心薬である"],answer:4,notType:!1,teach:`【解き方】
+心筋収縮力および心拍数を低下（陰性変力・陰性変時作用）させることで心筋酸素消費量を減らし、労作性狭心症発作を予防する薬物は「β遮断薬（アテノロールなど）」である。
+
+【必要な知識】
+* 用語の解像度 労作性狭心症は運動等による心筋酸素消費量の増大が原因。β1遮断薬は心拍数・心収縮力を抑えて酸素需要を低下させる。
+                     * 出題の意図と背景は、狭心症の病態に応じた治療薬の機序分類。
+                     * 出題された内容は、アテノロールは心機能低下作用を介して労作性狭心症を予防する。
+                     * よく出る誤りの形は、心強心薬（ピモベンダン、デノパミン）や冠動脈拡張薬（硝酸薬）、抗血小板薬（チクロピジン）との選択肢比較。
+                     * 取り違えやすい組を比べると、
+アテノロールは、β1遮断（心機能低下→労作性狭心症予防）
+デノパミンは、β1刺激（強心作用→心不全治療）
+ピモベンダンは、PDE3阻害＋Ca2+感受性増強（強心作用）`,phone:"出題の意図は、狭心症の病態に応じた治療薬の機序分類。",trap:3,aud:[12,9,22,45,12]},{no:34,subj:"薬理",fine:"薬理",label:"【第107回】問34",stem:`テーマ　トラネキサム酸はプラスミンによるフィブリン溶解を抑制する
+次の選択肢のうち、正解はどれか。`,choices:["トラネキサム酸はプラスミンのリジン結合部位に結合してフィブリン分解を抑制し、抗線溶作用による止血効果を示す","アルテプラーゼは組織プラスミノゲンアクチベーター（t-PA）製剤であり、プラスミノゲンをプラスミンに変換して線溶を促進（血栓溶解）する","カルバゾクロムは毛細血管抵抗性を補強して出血傾向を改善する血管補強薬である","プロタミンはヘパリンの負電荷と静電的に結合してヘパリンの抗凝固作用を中和する薬剤である","フィトナジオン（ビタミンK1）は肝臓での血液凝固因子（II, VII, IX, X）の合成を促進する"],answer:1,notType:!1,teach:`【解き方】
+プラスミンによるフィブリン溶解（繊溶系）を抑制する抗プラスミン薬は「トラネキサム酸」である。
+
+【必要な知識】
+* 用語の解像度 トラネキサム酸はプラスミノゲンやプラスミンのリジン結合部位（LBS）に結合し、フィブリンへの結合を拮抗的に阻害して線溶を抑制し止血する。
+                        * 出題の意図と背景は、止血薬の機序別（抗プラスミン、血管補強、ヘパリン中和、ビタミンK補給）の整理。
+                        * 出題された内容は、トラネキサム酸はプラスミンによるフィブリン溶解を抑制する。
+                        * よく出る誤りの形は、血栓溶解薬（アルテプラーゼ）や他の止血機序薬（カルバゾクロム、プロタミン、フィトナジオン）との混同。
+                        * 取り違えやすい組を比べると、
+トラネキサム酸は、抗プラスミン作用（線溶抑制）
+アルテプラーゼは、t-PA製剤（プラスミノゲン活性化→血栓溶解）
+プロタミンは、ヘパリンの中和（塩基性蛋白）`,phone:"この問題で問われているのは「トラネキサム酸はプラスミンによるフィブリン溶解を抑制する」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",trap:2,aud:[51,19,11,9,10]},{no:35,subj:"薬理",fine:"薬理",label:"【第107回】問35",stem:`テーマ　アルドステロン受容体刺激は利尿作用を示さない
+次の選択肢のうち、正解はどれか。`,choices:["バソプレシンV2受容体遮断（トルバプタンなど）は集合管での水再吸収を抑え利尿作用を示す","ANP受容体刺激（カルペリチドなど）はcGMPを増加させ、Na+排泄と利尿を促進する","アルドステロン受容体を「刺激」するとNa+と水の再吸収が促進されて尿量が減少する。利尿薬として働くのはアルドステロン受容体「遮断」である","炭酸脱水酵素阻害（アセタゾラミドなど）は近位尿細管でのHCO3-およびNa+の再吸収を抑制し利尿作用を示す","Na+-K+-2Cl-共輸送系阻害（フロセミドなど）はヘンレループ上行脚での再吸収を抑制し強力な利尿作用を示す"],answer:3,notType:!1,teach:`【解き方】
+利尿薬は尿中への水・電解質排泄を促す。アルドステロンは集合管でNa+再吸収とK+排泄を「促進」するホルモンなので、その受容体を「刺激」すると水・Na+が再吸収されて尿量は「減少」する（利尿にならない）。したがって「アルドステロン受容体刺激」は利尿薬の機序として誤り（正答）。利尿薬としてはアルドステロン受容体「遮断」（スピロノラクトン等）が正しい。
+
+【必要な知識】
+* 用語の解像度 利尿薬の主要標的は、V2遮断（モバプタン等）、ANP刺激（カルペリチド等）、アルドステロン遮断、炭酸脱水酵素阻害（アセタゾラミド）、Na+-K+-2Cl-共輸送系阻害（フロセミド等）。
+                           * 出題の意図と背景は、利尿薬の機序に関する正確な正逆関係（刺激と遮断）のチェック。
+                           * 出題された内容は、アルドステロン受容体刺激は利尿作用を示さない。
+                           * よく出る誤りの形は、遮断と刺激を入れ替える（アルドステロン遮断が利尿機序）。`,phone:"利尿薬は尿中への水・電解質排泄を促す。",aud:[11,13,48,13,15]},{no:36,subj:"薬理",fine:"薬理",label:"【第107回】問36",stem:`テーマ　アンブロキソールは肺サーファクタント分泌を促進する
+次の選択肢のうち、正解はどれか。`,choices:["オキシメテバノールは中枢性鎮咳薬（麻薬性鎮咳薬）である","アセチルシステインはムコ多糖のジスルフィド結合を切断して痰の粘度を低下させる去痰薬である","カルボシステインは粘液構成成分の比率を正常化して痰の滑性を改善する去痰薬である","ドルナーゼ アルファはDNA分解酵素であり、嚢胞性繊維症患者の粘稠な気道分泌物中のDNAを分解して去痰作用を示す","アンブロキソールは肺サーファクタントの分泌促進作用および気道液分泌促進作用を持つ去痰薬である"],answer:5,notType:!1,teach:`【解き方】
+去痰薬の中で「肺サーファクタント（表面活性物質）の分泌促進作用」および「気道液分泌促進」を有する薬剤は「アンブロキソール」である。
+
+【必要な知識】
+* 用語の解像度 アンブロキソールはブロムヘキシンの代謝物であり、型II肺胞上皮細胞に作用して肺サーファクタント分泌を促進し、気道粘膜の潤滑性を高めて痰の排出を容易にする。
+                           * 出題の意図と背景は、去痰薬ごとの異なる作用機序（ムコ多糖分解、粘度低下、肺サーファクタント分泌促進等）の判別。
+                           * 出題された内容は、アンブロキソールは肺サーファクタント分泌を促進する。
+                           * よく出る誤りの形は、鎮咳薬（オキシメテバノール）やムコ多糖修飾・切断薬（アセチルシステイン、カルボシステイン、ドルナーゼ アルファ）との対比。
+                           * 取り違えやすい組を比べると、
+アンブロキソールは、肺サーファクタント分泌促進
+カルボシステインは、粘液構成成分の正常化（粘液の質改善）
+アセチルシステインは、ジスルフィド結合（-S-S-）切断による粘度低下`,phone:"この問題で問われているのは「アンブロキソールは肺サーファクタント分泌を促進する」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",trap:2,aud:[11,24,10,11,44]},{no:37,subj:"薬理",fine:"薬理",label:"【第107回】問37",stem:`テーマ　ルビプロストンはClC-2チャネルを活性化する
+次の選択肢のうち、正解はどれか。`,choices:["センノシドは大腸細菌によってレインアンスロンに代謝され、大腸粘膜を刺激する刺激性下剤である","カルメロースは腸管内で水を吸収して膨張し、便塊を増大させて排便を促す膨張性下剤である","ラクツロースは腸管で吸収されず、有機酸に分解されて浸透圧を高め水分を保持する浸透圧性下剤である","ビサコジルは大腸粘膜の副交感神経叢を刺激して大腸運動を亢進させる刺激性下剤である","ルビプロストンは腸管上皮細胞のClC-2チャネルを活性化し、腸管内への水分分泌を促進する慢性便秘症治療薬である"],answer:5,notType:!1,teach:`【解き方】
+小腸上皮細胞の「Cl-チャネル2（ClC-2）を選択的に活性化」し、腸管内への水分分泌を促進して便を柔らかくする慢性便秘症治療薬は「ルビプロストン」である。
+
+【必要な知識】
+* 用語の解像度 ルビプロストンはPGE1誘導体であり、ClC-2チャネルを活性化させてCl-を腸管腔内に分泌させ、それに伴いNa+と水分が移行して便通を改善する。
+                              * 出題の意図と背景は、慢性便秘症治療薬（ルビプロストン、リナクロチド、エロビキシバット等）の作用機序の違いの整理。
+                              * 出題された内容は、ルビプロストンはClC-2チャネルを活性化する。
+                              * よく出る誤りの形は、大腸刺激性下剤（センノシド、ビサコジル）や膨張性・浸透圧性下剤（カルメロース、ラクツロース）との区別。
+                              * 取り違えやすい組を比べると、
+ルビプロストンは、ClC-2チャネル活性化
+リナクロチドは、グアニル酸シクラーゼC（GC-C）受容体刺激（cGMP増大→CFTR活性化）
+エロビキシバットは、回腸胆汁酸トランスポーター（IBAT）阻害`,phone:"この問題で問われているのは「ルビプロストンはClC-2チャネルを活性化する」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,16,13,14,41]},{no:38,subj:"薬理",fine:"薬理",label:"【第107回】問38",stem:`テーマ　メチラポンは11β-水酸化酵素を阻害する
+次の選択肢のうち、正解はどれか。`,choices:["メチラポンはコルチゾール低下に伴いフィードバック解除でACTH分泌を亢進（促進）させる","メチラポンはソマトスタチンの分泌亢進作用を主機序としない","副腎皮質細胞を選択的に破壊・壊死させるのはミトタンである","3β-ヒドロキシステロイド脱水素酵素を阻害するのはトリロスタンである","メチラポンは11β-水酸化酵素を阻害して、コルチゾールの生合成を抑制する"],answer:5,notType:!1,teach:`【解き方】
+メチラポンは副腎皮質でのステロイド合成酵素である「11β-水酸化酵素（CYP11B1）」を阻害し、11-デオキシコルチゾールからコルチゾールへの変換を抑制する。
+
+【必要な知識】
+* 用語の解像度 メチラポンは11β-水酸化酵素を阻害してコルチゾール産生を低下させる。これにより視床下部・下垂体への陰性フィードバックが解除され、ACTH分泌が亢進するかを調べる検査（メチラポン試験）に使われる。
+                                 * 出題の意図と背景は、ステロイドホルモン合成経路の阻害酵素に関する細かな理解。
+                                 * 出題された内容は、メチラポンは11β-水酸化酵素を阻害する。
+                                 * よく出る誤りの形は、他のステロイド合成酵素（3β-ヒドロキシステロイド脱水素酵素等）やACTH直接分泌抑制などと入れ替える誤り。
+                                 * 取り違えやすい組を比べると、
+メチラポンは、11β-水酸化酵素阻害
+トリロスタンは、3β-ヒドロキシステロイド脱水素酵素阻害
+ミトタンは、副腎皮質細胞の選択的壊死（機能亢進症・癌に利用）`,phone:"出題の意図は、ステロイドホルモン合成経路の阻害酵素に関する細かな理解。",trap:4,aud:[11,9,9,20,51]},{no:39,subj:"薬理",fine:"薬理",label:"【第107回】問39",stem:`テーマ　プロベネシドはURAT1を阻害する
+次の選択肢のうち、正解はどれか。`,choices:["コルヒチンは微小管の重合を阻害して好中球の遊走・強食作用を抑える痛風発作治療薬である","フェブキソスタットはキサンチン酸化酵素（XOR）を阻害して尿酸の生成を抑える","プロベネシドは腎近位尿細管のURAT1を阻害し、尿酸の再吸収を抑制して尿酸排泄を促進する","アロプリノールはキサンチン酸化酵素（XOR）を阻害して尿酸の生成を抑える","ラスブリカーゼは重グロビン性の尿酸オキシダーゼ（尿酸分解酵素）製剤であり、尿酸をアラントインに分解する"],answer:3,notType:!1,teach:`【解き方】
+腎尿細管の「尿酸トランスポーター1（URAT1）」を直接阻害して尿酸の再吸収を抑え、尿中排泄を促進する薬物は「プロベネシド」（あるいはベンズブロマロン、ドチヌラド）である。
+
+【必要な知識】
+* 用語の解像度 URAT1は近位尿細管の管腔側膜に存在し、管腔内の尿酸を細胞内に再吸収する。プロベネシドはこれを阻害して尿酸の再吸収を減らす。
+                                    * 出題の意図と背景は、高尿酸血症治療薬を「排泄促進薬」と「生成抑制薬」および「分解薬」に明確に区別できているか。
+                                    * 出題された内容は、プロベネシドはURAT1を阻害する。
+                                    * よく出る誤りの形は、キサンチン脱水素酵素/酸化酵素（XOR）阻害薬（アロプリノール、フェブキソスタット）や尿酸分解酵素（ラスブリカーゼ）、消炎薬（コルヒチン）を選択させる。
+                                    * 取り違えやすい組を比べると、
+プロベネシド / ベンズブロマロン / ドチヌラドは、URAT1阻害（尿酸排泄促進）
+アロプリノール / フェブキソスタットは、キサンチン酸化酵素阻害（尿酸生成抑制）
+コルヒチンは、微小管重合阻害（痛風発作予兆期の好中球遊走抑制）`,phone:"出題の意図は、高尿酸血症治療薬を「排泄促進薬」と「生成抑制薬」および「分解薬」に明確に区別できているか。",trap:2,aud:[13,22,43,13,9]},{no:40,subj:"薬理",fine:"薬理",label:"【第107回】問40",stem:`テーマ　30S vs 50S
+次の選択肢のうち、正解はどれか。`,choices:["クリンダマイシン（リンコマイシン系）は50Sサブユニットに結合してタンパク質合成を阻害する","ストレプトマイシン（アミノグリコシド系）は30Sサブユニットに結合してタンパク質合成を阻害する","リネゾリド（オキサゾリジノン系）は50Sサブユニットに結合し、70S初期複合体の形成を阻害する","エリスロマイシン（マクロライド系）は50Sサブユニットに結合してペプチド鎖の延長を阻害する","クロラムフェニコールは50Sサブユニットのペプチジルトランスフェラーゼを阻害する"],answer:2,notType:!1,teach:`【解き方】
+細菌のリボソーム「30S」サブユニットに結合してタンパク質合成を阻害する代表的な抗菌薬は「アミノグリコシド系（ストレプトマイシン、カナマイシン、ゲンタマイシン等）」および「テトラサイクリン系」である。選択肢中のストレプトマイシンが正解。
+
+【必要な知識】
+* 用語の解像度 
+30S阻害は、アミノグリコシド系、テトラサイクリン系。
+50S阻害は、マクロライド系（エリスロマイシン）、リンコマイシン系（クリンダマイシン）、クロラムフェニコール系、オキサゾリジノン系（リネゾリド）。
+                                       * 出題の意図と背景は、抗菌薬のタンパク質合成阻害におけるターゲット部位（30S / 50S）の確実な暗記。
+                                       * 出題された内容は、ストレプトマイシンは30Sサブユニットに結合する。
+                                       * よく出る誤りの形は、50Sサブユニット阻害薬を誤り選択肢として多数並べる。
+                                       * 覚え方語録は、30Sは「アミノテトラ」（アミノグリコシド、テトラサイクリン）。`,phone:"出題の意図は、抗菌薬のタンパク質合成阻害におけるターゲット部位（30S / 50S）の確実な暗記。",trap:1,aud:[26,36,12,11,15]},{no:41,subj:"薬剤",fine:"薬剤",label:"【第107回】問41",stem:`テーマ　セファレキシンの吸収にはPEPT1が関与する
+次の選択肢のうち、正解はどれか。`,choices:["有機アニオントランスポーターOAT1は、主に腎臓でアニオン性薬物の分泌に関与する","有機カチオントランスポーターOCT2は、主に腎臓でカチオン性薬物の分泌に関与する","P-糖タンパク質は薬物を細胞外（腸管腔等）へ排出するトランスポーターである","セファレキシンはペプチド類似構造を持ち、小腸のペプチドトランスポーターPEPT1を介して消化管吸収される","SGLT2は腎近位尿細管でグルコースを再吸収するトランスポーターである"],answer:4,notType:!1,teach:`【解き方】
+セファレキシンやアモキシシリンなどのペプチド模倣構造を持つβ-ラクタム系薬物は、小腸上皮細胞膜に存在する「ペプチドトランスポーター1（PEPT1）」によって能動的に吸収される。
+
+【必要な知識】
+* 用語の解像度 PEPT1はH+共輸送型トランスポーターであり、ジペプチド・トリペプチドおよびペプチド類似構造（セファレキシン等）を消化管から吸収する。
+                                          * 出題の意図と背景は、代表的医薬品の消化管吸収を担う特異的トランスポーターの知識。
+                                          * 出題された内容は、セファレキシンの吸収にはPEPT1が関与する。
+                                          * よく出る誤りの形は、有機アニオン（OAT）、有機カチオン（OCT）、排出トランスポーター（P-糖タンパク質）などとの比較。
+                                          * 取り違えやすい組を比べると、
+PEPT1 小腸でのセファレキシン等の小腸吸収（H+同方向輸送）
+OAT1/OAT3 腎近位尿細管での有機アニオン分泌
+OCT2 腎近位尿細管での有機カチオン分泌`,phone:"出題の意図は、代表的医薬品の消化管吸収を担う特異的トランスポーターの知識。",aud:[12,14,16,43,15]},{no:42,subj:"薬剤",fine:"薬剤",label:"【第107回】問42",stem:`テーマ　相互作用
+次の選択肢のうち、正解はどれか。`,choices:["オメプラゾールはアルミニウムやマグネシウム等の金属イオンと直接の難溶性キレート形成による極端な吸収阻害を主相互作用としない","ニューキノロン系抗菌薬であるレボフロキサシンは、Al3+やMg2+等の多価金属イオンと難溶性キレートを形成し、消化管吸収が低下する","フェノバルビタールは金属イオンとの直接のキレート形成による著しい吸収抑制を受けない","リボフラビン酪酸エステルは金属イオンとの直接のキレート形成による著しい吸収低下を受けない","ワルファリンカリウムは金属イオンとの直接のキレート形成による著しい吸収低下を受けない"],answer:2,notType:!1,teach:`【解き方】
+Al3+やMg2+などの多価金属イオンを含む制酸剤等と同時に経口投与すると、難溶性のキレートを形成して消化管吸収が著しく低下するのは「ニューキノロン系抗菌薬（レボフロキサシン等）」および「テトラサイクリン系抗菌薬」である。
+
+【必要な知識】
+* 用語の解像度 多価金属イオン（Al3+, Mg2+, Ca2+, Fe2+/3+）とキノロンのカルボキシル基・カルボニル基が配位結合して難溶性キレートを形成し、膜透過性が激減する。
+                                             * 出題の意図と背景は、処方監査で極めて重要な物理化学的相互作用の理解。
+                                             * 出題された内容は、レボフロキサシンは金属イオンとキレートを形成して吸収低下を起こす。
+                                             * よく出る誤りの形は、他の一般的な経口剤（オメプラゾール、ワルファリン等）をダミーとして配置。
+                                             * 対処法は、間隔を2時間以上空けて服薬指導する。`,phone:"出題の意図は、処方監査で極めて重要な物理化学的相互作用の理解。",aud:[15,39,19,13,14]},{no:43,subj:"薬剤",fine:"薬剤",label:"【第107回】問43",stem:`テーマ　アルブミン vs α1-酸性糖タンパク質
+次の選択肢のうち、正解はどれか。`,choices:["アルブミンは主として酸性薬物（ワルファリンなど）と高い親和性を持ち結合する","α-グロブリンはプロプラノロールの最も主たる結合タンパク質ではない","γ-グロブリンは主に免疫グロブリン（抗体）であり、薬物結合の主標的ではない","フィブリノーゲンは血液凝固因子であり、薬物結合の主標的ではない","塩基性薬物であるプロプラノロールは、血漿タンパク質のうちα1-酸性糖タンパク質と最も高い親和性を示す"],answer:5,notType:!1,teach:`【解き方】
+血漿タンパク質結合において
+
+                                             * 塩基性薬物（プロプラノロール、リドカイン等）→ α1-酸性糖タンパク質（AGP）に高い親和性。
+                                             * 酸性薬物（ワルファリン、フェニトイン、NSAIDs等）→ アルブミンに高い親和性。
+プロプラノロールは塩基性薬物であるため、「α1-酸性糖タンパク質」との親和性が最も高い。
+
+【必要な知識】
+* 用語の解像度 α1-酸性糖タンパク質（α1-acid glycoprotein、AGP）は主として塩基性薬物を結合する血漿タンパク質。炎症時に濃度が増大する急性期タンパク質でもある。
+                                                * 出題の意図と背景は、薬物の酸性・塩基性性質と血漿タンパク結合特異性の対応理解。
+                                                * 出題された内容は、プロプラノロール（塩基性）はα1-酸性糖タンパク質と結合する。
+                                                * よく出る誤りの形は、塩基性薬物なのに「アルブミン」を選択させる誤り誘導。
+                                                * 取り違えやすい組を比べると、
+酸性薬物は、アルブミン（サイトI, IIなど）
+塩基性薬物は、α1-酸性糖タンパク質（AGP）`,phone:"出題の意図は、薬物の酸性・塩基性性質と血漿タンパク結合特異性の対応理解。",trap:1,aud:[23,11,10,10,46]},{no:44,subj:"薬剤",fine:"薬剤",label:"【第107回】問44",stem:`テーマ　コデインからモルヒネへの代謝酵素はCYP2D6である
+次の選択肢のうち、正解はどれか。`,choices:["CYP1A2は主にテオフィリンなどの代謝に関与する","CYP2C9は主にワルファリンやフェニトインなどの代謝に関与する","コデインからモルヒネへのO-脱メチル化代謝には、CYP2D6が関与する","CYP3A4は多数の薬物の代謝に関与するが、コデインからモルヒネへの変換の主酵素ではない","UGT1A1はモルヒネのグルクロン酸包摂（モルヒネ-6-グルクロニド等）に関与する抱合酵素である"],answer:3,notType:!1,teach:`【解き方】
+コデインの3位メチル基が脱メチル化（O-脱メチル化）されて強力な鎮痛作用を持つモルヒネに代謝される反応を触媒するCYP分子種は「CYP2D6」である。
+
+【必要な知識】
+* 用語の解像度 CYP2D6はコデインからモルヒネへの代謝を担う。CYP2D6には遺伝多型が存在し、代謝活性が欠損している人（PM、Poor Metabolizer）ではコデインの鎮痛効果が得られにくい。
+                                                   * 出題の意図と背景は、主要代謝酵素CYPの代表的基質の記憶。
+                                                   * 出題された内容は、コデインからモルヒネへの代謝酵素はCYP2D6である。
+                                                   * よく出る誤りの形は、CYP3A4（最多代謝酵素）やCYP2C9（ワルファリン等）を誤りとして並べる。
+                                                   * 代表基質整理は、
+CYP1A2 テオフィリン、カフェイン
+CYP2C9 ワルファリン、フェニトイン
+CYP2C19 オメプラゾール
+CYP2D6 コデイン、プロプラノロール
+CYP3A4 ミダゾラム、ニフェジピン`,phone:"出題の意図は、主要代謝酵素CYPの代表的基質の記憶。",trap:2,aud:[10,22,44,12,12]},{no:45,subj:"薬剤",fine:"薬剤",label:"【第107回】問45",stem:`テーマ　k = 0.35 h⁻¹
+次の選択肢のうち、正解はどれか。`,choices:["0.12 h^-1 ではない","0.23 h^-1 ではない","投与直後 40 ng/mL から 6 時間後に 5 ng/mL（1/8濃度）へ減少しているため、半減期は 2 時間（6/3時間）であり、消失速度定数 k = ln 2 / 2 = 0.69 / 2 = 0.345 ≈ 0.35 h⁻¹ となる","0.69 h^-1 は t1/2 = 1 時間 の場合の数値である","2.0 h^-1 は半減期（2 時間）の数値と混同した値である"],answer:3,notType:!1,teach:`【解き方】
+1. 投与直後濃度 C₀ = 40 ng/mL、6時間後濃度 C₆ = 5 ng/mL。
+                                                      2. 濃度が 40 から 5 に下がる変化を見るは、
+40 → 20（1回目の半減期）→ 10（2回目）→ 5（3回目）。
+すなわち、6時間で半減期（t1/2）の3倍が経過している。
+3 × t1/2 = 6 時間 ⇒ t1/2 = 2 時間。
+                                                      3. 消失速度定数 k = ln 2 / t1/2 = 0.69 / 2 = 0.345 ≈ 0.35 h⁻¹。
+
+【必要な知識】
+* 用語の解像度 1コンパートメントモデルの一次消失過程において、血中濃度は指数関数的に低下する。半減期 t1/2 と消失速度定数 k の関係は k = ln 2 / t1/2 である。
+                                                         * 出題の意図と背景は、基本的な計算能力と薬物動態パラメータの意味の理解。
+                                                         * 出題された内容は、k = 0.35 h⁻¹。
+                                                         * よく出る誤りの形は、単に割って 40/6 や (40-5)/6 とする誤り。半減期の概念を使わずに公式代入で計算ミスをするパターン。`,phone:"投与直後濃度 C₀ = 40 ng/mL、6時間後濃度 C₆ = 5 ng/mL。すなわち、6時間で半減期（t1/2）の3倍が経過している。",aud:[13,19,42,14,12]},{no:46,subj:"薬剤",fine:"薬剤",label:"【第107回】問46",stem:`テーマ　イヌリンの尿中排泄速度は血漿中濃度に完全比例する（原点を通る直線）
+次の選択肢のうち、正解はどれか。`,choices:["原点から立ち上がらない（閾値がある）グラフは、グルコースのように一定濃度まで完全再吸収される物質の挙動である","高濃度で排泄速度が飽和して傾きが平坦化するグラフは、尿細管分泌トランスポーターの飽和（PAH等）を示す","下に凸の曲線のグラフはイヌリンの挙動を示さない","イヌリンは糸球体ろ過のみで排泄され（再吸収・分泌・タンパク結合なし）、尿中排泄速度は血漿中濃度に比例するため、原点を通る直線グラフとなる","濃度が増大しても排泄速度が一定となるグラフはイヌリンの挙動を示さない"],answer:4,notType:!1,teach:`【解き方】
+イヌリンは血漿タンパク結合を起こさず、腎糸球体で100%ろ過され、尿細管での再吸収も分泌も受けない。
+したがって、尿中排泄速度（dXu/dt）は「糸球体ろ過速度（GFR）× 血漿中濃度（C）」で表される。
+GFR は一定であるため、血漿中濃度 C と尿中排泄速度 dXu/dt は完全な比例関係となり、原点を通る直線（グラフ4）となる。
+
+【必要な知識】
+用語の解像度 イヌリンはGFR測定の標準物質。
+再吸収が飽和する物質（グルコース等）は、閾値を超えると増加するグラフ。
+分泌が飽和する物質（PAH等）は、高濃度で傾きが鈍化する曲率を持つグラフ。
+イヌリンは、直線（原点を通る比例直線）。
+出題の意図と背景は、クリアランス概念と腎クリアランスのメカニズムを図示から読み解く。
+出題された内容は、イヌリンの尿中排泄速度は血漿中濃度に完全比例する（原点を通る直線）。
+よく出る誤りの形は、飽和現象を持つグラフや閾値を持つグラフを選択させる。`,phone:"イヌリンは血漿タンパク結合を起こさず、腎糸球体で100%ろ過され、尿細管での再吸収も分泌も受けない。したがって、尿中排泄速度（dXu/dt）は「糸球体ろ過速度（GFR）× 血漿中濃度（C）」で表される。",aud:[13,14,14,47,12]},{no:47,subj:"薬剤",fine:"薬剤",label:"【第107回】問47",stem:`テーマ　相互作用
+次の選択肢のうち、正解はどれか。`,choices:["消化管吸収の阻害が原因ではない","肝代謝酵素の阻害が主な原因ではない","胆汁排泄の促進が原因ではない","腎尿細管分泌の促進が原因ではない（分泌が促進されれば血中濃度は低下する）","炭酸水素ナトリウムにより尿がアルカリ化されると、弱塩基性薬物であるキニジンの非イオン型割合が増加し、腎尿細管での再吸収が促進されて血中濃度が上昇する"],answer:5,notType:!1,teach:`【解き方】
+キニジンは「弱塩基性薬物」である。
+炭酸水素ナトリウム（アルカリ化剤）を併用すると、尿が「アルカリ性」に傾く。
+弱塩基性薬物はアルカリ性尿中において「非分子型（非イオン型）」の割合が増大する。
+非分子型は脂溶性が高く細胞膜を通過しやすいため、腎尿細管での「再吸収が促進」され、結果としてキニジンの血中濃度が上昇（排泄遅延）する。
+
+【必要な知識】
+* 用語の解像度 
+アルカリ尿 ＋ 弱塩基性薬物 → 分子型（非イオン型）増大 → 再吸収増大 → 血中濃度上昇。
+アルカリ尿 ＋ 弱酸性薬物 → イオン型増大 → 再吸収抑制 → 排泄促進。
+                                                            * 出題の意図と背景は、Henderson-Hasselbalch式に基づいた尿pHによる薬物排泄制御の原理。
+                                                            * 出題された内容は、炭酸水素ナトリウムによる尿アルカリ化はキニジンの腎尿細管再吸収を促進する。
+                                                            * よく出る誤りの形は、分泌促進や代謝阻害、吸収促進と取り違えさせる。`,phone:"弱塩基性薬物はアルカリ性尿中において「非分子型（非イオン型）」の割合が増大する。",aud:[14,15,14,11,46]},{no:48,subj:"薬剤",fine:"薬剤",label:"【第107回】問48",stem:`テーマ　温度アはガラス転移点を示す
+次の選択肢のうち、正解はどれか。
+
+【図の内容（言葉による定義）】
+図は非晶質固体の比容積と温度の関係を示すグラフで、温度アは、勾配が変化する折れ曲がり点の温度を指す。`,choices:["凝固点は液体が凝固して結晶になる温度である","沸点は液体が沸騰して気体になる温度である","非晶質固体がガラス状態から過冷却液体状態へ移る折れ曲がり点の温度アは、ガラス転移点（Tg）である","融点は結晶固体が融解して液体状態に変わる温度（グラフ上の急激な変化点）である","結晶化温度は過冷却液体が結晶へと構造化する温度である"],answer:3,notType:!1,teach:`【解き方】
+非晶質固体の比容積-温度プロファイルにおいて、固体のガラス状態から熱運動が盛んな「過冷却液体」へと転移する（勾配が変化・折れ曲がる）温度アは「ガラス転移点（Tg）」である。
+
+【必要な知識】
+用語の解像度
+ガラス転移点（Tg）は、ガラス状態（堅固だが非晶質）から過冷却液体状態へ移る温度。
+融点（Tm）は、結晶固体の規則的格子が崩壊して液体になる温度。
+過冷却液体を冷却するとガラス状態になり、加熱するとガラス転移点（Tg）を超えて過冷却液体を経て結晶化温度（Tc）で結晶化することもある。
+出題の意図と背景は、物理薬剤学における固体の物性（結晶と非晶質の違い）のグラフ理解。
+出題された内容は、温度アはガラス転移点を示す。
+よく出る誤りの形は、融点（Tm）や結晶化温度（Tc）、凝固点との混同。`,phone:"出題の意図は、物理薬剤学における固体の物性（結晶と非晶質の違い）のグラフ理解。",trap:1,aud:[25,11,41,10,13]},{no:49,subj:"薬剤",fine:"薬剤",label:"【第107回】問49",stem:`テーマ　分散相と分散媒の組み合わせ
+次の選択肢のうち、正解はどれか。`,choices:["サスペンションは、固体が「液体」中に分散したものである（固体 / 液体）","エマルションは、液体が「液体」中に分散したものである（液体 / 液体）","エアゾールは、液体または固体が「気体」中に分散したものである（液体又は固体 / 気体）","フォーム（泡）は、気体が「液体」中に分散したものである（気体 / 液体）","キセロゲルは、ゲルから溶媒（液体）が除去されてできた乾燥構造体である"],answer:2,notType:!1,teach:`【解き方】
+分散系における用語は、
+分散相（内部相は、散らばっている方）／ 分散媒（外部相は、周りを満たしている方）。
+
+                                                                  * エマルション（乳剤）は、液体が液体中に分散（液体 / 液体）→ 正解。
+
+【必要な知識】
+* 用語の解像度 
+サスペンション（懸濁剤）は、固体が液体中に分散（固体 / 液体）
+エマルション（乳剤）は、液体が液体中に分散（液体 / 液体）
+エアゾールは、液体または固体粒子が気体中に分散（液体または固体 / 気体）
+フォーム（泡）は、気体が液体中に分散（気体 / 液体）
+キセロゲルは、乾燥して液体を失ったゲル状網目骨格構造（固体の中に気体など）
+                                                                  * 出題の意図と背景は、コロイド化学・物理薬剤学の基礎語彙の正確な定義。
+                                                                  * 出題された内容は、エマルションの分散相/分散媒は「液体 / 液体」である。
+                                                                  * よく出る誤りの形は、分散相と分散媒の前後関係を逆転させる誤り。`,phone:"分散系における用語は、 分散相（内部相は、散らばっている方）／ 分散媒（外部相は、周りを満たしている方）。",aud:[19,36,14,14,17]},{no:50,subj:"薬剤",fine:"薬剤",label:"【第107回】問50",stem:`テーマ　天然・半合成・合成
+次の選択肢のうち、正解はどれか。`,choices:["ポビドン（ポリビニルピロリドン）は「合成高分子」である","メタクリル酸コポリマーは「合成高分子」である","アルブミンは生体由来の「天然高分子（タンパク質）」である","カルメロースナトリウムは天然のセルロースを化学修飾して得られる「半合成高分子」であり、増粘・懸濁化剤として用いられる","アラビアゴムは植物由来の「天然高分子」である"],answer:4,notType:!1,teach:`【解き方】
+問題文の要件
+
+                                                                     1. 水性懸濁液の分散安定性を高める（懸濁化剤・増粘剤）。
+                                                                     2. 「半合成高分子」である。
+選択肢のうち、セルロースを化学修飾して作られる「カルメロースナトリウム（CMC-Na）」が「半合成高分子」に該当する。
+
+【必要な知識】
+* 用語の解像度 高分子の分類は、
+天然高分子は、アラビアゴム、トラガント、アルブミン、カンテン、アルギン酸ナトリウム。
+半合成高分子（セルロース誘導体等）は、カルメロースナトリウム（CMC-Na）、ヒプロメロース（HPMC）、メチルセルロース（MC）。
+合成高分子は、ポビドン（PVP）、ポリビニルアルコール（PVA）、マクロゴール、メタクリル酸コポリマー。
+                                                                        * 出題の意図と背景は、製剤添加物の起原（天然、半合成、合成）の正しく厳密な識別。
+                                                                        * 出題された内容は、カルメロースナトリウムは半合成高分子である。
+                                                                        * よく出る誤りの形は、合成高分子（ポビドン）や天然高分子（アラビアゴム）を誤りとして誘導。`,phone:"出題の意図は、製剤添加物の起原（天然、半合成、合成）の正しく厳密な識別。",trap:5,aud:[13,13,11,40,23]},{no:51,subj:"薬剤",fine:"薬剤",label:"【第107回】問51",stem:`テーマ　流動性のある粘稠なゲル状製剤は経口液剤に包含される
+次の選択肢のうち、正解はどれか。`,choices:["発泡顆粒剤は「水に溶かして発泡させて服用する顆粒剤」である","経口ゼリー剤は「成形性のある非流動性のゲル状製剤」と定義されている","シロップ剤は経口液剤の一種で「糖類又は甘味料を含む濃稠な液状又は固形の製剤」である","口腔内崩壊フィルム剤は「口腔内でふやかして唾液で崩壊させて飲み込むフィルム状製剤」である","日本薬局方において「経口投与する、液状又は流動性のある粘稠なゲル状の製剤」は「経口液剤」と定義されている"],answer:5,notType:!1,teach:`【解き方】
+日本薬局方製剤総則の定義は、
+「経口投与する、液状又は流動性のある粘稠なゲル状の製剤」＝「経口液剤」。
+注は、経口ゼリー剤は「経口投与する、成形性のある非流動性のゲル状製剤」と定義され、流動性の有無で明確に区別される。
+
+【必要な知識】
+* 用語の解像度 
+経口液剤は、液状又は流動性のある粘稠なゲル状の製剤（シロップ剤や内用液剤などが含まれる大分類）。
+経口ゼリー剤は、成形性のある非流動性のゲル状製剤。
+シロップ剤は、糖類又は甘味料を含む全般的な濃稠な液状又は固形の製剤。
+                                                                           * 出題の意図と背景は、日局製剤総則の厳密な定義文の丸暗記確認。
+                                                                           * 出題された内容は、流動性のある粘稠なゲル状製剤は経口液剤に包含される。
+                                                                           * よく出る誤りの形は、ゲルやゼリーという言葉につられて「経口ゼリー剤」を選んでしまう引っ掛け。`,phone:"出題の意図は、日局製剤総則の厳密な定義文の丸暗記確認。",trap:2,aud:[9,22,10,12,47]},{no:52,subj:"薬剤",fine:"薬剤",label:"【第107回】問52",stem:`テーマ　ナファレリン等
+次の選択肢のうち、正解はどれか。`,choices:["眼に適用する製剤（点眼剤等）ではない","肺に適用する製剤（吸入剤等）ではない","ナファレリン酢酸塩水和物製剤は、全身作用（子宮内膜症などの治療）を目的として鼻腔粘膜（鼻）に適用される","皮膚に適用する製剤（経皮吸収型製剤等）ではない","耳に適用する製剤（点耳剤等）ではない"],answer:3,notType:!1,teach:`【解き方】
+ナファレリン酢酸塩水和物（製剤名は、ナサニール等）は、GnRH（LH-RH）誘導体であり、全身作用（子宮内膜症等の治療）を目的として「経鼻（鼻腔内）」に噴霧投与される。
+
+【必要な知識】
+* 用語の解像度 ナファレリンはペプチド性ドラッグであるため、経口投与では消化酵素で分解されて失活する。そのため鼻粘膜の血管網からの高い吸収性を利用した「経鼻投与」が採用されている。
+                                                                              * 出題の意図と背景は、全身作用を期待するペプチド医薬品の特殊な投与ルートの認識。
+                                                                              * 出題された内容は、ナファレリン酢酸塩水和物は鼻（鼻腔）に適用する。
+                                                                              * よく出る誤りの形は、吸入（肺）や点眼（眼）など他の粘膜投与との取り違え。`,phone:"出題の意図は、全身作用を期待するペプチド医薬品の特殊な投与ルートの認識。",aud:[18,19,34,14,15]},{no:53,subj:"薬剤",fine:"薬剤",label:"【第107回】問53",stem:`テーマ　誤飲防止包装
+次の選択肢のうち、正解はどれか。`,choices:["PTP包装（Press Through Package）は錠剤等を指先で押し出す一般的な包装である","SP包装（Strip Package）はフィルムで1錠ずつ密閉包入した連続包装である","ピロー包装はPTPシート等をさらに大きな袋で包む気密保護包装である","タンパレジスタント包装は、第三者による未承認の開封や異物混入（改ざん）を防止・検知する包装である","小児の誤飲事故を防止する目的で設計された包装はチャイルドレジスタンス包装である"],answer:5,notType:!1,teach:`【解き方】
+乳幼児や小児が誤って医薬品を押し出したり開封したりして誤飲・誤食する事故を防ぐ目的で設計された包装形態は「チャイルドレジスタンス（Child-resistant）包装」である。
+
+【必要な知識】
+* 用語の解像度 
+チャイルドレジスタンス包装（CR包装）は、小児が開けにくい構造（押し回しキャップや強固なフィルム等）を持たせた包装。
+タンパレジスタント包装は、開封したことが一目でわかる改ざん防止包装。
+PTP包装は、プレス・スルー・パッケージ（押し出して取り出す標準的包装）。
+                                                                              * 出題の意図と背景は、医薬品の安全管理・リスクマネジメントのための医療包装用語の把握。
+                                                                              * 出題された内容は、小児の誤飲防止目的の包装はチャイルドレジスタンス包装である。`,phone:"出題の意図は、医薬品の安全管理・リスクマネジメントのための医療包装用語の把握。",aud:[12,14,13,12,49]},{no:54,subj:"薬剤",fine:"薬剤",label:"【第107回】問54",stem:`テーマ　ドラッグデリバリーシステム
+次の選択肢のうち、正解はどれか。`,choices:["標的指向型DDSにより、病巣部位への薬物の集積性を向上させることができる","徐放化DDSにより、薬効の持続化と投与回数の減少が可能となる","プロドラッグ化やナノ粒子化等により、血液脳関門（BBB）の透過性を改善できる","DDSでは通常、薬物を高分子化やリポソーム化することで「腎排泄を抑えて」血中滞留性を高めるため、腎排泄の増大は利点とならない","正常組織への薬物移行を抑えることで、副作用を軽減することができる"],answer:4,notType:!1,teach:`【解き方】
+DDSの3大要素は「標的化（ターゲットサイズ）」「持続化（コントロールトリリース）」「吸収促進」である。
+薬物の標的化や血中濃度維持により、効能増強や副作用軽減を図る。
+「腎排泄の増大」は薬物の体内滞留時間を縮め、作用を減弱させる方向へ働くため、通常DDSの利点とはならない（誤り＝正答選択肢）。むしろPEG化等により「腎排泄を抑制・回避して血中半減期を延長する」のがDDSの技術である。
+
+【必要な知識】
+* 用語の解像度 DDSのメリットは、病巣集積（EPR効果やリガンド結合）、徐放化による持続化、BBB透過促進、有効濃度の維持、副作用低減。
+腎排泄の増大は低分子化や親水性極大化などで起きるが、薬効持続の目的と逆行する。
+                                                                                 * 出題の意図と背景は、DDS開発の定性的概念の理解度。
+                                                                                 * 出題された内容は、腎排泄の増大はDDS開発の利点ではない。
+                                                                                 * よく出る誤りの形は、利点と不利益（あるいは逆の作用）を誤り肢として混ぜる。`,phone:"DDSの3大要素は「標的化（ターゲットサイズ）」「持続化（コントロールトリリース）」「吸収促進」である。薬物の標的化や血中濃度維持により、効能増強や副作用軽減を図る。",aud:[12,13,16,45,14]},{no:55,subj:"薬剤",fine:"薬剤",label:"【第107回】問55",stem:`テーマ　セフチゾキシムナトリウム坐剤は吸収促進剤添加による吸収改善製剤である
+次の選択肢のうち、正解はどれか。`,choices:["バラシクロビル錠は、アシクロビルにL-バリンを結合させた「プロドラッグ化」によりPEPT1を介した吸収性を高めた製剤である","セフチゾキシムナトリウム坐剤は、吸収促進剤（カプリン酸ナトリウム）を添加することで直腸粘膜からの水溶性薬物の吸収を向上させた製剤である","イトラコナゾール内用液は、シクロデキストリン（HP-β-CD）を用いて難溶性薬物を「可溶化」し吸収性を高めた製剤である","シクロスポリン内用液（ネオーラル）は、水と混ざると微細なエマルションを形成する「自己乳化型製剤」により吸収性を高めた製剤である","カンデサルタン シレキセチル錠は、エステル型「プロドラッグ」とすることで脂溶性を高め吸収性を改善した製剤である"],answer:2,notType:!1,teach:`【解き方】
+水溶性ペプチド・高分子や難吸収性薬物に「吸収促進剤（カプリン酸ナトリウムなどの脂肪酸塩や界面活性剤）」を添加し、直腸粘膜等からの消化管吸収を大きく向上させた代表的製剤は「セフチゾキシムナトリウム坐剤（製剤名は、エポセリン坐剤）」である。
+
+【必要な知識】
+* 用語の解像度 
+セフチゾキシムナトリウム坐剤は、難吸収性の水溶性β-ラクタム系抗生物質を、吸収促進剤（カプリン酸ナトリウム）を配合することで直腸からの吸収を可能にした製剤。
+プロドラッグによる改善例えば、バラシクロビル（アシクロビルのエステル化）、カンデサルタン シレキセチル。
+自力乳化・可溶化による改善例えば、シクロスポリン内用液（マイクロエマルション製剤）、イトラコナゾール内用液（シクロデキストリン包接による可溶化）。
+                                                                                    * 出題の意図と背景は、吸収改善のアプローチ（プロドラッグ化、可溶化・自力乳化、吸収促進剤添加）の違いの区別。
+                                                                                    * 出題された内容は、セフチゾキシムナトリウム坐剤は吸収促進剤添加による吸収改善製剤である。`,phone:"出題の意図は、吸収改善のアプローチ（プロドラッグ化、可溶化・自力乳化、吸収促進剤添加）の違いの区別。",aud:[16,45,13,14,12]},{no:56,subj:"病態",fine:"病態",label:"【第107回】問56",stem:`テーマ　SLEに特異的な自己抗体として抗二本鎖DNA抗体が選ばれる
+次の選択肢のうち、正解はどれか。`,choices:["抗チログロブリン抗体は、橋本病（慢性甲状腺炎）やバセドウ病などの甲状腺疾患で陽性となる自己抗体である","抗二本鎖DNA抗体は、全身性エリテマトーデス（SLE）に特異性の高い自己抗体であり、病勢やループス腎炎の指標となる","抗CCP（環状シトルリン化ペプチド）抗体は、関節リウマチ（RA）に特異性の高い自己抗体である","抗Jo-1抗体は、多発性筋炎や皮膚筋炎に特異性の高い自己抗体である","抗GAD（グルタミン酸脱炭酸酵素）抗体は、1型糖尿病の診断に用いられる自己抗体である"],answer:2,notType:!1,teach:`【解き方】
+自己免疫疾患と各種自己抗体の組み合わせは必須領域の超高頻度出題パターンである。疾患ごとの特異的抗体（SLE＝抗二本鎖DNA抗体・抗Sm抗体、RA＝抗CCP抗体、関節リウマチ＝リウマトイド因子、多発性筋炎/皮膚筋炎＝抗Jo-1抗体など）を正確に一対一で対応させて記憶しておくことが最短解答のカギとなる。
+
+【必要な知識】
+* 用語の解像度 抗二本鎖DNA抗体（anti-dsDNA antibody）はSLEの活動性や腎炎（ループス腎炎）の病勢と相関する高い特異性を持つ自己抗体である。
+* 出題の意図と背景は、各種自己免疫疾患における特異的マーカーの正確な区別ができているかを確認する。
+* 出題された内容は、SLEに特異的な自己抗体として抗二本鎖DNA抗体が選ばれる。
+* よく出る誤りの形は、抗CCP抗体をSLEの選択肢に混ぜる、あるいは抗Jo-1抗体を全身性硬化症の抗体と混同させる出題。
+* 取り違えやすい組を比べる
+   * SLEは、抗二本鎖DNA抗体、抗Sm抗体
+   * 関節リウマチ（RA）は、抗CCP抗体、リウマトイド因子（RF）
+   * 多発性筋炎 / 皮膚筋炎は、抗Jo-1抗体
+   * 橋本病 / 慢性甲状腺炎は、抗チログロブリン抗体、抗TPO抗体`,phone:"自己免疫疾患と各種自己抗体の組み合わせは必須領域の超高頻度出題パターンである。疾患ごとの特異的抗体（SLE＝抗二本鎖DNA抗体・抗Sm抗体、RA＝抗CCP抗体、関節リウマチ＝リウマトイド因子、多発性筋炎/皮膚筋炎＝抗Jo-1抗体など）を正確に一対一で対応させて記憶しておくことが最短解答のカギとなる。",trap:4,aud:[13,42,12,22,11]},{no:57,subj:"病態",fine:"病態",label:"【第107回】問57",stem:`テーマ　KL-6、SP-A、SP-D
+次の選択肢のうち、正解はどれか。`,choices:["アミラーゼ（AMY）は、急性膵炎や唾液腺疾患の診断に用いられる酵素指標である","脳性ナトリウム利尿ペプチド（BNP）は、心不全の診断および病態把握に用いられる指標である","クレアチンキナーゼ（CK）は、心筋梗塞や横紋筋融解症、多発性筋炎などの筋障害の指標である","グリコヘモグロビン（HbA1c）は、過去1から2ヶ月間の血糖コントロール状態を示す指標である","シアル化糖鎖抗原（KL-6）は、 II 型肺胞上皮細胞の損傷・増殖を反映し、間質性肺炎の指標として特異度が高い"],answer:5,notType:!1,teach:`【解き方】
+呼吸器疾患で用いられる各種血清生化学マーカーの名称と意義を正しく整理しておく。特にKL-6（シアル化糖鎖抗原）およびSP-A/SP-D（肺サーファクタントプロテインA/D）は間質性肺炎の重要マーカーとして暗記が必須である。
+
+【必要な知識】
+* 用語の解像度 KL-6（シアル化糖鎖抗原-6）は II 型肺胞上皮細胞などに発現する粘液様高分子糖鎖抗原であり、間質性肺炎の損傷・再生に伴って血中に漏出するため特異度・感度ともに高い。
+* 出題の意図と背景は、薬剤性間質性肺炎の早期発見・モニタリングにおいて薬剤師が把握すべき検査値を問う。
+* 出題された内容は、間質性肺炎の特異的血清指標としてKL-6を選択させる。
+* よく出る誤りの形は、心不全マーカーのBNPや膵炎マーカーのAMYを呼吸器疾患の選択肢として配置する。
+* 取り違えやすい組を比べる
+   * 間質性肺炎は、KL-6、SP-A、SP-D
+   * 心不全は、BNP（脳性ナトリウム利尿ペプチド）、NT-proBNP
+   * 骨格筋・心筋障害は、CK（クレアチンキナーゼ）
+   * 糖尿病は、HbA1c`,phone:"呼吸器疾患で用いられる各種血清生化学マーカーの名称と意義を正しく整理しておく。特にKL-6（シアル化糖鎖抗原）およびSP-A/SP-D（肺サーファクタントプロテインA/D）は間質性肺炎の重要マーカーとして暗記が必須である。",trap:1,aud:[19,10,9,11,51]},{no:58,subj:"病態",fine:"病態",label:"【第107回】問58",stem:`テーマ　眼瞼下垂、複視、易疲労性、日内変動
+次の選択肢のうち、正解はどれか。`,choices:["手指の振戦は、パーキンソン病（静止時振戦）や甲状腺機能亢進症などで認められる症状である","嚥下障害は重症筋無力症の進行期や球症状として認められるが、初発症状として最も頻度が高いわけではない","四肢の麻痺は、脳卒中や脊柱管狭窄症などで見られる症状であり、重症筋無力症の初期症状の第一位ではない","眼瞼下垂は、重症筋無力症の初発症状として最も頻度が高い（複視とともに眼型・全身型の初期に多く見られる）","発熱は感染症や炎症性疾患の症状であり、重症筋無力症の主症状ではない"],answer:4,notType:!1,teach:`【解き方】
+神経筋接合部の疾患である重症筋無力症では、眼筋症状（眼瞼下垂や複視）が初期症状として最も頻度が高い（約80%）。症状の日内変動（夕方に増悪）というキーワードとセットで覚えておく。
+
+【必要な知識】
+* 用語の解像度 重症筋無力症（Myasthenia Gravis、MG）は、神経筋接合部のニコチン性アセチルコリン受容体（AChR）に対する自己抗体などにより、骨格筋の筋力低下と易疲労性が生じる疾患。
+* 出題の意図と背景は、疾患の代表的な臨床像（初発症状）を正しく理解しているかを問う。
+* 出題された内容は、重症筋無力症の初発症状として最も頻度の高い眼瞼下垂を選択する。
+* よく出る誤りの形は、パーキンソン病の症状である手指振戦や、脳卒中の症状である四肢麻痺を初発症状として選択させる。
+* 取り違えやすい組を比べる
+   * 重症筋無力症の初発症状は、眼瞼下垂、複視（眼症状）
+   * パーキンソン病の初期症状は、静止時振戦、筋固縮、無動
+   * 筋緊張性ジストロフィーは、把握筋強直（ミオトニー）`,phone:"症状の日内変動（夕方に増悪）というキーワードとセットで覚えておく。",trap:1,aud:[24,12,12,42,10]},{no:59,subj:"病態",fine:"病態",label:"【第107回】問59",stem:`テーマ　レム睡眠とノンレム睡眠
+次の選択肢のうち、正解はどれか。`,choices:["レム（REM）睡眠は、Rapid Eye Movementの名の通り、急速な眼球運動を伴うのが特徴である","レム睡眠中、骨格筋の緊張は著しく低下（弛緩）する","レム睡眠は入眠後半から朝方にかけて増加し、入眠直後はノンレム睡眠（特に深い徐波睡眠）が多い","高振幅徐波（デルタ波など）を認めるのは、ノンレム睡眠の深い段階（ステージ3・4）である","加齢とともに全睡眠時間は短縮し、レム睡眠の割合も減少し、中途覚醒が増加する"],answer:1,notType:!1,teach:`【解き方】
+レム睡眠（Rapid Eye Movement sleep）とノンレム睡眠の特徴を対比表形式で頭に入れる。
+
+* レム睡眠は、急速眼球運動あり、骨格筋緊張低下（弛緩）、低振幅頭部脳波（夢を見る）、睡眠の後半に増える。
+* ノンレム睡眠は、急速眼球運動なし、骨格筋緊張維持、高振幅徐波（深睡眠）、入眠直後に多い。
+
+【必要な知識】
+* 用語の解像度 レム睡眠は「身体は寝ているが脳は起きている」状態。筋緊張は消失・低下し、眼球が急速に動く。
+* 出題の意図と背景は、睡眠障害や精神科領域の薬物治療を理解するための基礎生理知識を問う。
+* 出題された内容は、レム睡眠の特徴である「急速な眼球運動」を選択させる。
+* よく出る誤りの形は、レム睡眠で「筋肉の緊張が亢進する」「高振幅徐波が見られる」とする逆の記述。
+* 取り違えやすい組を比べる
+   * レム睡眠は、急速眼球運動あり、筋緊張低下、脳波は低振幅速波（逆説睡眠）、夢を見る
+   * ノンレム睡眠は、急速眼球運動なし、筋緊張存在、脳波は高振幅徐波（徐波睡眠）、深睡眠`,phone:"出題の意図は、睡眠障害や精神科領域の薬物治療を理解するための基礎生理知識を問う。",trap:2,aud:[47,21,10,12,10]},{no:60,subj:"病態",fine:"病態",label:"【第107回】問60",stem:`テーマ　めまい・立ちくらみ・眠気
+次の選択肢のうち、正解はどれか。`,choices:["タムスロシン塩酸塩錠は、めまいや立ちくらみ等があらわれることがあるため、自動車の運転等危険を伴う機械の操作に従事させないよう注意する","クロルマジノン酢酸エステル錠は黄体ホルモン誘導体（前立腺肥大症治療薬）であり、自動車運転の制限規定は特に定められていない","セルニチンポーレンエキス錠は花粉エキス製剤（前立腺肥大症治療薬）であり、自動車運転制限の記載はない","フルタミド錠は非ステロイド性抗アンドロゲン薬（前立腺癌治療薬）であり、自動車運転制限の記載はない","エストラムスチンリン酸エステルナトリウム水和物カプセルは抗悪性腫瘍薬（前立腺癌治療薬）であり、自動車運転制限の記載はない"],answer:1,notType:!1,teach:`【解き方】
+α1受容体遮断薬（タムスロシン、シロドシン、ナフトピジルなど）は、血圧低下によるめまい、立ちくらみ、ふらつきを起こす可能性があるため、自動車の運転や高所作業などの危険を伴う機械の操作に従事させないよう添付文書に記載されている。
+
+【必要な知識】
+* 用語の解像度 タムスロシン塩酸塩は選択的α1A遮断薬であり、前立腺や尿道の平滑筋を弛緩させるが、血管平滑筋のα1受容体も一部遮断するため起立性低血圧やめまいを引き起こす。
+* 出題の意図と背景は、服薬指導において患者の安全を守るための必須注意情報を把握しているか。
+* 出題された内容は、自動車運転等の危険機械操作を禁忌/注意とするタムスロシン塩酸塩を選択。
+* よく出る誤りの形は、抗アンドロゲン薬（フルタミド、クロルマジノン）に運転注意義務があるとする誤り。
+* 取り違えやすい組を比べる
+   * 運転注意/禁止の排尿障害薬は、タムスロシン、シロドシンなどのα1受容体遮断薬（めまい・起立性低血圧のため）
+   * 運転注意が不要な抗アンドロゲン薬は、クロルマジノン、フルタミドなど`,phone:"出題の意図は、服薬指導において患者の安全を守るための必須注意情報を把握しているか。",trap:4,aud:[44,10,12,24,10]},{no:61,subj:"病態",fine:"病態",label:"【第107回】問61",stem:`テーマ　片頭痛、緊張型頭痛、群発頭痛
+次の選択肢のうち、正解はどれか。`,choices:["片頭痛では、発症前に視覚的前兆として「閃輝暗点」（視野の一部にキラキラした光の波が現れる現象）を伴うことがある","反復性緊張型頭痛は、頭部全体の締め付けられるような痛みが特徴であり、閃輝暗点などの前兆は伴わない","慢性緊張型頭痛は、毎日のように持続する締め付け感のある頭痛であり、閃輝暗点は伴わない","反復性群発頭痛は、一側眼周囲の耐え難い激痛と流涙・鼻閉などを伴うが、閃輝暗点は伴わない","慢性群発頭痛は、休薬期間なしに1年以上続く群発頭痛であり、閃輝暗点は伴わない"],answer:1,notType:!1,teach:`【解き方】
+「閃輝暗点（せんきあんてんは、視野の中にキラキラした光が現れ、見えにくくなる前兆）」は、片頭痛（前兆を伴う片頭痛）に極めて特徴的な症状である。
+
+【必要な知識】
+* 用語の解像度 閃輝暗点は皮質拡延性抑制（CSD）に伴う脳血流の変化によって生じる視覚的前兆現象である。
+* 出題の意図と背景は、慢性頭痛のタイプを症状から鑑別できる医療人としての基礎知識を確認する。
+* 出題された内容は、閃輝暗点を伴う頭痛として「片頭痛」を選択させる。
+* よく出る誤りの形は、緊張型頭痛や群発頭痛に閃輝暗点があるとする誤り。
+* 取り違えやすい組を比べる
+   * 片頭痛は、片側性（両側もある）、脈打つような痛み（片拍動性）、前兆（閃輝暗点）を伴うことがある、女性に多い。
+   * 緊張型頭痛は、両側性、締め付けられるような痛み（非拍動性）、前兆なし、夕方に増悪。
+   * 群発頭痛は、片側の眼周囲〜前頭部の激痛、群発期に毎日決まった時間に発症、男性に多い、結膜充血や流涙を伴う。`,phone:"「閃輝暗点（せんきあんてんは、視野の中にキラキラした光が現れ、見えにくくなる前兆）」は、片頭痛（前兆を伴う片頭痛）に極めて特徴的な症状である。",trap:3,aud:[42,11,24,11,12]},{no:62,subj:"病態",fine:"病態",label:"【第107回】問62",stem:`テーマ　精神的依存・身体的依存
+次の選択肢のうち、正解はどれか。`,choices:["ペンタゾシンは非麻薬性中枢性鎮痛薬（κ受容体作動・μ受容体部分作動/拮抗）であり、精神的・身体的依存性（第二種向精神薬）を有する","メチルフェニデートはドパミン・ノルアドレナリン再取り込み阻害薬であり、精神的依存性を有する（第一種向精神薬）","グアンファシンは選択的α2Aアドレナリン受容体刺激薬（ADHD治療薬）であり、本群の選択肢の中で依存性が最も少ない","メタンフェタミンは覚醒剤であり、極めて強い精神的依存性と耐性を生じる","ペモリンは中枢神経刺激薬であり、精神的依存性を有する（第一種向精神薬）"],answer:3,notType:!1,teach:`【解き方】
+選択肢中の薬物のうち、中枢神経刺激薬（メチルフェニデート、メタンフェタミン、ペモリン）およびペンタゾシン（非麻薬性中枢性鎮痛薬）は強い依存性（覚醒剤や向精神薬に指定）を持つ。一方、グアンファシンは選択的α2A受容体刺激薬であり、依存性が最も少ない。
+
+【必要な知識】
+* 用語の解像度 グアンファシンは非中枢神経刺激性のADHD治療薬（選択的α2A受容体刺激薬）であり、報酬系を介した多幸感や依存性を生じない。
+* 出題の意図と背景は、ADHD治療薬や向精神薬の依存性リスクの差を理解しているか。
+* 出題された内容は、依存性の最も少ない薬物としてグアンファシンを選択。
+* よく出る誤りの形は、メチルフェニデートやペモリンを「安全で依存性がない」と誤認させる選択肢。
+* 取り違えやすい組を比べる
+   * 依存性ありは、メチルフェニデート（第一種向精神薬）、メタンフェタミン（覚醒剤）、ペモリン（第一種向精神薬）、ペンタゾシン（第二種向精神薬）
+   * 依存性なし/極めて少ないは、グアンファシン（α2A刺激）、アトモキセチン（SNRI）`,phone:"出題の意図は、ADHD治療薬や向精神薬の依存性リスクの差を理解しているか。",trap:2,aud:[10,26,41,12,11]},{no:63,subj:"病態",fine:"病態",label:"【第107回】問63",stem:`テーマ　GnRHアゴニスト、黄体ホルモン製剤、ダナゾールなど
+次の選択肢のうち、正解はどれか。`,choices:["エチニルエストラジオールは合成卵胞ホルモンであり、単独で子宮内膜症治療の第一選択とはならない（低用量エストロゲン・プロゲストゲン配合剤としては用いられる）","エンザルタミドはアンドロゲン受容体シグナル阻害薬であり、前立腺癌の治療に用いられる","オキシトシンは子宮収縮薬であり、陣痛誘発・陣痛促進などに用いられる","リュープロレリン酢酸塩はGnRH受容体作動薬であり、偽閉経状態を導くことで子宮内膜症の治療に用いられる","レトロゾールはアロマターゼ阻害薬であり、閉経後乳癌の治療に用いられる"],answer:4,notType:!1,teach:`【解き方】
+子宮内膜症はエストロゲン依存性に増殖する疾患であるため、ホルモン療法としては「偽妊娠療法（黄体ホルモン等）」や「偽閉経療法（GnRH誘導体＝リュープロレリン、ブセレリンなど）」が用いられる。
+
+【必要な知識】
+* 用語の解像度 リュープロレリン酢酸塩は持続性GnRH（性腺刺激ホルモン放出ホルモン）受容体アゴニストであり、脱感作（ダウンレギュレーション）によりLH/FSH分泌を抑制し、エストロゲン低値を持続させて子宮内膜病変を縮小させる（偽閉経療法）。
+* 出題の意図と背景は、子宮内膜症の治療アプローチと代表的薬剤の組み合わせを正確に把握しているか。
+* 出題された内容は、子宮内膜症治療薬としてリュープロレリン酢酸塩注を選択。
+* よく出る誤りの形は、前立腺癌治療薬（エンザルタミド）、陣痛誘発剤（オキシトシン）、アロマターゼ阻害薬（レトロゾール＝乳癌）との取り違え。
+* 取り違えやすい組を比べる
+   * リュープロレリンは、子宮内膜症、陣旧性子宮筋腫、前立腺癌、中枢性満期発来症
+   * レトロゾールは、閉経後乳癌（アロマターゼ阻害）
+   * エンザルタミドは、前立腺癌（アンドロゲン受容体阻害）`,phone:"出題の意図は、子宮内膜症の治療アプローチと代表的薬剤の組み合わせを正確に把握しているか。",trap:5,aud:[9,13,9,46,23]},{no:64,subj:"病態",fine:"病態",label:"【第107回】問64",stem:`テーマ　急性胆管炎、急性胆嚢炎
+次の選択肢のうち、正解はどれか。`,choices:["急性胆管炎では、右肋骨下部（右上腹部）に痛みを生じる","急性胆管炎では、細菌感染に伴う発熱（しばしば高熱や弛張熱）を高頻度に認める","急性胆管炎では、全身性炎症反応により血中白血球数が増加（好中球増多）する","急性胆管炎では、胆汁うっ滞を反映して血清ALP（アルカリフォスファターゼ）活性が上昇する","急性胆管炎で上昇するのは、主として胆管排泄障害による「血中直接ビリルビン値」である"],answer:4,notType:!1,teach:`【解き方】
+急性胆管炎の3大症状は Charcot（シャルコー）の3徴「① 発熱、② 右上腹部痛、③ 黄疸」。
+検査値としては、細菌感染による血中白血球数増加、胆汁停滞による胆道酵素（ALP、γ-GTP）の上昇、および直接ビリルビン優位のビリルビン上昇が認められる。
+
+【必要な知識】
+* 用語の解像度 胆管閉塞による胆汁うっ滞と細菌感染が生じると、胆道系酵素であるALP（アルカリフォスファターゼ）やγ-GTPが著明に高値を示す。
+* 出題の意図と背景は、胆道感染症の病態生理と検査成績の解釈能力を試す。
+* 出題された内容は、血清ALP活性の上昇が正解。
+* よく出る誤りの形は、痛みの部位を「左下腹部」とする誤り（実際は右上腹部）、ビリルビンを「間接ビリルビン上昇」とする誤り（実際は直接ビリルビン上昇）。
+* 取り違えやすい組を比べる
+   * 胆汁うっ滞（胆管炎・胆石など）は、ALP上昇、γ-GTP上昇、直接ビリルビン上昇
+   * 溶血性貧血は、間接ビリルビン上昇`,phone:"急性胆管炎の3大症状は Charcot（シャルコー）の3徴「① 発熱、② 右上腹部痛、③ 黄疸」。検査値としては、細菌感染による血中白血球数増加、胆汁停滞による胆道酵素（ALP、γ-GTP）の上昇、および直接ビリルビン優位のビリルビン上昇が認められる。",trap:5,aud:[9,10,13,47,21]},{no:65,subj:"病態",fine:"病態",label:"【第107回】問65",stem:`テーマ　高血圧、低カリウム血症、血漿レニン活性低下
+次の選択肢のうち、正解はどれか。`,choices:["原発性アルドステロン症では、Naと水の再吸収促進により体液量が増加し、高血圧症を呈する","アルドステロンはNaを再吸収させるため、血中Naは正常〜高値傾向となり、低ナトリウム血症には通常ならない","原発性アルドステロン症では、集合管でのK排泄が促進されるため、低カリウム血症を呈する","低カリウム血症によりインスリン分泌障害が惹起され、耐糖能異常（インスリン分泌の低下）をきたすことがある","アルドステロンの過剰分泌と高血圧・体液過多により、ネガティブフィードバックがかかり血漿レニン活性は低下（抑制）する"],answer:3,notType:!1,teach:`【解き方】
+アルドステロンの作用＝「腎遠位尿細管・集合管でのNa+再吸収促進（および水再吸収）、K+およびH+の排泄促進」。
+原発性アルドステロン症（副腎皮質腫瘍など）ではアルドステロンが過剰分泌されるためは、
+高血圧症、高ナトリウム傾向（または正常）、低カリウム血症、ネガティブフィードバックによる血漿レニン活性低下（フィードバック抑制）が起こる。
+
+【必要な知識】
+* 用語の解像度 過剰なアルドステロンはK+の尿中排泄を著しく促進するため、低カリウム血症をきたし、筋力低下やテタニー、四肢麻痺の原因となる。
+* 出題の意図と背景は、内分泌疾患におけるホルモンの生理作用と過剰症の臨床所見の結びつけ。
+* 出題された内容は、臨床所見として「低カリウム血症」を選択。
+* よく出る誤りの形は、レニン活性が「上昇する」、血圧が「低下する」、カリウムが「高カリウム血症になる」とする間違い。
+* 取り違えやすい組を比べる
+   * 原発性アルドステロン症は、高血圧、低K血症、レニン活性低下（抑制）
+   * 腎血管性高血圧症（二次性）は、高血圧、低K血症、レニン活性上昇`,phone:"出題の意図は、内分泌疾患におけるホルモンの生理作用と過剰症の臨床所見の結びつけ。",trap:4,aud:[10,12,43,23,12]},{no:66,subj:"病態",fine:"病態",label:"【第107回】問66",stem:`テーマ　尋常性乾癬に対するビタミンD3外用薬やステロイド外用薬
+次の選択肢のうち、正解はどれか。`,choices:["接触性皮膚炎の治療には、主としてステロイド外用薬や抗ヒスタミン薬が用いられる","爪白癬の治療には、抗真菌外用薬（エフィナコナゾール等）や抗真菌内服薬（ホスラブコナゾール等）が用いられる","アトピー性皮膚炎の治療には、ステロイド外用薬、タクロリムス水和物外用薬、JAK阻害薬外用薬などが用いられる","じん麻疹の治療には、第2世代H1受容体抗ヒスタミン薬の内服が第一選択となる","活性型ビタミンD3外用薬は、表皮細胞の増殖抑制・分化誘導作用を有し、尋常性乾癬に適用される"],answer:5,notType:!1,teach:`【解き方】
+活性型ビタミンD3外用薬（タカルシトール、カルシポトリオール、マキサカルシトールなど）は、表皮細胞の増殖抑制および分化誘導作用を有し、「尋常性乾癬」の第一選択薬（ステロイド外用薬とともに）として用いられる。
+
+【必要な知識】
+* 用語の解像度 尋常性乾癬は表皮細胞の異常増殖と角化異常、炎症を伴う慢性皮膚疾患。ビタミンD3外用薬は表皮過形成を抑制する。
+* 出題の意図と背景は、代表的な皮膚疾患とその特異的な治療薬の対応関係を確認する。
+* 出題された内容は、活性型ビタミンD3外用薬の適応疾患として「尋常性乾癬」を選択。
+* よく出る誤りの形は、アトピー性皮膚炎や接触性皮膚炎の第一選択としてビタミンD3を選択させる誤り。
+* 取り違えやすい組を比べる
+   * 尋常性乾癬は、活性型ビタミンD3外用薬、ステロイド外用薬、PDE4阻害薬（アプレミラスト）
+   * アトピー性皮膚炎は、ステロイド外用薬、タクロリムス外用薬、JAK阻害薬外用
+   * 爪白癬は、ホスラブコナゾール（内服）、エフィナコナゾール（外用）`,phone:"出題の意図は、代表的な皮膚疾患とその特異的な治療薬の対応関係を確認する。",trap:1,aud:[24,11,11,13,41]},{no:67,subj:"病態",fine:"病態",label:"【第107回】問67",stem:`テーマ　呼吸困難に対するモルヒネの少容量投与など
+次の選択肢のうち、正解はどれか。`,choices:["アセトアミノフェンは軽度〜中等度の解熱鎮痛薬であり、がん終末期の呼吸困難の改善効果はない","アドレナリンはアナフィラキシーショックや心停止、急性気管支喘息発作に用いられ、がん終末期の呼吸困難に対する標準治療薬ではない","スキサメトニウムは脱分極性筋弛緩薬であり、麻酔時の筋弛緩に用いられるが、自発呼吸を停止させるため呼吸困難の治療には適さない","デキストロメトルファンは非麻薬性鎮咳薬であり、咳の抑制には用いられるが、がん終末期の呼吸困難の緩和にはモルヒネが用いられる","モルヒネは、がん終末期における呼吸困難（息苦しさ）の緩和に対して有効であり、第一選択薬として推奨されている"],answer:5,notType:!1,teach:`【解き方】
+がん終末期患者に見られる呼吸困難（息苦しさ）の軽減には、医療用麻薬である「モルヒネ」の低用量投与（内服または持続皮下/静脈注射）が第一選択として推奨される。脳の呼吸中枢の過剰な過敏性を抑制し、苦痛感を和らげる。
+
+【必要な知識】
+* 用語の解像度 モルヒネはオピオイドμ受容体に作用し、呼吸中枢の感受性を低下させるとともに、呼吸困難に伴う不安や苦痛の知覚を軽減する。
+* 出題の意図と背景は、がん緩和ケアガイドラインに基づく適切な薬物選択の知識を問う。
+* 出題された内容は、がん終末期の呼吸困難に対する治療薬としてモルヒネを選択。
+* よく出る誤りの形は、鎮咳薬のデキストロメトルファンや筋弛緩薬のスキサメトニウムを呼吸困難の治療薬として選択させる誤り。
+* 取り違えやすい組を比べる
+   * がん終末期の呼吸困難は、モルヒネ、オキシコドン（低用量オピオイド）
+   * がん終末期の喘鳴（死前喘鳴）は、ブチルスコポラミン（抗コリン薬による気道分泌抑制）`,phone:"脳の呼吸中枢の過剰な過敏性を抑制し、苦痛感を和らげる。",trap:3,aud:[11,12,22,10,45]},{no:68,subj:"病態",fine:"病態",label:"【第107回】問68",stem:`テーマ　組換え体医薬品でないものとしてソラフェニブを選択
+次の選択肢のうち、正解はどれか。`,choices:["アルテプラーゼは、遺伝子組換え技術により作られる組織プラスミノゲンアクチベーター（t-PA）製剤である","カルペリチドは、遺伝子組換え技術により作られるヒト心房性ナトリウム利尿ペプチド（hANP）製剤である","ソラフェニブは低分子のマルチチロシンキナーゼ阻害薬であり、化学合成によって作られる（遺伝子組換え体医薬品ではない）","ニボルマブは、遺伝子組換え技術により作られるヒト型抗ヒトPD-1モノクローナル抗体である","レノグラスチムは、遺伝子組換え技術により作られるヒトG-CSF（顆粒球コロニー刺激因子）製剤である"],answer:3,notType:!1,teach:`【解き方】
+選択肢の中で、末尾が「〜ニブ（nib）」で終わる薬剤（ソラフェニブ）は小分子のチロシンキナーゼ阻害薬（化学合成品）である。その他のアルテプラーゼ（t-PA）、カルペリチド（hANP）、ニボルマブ（抗体）、レノグラスチム（G-CSF）はすべて遺伝子組換え技術によって生産されるバイオ医薬品である。
+
+【必要な知識】
+* 用語の解像度 ソラフェニブ（Sorafenib）はマルチターゲットの低分子チロシンキナーゼ阻害薬であり、有機合成化学によって製造される。
+* 出題の意図と背景は、医薬品の名称（ステム）から薬理分類・製造区分（バイオ医薬品か化学合成品か）を見抜く能力。
+* 出題された内容は、組換え体医薬品でないものとしてソラフェニブを選択。
+* よく出る誤りの形は、ペプチド製剤やモノクローナル抗体を「化学合成品」と分類させる間違い。
+* 取り違えやすい組を比べる
+   * 組換え体医薬品（バイオ医薬品）は、アルテプラーゼ（t-PA）、カルペリチド（hANP）、ニボルマブ（抗PD-1抗体）、レノグラスチム（G-CSF）
+   * 低分子合成医薬品は、ソラフェニブ、イマチニブなどのマルチキナーゼ阻害薬（〜ニブ）`,phone:"その他のアルテプラーゼ（t-PA）、カルペリチド（hANP）、ニボルマブ（抗体）、レノグラスチム（G-CSF）はすべて遺伝子組換え技術によって生産されるバイオ医薬品である。",trap:4,aud:[13,12,36,26,13]},{no:69,subj:"病態",fine:"病態",label:"【第107回】問69",stem:`テーマ　厚生労働省、PMDA、製薬企業、日本病院薬剤師会など
+次の選択肢のうち、正解はどれか。`,choices:["医療用医薬品添付文書は、医薬品医療機器等法に基づき製造販売業者が作成・改訂し、PMDAに届け出るものである","医薬品インタビューフォーム（IF）は、日本病院薬剤師会が策定した要領に基づいて製造販売業者が作成するものである","医薬品リスク管理計画（RMP）は、製造販売業者が策定し、PMDA/厚生労働省の承認・確認を受ける計画書である","「医薬品・医療機器等安全性情報」は、厚生労働省（医薬局等）が医薬品等の安全対策に関する重要な情報を広く提供するために発行する資料である","「くすりのしおり」は、一般社団法人くすりの適正使用協議会が作成・運営している患者向け医薬品情報である"],answer:4,notType:!1,teach:`【解き方】
+厚生労働省が直接（またはPMDAを通じて企画・発行）発行する公式情報誌は「医薬品・医療機器等安全性情報（DSUではなく厚労省発行の安全性情報）」である。
+
+* 添付文書・PMDA等は、製薬企業が作成（PMDAが承認/掲載）。
+* インタビューフォームは、日本病院薬剤師会（日病薬）が日本薬学会の体系に準拠して策定し製薬企業が作成。
+* くすりのしおりは、くすりの適正使用協議会が作成。
+
+【必要な知識】
+* 用語の解像度 医薬品・医療機器等安全性情報は、厚生労働省医薬・生活衛生局が重大な副作用情報や安全対策に基づき毎月発行する情報誌。
+* 出題の意図と背景は、各種医薬品情報源の作成主体と責任機関を正しく識別できるか。
+* 出題された内容は、厚生労働省が発行する資料として「医薬品・医療機器等安全性情報」を選択。
+* よく出る誤りの形は、インタビューフォームを「厚生労働省発行」とする誤り。
+* 取り違えやすい組を比べる
+   * 厚生労働省は、医薬品・医療機器等安全性情報、重篤副作用疾患別対応マニュアル
+   * 日本病院薬剤師会は、医薬品インタビューフォーム（IF）の規格策定
+   * くすりの適正使用協議会は、くすりのしおり
+   * 製造販売業者（製薬企業）は、添付文書（届出・作成）、RMP（医薬品リスク管理計画）`,phone:"出題の意図は、各種医薬品情報源の作成主体と責任機関を正しく識別できるか。",trap:2,aud:[10,23,10,45,12]},{no:70,subj:"病態",fine:"病態",label:"【第107回】問70",stem:`テーマ　右に裾を引く100人のデータヒストグラムから、適切な中央値（20付近）と箱の範囲を示す箱ひげ図3を選択させる
+次の選択肢のうち、正解はどれか。`,choices:["選択肢1の箱ひげ図は中央値が30を超えており、データが20〜25付近に集中しているヒストグラムの分布と一致しない","選択肢2の箱ひげ図は箱の位置が全体的に高値側に偏っており、度数分布の最頻値（20〜25）を正確に反映していない","選択肢3の箱ひげ図は、中央値が20強にあり、Q1およびQ3の位置、右に裾を引くひげの長さがヒストグラムのデータと一致する","選択肢4の箱ひげ図は四分位範囲が狭すぎ、かつ最小値・最大値のひげの範囲がデータの全域を網羅していない","選択肢5の箱ひげ図は中央値が40近くに描かれており、実際のデータの50パーセンタイル位置から大きく外れている"],answer:3,notType:!1,teach:`【解き方】
+ヒストグラムのデータから以下の点を確認する
+
+1. データの範囲（最小値と最大値の位置、ひげの先端）。
+2. 最頻値（ピーク）の位置と偏り（右に裾を引く分布＝右裾引き分布は、平均値 ＞ 中央値 ＞ 最頻値）。
+3. 中央値（第2四分位数 Q2）および第1四分位数（Q1）、第3四分位数（Q3）が位置する範囲をカウントして箱の位置を絞り込む。
+
+【必要な知識】
+用語の解像度 箱ひげ図の箱の中央の線は「中央値（Median、50パーセンタイル）」、箱の下端は「Q1（25パーセンタイル）」、上端は「Q3（75パーセンタイル）」を示す。
+出題の意図と背景は、臨床検査値データの分布特性（歪んだ分布）を視覚的に相互変換・理解できるか。
+出題された内容は、右に裾を引く100人のデータヒストグラムから、適切な中央値（20付近）と箱の範囲を示す箱ひげ図3を選択させる。
+よく出る誤りの形は、左右対称な正規分布と勘違いして、中央値を区間の中央（35付近）に置いた箱ひげ図を選んでしまう誤り。
+取り違えやすい組を比べる
+右に裾を引く分布（正の歪み）は、最頻値 ＜ 中央値 ＜ 平均値（箱ひげ図の箱は左/下に偏る）
+左右対称な分布は、最頻値 ＝ 中央値 ＝ 平均値`,phone:"出題の意図は、臨床検査値データの分布特性（歪んだ分布）を視覚的に相互変換・理解できるか。",trap:1,aud:[24,10,45,10,11]},{no:71,subj:"法規",fine:"法規",label:"【第107回】問71",stem:`テーマ　調剤済み処方箋の法的記載事項として「調剤年月日」を選択
+次の選択肢のうち、正解はどれか。`,choices:["患者の病名は、調剤済み処方箋に薬剤師が記載すべき法定義務事項には含まれない","患者の住所は処方箋の発行時に記載されている項目であり、調剤後に薬剤師が記載するものではない","薬剤師法第19条に基づき、調剤済みとなった処方箋には「調剤年月日」を記載しなければならない","調剤した薬剤師の氏名の記載（記名押印等）は義務付けられているが、「薬剤師名簿登録番号」の記載義務はない","服薬指導の内容は薬歴（薬剤服用歴管理記録）に記載するものであり、処方箋への記載義務事項ではない"],answer:3,notType:!1,teach:`【解き方】
+調剤した薬局・病院・診療所の名称および所在地
+
+【必要な知識】
+* 用語の解像度 調剤済み処方箋への記載事項は法的に定められた法定記載事項である。
+* 出題の意図と背景は、調剤完了時における薬剤師の法的義務事項の正確な把握。
+* 出題された内容は、調剤済み処方箋の法的記載事項として「調剤年月日」を選択。
+* よく出る誤りの形「薬剤師名簿登録番号」「患者の病名」「服薬指導の内容」などを法的義務記載事項として誤認させる出題。
+* 取り違えやすい組を比べる
+   * 調剤済み処方箋の法定記載事項は、調剤年月日、調剤した薬局の名称・所在地、調剤した薬剤師の氏名
+   * 処方箋本来の記載事項（医師記載）は、患者氏名、年齢、病名（※病名は処方箋の標準様式には記載されないのが原則）`,phone:"調剤した薬局・病院・診療所の名称および所在地",aud:[14,17,47,11,11]},{no:72,subj:"法規",fine:"法規",label:"【第107回】問72",stem:`テーマ　初回治験計画届出からの経過日数「30日」を選択
+次の選択肢のうち、正解はどれか。`,choices:["3日ではない。初回治験計画届出に必要な経過期間は30日である","7日ではない","15日ではない","医薬品医療機器等法により、新有効成分薬物等の初回治験計画の届出から「30日」を経過した後でなければ、治験を依頼し又は自ら実施してはならない","60日ではない"],answer:4,notType:!1,teach:`【解き方】
+新有効成分含有医薬品などの初回治験計画届出においては、厚生労働大臣（PMDA）に届出を行ってから「30日」を経過した後でなければ、治験を依頼し、または自ら実施してはならない（30日間の安全審査期間）。
+
+【必要な知識】
+* 用語の解像度 薬機法第80条の2第2項に基づく「30日ルール」。治験の初回届出後30日間に厚生労働省/PMDAが安全性を審査する。
+* 出題の意図と背景は、治験開始における規制科学（レギュラトリーサイエンス）上の重要数値を正しく記憶しているか。
+* 出題された内容は、初回治験計画届出からの経過日数「30日」を選択。
+* よく出る誤りの形は、7日、15日、60日などの異なる日数を当てはめさせる誤り。
+* 取り違えやすい組を比べる
+   * 初回治験計画届出の審査期間は、30日（経過後でなければ実施不可）
+   * 2回目以降の変更等の届出は、原則として届出後直ちに実施可能（または事前届出）`,phone:"出題の意図は、治験開始における規制科学（レギュラトリーサイエンス）上の重要数値を正しく記憶しているか。",aud:[16,13,18,39,14]},{no:73,subj:"法規",fine:"法規",label:"【第107回】問73",stem:`テーマ　市販直後調査、一般使用成績調査、特定使用成績調査等
+次の選択肢のうち、正解はどれか。`,choices:["一般使用成績調査は、特別な条件を設けずに日常診療下での副作用発現状況等を観察する調査である","製造販売後臨床試験は、有効性・安全性の再確認等のためにGCPに準拠して行われる臨床試験である","市販直後調査は、GVP省令に基づき、新医薬品の販売開始後6ヶ月間に適正使用情報の提供と副作用情報の把握を行う調査である","特定使用成績調査は、小児・高齢者・妊婦などの特定の患者群を対象として行う調査である","使用成績比較調査は、他の薬剤や治療法と比較して安全性を評価する調査である"],answer:3,notType:!1,teach:`【解き方】
+新医薬品の販売開始後「6ヶ月間（一定期間）」、医療機関に対して適正使用情報の提供と重篤な副作用情報の迅速な把握・収集を行う調査＝「市販直後調査」。
+
+【必要な知識】
+* 用語の解像度 市販直後調査は、販売開始直後の一般的な使用環境下での重篤な副作用の発生を早期に把握・防止するために製造販売業者に義務付けられた調査。
+* 出題の意図と背景は、GVP（製造販売後安全管理基準）に基づく市販直後調査の目的と内容の把握。
+* 出題された内容は、市販直後調査を選択させる。
+* よく出る誤りの形は、特定使用成績調査や製造販売後臨床試験の定義と入れ替える誤り。
+* 取り違えやすい組を比べる
+   * 市販直後調査は、販売開始後6ヶ月間、適正使用情報提供と副作用迅速把握
+   * 一般使用成績調査は、特別な条件をつけず日常診療下での安全性を調査
+   * 特定使用成績調査は、小児、高齢者、妊婦、肝腎障害患者など条件を特定して調査
+   * 製造販売後臨床試験は、承認内容の範囲内で行う治験基準（GCP）に準拠した臨床試験`,phone:"出題の意図は、GVP（製造販売後安全管理基準）に基づく市販直後調査の目的と内容の把握。",aud:[16,14,44,11,15]},{no:74,subj:"法規",fine:"法規",label:"【第107回】問74",stem:`テーマ　サリドマイド、スモン、薬害エイズ、ヤコブ病等
+次の選択肢のうち、正解はどれか。`,choices:["血友病患者への非加熱血液凝固因子製剤の使用により生じた薬害事案は、HIV感染症（薬害エイズ）である","クロイツフェルト・ヤコブ病（CJD）は、ヒト乾燥硬膜（ライオドゥラ）の移植が原因となった薬害事案である","アザラシ肢症（フォコメリア）は、鎮静・催眠薬サリドマイドの妊婦服用が原因となった薬害事案である","スモン病（SMON）は、整腸剤キノホルムの使用が原因となった薬害事案である","クロロキン網膜症は、抗マラリア薬クロロキンの使用が原因となった薬害事案である"],answer:1,notType:!1,teach:`【解き方】
+血友病患者に対する「非加熱血液凝固因子製剤（非加熱製剤）」の投与によって生じた薬害事件＝「薬害エイズ（HIV感染症）」。
+
+【必要な知識】
+* 用語の解像度 1980年代に非加熱血液製剤に混入していたヒト免疫不全ウイルス（HIV）により多数の血友病患者がHIVに感染した薬害事案。
+* 出題の意図と背景は、薬害の歴史を教訓として学び、医薬品の安全確保の重要性を認識する。
+* 出題された内容は、非加熱血液製剤による薬害として「HIV感染症」を選択。
+* よく出る誤りの形は、ヒト乾燥硬膜によるクロイツフェルト・ヤコブ病や、キノホルムによるスモン病との混同。
+* 取り違えやすい組を比べる
+   * 非加熱血液製剤は、HIV感染症（薬害エイズ）、C型肝炎
+   * ヒト乾燥硬膜（ライオドゥラ）は、クロイツフェルト・ヤコブ病（CJD）
+   * サリドマイドは、サリドマイド胎芽症（アザラシ肢症）
+   * キノホルムは、スモン（SMONは、亜急性脊髄視神経症）
+   * クロロキンは、クロロキン網膜症`,phone:"出題の意図は、薬害の歴史を教訓として学び、医薬品の安全確保の重要性を認識する。",trap:2,aud:[42,22,13,13,10]},{no:75,subj:"法規",fine:"法規",label:"【第107回】問75",stem:`テーマ　色彩と文字
+次の選択肢のうち、正解はどれか。`,choices:["白地に黒色で「毒物」という表示方法は法規に定められていない","黒地に白色で「毒物」という表示方法は誤りである","毒物及び劇物取締法により、毒物の容器及び被包には「医薬用外」の文字及び「赤地に白色で毒物」と表示しなければならない","白地に赤色で表示するのは「劇物」の指定表示（「劇物」の文字）である","「毒」一文字ではなく「毒物」と表示しなければならない"],answer:3,notType:!1,teach:`【解き方】
+* 毒物は、医薬用外の文字 ＋「赤地に白色」で「毒物」
+* 劇物は、医薬用外の文字 ＋「白地に赤色」で「劇物」
+この対比（毒赤白、劇白赤）は超高頻度出題事項である。
+
+【必要な知識】
+* 用語の解像度 毒物の容器には「医薬用外」の文字と、赤地に白色の「毒物」の文字を表示しなければならない（毒物及び劇物取締法第12条第1項）。
+   * 出題の意図と背景は、毒物劇物の誤用防止・安全管理に関する法的表示基準の正確な記憶。
+   * 出題された内容は、毒物の表示として「医薬用外の文字及び赤地に白色で毒物」を選択。
+   * よく出る誤りの形は、毒物を「白地に赤色」や「黒地に白色」とする誤り。
+   * 取り違えやすい組を比べる
+   * 毒物は、医薬用外 ＋ 赤地に白色 で「毒物」
+   * 劇物は、医薬用外 ＋ 白地に赤色 で「劇物」`,phone:"出題の意図は、毒物劇物の誤用防止・安全管理に関する法的表示基準の正確な記憶。",trap:2,aud:[11,24,42,11,12]},{no:76,subj:"法規",fine:"法規",label:"【第107回】問76",stem:`テーマ　麻薬封かん
+次の選択肢のうち、正解はどれか。`,choices:["麻薬輸入業者は、証紙による封かんが施された麻薬でなければ譲り渡すことができない","麻薬製造業者は、証紙による封かんが施された麻薬でなければ譲り渡すことができない","麻薬元卸売業者は、証紙による封かんが施された麻薬でなければ譲り渡すことができない","麻薬卸売業者は、証紙による封かんが施された麻薬でなければ譲り渡すことができない","麻薬小売業者は、麻薬処方箋に基づく調剤を行い、証紙による封かんが施されていない麻薬を患者に譲り渡すことができる"],answer:5,notType:!1,teach:`【解き方】
+麻薬の製造・輸入・卸業者間での譲渡には「政府発行の証紙による封かん」が必須であるが、最終的に患者に調剤して譲り渡す立場である「麻薬小売業者（麻薬免許を持つ薬局等）」が麻薬施用者（医師等）の処方箋に基づき調剤して譲り渡す場合には、封かんが施されていない（開封済みの）麻薬を譲り渡すことができる。
+
+【必要な知識】
+* 用語の解像度 麻薬小売業者は、麻薬施用者が発行した麻薬処方箋に基づき調剤された麻薬を患者に譲り渡すことができる。その際、調剤により封が破られた麻薬を授受するため、未封かんの麻薬譲渡が認められている。
+   * 出題の意図と背景は、麻薬流通における封かん規定の趣旨と小売段階（調剤）における例外の理解。
+   * 出題された内容は、証紙による封かんのない麻薬を譲渡できる業者として麻薬小売業者を選択。
+   * よく出る誤りの形は、麻薬卸業者や麻薬製造業者が未封かんで譲渡できるとする誤り。
+   * 取り違えやすい組を比べる
+   * 麻薬輸入/製造/元卸/卸業者は、証紙で封かんされた麻薬でなければ譲り渡してはならない。
+   * 麻薬小売業者は、調剤した麻薬（封かんのない麻薬）を患者に譲り渡すことができる。`,phone:"出題の意図は、麻薬流通における封かん規定の趣旨と小売段階（調剤）における例外の理解。",trap:2,aud:[12,27,15,14,32]},{no:77,subj:"法規",fine:"法規",label:"【第107回】問77",stem:`テーマ　薬価どおりの価格で取引されるルートとして「E（保険薬局→患者）」を選択
+次の選択肢のうち、正解はどれか。`,choices:["A（製造業者→製造販売業者）の取引価格は企業間の自由契約価格であり、薬価ではない","B（製造販売業者→卸売販売業者）の取引価格は仕入原価（製薬企業と卸間の自由価格）である","C（卸売販売業者→保険薬局）の取引価格は実勢購入価格（交際・交渉による自由価格）である","D（製造販売業者→保険薬局の直販等）の取引価格も当事者間の自由価格である","E（保険薬局→患者）の取引は、健康保険法に基づく公定価格である「薬価」どおりの価格で医療給付が行われる"],answer:5,notType:!1,teach:`【解き方】
+図中の各流通ルート（A〜E）の中で、公的に価格（薬価）が定められて固定されている取引は、保険薬局から患者への調剤・投薬のルート（ルートE）である（患者は薬価に基づき一部負担金を支払う）。卸と薬局間の取引（ルートC）などは市場の自由な価格交渉（卸売価格・仕入価格）で行われる。
+
+【必要な知識】
+用語の解像度 薬価（公定価格）は、保険医療機関・保険薬局が患者に医療用医薬品を給付する際の算定価格である。したがって、保険薬局から患者への供給（ルートE）が薬価通りの価格で行われる。
+出題の意図と背景は、医薬品流通システムと薬価制度の基本的な仕組みを図から理解できているか。
+出題された内容は、薬価どおりの価格で取引されるルートとして「E（保険薬局→患者）」を選択。
+よく出る誤りの形は、卸売販売業者から保険薬局への納入価格（ルートC）が薬価固定であると誤認させる間違い（実際は市場価格）。
+取り違えやすい組を比べる
+流通段階の価格（A, B, C, D）は、自由価格（卸・製薬・薬局間の交渉価格）
+調剤・給付段階（E）は、公定価格（薬価基準に基づき全国一律）`,phone:"図中の各流通ルート（A〜E）の中で、公的に価格（薬価）が定められて固定されている取引は、保険薬局から患者への調剤・投薬のルート（ルートE）である（患者は薬価に基づき一部負担金を支払う）。卸と薬局間の取引（ルートC）などは市場の自由な価格交渉（卸売価格・仕入価格）で行われる。",trap:3,aud:[11,12,27,15,35]},{no:78,subj:"法規",fine:"法規",label:"【第107回】問78",stem:`テーマ　行動規範の内容として不適切な「収益性を優先した医薬品供給」を選択
+次の選択肢のうち、誤っているものはどれか。`,choices:["患者の自己決定権の尊重は、薬剤師行動規範に掲げられている重要な原則である","差別の排除（人種、信条、性別、社会的分野等による差別の禁止）は、行動規範に含まれる","医療資源の公正な配分は、社会に対する責任として行動規範に含まれる","「収益性を優先した医薬品供給」は、患者の利益や医療安全を最優先とすべき薬剤師行動規範として不適切である","国民の主体的な健康管理（セルフメディケーション等）への支援は、行動規範に含まれる"],answer:4,notType:!0,teach:`【解き方】
+薬剤師行動規範は、医療従事者としての高い倫理観、患者優先の姿勢、プロフェッショナリズムを定めたものである。「収益性を優先した医薬品供給」といった商業主義・利益優先の項目は倫理・行動規範として明らかに不適切である。
+
+【必要な知識】
+* 用語の解像度 2018年に改定された「薬剤師行動規範」は、患者の権利の尊重、医療安全、公正な配分、生涯研鑽などを定めている。
+   * 出題の意図と背景は、薬剤師としてあるべき倫理観・行動指標を正しく理解しているか。
+   * 出題された内容は、行動規範の内容として不適切な「収益性を優先した医薬品供給」を選択。
+   * よく出る誤りの形は、患者の自己決定権尊重や医療資源の配分を行動規範に含まれないとする誤り。
+   * 取り違えやすい組を比べる
+   * 適切な価値観は、患者の生命・健康の最優先、自己決定権の尊重、医療資源の公正配分
+   * 不適切な価値観は、医療機関・薬局の経済的利益や収益性の優先`,phone:"薬剤師行動規範は、医療従事者としての高い倫理観、患者優先の姿勢、プロフェッショナリズムを定めたものである。",trap:3,aud:[12,13,24,42,9]},{no:79,subj:"法規",fine:"法規",label:"【第107回】問79",stem:`テーマ　ヘルシンキ宣言、リスボン宣言、ジュネーブ宣言など
+次の選択肢のうち、正解はどれか。`,choices:["リスボン宣言は、1981年に世界医師会で採択された「患者の権利に関する宣言」である","ヘルシンキ宣言は、ニュルンベルク綱領を踏まえ、1964年に世界医師会が採択した「人間を対象とする医学研究の倫理的原則」である","世界人権宣言は、1948年に国連総会で採択された基本的人権の尊重に関する宣言である","ジュネーブ宣言は、1948年に世界医師会で採択された医師の倫理的義務（ヒポクラテスの誓いの現代版）である","ポツダム宣言は、1945年に第二次世界大戦末期に発表された連合国による第二次世界大戦の終結条件に関する宣言である"],answer:2,notType:!1,teach:`【解き方】
+* ヘルシンキ宣言（1964年世界医師会）は、人間を対象とする医学研究の倫理的原則（インフォームド・コンセント、被験者の保護）。ニュルンベルク綱領を基に採択。
+   * リスボン宣言（1981年世界医師会）は、患者の権利に関する宣言。
+   * ジュネーブ宣言（1948年）は、ヒポクラテスの誓いを現代化した医師の倫理誓約。
+
+【必要な知識】
+* 用語の解像度 ヘルシンキ宣言は臨床研究・治験における倫理的バックボーンであり、GCP省令の理念的基礎となっている。
+   * 出題の意図と背景は、生命倫理・研究倫理の歴史的根拠となる宣言の区別。
+   * 出題された内容は、人間を対象とする医学研究の倫理的原則として「ヘルシンキ宣言」を選択。
+   * よく出る誤りの形は、患者の権利宣言であるリスボン宣言や人権に関する世界人権宣言との取り違え。
+   * 取り違えやすい組を比べる
+   * ヘルシンキ宣言は、人間を対象とする医学研究の倫理的原則（被験者保護）
+   * リスボン宣言は、患者の権利宣言（自己決定権、セカンドオピニオン等）
+   * ジュネーブ宣言は、医師の倫理宣誓（医の倫理の現代的定式）`,phone:"出題の意図は、生命倫理・研究倫理の歴史的根拠となる宣言の区別。",trap:1,aud:[25,38,12,12,13]},{no:80,subj:"法規",fine:"法規",label:"【第107回】問80",stem:`テーマ　設置義務
+次の選択肢のうち、正解はどれか。`,choices:["幼稚園には、学校保健安全法により学校薬剤師の設置が義務付けられている","小・中学校には、学校保健安全法により学校薬剤師の設置が義務付けられている","高等学校には、学校保健安全法により学校薬剤師の設置が義務付けられている","大学には、学校保健安全法に基づく学校薬剤師の設置義務はない（「大学を除く学校には学校薬剤師を置くものとする」と規定）","特別支援学校には、学校保健安全法により学校薬剤師の設置が義務付けられている"],answer:4,notType:!1,teach:`【解き方】
+学校保健安全法第23条においては、
+「大学を除く学校には、学校薬剤師を置くものとする。」と規定されている。
+つまり、幼稚園、小学校、中学校、高等学校、特別支援学校、高等専門学校等には設置義務があるが、大学には学校薬剤師の設置義務はない。
+
+【必要な知識】
+* 用語の解像度 学校薬剤師は学校環境衛生（プール水質、空気、照度、医薬品管理等）の維持改善に従事する。大学は独自の安全衛生管理体制を有するため除外されている。
+   * 出題の意図と背景は、学校薬剤師の法的設置基準（学校保健安全法）を正しく理解しているか。
+   * 出題された内容は、設置が法律で義務付けられていない学校として「大学」を選択。
+   * よく出る誤りの形は、幼稚園や特別支援学校を「義務ではない」と誤認させる選択肢。
+   * 取り違えやすい組を比べる
+   * 学校薬剤師の設置義務ありは、幼稚園、小学校、中学校、高等学校、特別支援学校、高等専門学校
+   * 学校薬剤師の設置義務なしは、大学（大学院含む）`,phone:"出題の意図は、学校薬剤師の法的設置基準（学校保健安全法）を正しく理解しているか。",trap:5,aud:[15,13,11,33,28]},{no:81,subj:"実務",fine:"実務",label:"【第107回】問81",stem:`テーマ　説明同意
+次の選択肢のうち、正解はどれか。`,choices:["インフォームド・コンセントは治験だけでなく、日常のすべての治療や検査、薬剤投与において実施される","患者は同意を与えた後であっても、理由を問わずいつでも不利益を被ることなく同意を撤回できる","患者の個人情報は個人情報保護法および医療倫理に基づき厳重に保護されるべきであり、一般公開してはならない","インフォームド・コンセントでは、本人に意思決定能力がある場合、患者自身の主体性と自己決定権を尊重する","患者が適切に判断できるよう、メリットだけでなく副作用やリスク、代替療法などの不安要素も含めて誠実に説明しなければならない"],answer:4,notType:!1,teach:`【解き方】
+インフォームド・コンセント（IC）は、「十分な説明を受けた上での患者の自主的な同意」である。
+
+   * 治験だけでなく日常診療全般で実施。
+   * 患者はいつでも同意を自由に「撤回」できる。
+   * 患者のプライバシー保護が最優先（個人名は非公開）。
+   * 本人の意思決定能力と主体性を最大限に尊重する。
+
+【必要な知識】
+* 用語の解像度 患者の知る権利と自己決定権を保障する医療倫理の核心概念。
+   * 出題の意図と背景は、医療現場における医療人の患者対応の基本理念を問う。
+   * 出題された内容は、正解として「本人に意思決定能力があれば患者の主体性を重んじる」を選択。
+   * よく出る誤りの形「一度同意したら撤回できない」「不安を与える情報は隠す」「治験だけで行われる」などの誤解を問う出題。
+   * 取り違えやすい組を比べる
+   * 適切なICは、十分な情報提供、自主的同意、いつでも無条件で同意撤回可能、プライバシー厳守
+   * 不適切なICは、一方的な説明、同意撤回の制限、情報の隠蔽`,phone:"出題の意図は、医療現場における医療人の患者対応の基本理念を問う。",aud:[12,13,10,52,13]},{no:82,subj:"実務",fine:"実務",label:"【第107回】問82",stem:`テーマ　地域包括ケアシステム
+次の選択肢のうち、正解はどれか。`,choices:["地域包括ケアシステムは、2025年を目途に高齢者が住み慣れた地域で自分らしい暮らしを人生の最期まで続けることができるよう構築される仕組みである","地域医療情報システムは、医療機関間でITを用いて患者情報を共有するネットワークシステムである","地域連携クリニカルパスは、急性期病院と回復期病院、診療所などが役割分担をして作成する共同診療計画書である","健康サポート薬局は、かかりつけ薬局の機能に加え、地域住民の主体的な健康維持・増進を支援する薬局である","かかりつけ薬局は、患者が指定した一元的に服薬管理や相談を行う薬局である"],answer:1,notType:!1,teach:`【解き方】
+「2025年を目途に、重度な要介護状態となっても住み慣れた地域で自分らしい暮らしを人生の最期まで続けることができるよう、医療・介護・予防・住まい・生活支援が一体的に提供される仕組み」＝地域包括ケアシステム。
+
+【必要な知識】
+* 用語の解像度 団塊の世代が75歳以上となる2025年に向け、厚生労働省が推進する社会保障モデル。
+   * 出題の意図と背景は、超高齢社会における地域医療・在宅医療の推進体制を理解しているか。
+   * 出題された内容は、定義に合致する用語として「地域包括ケアシステム」を選択。
+   * よく出る誤りの形は、地域連携クリニカルパスや健康サポート薬局などの関連用語との置換。
+   * 取り違えやすい組を比べる
+   * 地域包括ケアシステムは、医療・介護・生活支援等を地域で一体的に提供する『仕組み・構想』
+   * 地域連携クリニカルパスは、病院と診療所間で共有する『診療計画表』
+   * 健康サポート薬局は、地域住民の健康相談に応じる一定基準を満たした『薬局の機能』`,phone:"出題の意図は、超高齢社会における地域医療・在宅医療の推進体制を理解しているか。",trap:3,aud:[50,9,20,10,11]},{no:83,subj:"実務",fine:"実務",label:"【第107回】問83",stem:`テーマ　問題指向型システム
+次の選択肢のうち、正解はどれか。`,choices:["医師への処方提案内容は、今後の行動計画であるため「P（Plan）」に記載する","患者の自覚症状は、患者の主観的な言動であるため「S（Subjective）」に記載する","投与方法の妥当性の評価は、薬剤師による分析・判断であるため「A（Assessment）」に記載する","薬に対する患者の訴えは、主観的情報であるため「S（Subjective）」に記載する","血中薬物濃度の測定値は、客観的測定データであるため「O（Objective）」に記載する"],answer:5,notType:!1,teach:`【解き方】
+* S（Subjective）は、主訴、患者の発言、自覚症状などの主観的情報。
+   * O（Objective）は、検査値、バイタルサイン、他覚的所見、処方内容などの客観的情報。
+   * A（Assessment）は、SやOに基づく薬剤師の分析、評価、アセスメント。
+   * P（Plan）は、今後の治療プラン、処方提案、服薬指導計画。
+
+【必要な知識】
+* 用語の解像度 血中薬物濃度（TDMの測定値）や生化学検査値は、機器等で測定された不変の客観的データであるため「O（Objective）」に分類される。
+   * 出題の意図と背景は、薬歴の適切な記載法（POS/SOAP）の理解度確認。
+   * 出題された内容「O」の項目に記述するものとして血中薬物濃度の測定値を選択。
+   * よく出る誤りの形は、患者の訴え（S）や薬剤師の評価（A）、処方提案（P）を「O」とする間違い。
+   * 取り違えやすい組を比べる
+   * Sは、患者の言葉「頭が痛い」「薬が飲みづらい」
+   * Oは、血圧 130/80 mmHg、TDM測定値、血液検査データ
+   * A「副作用の可能性が高いと判断した」
+   * P「医師に〜の処方変更を提案する」「次回〜を確認する」`,phone:"出題の意図は、薬歴の適切な記載法（POS/SOAP）の理解度確認。",aud:[18,15,16,15,36]},{no:84,subj:"実務",fine:"実務",label:"【第107回】問84",stem:`テーマ　等張電解質液、高張電解質液、無電解質液
+次の選択肢のうち、誤っているものはどれか。`,choices:["生理食塩水（0.9% NaCl）は、細胞外液とほぼ等張の電解質液であり、細胞外液補給に用いられる","5％ブドウ糖液はブドウ糖が速やかに代謝されて無電解質水となるため、細胞内にも分布し、細胞外液（特に血管内）の補充液としては不適切である","乳酸リンゲル液は、NaやClに加えアルカリ化剤として乳酸を含み、細胞外液補充液として用いられる","酢酸リンゲル液は、代謝速度の速い酢酸をアルカリ化剤として含み、細胞外液補充液として用いられる","5％ブドウ糖加乳酸リンゲル液は、エネルギー補給とともに細胞外液を補充できる輸液である"],answer:2,notType:!0,teach:`【解き方】
+循環血液量減少（出血、脱水、ショック等）の際に、血管内および細胞外液の量を維持・補充するために用いられるのは「細胞外液補充液（生理食塩水、乳酸リンゲル液、酢酸リンゲル液等）」である。
+「5%ブドウ糖液」は電解質を含まない無電解質液（補給水）であり、体内に入るとブドウ糖が代謝されて「水」だけが残るため、細胞内・細胞外全体に拡散し、血管内に留まらない（細胞外液の補充としては不適）。
+
+【必要な知識】
+* 用語の解像度 5%ブドウ糖液は水分の補給（脱水補給）には適するが、Na+を含まないため血管内保持能が低く、急性出血やショック時の細胞外液補給には適さない。
+   * 出題の意図と背景は、各輸液製剤の電解質組成と生体内動態（細胞内液・細胞外液への分配）の理解。
+   * 出題された内容は、細胞外液補充液として不適切なものとして「5%ブドウ糖液」を選択。
+   * よく出る誤りの形は、生理食塩水やリンゲル液を「細胞外液補充に適さない」とする誤り。
+   * 取り違えやすい組を比べる
+   * 細胞外液補充液（Na+ ≒ 140 mEq/L）は、生理食塩水、乳酸リンゲル液、酢酸リンゲル液
+   * 水分補給液（無電解質液）は、5%ブドウ糖液（代謝後純粋な水となる）`,phone:"循環血液量減少（出血、脱水、ショック等）の際に、血管内および細胞外液の量を維持・補充するために用いられるのは「細胞外液補充液（生理食塩水、乳酸リンゲル液、酢酸リンゲル液等）」である。",trap:5,aud:[13,36,11,12,28]},{no:85,subj:"実務",fine:"実務",label:"【第107回】問85",stem:`テーマ　ハザード薬の取扱い
+次の選択肢のうち、正解はどれか。`,choices:["抗がん剤の調製時には、薬剤の浸透や破損による暴露を防ぐため、手袋を二重に装着する","抗がん剤の調製は、作業者への暴露を防ぐため陰圧構造の「安全キャビネット」内で行う（クリーンベンチは陽圧であり作業者が暴露する）","注射針やシリンジの接続部には、脱落・漏出を防ぐためにねじ込み式の「ルアーロック式」を用いる（ルアースリップ式は外れやすい）","バイアルから薬液を吸入する際は、内圧の上昇による飛散を防ぐため、バイアル内を「微陰圧」に保つ","安全キャビネット内の清拭は、汚染の拡大を防ぐために「奥から手前」に向かって一方向で拭き取る"],answer:1,notType:!1,teach:`【解き方】
+* 抗がん剤調製環境は、クリーンベンチ（陽圧・作業者防護なし）ではなく、安全キャビネット（陰圧・作業者防護あり Class II タイプB2など）を使用。
+   * 個人防護具（PPE）は、手袋は二重装着（厚手の抗がん剤対応手袋）。
+   * 接続部 薬剤の漏出を防ぐため、ルアースリップ式ではなくルアーロック式（および閉鎖式薬物投与システム）を使用。
+   * バイアル内圧は、飛散を防ぐため陰圧（または等圧）に保つ。
+
+【必要な知識】
+* 用語の解像度 抗がん剤調製における医療従事者の職業曝露防止ガイドライン。
+   * 出題の意図と背景は、抗がん剤の安全な無菌調製手技と環境管理知識の確認。
+   * 出題された内容は、正しい記述として「調製者は手袋を二重に装着する」を選択。
+   * よく出る誤りの形「クリーンベンチで行う」「ルアースリップ式を用いる」「バイアル内を陽圧にする」という典型的な誤り選択肢。
+   * 取り違えやすい組を比べる
+   * 抗がん剤調製は、安全キャビネット（陰圧）、手袋二重、ルアーロック式、バイアル内陰圧
+   * 一般の高カロリー輸液調製は、クリーンベンチ（陽圧）、手袋一重`,phone:"出題の意図は、抗がん剤の安全な無菌調製手技と環境管理知識の確認。",aud:[45,16,13,13,13]},{no:86,subj:"実務",fine:"実務",label:"【第107回】問86",stem:`テーマ　風しん、麻しん、水痘、インフルエンザ等
+次の選択肢のうち、正解はどれか。`,choices:["食品媒介感染は、経口感染（ノロウイルスや腸管出血性大腸菌など）の主要経路である","昆虫媒介感染は、デング熱やマラリア、日本脳炎などの主要経路である","風しんは、主に感染者の飛沫（くしゃみや咳）を吸入することによる「飛沫感染」によって拡大する","空気感染（飛沫核感染）を主な経路とする代表例は、麻しん、水痘、結核である","垂直感染（母子感染）は妊婦から胎児へ伝播する経路であり、集団流行の「主要な原因」ではない"],answer:3,notType:!1,teach:`【解き方】
+主要な感染経路の分類
+
+   * 飛沫感染は、風しん、インフルエンザ、百日咳、ムンプス
+   * 空気感染（飛沫核感染）は、麻しん、水痘、結核
+   * 垂直感染（母子感染）は、風しん（先天性風しん症候群）、HIV、HBV、梅毒
+※「風しんの流行の主要な原因となる感染経路」としては飛沫感染が該当する。
+
+【必要な知識】
+* 用語の解像度 風しんウイルスは、感染者の咳やくしゃみなどの飛沫を吸い込むこと（飛沫感染）により感染が拡大する。
+      * 出題の意図と背景は、感染症予防および院内感染対策のための感染経路識別。
+      * 出題された内容は、風しんの主要感染経路として「飛沫感染」を選択。
+      * よく出る誤りの形は、風しんを麻しんや水痘と同じ「空気感染」と誤認させる出題。
+      * 取り違えやすい組を比べる
+      * 空気感染（飛沫核）は、麻しん、水痘、結核（マ・スイ・ケ）
+      * 飛沫感染は、風しん、インフルエンザ、RSウイルス等`,phone:"出題の意図は、感染症予防および院内感染対策のための感染経路識別。",trap:4,aud:[10,13,42,24,11]},{no:87,subj:"実務",fine:"実務",label:"【第107回】問87",stem:`テーマ　脱水アセスメント項目として不適切な「HbA1c値」を選択
+次の選択肢のうち、誤っているものはどれか。`,choices:["口渇の有無は、体液量低下に対する視床下部の欲求反応であり、脱水のアセスメント項目として有効である","脇の下の乾燥は、皮膚・粘膜の湿潤度を観察する脱水の重要なフィジカルアセスメント項目である","HbA1c値は過去1から2ヶ月間の血糖コントロール指標であり、急性脱水のアセスメント項目としては適切でない","爪圧迫時の色調回復時間（毛細血管再充盈時間）の遅延は、末梢循環不全・脱水を示す指標である","脈拍の増加（代償性頻脈）は、循環血流量低下に伴う脱水の循環器系アセスメント項目である"],answer:3,notType:!0,teach:`【解き方】
+脈拍の増加（頻脈）、血圧低下（起立性低血圧）
+
+【必要な知識】
+* 用語の解像度 脱水アセスメントでは、体液量減少に伴う循環器変化（脈拍等）や組織の乾燥状態を評価する。
+      * 出題の意図と背景は、糖尿病ケトアシドーシス（DKA）や高血糖高浸透圧症候群（HHS）で生じる脱水の観察ポイント。
+      * 出題された内容は、脱水アセスメント項目として不適切な「HbA1c値」を選択。
+      * よく出る誤りの形は、脇の下の乾燥や爪圧迫試験を脱水指標から除外する誤り。
+      * 取り違えやすい組を比べる
+      * 脱水の指標は、脇の下の乾燥、口渇、毛細血管再充盈時間（爪圧迫）、頻脈、BUN/Cr比の上昇、Hct上昇
+      * 血糖コントロールの指標は、HbA1c、GA（グリコアルブミン）`,phone:"脈拍の増加（頻脈）、血圧低下（起立性低血圧）",trap:4,aud:[12,14,40,24,10]},{no:88,subj:"実務",fine:"実務",label:"【第107回】問88",stem:`テーマ　居宅サービス計画書
+次の選択肢のうち、正解はどれか。`,choices:["医師は主治医意見書の発行や医療指示（訪問看護指示書等）を行うが、居宅サービス計画書（ケアプラン）の作成主体ではない","介護支援専門員（ケアマネジャー）は、介護保険制度における「居宅サービス計画書（ケアプラン）」の作成を担当する専門職である","作業療法士（OT）はリハビリテーションを実施する職種であり、居宅サービス計画書の作成主体ではない","訪問看護師は看護サービス計画書を作成し看護を実施する職種であり、居宅サービス計画書全体の作成主体ではない","訪問介護員（ホームヘルパー）は介護サービスを提供する職種であり、居宅サービス計画書の作成主体ではない"],answer:2,notType:!1,teach:`【解き方】
+介護保険制度において、要介護者に対する居宅サービス全体の計画（居宅サービス計画書＝ケアプラン）を作成するのは「ケアマネジャー（介護支援専門員）」である。薬剤師が居宅療養管理指導を行う際も、ケアマネジャーに対して情報提供を行い、ケアプランへの反映を依頼する。
+
+【必要な知識】
+* 用語の解像度 介護支援専門員（ケアマネジャー）は、要介護者のニーズに応じたケアプランの作成およびサービス事業者との調整を行う。
+      * 出題の意図と背景は、在宅医療・多職種連携における各職種の役割分担の把握。
+      * 出題された内容は、居宅サービス計画書の作成を依頼する職種として「介護支援専門員」を選択。
+      * よく出る誤りの形は、医師や訪問看護師がケアプランの作成主体であると混同させる誤り。
+      * 取り違えやすい組を比べる
+      * 居宅サービス計画書（ケアプラン）の作成者は、介護支援専門員（ケアマネジャー）
+      * 訪問看護指示書の作成者は、医師
+      * 居宅療養管理指導報告書の作成者は、薬剤師、医師、歯科医師、管理栄養士など`,phone:"出題の意図は、在宅医療・多職種連携における各職種の役割分担の把握。",trap:1,aud:[26,34,15,10,15]},{no:89,subj:"実務",fine:"実務",label:"【第107回】問89",stem:`テーマ　一次予防に該当するものとして「地域住民を対象とした健康教室」を選択
+次の選択肢のうち、正解はどれか。`,choices:["がん検診は、がんを早期発見・早期治療するための「二次予防」に該当する","がん患者への緩和ケアは、病気の進行に伴う苦痛緩和やQOL向上を目指す「三次予防」に該当する","うつ病患者に対する社会復帰支援（リワーク等）は、再発防止や社会復帰を目指す「三次予防」に該当する","歩行機能低下患者に対する機能訓練（リハビリテーション）は、機能維持・回復を目指す「三次予防」に該当する","地域住民を対象とした健康教室は、病気の発症予防や健康増進を図る「一次予防」に該当する"],answer:5,notType:!1,teach:`【解き方】
+* 一次予防（発症予防・健康増進）は、予防接種、健康教育、生活習慣の改善、禁煙推進。
+      * 二次予防（早期発見・早期治療）は、がん検診、健康診断、人間ドック。
+      * 三次予防（リハビリテーション・再発防止・機能回復）は、脳卒中後のリハビリ、緩和ケア、社会復帰支援。
+
+【必要な知識】
+* 用語の解像度 一次予防は病気になる前の段階で健康増進や疾病発症の予防を図る活動。
+      * 出題の意図と背景は、予防医学の階層分類を具体例に当てはめて正しく理解しているか。
+      * 出題された内容は、一次予防に該当するものとして「地域住民を対象とした健康教室」を選択。
+      * よく出る誤りの形は、がん検診（二次予防）やリハビリテーション（三次予防）を一次予防とする勘違い。
+      * 取り違えやすい組を比べる
+      * 一次予防は、健康教育・健康教室、予防接種、生活改善
+      * 二次予防は、各種がん検診、定期健康診断（早期発見）
+      * 三次予防は、機能訓練（リハビリ）、社会復帰支援、緩和ケア`,phone:"出題の意図は、予防医学の階層分類を具体例に当てはめて正しく理解しているか。",trap:4,aud:[12,13,13,25,37]},{no:90,subj:"実務",fine:"実務",label:"【第107回】問90",stem:`テーマ　ドーピング薬物
+次の選択肢のうち、正解はどれか。`,choices:["アセタゾラミドは利尿薬（ドーピング隠蔽作用）であり、常に禁止される物質（S5）に指定されている","エリスロポエチン（EPO）は赤血球産生を促進するペプチドホルモンであり、常に禁止される物質（S2）に指定されている","メチルテストステロンは蛋白同化男性ホルモン薬（ステロイド）であり、常に禁止される物質（S1）に指定されている","カフェインは、世界アンチ・ドーピング規程の禁止物質リストに指定されていない（現在は監視プログラム対象）","メチルフェニデートは中枢神経刺激薬であり、競技会時に禁止される物質（S6）に指定されている"],answer:4,notType:!1,teach:`【解き方】
+WADA（世界アンチ・ドーピング機構）の禁止物質規定において
+
+      * 禁止物質は、アセタゾラミド（利尿薬・ドーピング隠蔽剤 S5）、エリスロポエチン（ペプチドホルモン・造血 S2）、メチルテストステロン（蛋白同化薬 S1）、メチルフェニデート（中枢神経刺激薬 S6）。
+      * 禁止されていない（指定解除された）物質は、カフェイン（過去に指定されていたが、現在は監視プログラム対象であり禁止物質ではない）。
+
+【必要な知識】
+* 用語の解像度 カフェインはかつて禁止物質とされていたが、日常生活における摂取（コーヒー等）との線引きが困難なこと等から、現在は禁止物質リストから外され監視プログラムに移行している。
+      * 出題の意図と背景は、スポーツ薬学（スポーツファーマシスト）領域におけるドーピング禁止薬物の知識。
+      * 出題された内容は、禁止物質として指定されていない薬物として「カフェイン」を選択。
+      * よく出る誤りの形は、利尿薬（アセタゾラミド）や刺激薬（メチルフェニデート）を「許可されている」と誤認させる出題。
+      * 取り違えやすい組を比べる
+      * 禁止物質は、利尿剤（隠蔽剤）、蛋白同化ステロイド、EPO（血液ドーピング）、中枢刺激薬
+      * 非禁止物質（使用可能）は、カフェイン、アスピリンなど`,phone:"この問題で問われているのは「ドーピング薬物」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",trap:1,aud:[26,14,13,36,11]}]},
+{exam:108,qs:[{no:1,subj:"物化生",fine:"物理",label:"【第108回】問1",stem:"下図は水の状態図である。アからイへの矢印が表す相変化はどれか。1つ選べ。",choices:["融解","凝縮","昇華","凝固","蒸発"],answer:2,notType:!1,teach:`【解き方】
+状態図における圧力・温度軸と各領域（固相・液相・気相）の位置関係を把握し、指定された転移方向（気相から液相）に対応する状態変化の標準的用語を即座に導出する。
+
+【必要な知識】
+1. 用語の解像度 
+2. 融解は、固相から液相への変化。
+3. 凝縮（液化）は、気相から液相への変化。
+4. 昇華は、固相から気相、または気相から固相への直接変化。
+5. 凝固は、液相から固相への変化。`,phone:"状態図における圧力・温度軸と各領域（固相・液相・気相）の位置関係を把握し、指定された転移方向（気相から液相）に対応する状態変化の標準的用語を即座に導出する。",aud:[14,42,14,14,16],fig:{svg:'<svg viewBox="0 0 971 1396" role="img" aria-label="第108回 問1の図"><image href="data:image/webp;base64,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eKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzMxemd4rMzF6Z3iszMXpneKzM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" width="971" height="1396"/></svg>'}},{no:2,subj:"物化生",fine:"物理",label:"【第108回】問2",stem:"反応1と反応2が共役して起こる反応3の平衡定数Kの値を、反応1と反応2それぞれの平衡定数であるK1、K2で表したのはどれか。1つ選べ。",choices:["K = K1 + K2","K = K2 - K1","K = K1 × K2","K = K1 / K2","K = K2 / K1"],answer:3,notType:!1,teach:`【解き方】
+複数の化学反応式を代数的に足し合わせることで目的の反応式が得られる場合、全体の平衡定数は個々の反応の平衡定数の「積」になるという関係性を利用する。
+
+【必要な知識】
+1. 用語の解像度 
+2. 平衡定数（K）は、反応物と生成物の濃度比を表す定数。
+3. 共役反応（結合反応）は、ある反応の生成物が次の過程の出発物質となり、連続して進行する現象である。
+4. 出題意図と背景
+5. 反応の足し算は平衡定数の掛け算になるという、熱力学・化学平衡の基本原理の理解度を確認する問題。`,phone:"複数の化学反応式を代数的に足し合わせることで目的の反応式が得られる場合、全体の平衡定数は個々の反応の平衡定数の「積」になるという関係性を利用する。",aud:[14,14,42,14,16],fig:{svg:'<svg viewBox="0 0 987 590" role="img" aria-label="第108回 問2の図"><image href="data:image/webp;base64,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" width="987" height="590"/></svg>'}},{no:3,subj:"物化生",fine:"物理",label:"【第108回】問3",stem:`テーマ　無機イオンの定性分析・炎色反応および沈殿反応
+次の選択肢のうち、正解はどれか。`,choices:["カルシウムイオンは炎色反応で黄赤色を示し、炭酸アンモニウム試液を加えると白色の炭酸カルシウム沈殿を生じる","バリウムイオンの炎色反応は黄緑色である","銅イオンの炎色反応は青緑色である","アルミニウムイオンは特徴的な炎色反応を示さない","カリウムイオンの炎色反応は赤紫色であり、炭酸塩の沈殿を作らない"],answer:1,notType:!1,teach:`【解き方】
+炎色反応の色（黄赤・橙色）からアルカリ土類金属のカルシウムイオンを絞り込み、炭酸アンモニウム試液による白色沈殿（炭酸カルシウム）の生成という2段階の反応特性で確定させる。
+
+【必要な知識】
+* 用語の解像度
+   * 炎色反応は、金属元素を含んだ試料を炎の中に入れると、固有の発色を示す現象。
+   * 炭酸沈殿は、アルカリ土類金属イオンが炭酸イオンと反応して水に不溶性の炭酸塩を作る反応。
+* 各イオンの炎色反応と特徴
+
+金属イオン
+	炎色反応
+	炭酸アンモニウム試液による沈殿
+	カルシウムイオン（Ca2+）
+	黄赤（橙）色
+	白色沈殿（CaCO3）
+	バリウムイオン（Ba2+）
+	黄緑色
+	白色沈殿（BaCO3）
+	銅イオン（Cu2+）
+	青緑色
+	沈殿形成条件が異なる
+	アルミニウムイオン（Al3+）
+	呈色なし
+	炭酸アンモニウムでは特異沈殿を示さない
+	カリウムイオン（K+）
+	赤紫色
+	沈殿を生じない（可溶性）`,phone:"この問題で問われているのは「無機イオンの定性分析・炎色反応および沈殿反応」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[35,19,16,17,13]},{no:4,subj:"物化生",fine:"物理",label:"【第108回】問4",stem:`テーマ　日本薬局方容量分析・定量法の標定試薬
+次の選択肢のうち、正解はどれか。`,choices:["ヨウ素は滴定反応で遊離する物質であり、チオ硫酸ナトリウム液の標定試薬（一次標準）としてはヨウ素酸カリウムを用いる","ヨウ化ナトリウムはチオ硫酸ナトリウム液の標定試薬ではない","ヨウ化カリウムは遊離反応の補助試薬として加えるが、標準試薬ではない","過ヨウ素酸カリウムではなくヨウ素酸カリウムを用いる","0.1 mol/L チオ硫酸ナトリウム液の標定には標準試薬としてヨウ素酸カリウム（KIO3）が用いられる"],answer:5,notType:!1,teach:`【解き方】
+酸化還元滴定で使用されるチオ硫酸ナトリウム液の標定（ファクター決定）に用いられる一次標準物質を正確に記憶しているか確認する。
+
+【必要な知識】
+* 用語の解像度
+   * 標定は、標準液の正確な摩耗濃度（ファクター）を決定する操作。
+   * ヨウ素酸カリウム（KIO3）は、高純度で得られ、一次標準物質として用いられる強力な酸化剤。
+* 反応メカニズム
+   * KIO3 は過剰の KI 存在下・酸性下で定量的にヨウ素（I2）を遊離する。生成した I2 をチオ硫酸ナトリウム液で滴定する（ヨウ素滴定法）。
+* よく出る誤りの形
+   * 生成物である「ヨウ素（I2）」や原料の「ヨウ化カリウム（KI）」を標定用試薬と勘違いするパターン。`,phone:"この問題で問われているのは「日本薬局方容量分析・定量法の標定試薬」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,16,14,17,38]},{no:5,subj:"物化生",fine:"物理",label:"【第108回】問5",stem:`テーマ　試料前処理・除タンパク作用
+次の選択肢のうち、正解はどれか。`,choices:["塩酸は除タンパク試薬として一般に用いられない","硝酸は酸化作用が強すぎ、除タンパク用としては適さない","硫酸は一部で用いられることもあるが、強力かつ標準的な除タンパク用酸試薬としては過塩素酸が最適である","血清試料の前処理において、タンパク質を効率よく変性沈殿させて除去する酸として過塩素酸が最も適している","乳酸は弱酸であり除タンパク能力が不十分である"],answer:4,notType:!1,teach:`【解き方】
+生体試料分析におけるタンパク質沈殿剤の定番試薬（過塩素酸、トリクロロ酢酸）の特徴を把握しておき、他選択肢の一般的な酸と区別する。
+
+【必要な知識】
+* 用語の解像度
+   * 除タンパクは、血清などの生体試料中に含まれるタンパク質を変性・沈殿させて除去する前処理。
+   * 過塩素酸（HClO4）は、強い除タンパク能をもち、かつ紫外部に光吸収をもたないため分光光度分析の前処理に適する。
+* 出題意図と背景
+   * 機器分析法での生体試料前処理技術に関する実務的な基礎知識を問う。`,phone:"この問題で問われているのは「試料前処理・除タンパク作用」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,12,17,40,15]},{no:6,subj:"物化生",fine:"化学",label:"【第108回】問6",stem:"日本薬局方収載医薬品の化学名（2S）-2-Amino-4-methylpentanoic acidに対し、正しい構造式はどれか。1つ選べ。",choices:["図中の1","図中の2","図中の3","図中の4","図中の5"],answer:4,notType:!1,teach:`【解き方】
+化学名から側鎖構造（イソブチル基は-CH2-CH(CH3)2）を特定し、L-ロイシンの基本骨格を見定める。
+くさび形構造式において、CIP順位（-NH2 ＞ -COOH ＞ -CH2CH(CH3)2 ＞ -H）からα炭素の絶対配置がS配置（L体）であることを確認する。
+
+【必要な知識】
+1. 用語の解像度 ・構造式特徴
+2. L-ロイシンは、(2S)-2-アミノ-4-メチルペンタン酸。
+3. 基本骨格は、カルボキシ基（-COOH）、アミノ基（-NH2）、水素原子（-H）、イソブチル基（-CH2-CH(CH3)2）。
+4. 優先順位（CIP順位）は、-NH2 (1) > -COOH (2) > -CH2CH(CH3)2 (3) > -H (4)。
+5. S順位とL表記は、天然アミノ酸の標準的立体配置（L体 ＝ S配置、システイン等を除く）。`,phone:"化学名から側鎖構造（イソブチル基は-CH2-CH(CH3)2）を特定し、L-ロイシンの基本骨格を見定める。くさび形構造式において、CIP順位（-NH2 ＞ -COOH ＞ -CH2CH(CH3)2 ＞ -H）からα炭素の絶対配置がS配置（L体）であることを確認する。",aud:[14,14,14,42,16],fig:{svg:'<svg viewBox="0 0 991 498" role="img" aria-label="第108回 問6の図"><image href="data:image/webp;base64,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" width="991" height="498"/></svg>'}},{no:7,subj:"物化生",fine:"化学",label:"【第108回】問7",stem:"メソ体でないのはどれか。1つ選べ。",choices:["図中の1","図中の2","図中の3","図中の4","図中の5"],answer:2,notType:!0,teach:`【解き方】
+不斉炭素を2個以上もつ化合物のうち、分子内に対称面または対称中心が存在して旋光性を示さないものをメソ体と呼ぶ。分子内対称性がないもの（光学活性体）を探し出す。
+
+【必要な知識】
+1. 用語の解像度 
+2. メソ体は、不斉炭素原子を持つが、分子内に対称面（あるいは対称中心）が存在するため、光学不活性（旋光度0）となる化合物。
+3. 出題意図と背景
+4. 立体化学の基礎である「不斉炭素の有無」と「分子全体の対称性」の違いを深く解読できるか試す。
+5. 取り違えやすい組の比較`,phone:"不斉炭素を2個以上もつ化合物のうち、分子内に対称面または対称中心が存在して旋光性を示さないものをメソ体と呼ぶ。",aud:[14,42,14,14,16],fig:{svg:'<svg viewBox="0 0 972 301" role="img" aria-label="第108回 問7の図"><image href="data:image/webp;base64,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" width="972" height="301"/></svg>'}},{no:8,subj:"物化生",fine:"化学",label:"【第108回】問8",stem:`テーマ　生薬の薬用部位の分類
+次の選択肢のうち、正解はどれか。`,choices:["ボタンピの生薬としての薬用部位は「根皮」である","ケイヒの薬用部位は「樹皮」である","コウボクの薬用部位は「樹皮」である","オウバクの薬用部位は「樹皮」である","トチュウの薬用部位は「樹皮」である"],answer:1,notType:!1,teach:`【解き方】
+生薬学における薬用部位分類（根皮、樹皮、周皮、根茎など）を正確に識別する。特に「ボタンピ＝ボタンの根皮」を知識として引き出す。
+
+【必要な知識】
+* 用語の解像度
+   * 根皮（こんぴ）は、植物の根の皮部。
+   * 樹皮（じゅひ）は、幹や枝の皮部。
+* 生薬と薬用部位の対応表
+
+生薬名
+	起源植物
+	薬用部位
+	ボタンピ（ボタン皮）
+	ボタン
+	根皮
+	ケイヒ（桂皮）
+	クスノキ科ケイの類
+	樹皮または周皮を除いた樹皮
+	コウボク（厚朴）
+	カラホオノキなど
+	樹皮
+	オウバク（黄柏）
+	キハダ
+	樹皮（周皮を除いたもの）
+	トチュウ（杜仲）
+	トチュウ
+	樹皮`,phone:"生薬学における薬用部位分類（根皮、樹皮、周皮、根茎など）を正確に識別する。特に「ボタンピ＝ボタンの根皮」を知識として引き出す。",aud:[37,16,14,14,19]},{no:9,subj:"物化生",fine:"化学",label:"【第108回】問9",stem:`テーマ　有機カルボニル化合物の反応と不斉炭素の生成
+次の選択肢のうち、正解はどれか。`,choices:["シクロヘキサノンの還元で生じるシクロヘキサノールには不斉炭素は生じない","アセトンにグリニャール試薬が反応して得られる tertiary アルコールには同じメチル基が2つ存在するため不斉炭素とならない","安息香酸メチルの還元生成物であるベンジルアルコールは不斉炭素を持たない","ベンズアルデヒドにHCNが付加するとシアノヒドリンが生成し、そのアルファ炭素は4つの異なる基（-H, -OH, -CN, -Ph）と結合するため不斉炭素となる","アセタール化反応では生成物に不斉炭素は生じない"],answer:4,notType:!1,teach:`【解き方】
+反応物の構造（対称性）と求核剤の攻撃によって得られるアルコール等の生成物構造を描き、新たに4つの異なる基が結合した炭素（不斉炭素）が生じる反応を特定する。
+
+【必要な知識】
+* 用語の解像度
+   * 不斉炭素は、4つの異なる原子または原子団が結合している炭素原子。
+   * シアノヒドリン反応は、アルデヒドやケトンにシアン化水素（HCN）が加成し、ヒドロキシ基とシアノ基が同じ炭素に結合する反応。
+* 各反応の生成物と不斉炭素の有無
+   1. シクロヘキサノン + NaBH4 → シクロヘキサノール（不斉炭素なし）
+   2. アセトン + CH3CH2MgBr → 2-メチルブタン-2-オール（不斉炭素なし）
+   3. 安息香酸メチル + LiAlH4 → ベンジルアルコール（不斉炭素なし）
+   4. ベンズアルデヒド + HCN → 2-ヒドロキシ-2-フェニルアセトニトリル（不斉炭素が1個生じる）
+   5. 4-メチルシクロヘキサノン + CH3OH → アセタール（新規不斉炭素の生成ではない）`,phone:"反応物の構造（対称性）と求核剤の攻撃によって得られるアルコール等の生成物構造を描き、新たに4つの異なる基が結合した炭素（不斉炭素）が生じる反応を特定する。",aud:[12,13,12,49,14]},{no:10,subj:"物化生",fine:"化学",label:"【第108回】問10",stem:`テーマ　無機元素・金属イオンの化学的性質と誤り選択
+次の選択肢のうち、正解はどれか。`,choices:["は、Mg2+のイオン半径は、周期表で下に位置するCa2+に比べて小さい","は、Mg2+はルイス酸として機能し、生体内でATPのリン酸基に結合して酵素反応を補助する","は、金属マグネシウムは空気中で激しく燃焼し、酸化マグネシウム（MgO）を生成する","は、マグネシウムは2族の典型元素（金属元素）である","は、酸化マグネシウム（MgO）は金属酸化物であり、酸性酸化物ではなく「塩基性酸化物」であるため、この記述が誤りである"],answer:5,notType:!1,teach:`【解き方】
+マグネシウム（Mg）の物理化学的性質、生体内での錯体形成、およびその酸化物の液性（塩基性酸化物 vs 酸性酸化物）の基本知識を照らし合わせ、誤りを含む記述を選び出す。
+
+【必要な知識】
+* 用語の解像度
+   * 塩基性酸化物は、水と反応して塩基を示すか、酸と反応して塩を作る金属酸化物。MgO は典型的塩基性酸化物。
+   * 酸性酸化物は、水と反応して酸を示す非金属酸化物（CO2、SO3など）。
+* 元素・イオンの性質
+   * イオン半径は、同一族では周期が大きいほど大きく、同一周期同電荷では族番号が大きいほど小さい（Mg2+ < Ca2+）。
+   * ルイス酸は、電子対受容体。Mg2+ は ATP の陰電荷を帯びたリン酸基に配位結合して安定化させる。
+   * 元素分類は、Mg は2族の典型元素である。`,phone:"この問題で問われているのは「無機元素・金属イオンの化学的性質と誤り選択」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,15,17,13,42]},{no:11,subj:"物化生",fine:"生物",label:"【第108回】問11",stem:"下図は、人体骨格の模式図である。1〜5のうち、仙骨はどれか。1つ選べ。",choices:["図中の1","図中の2","図中の3","図中の4","図中の5"],answer:4,notType:!1,teach:`【解き方】
+骨盤を構成する中心的な骨であり、脊柱の下端に位置する逆三角形の形状をした「仙骨」の模式図（4）を正しく同定する。
+
+【必要な知識】
+1. 用語の解像度 
+2. 仙骨（sacrum）は、5個の仙椎が融合してできた大きな逆三角形の骨。骨盤の後壁を構成する。
+3. 出題意図と背景
+4. 人体解剖学における主要な骨格の形状と名称の一致を確認する視覚的問題。`,phone:"骨盤を構成する中心的な骨であり、脊柱の下端に位置する逆三角形の形状をした「仙骨」の模式図（4）を正しく同定する。",aud:[14,14,14,42,16],fig:{svg:'<svg viewBox="0 0 959 1042" role="img" aria-label="第108回 問11の図"><image href="data:image/webp;base64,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dN3V7RTALbq9opgFt1e0UwC26vaIrkEkiYDele8zhjB+BuD24a7CzSs0RHDgfuBuX0TKmvtsALbq9opgFt1e0UwC26vaKYBbdXtFL+h30FcQMsuOqP7C1E1BlaVmqqoRDdGAnIzobnDwwhWJ7RTALbq9opgFt1e0UwC26vaKYBbdXs7LpiBDkZvjN7JKxAm1cNL/72xJFapsIAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXtFMAtur2imAW3V7RTALbq9opgFt1e0UwC26vaKYBbdXVghUMXdq9opgFt1e0UwC26vaKYBbdXtFMAtur2iLClE6k3QJAmVlqIbhFrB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" width="959" height="1042"/></svg>'}},{no:12,subj:"物化生",fine:"生物",label:"【第108回】問12",stem:`テーマ　脳の正中矢状断面図と機能局在の対応
+次の選択肢のうち、正解はどれか。
+
+【図の内容（言葉による定義）】
+図の領域1〜5は次の位置を指す。1：大脳の表層部。2：間脳の下部。3：脳幹の上部。4：脳幹の中部。5：脳幹の最下部で、脊髄へつながる部分。`,choices:["大脳皮質であり、心臓血管中枢は存在しない","視床下部であり、自律神経や体温の最高中枢だが、直接の血管運動中枢は延髄にある","中脳の領域を示している","橋の領域を示している","図5の領域は延髄であり、血圧調節をつかさどる心臓血管中枢（血管運動中枢）が存在する"],answer:5,notType:!1,teach:`【解き方】
+中枢神経系の各部位（大脳、視床下部、中脳、橋、延髄、小脳）の位置関係を解剖図から読み取り、生命維持の中枢（心臓血管中枢・呼吸中枢）が存在する「延髄」（最下部の領域5）を選ぶ。
+
+【必要な知識】
+用語の解像度
+延髄（medulla oblongata）は、脳幹の最下部。心臓血管中枢（血管運動中枢）、呼吸中枢、嚥下・嘔吐中枢などが存在する。
+脳の各部位と主要機能
+
+領域番号（図）
+	部位名称
+	主な機能
+	1
+	大脳皮質
+	高次脳機能、知覚、運動指令
+	2
+	視床下部
+	自律神経系の統合中枢、体温調節、食欲・水分の調節
+	3
+	中脳
+	瞳孔反射、姿勢調節の中枢
+	4
+	橋
+	呼吸調節（呼吸調整中枢）、顔面神経核など
+	5
+	延髄
+	循環（心臓血管・血管運動）中枢、基本呼吸中枢`,phone:"中枢神経系の各部位（大脳、視床下部、中脳、橋、延髄、小脳）の位置関係を解剖図から読み取り、生命維持の中枢（心臓血管中枢・呼吸中枢）が存在する「延髄」（最下部の領域5）を選ぶ。",aud:[14,17,17,12,40]},{no:13,subj:"物化生",fine:"生物",label:"【第108回】問13",stem:"アポトーシス細胞の細胞表面に露出してマクロファージによる貪食を促すホスファチジルセリンはどれか。1つ選べ。",choices:["図中の1","図中の2","図中の3","図中の4","図中の5"],answer:5,notType:!1,teach:`【解き方】
+リン脂質の基本構造（グリセロール骨格 + 2本の脂肪酸 + リン酸基 + 親水性頭部）を分析し、親水性基の部分にアミノ酸である「セリン」の残基が結合している5の構造を選択する。
+
+【必要な知識】
+1. 用語の解像度 ・構造的特徴
+2. ホスファチジルセリン（PS）は、グリセロール-3-リン酸の2つのOH基に脂肪酸がエステル結合し、リン酸基にL-セリンのヒドロキシ基が結合した構造。
+3. Eat-me信号は、通常は細胞膜の内層（細胞質側）に偏在するが、アポトーシス時にスクランブラーゼにより外層（外表面）へ露出され、マクロファージの貪食標的となる。`,phone:"リン脂質の基本構造（グリセロール骨格 + 2本の脂肪酸 + リン酸基 + 親水性頭部）を分析し、親水性基の部分にアミノ酸である「セリン」の残基が結合している5の構造を選択する。",aud:[14,14,14,16,42],fig:{svg:'<svg viewBox="0 0 989 857" role="img" aria-label="第108回 問13の図"><image href="data:image/webp;base64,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" width="989" height="857"/></svg>'}},{no:14,subj:"物化生",fine:"生物",label:"【第108回】問14",stem:`テーマ　シグナル伝達系・第二伝達物質とキナーゼの組み合わせ
+次の選択肢のうち、正解はどれか。`,choices:["アデニル酸シクラーゼはATPからcAMPを合成する酵素である","cAMPホスホジエステラーゼはcAMPを分解して5'-AMPにする酵素である","cAMP（サイクリックAMP）が結合することによって直接活性化されるのはプロテインキナーゼA（PKA）である","プロテインキナーゼB（Akt）はPIP3などのシグナルにより活性化される","プロテインキナーゼCはジアシルグリセロールやCa2+によって活性化される"],answer:3,notType:!1,teach:`【解き方】
+cAMP（サイクリックAMP）により直接活性化されるプロテインキナーゼとして「プロテインキナーゼA（PKA）」を即座に連想・同定する。
+
+【必要な知識】
+* 用語の解像度
+   * プロテインキナーゼA（PKA）は、cAMP依存性タンパク質リン酸化酵素。2つの調節サブユニットと2つの触媒サブユニットからなり、cAMPが結合すると触媒サブユニットが遊離・活性化する。
+* シグナル伝達物質と活性化キナーゼの対応
+
+第二伝達物質
+	対応する主要活性化酵素
+	cAMP
+	プロテインキナーゼA（PKA）
+	cGMP
+	プロテインキナーゼG（PKG）
+	Ca2+ / ジアシルグリセロール（DAG）
+	プロテインキナーゼC（PKC）
+	PIP3 / PDK1
+	プロテインキナーゼB（PKB / Akt）`,phone:"この問題で問われているのは「シグナル伝達系・第二伝達物質とキナーゼの組み合わせ」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,14,46,14,11]},{no:15,subj:"物化生",fine:"生物",label:"【第108回】問15",stem:`テーマ　自然免疫・PAMPsと微生物成分
+次の選択肢のうち、正解はどれか。`,choices:["フラジェリンは細菌の鞭毛構成タンパク質であり、グラム陰性菌特有の基本骨格構造ではない","ペプチドグリカンは細菌の細胞壁成分であり、特にグラム陽性菌で顕著な厚みを持つ","リポ多糖（LPS）はグラム陰性菌の外膜に特徴的な成分であり、自然免疫系（TLR4）に強く認識される","二本鎖RNAは主にウイルス複製時に出現する構造である","β-グルカンは真菌（カビ・酵母）の細胞壁成分である"],answer:3,notType:!1,teach:`【解き方】
+グラム陰性菌の外膜に特徴的かつ強力なエンドトキシン（内毒素）として機能し、自然免疫系のTLR4によって認識される「リポ多糖（LPS）」を選択する。
+
+【必要な知識】
+* 用語の解像度
+   * リポ多糖（LPS）は、グラム陰性菌の外膜外層を構成する成分で、脂質A（リピドA）と糖鎖からなる。
+   * 病原体関連分子パターン（PAMPs）は、微生物に共通して存在し、自然免疫系のパターン認識受容体（TLRなど）に認識される構造。
+* 各微生物成分と認受容体の関係
+   * リポ多糖（LPS） ＝ グラム陰性菌（TLR4で認識）
+   * ペプチドグリカン ＝ 細菌全般・特にグラム陽性菌に厚い（TLR2など）
+   * フラジェリン ＝ 細菌の鞭毛タンパク質（TLR5）
+   * 二本鎖RNA ＝ ウイルス（TLR3）
+   * β-グルカン ＝ 真菌（デクチン-1など）`,phone:"この問題で問われているのは「自然免疫・PAMPsと微生物成分」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[11,16,49,13,11]},{no:16,subj:"衛生",fine:"衛生",label:"【第108回】問16",stem:`テーマ　感染症法における分類・4類感染症の同定
+次の選択肢のうち、正解はどれか。`,choices:["性器クラミジア感染症は5類感染症に分類される","デング熱は蚊（動物・昆虫）を介して感染するため、4類感染症に分類される","マイコプラズマ肺炎は5類感染症に分類される","麻しんは5類感染症に分類される","流行性耳下腺炎（ムンプス）は5類感染症に分類される"],answer:2,notType:!1,teach:`【解き方】
+動物・昆虫・物件等を介して感染する疾患が「4類感染症」に分類される原則を思い出し、蚊を媒介として感染する「デング熱」を導き出す。
+
+【必要な知識】
+* 用語の解像度
+   * 4類感染症は、動物、昆虫（蚊・ダニなど）、飲食物などの物件を介して人に感染し、国民の健康に影響を与えるおそれがある感染症。
+* 選択肢感染症の法的位置づけ
+
+感染症名
+	感染症法上の分類
+	媒介経路・特徴
+	性器クラミジア感染症
+	5類感染症
+	定点把握、性行為感染症
+	デング熱
+	4類感染症
+	全数把握、ネッタイシマカ・ヒトスジシマカが媒介
+	マイコプラズマ肺炎
+	5類感染症
+	定点把握、飛沫感染
+	麻しん（はしか）
+	5類感染症
+	全数把握、空気感染
+	流行性耳下腺炎
+	5類感染症
+	定点把握、飛沫感染`,phone:"この問題で問われているのは「感染症法における分類・4類感染症の同定」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[18,37,14,14,17]},{no:17,subj:"衛生",fine:"衛生",label:"【第108回】問17",stem:`テーマ　労働衛生における業務上疾病の発生状況
+次の選択肢のうち、正解はどれか。`,choices:["手指前腕の障害及び頸肩腕症候群は、災害性腰痛よりも報告数が少ない","熱中症は発生数が増加傾向にあるが、業務上疾病全体の中で病原体による疾患に次ぐ最多区分ではない","振動障害は全体の割合としては極めて低い","騒音性難聴の報告数は限定的である","2017〜2021年の業務上疾病発生状況において、病原体による疾病に次いで多いAに該当する疾病は「災害性腰痛」である"],answer:5,notType:!1,teach:`【解き方】
+業務上疾病の統計において、病原体による疾病（COVID-19等を含む感染症）が最多となった近年の情勢下で、それに次ぐ圧倒的多数を占める「災害性腰痛」（負傷に起因する腰痛）を特定する。
+
+【必要な知識】
+* 用語の解像度
+   * 災害性腰痛は、作業中の無理な動作や転倒、重量物の持ち上げなど、一回の急性事象または急激な負担によって生じる腰痛。
+* 出題意図と背景
+   * 労働衛生分野における業務上病休・労災の主要原因についての統計的理解を問う。`,phone:"この問題で問われているのは「労働衛生における業務上疾病の発生状況」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,11,15,15,46]},{no:18,subj:"衛生",fine:"衛生",label:"【第108回】問18",stem:`テーマ　食品化学・水分活性Awの算出式
+次の選択肢のうち、正解はどれか。`,choices:["差（P - P0）は水分活性の定義ではない","差（P0 - P）は水分活性の定義ではない","分母と分子が逆（P0 / P）である","食品の水分活性を表す正しい式は P / P0 である","分母が（P + P0）となる関係式は誤りである"],answer:4,notType:!1,teach:`【解き方】
+水分活性（Aw）の定義「食品の蒸気圧 P を、同温度における純水の飽和蒸気圧 P0 で割った比率」をそのまま数式化した選択肢4（P / P0）を選ぶ。
+
+【必要な知識】
+* 用語の解像度
+   * 水分活性（Awは、Water Activity）は、食品中の自由水の割合を示す指標。
+   * 数式は、Aw ＝ P / P0 （ただし 0 < Aw ≤ 1）。
+      * Pは、食品を入れた密閉容器内の水蒸気圧
+      * P0 同一温度における純水の飽和水蒸気圧
+* 出題意図と背景
+   * 食品の保存性や微生物の繁殖可能性を評価する物理化学的指標の定義を問う。`,phone:"この問題で問われているのは「食品化学・水分活性Awの算出式」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,14,14,46,12]},{no:19,subj:"衛生",fine:"衛生",label:"【第108回】問19",stem:`テーマ　食品衛生法・保健機能食品制度の栄養機能表示対象成分
+次の選択肢のうち、正解はどれか。`,choices:["は、ナトリウムは栄養機能食品として機能表示を行うことができる栄養成分には含まれない","は、n-3系脂肪酸は栄養機能表示が可能である","は、カルシウムは栄養機能表示が可能である","は、パントテン酸は栄養機能表示が可能である","は、ビタミンAは栄養機能表示が可能である"],answer:1,notType:!1,teach:`【解き方】
+栄養機能食品として表示が認められている成分（ビタミン13種、ミネラル6種、n-3系脂肪酸）のリストを想起し、食塩過剰摂取防止の観点から対象外とされている「ナトリウム」を排除・選抜する。
+
+【必要な知識】
+* 用語の解像度
+   * 栄養機能食品は、一日の摂取目安量に含まれる栄養成分の量が国が定める基準に適合している場合、その栄養成分の機能を表示できる食品。
+* 表示対象成分の範囲
+   * ミネラル（6種）は、カルシウム、鉄、マグネシウム、亜鉛、銅、カリウム。
+   * ビタミン（13種）は、ビタミンA、B1、B2、B6、B12、C、D、E、ナイアシン、パントテン酸、葉酸、ビオチン、ビタミンK。
+   * 脂肪酸（1種）は、n-3系脂肪酸。
+* ナトリウム（食塩）は日本人の過剰摂取が問題となるため、基準が設定されておらず栄養機能表示は不可。`,phone:"この問題で問われているのは「食品衛生法・保健機能食品制度の栄養機能表示対象成分」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[35,14,19,15,17]},{no:20,subj:"衛生",fine:"衛生",label:"【第108回】問20",stem:`テーマ　食品衛生学・細菌性食中毒の原因菌と特性
+次の選択肢のうち、正解はどれか。`,choices:["黄色ブドウ球菌は通性嫌気性であり、芽胞を形成しない","カンピロバクターは微好気性であり、芽胞を形成しない","サルモネラ属菌は通性嫌気性であり、芽胞を形成しない","腸炎ビブリオは通性嫌気性の好塩菌であり、芽胞を形成しない","ウェルシュ菌は耐熱性芽胞を形成する偏性嫌気性菌であり、大鍋で調理されたカレーやシチュー等による食中毒の原因となる"],answer:5,notType:!1,teach:`【解き方】
+「耐熱性芽胞」「偏性嫌気性」「大型の深鍋料理（カレー、シチュー等）」という3大キーワードから、典型的な「ウェルシュ菌（Clostridium perfringens）」を選択する。
+
+【必要な知識】
+* 用語の解像度
+   * ウェルシュ菌は、耐熱性の芽胞を形成するグラム陽性桿菌であり、偏性嫌気性菌。
+   * 大鍋食中毒（給食病）は、煮込み調理時に加熱しても芽胞が残り、冷めていく過程で鍋底の嫌気的環境下において急速に増殖してエンテロトキシンを産生する。
+* 主な食中毒菌の比較
+
+菌名
+	酸素要求性
+	芽胞形成
+	主な原因食品
+	黄色ブドウ球菌
+	通性嫌気性
+	なし
+	おにぎり、和菓子
+	カンピロバクター
+	微好気性
+	なし
+	鶏肉、加熱不足の肉類
+	サルモネラ属菌
+	通性嫌気性
+	なし
+	鶏卵、肉類
+	腸炎ビブリオ
+	通性嫌気性（好塩性）
+	なし
+	魚介類
+	ウェルシュ菌
+	偏性嫌気性
+	あり
+	煮込み料理（カレー等）`,phone:"この問題で問われているのは「食品衛生学・細菌性食中毒の原因菌と特性」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,18,13,13,39]},{no:21,subj:"衛生",fine:"衛生",label:"【第108回】問21",stem:`テーマ　環境衛生・生態系における栄養段階の分類
+次の選択肢のうち、正解はどれか。`,choices:["一次消費者は植物を食べる従属栄養生物である","二次消費者は他の動物を食べる従属栄養生物である","高次消費者は従属栄養生物である","分解者は遺体や排出物の有機物を分解して栄養を得る従属栄養生物である","生産者は光合成などにより無機物から有機物を生み出す独立栄養生物である"],answer:5,notType:!1,teach:`【解き方】
+太陽光などの無機エネルギーを利用して無機物から有機物を合成できる「独立栄養生物」が生態系の「生産者」（植物や植物プランクトンなど）に該当することを選択する。
+
+【必要な知識】
+* 用語の解像度
+   * 独立栄養生物（Autotroph）は、二酸化炭素や光エネルギーを用いて有機物を自給できる生物（主に生産者）。
+   * 従属栄養生物（Heterotroph）は、他の生物が合成した有機物を摂取して生活する生物（消費者、分解者）。
+* 生態系での分類
+   * 生産者は、緑色植物、藻類、化学合成細菌（独立栄養）
+   * 一次消費者は、植食性動物（従属栄養）
+   * 二次・高次消費者は、肉食性動物（従属栄養）
+   * 分解者は、菌類・細菌類（従属栄養）`,phone:"この問題で問われているのは「環境衛生・生態系における栄養段階の分類」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,15,19,15,35]},{no:22,subj:"衛生",fine:"衛生",label:"【第108回】問22",stem:"ある海域の海水中の化学物質Aの濃度は5×10^-8 mg/Lであり、この海域に生息するシャチの体内から検出された化学物質Aの濃度は1×10^-3 mg/kgであった。このときの生物濃縮係数に最も近い値はどれか。1つ選べ。ただし、海水の比重は1.0と近似できるものとする。",choices:["5×10^-5","5×10^-3","1×10^1","2×10^2","2×10^4"],answer:5,notType:!1,teach:`【解き方】
+生物濃縮係数（BCF）の定義式「生物体内の化学物質濃度 ÷ 水中の化学物質濃度」に値を代入して計算する。その際、単位（mg/kg と mg/L）と水比重（1.0 kg/L）の関係を正しく合わせる。
+
+【必要な知識】
+1. 計算手順
+2. 水中濃度 C_water ＝ 5 × 10^-8 mg/L
+3. シャチ体内濃度 C_biota ＝ 1 × 10^-3 mg/kg
+4. 海水の比重が1.0であるため、1 L ＝ 1 kg と換算できる。
+5. 生物濃縮係数（BCF） ＝ C_biota / C_water＝ (1 × 10^-3 mg/kg) / (5 × 10^-8 mg/kg)＝ 1/5 × 10^(-3 - (-8))＝ 0.2 × 10^5＝ 2 × 10^4`,phone:"生物濃縮係数（BCF）の定義式「生物体内の化学物質濃度 ÷ 水中の化学物質濃度」に値を代入して計算する。その際、単位（mg/kg と mg/L）と水比重（1.0 kg/L）の関係を正しく合わせる。",aud:[14,14,14,16,42]},{no:23,subj:"衛生",fine:"衛生",label:"【第108回】問23",stem:`テーマ　環境衛生・水道水の水源割合
+次の選択肢のうち、正解はどれか。`,choices:["河川自流水はダム水に次いで多い水源である","伏流水の取水量割合はわずかである","近年、我が国において水道の水源として年間取水量が最も多いのは「ダム水」である","湖沼水はダム水よりも少ない","井戸水（地下水）は全体の1割程度である"],answer:3,notType:!1,teach:`【解き方】
+日本の水道水源における最新の取水量割合データを記憶に基づいて検索し、最も高い割合を占める「ダム水」を選択する。
+
+【必要な知識】
+* 用語の解像度
+   * ダム水は、人工の貯水池から取水される表流水。日本の主要な水道水源。
+   * 水道水源の構成割合（概数値）
+   1. ダム水は、約46〜48%（最も多い）
+   2. 河川水（自流）は、約25〜27%
+   3. 伏流水は、約1.2%
+   4. 湖沼・貯水池は、約14%
+   5. 井戸水（地下水）は、約10%`,phone:"この問題で問われているのは「環境衛生・水道水の水源割合」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,15,41,14,15]},{no:24,subj:"衛生",fine:"衛生",label:"【第108回】問24",stem:`テーマ　環境分析法・水質指標測定法
+次の選択肢のうち、正解はどれか。`,choices:["インドフェノール法はアンモニアの定量法である","溶存酸素量（DO）の定量的測定法としてウインクラー法が用いられる","EDTA滴定法は水の硬度（Ca2+, Mg2+）の測定法である","モール法は塩化物イオンの滴定法である","ピリジン・ピラゾロン法はシアン化物の定量法である"],answer:2,notType:!1,teach:`【解き方】
+溶存酸素量（DO、Dissolved Oxygen）を測定する古典的かつ標準的な化学滴定法である「ウィンクラー法（Winkler method）」を正しく選択する。
+
+【必要な知識】
+* 用語の解像度・各測定法の用途一覧
+
+測定法名称
+	対象とする主な分析項目
+	ウインクラー法
+	溶存酸素量（DO）
+	インドフェノール法
+	アンモニア / アンモニウムイオン
+	EDTA滴定法
+	全硬度（カルシウム・マグネシウムイオン）
+	モール法（硝酸銀滴定）
+	塩化物イオン（Cl-）
+	ピリジン・ピラゾロン法
+	全シアン / シアン化合物`,phone:"溶存酸素量（DO、Dissolved Oxygen）を測定する古典的かつ標準的な化学滴定法である「ウィンクラー法（Winkler method）」を正しく選択する。",aud:[12,45,12,14,17]},{no:25,subj:"衛生",fine:"衛生",label:"【第108回】問25",stem:`テーマ　医療廃棄物の区分と取扱基準
+次の選択肢のうち、正解はどれか。`,choices:["血液等が付着していないアルコールガーゼは非感染性廃棄物（一般廃棄物または産業廃棄物）として処理できる","針が付いていない注射筒（血液未付着）は非感染性廃棄物として区別できる","高カロリー輸液調製に使用した注射針は、鋭利な形状から針刺し事故および感染リスクを防止するため感染性廃棄物と同等の取扱いとする","空の薬液バイアル瓶は一般のガラス廃棄物（非感染性）として処分できる","血液等で汚染されていないプラスチック手袋は非感染性の医療廃棄物として分別される"],answer:3,notType:!1,teach:`【解き方】
+感染性廃棄物そのもの、あるいは鋭利な形状をしていて血液等による感染リスクや刺傷事故の危険が高い「注射針」が、感染性廃棄物（同等の扱い）に分類されるルールを選択する。
+
+【必要な知識】
+* 用語の解像度
+   * 感染性廃棄物は、医療機関等から排出され、人に感染症を危険を及ぼすおそれがある廃棄物。
+   * 鋭利なもの（注射針、メス、破損したガラス等）は、使用・未使用にかかわらず、危険防止および潜在的リスク回避の目的から「感染性廃棄物」として黄色または赤色のバイオハザードマーク容器に厳重に廃棄する。`,phone:"この問題で問われているのは「医療廃棄物の区分と取扱基準」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,15,37,13,18]},{no:26,subj:"薬理",fine:"薬理",label:"【第108回】問26",stem:`テーマ　* 用語の解像度 * タキフィラキシーは、薬物を短時間内に反復投与した際、効果が急速に減弱する現象
+次の選択肢のうち、正解はどれか。`,choices:["タキフィラキシーとは、長期間の連用により薬物に対する反応性が減弱する現象ではなく、短時間の反復投与によって生じる","タキフィラキシーは、短時間の反復投与による薬物に対する反応性の減弱である","タキフィラキシーは、薬物の代謝酵素が誘導されることのみによって生じる現象ではない","タキフィラキシーは、血中薬物濃度の上昇に伴い増強する現象ではない","タキフィラキシーは、反復投与により薬物に対する反応性が著しく増強する現象ではない"],answer:2,notType:!1,teach:`【解き方】
+薬物受容体相互作用における脱感作・耐性の用語定義を正確に照合する。短時間での急速な反応低下を示す用語を特定する。
+
+【必要な知識】
+* 用語の解像度
+   * タキフィラキシーは、薬物を短時間内に反復投与した際、効果が急速に減弱する現象。受容体の内在化や神経伝達物質の枯渇（エフェドリンなど）が原因となる。
+* 出題意図と背景
+   * 薬理学の基本概念である「薬物に対する耐性・脱感作」の名称と機構を区別できているかを問う。
+* よく出る誤りの形
+   * 「長期連用による反応性の減弱」をタキフィラキシーと混同させる（長期間の場合は「耐性」と呼ぶ）。
+* 取り違えやすい組を比べる
+   * タキフィラキシーは、短時間・急速な効果減弱（例えばエフェドリン、チアミラール）。
+   * 耐性は、比較的長期間の連用に伴う効果減弱（例えばモルヒネ、硝酸薬）。
+   * 逆耐性（感作）は、反復投与により効果が増強する現象（例えばメタンフェタミン）。`,phone:"薬物受容体相互作用における脱感作・耐性の用語定義を正確に照合する。短時間での急速な反応低下を示す用語を特定する。",aud:[15,36,17,18,14]},{no:27,subj:"薬理",fine:"薬理",label:"【第108回】問27",stem:`テーマ　* 用語の解像度 * アトロピン反転は、低用量アセチルコリンは血管のM3受容体を刺激してNO放出し血圧下降を起こす
+次の選択肢のうち、正解はどれか。`,choices:["この血圧上昇に関係する受容体は、アセチルコリンM1受容体ではない","この血圧上昇に関係する受容体は、アセチルコリンM2受容体ではない","この血圧上昇に関係する受容体は、アセチルコリンM3受容体ではない","この血圧上昇に関係する受容体は、アセチルコリンNN受容体である","この血圧上昇に関係する受容体は、アセチルコリンNM受容体ではない"],answer:4,notType:!1,teach:`【解き方】
+「アトロピン反転（Daleの反転実験）」の機序を理解しているかが問われる。アトロピンによるM受容体遮断後に高用量アセチルコリンを投与した際の血圧上昇に関与する受容体を特定する。
+
+【必要な知識】
+* 用語の解像度
+   * アトロピン反転は、低用量アセチルコリンは血管のM3受容体を刺激してNO放出し血圧下降を起こす。アトロピン（M受容体遮断薬）前処置下では、高用量アセチルコリンが自律神経節のNN受容体を刺激し、交感神経節後繊維からのノルアドレナリン放出および副腎髄質刺激（副腎髄質からのアドレナリン放出）を引き起こすため、α1受容体を介して血圧上昇に転じる。
+* 出題意図と背景
+   * 自律神経系薬理の伝統的かつ重要な実験系であるDaleの反転現象の受容体レベルの理解を確認する。
+* 取り違えやすい組を比べる
+   * 低用量アセチルコリン（単独）は、M3受容体（血管内皮）→血圧下降。
+   * 高用量アセチルコリン（アトロピン存在下）は、NN受容体（自律神経節・副腎髄質）→血圧上昇。`,phone:"「アトロピン反転（Daleの反転実験）」の機序を理解しているかが問われる。",aud:[19,17,17,31,16]},{no:28,subj:"薬理",fine:"薬理",label:"【第108回】問28",stem:`テーマ　* 用語の解像度 * デュロキセチンは、SNRI（セロトニン・ノルアドレナリン再取り込み阻害薬）
+次の選択肢のうち、正解はどれか。`,choices:["デュロキセチンは、セロトニン5-HT1A受容体刺激作用を主作用としない","デュロキセチンは、選択的セロトニン再取り込み阻害作用（SSRI）のみを示さない","デュロキセチンは、ノルアドレナリンα2受容体遮断作用を主作用としない","デュロキセチンは、モノアミン酸化酵素（MAO）阻害作用を主作用としない","デュロキセチンは、セロトニン及びノルアドレナリンの再取り込み阻害作用（SNRI）を示す"],answer:5,notType:!1,teach:`【解き方】
+中枢神経系作用薬（抗うつ薬）の一般名と薬理作用分類（SSRI, SNRI, NaSSA, 三環系等）を1対1で対応させる。
+
+【必要な知識】
+* 用語の解像度
+   * デュロキセチンは、SNRI（セロトニン・ノルアドレナリン再取り込み阻害薬）。うつ病・うつ状態のほか、糖尿病性神経障害に伴う痛みの治療にも用いられる。
+* 出題意図と背景
+   * 頻用される抗うつ薬のカテゴリー（SNRI）の代表薬を正しく識別できるかを評価する。
+* 取り違えやすい組を比べる
+   * SNRI（セロトニン・ノルアドレナリン再取り込み阻害）は、デュロキセチン、ミルナシプラン塩酸塩、ベンラファキシン。
+   * SSRI（選択的セロトニン再取り込み阻害）は、エスシタロプラム、パロキセチン、セルトラリン、フルボキサミン。
+   * NaSSA（ノルアドレナリン作動性・特定セロトニン作動性抗うつ薬）は、ミルタザピン。`,phone:"中枢神経系作用薬（抗うつ薬）の一般名と薬理作用分類（SSRI, SNRI, NaSSA, 三環系等）を1対1で対応させる。",aud:[14,14,16,18,38]},{no:29,subj:"薬理",fine:"薬理",label:"【第108回】問29",stem:`テーマ　* 基本骨格・官能基・物理化学的特徴 * アスピリン（アセチルサリチル酸）は、サリチル酸のアセチル化物
+次の選択肢のうち、正解はどれか。`,choices:["構造1（アセトアミノフェン）は、COXを不可逆的に阻害する主な抗炎症薬ではない","構造2（アスピリン）は、シクロオキシゲナーゼを不可逆的に阻害する","構造3（イブプロフェン）は、COXを可逆的に阻害する","構造4（メサラジン）は、主に潰瘍性大腸炎等に用いられる5-アミノサリチル酸製剤である","構造5（サリチル酸ナトリウム）は、COXを可逆的に阻害する"],answer:2,notType:!1,teach:`【解き方】
+シクロオキシゲナーゼ（COX）を「不可逆的」にアセチル化阻害する抗炎症薬（アスピリン）の化学構造を見分ける。
+
+【必要な知識】
+* 基本骨格・官能基・物理化学的特徴
+   * アスピリン（アセチルサリチル酸）は、サリチル酸のアセチル化物。ベンゼン環にカルボキシ基（-COOH）とアセトキシ基（-OCOCH3）が隣接（オルト位）して結合した構造。
+   * 不可逆的阻害機構は、COX-1の530番目のセリン残基（Ser530）のアミノ酸水酸基をアセチル化することで酵素活性を不可逆的に失活させる。
+* 取り違えやすい組を比べる
+   * 構造1 アセトアミノフェン（N-アセチル-p-アミノフェノール）。
+   * 構造2 アスピリン（アセチルサリチル酸）→不可逆的COX阻害。
+   * 構造3 イブプロフェン（プロピオン酸系NSAIDs）。
+   * 構造4 メサラジン（5-アミノサリチル酸）。
+   * 構造5 サリチル酸ナトリウム（可逆的COX阻害）。`,phone:"この問題で問われているのは、薬理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,37,13,18,17]},{no:30,subj:"薬理",fine:"薬理",label:"【第108回】問30",stem:`テーマ　* 用語の解像度 * スプラタスト（トシリシル酸塩）は、Th2細胞からのIL-4およびIL-5の産生を選択的に抑制し、B
+次の選択肢のうち、正解はどれか。`,choices:["スプラタストは、ヒスタミンH1受容体を直接遮断することを主作用としない","スプラタストは、Th2サイトカイン産生抑制作用を示す","スプラタストは、ロイコトリエン受容体を直接遮断することを主作用としない","スプラタストは、トロンボキサンA2合成酵素阻害作用を主作用としない","スプラタストは、IgE抗体そのものに対するモノクローナル抗体ではない"],answer:2,notType:!1,teach:`【解き方】
+抗アレルギー薬の個別の作用機序を分類し、スプラタストの固有作用（Th2サイトカイン選択的抑制）を特定する。
+
+【必要な知識】
+* 用語の解像度
+   * スプラタスト（トシリシル酸塩）は、Th2細胞からのIL-4およびIL-5の産生を選択的に抑制し、B細胞でのIgE抗体産生や好酸球の浸潤・活性化を抑える抗アレルギー薬。
+* 出題意図と背景
+   * ケミカルメディエーター遊離抑制薬やヒスタミンH1受容体拮抗薬とは異なる、免疫細胞（Th2）レベルに作用する抗アレルギー薬の理解を問う。
+* 取り違えやすい組を比べる
+   * スプラタストは、Th2サイトカイン（IL-4, IL-5）産生抑制。
+   * クロモグリク酸は、肥満細胞からのケミカルメディエーター遊離抑制。
+   * オザグレルは、トロンボキサンA2合成酵素阻害。`,phone:"この問題で問われているのは、薬理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,37,13,15,18]},{no:31,subj:"薬理",fine:"薬理",label:"【第108回】問31",stem:`テーマ　* 知識の解像度 * Ⅰa群（ジソピラミド、キニジン、プロカインアミド）は、APD延長（K+チャネル遮断作用も併せ持つた
+次の選択肢のうち、正解はどれか。`,choices:["ジソピラミド（Ia群）は、心筋の活動電位持続時間を延長させる","リドカイン（Ib群）は、心筋の活動電位持続時間を短縮させる","メキシレチン（Ib群）は、心筋の活動電位持続時間を短縮させる","ピルシカイニド（Ic群）は、心筋の活動電位持続時間をほとんど変化させない","プロパフェノン（Ic群）は、心筋の活動電位持続時間をほとんど変化させない"],answer:1,notType:!1,teach:`【解き方】
+Vaughan Williams分類におけるⅠ群抗不整脈薬（Ⅰa, Ⅰb, Ⅰc）のNa+チャネル遮断作用と活動電位持続時間（APD）に対する作用の違いを整理する。
+
+【必要な知識】
+* 知識の解像度
+   * Ⅰa群（ジソピラミド、キニジン、プロカインアミド）は、APD延長（K+チャネル遮断作用も併せ持つため）。
+   * Ⅰb群（リドカイン、メキシレチン）は、APD短縮。
+   * Ⅰc群（ピルシカイニド、プロパフェノン）は、APD不変。
+* 出題意図と背景
+   * Ⅰ群抗不整脈薬の亜群分類とAPDへの影響に関する代表的な頻出知識の確認。`,phone:"Vaughan Williams分類におけるⅠ群抗不整脈薬（Ⅰa, Ⅰb, Ⅰc）のNa+チャネル遮断作用と活動電位持続時間（APD）に対する作用の違いを整理する。",aud:[38,15,18,16,13]},{no:32,subj:"薬理",fine:"薬理",label:"【第108回】問32",stem:`テーマ　* 用語の解像度 * カルペリチドは、遺伝子組み換えヒト心房性ナトリウム利尿ペプチド（α-hANP）製剤
+次の選択肢のうち、正解はどれか。`,choices:["コルホルシンダロパートは、アデニル酸シクラーゼを直接活性化する","ピモベンダンは、心筋のCa2+感受性を増強し、あわせてPDE IIIを阻害する","カルペリチドは、心房性ナトリウム利尿ペプチド（ANP）受容体を刺激する","ミルリノンは、ホスホジエステラーゼIII（PDE III）を阻害する","イバブラジンは、超多重過極化活性化環状ヌクレオチド依存性（HCN）チャネルを遮断する"],answer:3,notType:!1,teach:`【解き方】
+心不全治療薬の受容体およびシグナル伝達系（cGMP系、cAMP系、HCNチャネル等）の作用点を切り分ける。
+
+【必要な知識】
+* 用語の解像度
+   * カルペリチドは、遺伝子組み換えヒト心房性ナトリウム利尿ペプチド（α-hANP）製剤。ANP受容体（膜結合型グアニル酸シクラーゼ）に結合し、細胞内cGMP濃度を高めることで血管拡張および利尿作用を示し、急性心不全に用いられる。
+* 取り違えやすい組を比べる
+   * カルペリチドは、ANP受容体刺激（cGMP上昇）。
+   * コルホルシンダロパートは、アデニル酸シクラーゼ（AC）直接活性化（cAMP上昇）。
+   * ピモベンダンは、Ca2+感受性増強＋PDE III阻害。
+   * ミルリノンは、PDE III阻害。
+   * イバブラジンは、HCNチャネル（If電流）遮断。`,phone:"心不全治療薬の受容体およびシグナル伝達系（cGMP系、cAMP系、HCNチャネル等）の作用点を切り分ける。",aud:[11,15,44,15,15]},{no:33,subj:"薬理",fine:"薬理",label:"【第108回】問33",stem:`テーマ　* 用語の解像度 * チカグレロルは、ADP P2Y12受容体に可逆的に結合して拮抗する抗血小板薬（クロピドグレルやプラ
+次の選択肢のうち、正解はどれか。`,choices:["シロスタゾールは、PDE IIIを阻害することにより抗血小板作用を示す","サルポグレラートは、5-HT2受容体を遮断することにより抗血小板作用を示す","チカグレロルは、血小板のADP P2Y12受容体を遮断することにより抗血小板作用を示す","オザグレルは、トロンボキサンA2（TXA2）合成酵素を阻害することにより抗血小板作用を示す","ベラプロストは、プロスタグランジンI2（PGI2）受容体を刺激することにより抗血小板作用を示す"],answer:3,notType:!1,teach:`【解き方】
+抗血小板薬の作用機序（P2Y12遮断、PDE III阻害、5-HT2遮断、TXA2合成酵素阻害、PGI2誘導体）を個々の薬剤と正しく対応付ける。
+
+【必要な知識】
+* 用語の解像度
+   * チカグレロルは、ADP P2Y12受容体に可逆的に結合して拮抗する抗血小板薬（クロピドグレルやプラスグレルは不可逆的拮抗薬）。
+* 取り違えやすい組を比べる
+   * チカグレロル／クロピドグレル／プラスグレルは、P2Y12受容体遮断。
+   * シロスタゾールは、PDE III阻害（cAMP上昇）。
+   * サルポグレラートは、5-HT2受容体遮断。
+   * オザグレルは、TXA2合成酵素阻害。
+   * ベラプロストは、PGI2受容体刺激。`,phone:"この問題で問われているのは、薬理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,18,34,16,16]},{no:34,subj:"薬理",fine:"薬理",label:"【第108回】問34",stem:`テーマ　* 用語の解像度 * タダラフィルは、選択的PDE5（ホスホジエステラーゼ5）阻害薬
+次の選択肢のうち、正解はどれか。`,choices:["タダラフィルは、ホスホジエステラーゼ5（PDE5）を阻害することで前立腺肥大に伴う排尿障害を改善する","タダラフィルは、アドレナリンα1受容体遮断作用を主作用としない","タダラフィルは、5α還元酵素阻害作用を主作用としない","タダラフィルは、アンドロゲン受容体遮断作用を主作用としない","タダラフィルは、抗コリン作用を主作用としない"],answer:1,notType:!1,teach:`【解き方】
+タダラフィルの標的酵素（PDE5）と、前立腺肥大症に伴う排尿障害への適応における薬理作用を紐付ける。
+
+【必要な知識】
+* 用語の解像度
+   * タダラフィルは、選択的PDE5（ホスホジエステラーゼ5）阻害薬。cGMPの分解を抑えることで血管・平滑筋を緩める。勃起不全（ED）治療のほか、前立腺や膀胱の平滑筋弛緩による前立腺肥大症に伴う排尿障害の改善、肺動脈性肺高血圧症の治療にも用いられる。
+* よく出る誤りの形
+   * 前立腺肥大に伴う排尿障害改善薬として、α1受容体遮断薬（シロドシン等）と混同させやすいが、タダラフィルはPDE5阻害である。`,phone:"この問題で問われているのは、薬理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[39,18,14,16,13]},{no:35,subj:"薬理",fine:"薬理",label:"【第108回】問35",stem:`テーマ　* 用語の解像度 * エソメプラゾールは、オメプラゾールのS体光学異性体であり、プロトンポンプ阻害薬（PPI）
+次の選択肢のうち、正解はどれか。`,choices:["エソメプラゾールは、H+,K+-ATPaseを不可逆的に阻害して胃酸分泌を抑制する","ファモチジンは、ヒスタミンH2受容体を遮断して胃酸分泌を抑制する","ピレンゼピンは、ムスカリンM1受容体を遮断して胃酸分泌を抑制する","ミソプロストールは、プロスタグランジンE1受容体を刺激して胃粘膜保護および胃酸分泌抑制を示す","テプレノンは、胃粘膜保護・修復作用を示す"],answer:1,notType:!1,teach:`【解き方】
+胃酸分泌抑制薬の中で「H+,K+-ATPaseの不可逆的阻害」を行うプロトンポンプ阻害薬（PPI）群を特定する。
+
+【必要な知識】
+* 用語の解像度
+   * エソメプラゾールは、オメプラゾールのS体光学異性体であり、プロトンポンプ阻害薬（PPI）。胃壁細胞の酸性領域で活性型に変換され、H+,K+-ATPaseのシステイン残基とS-S結合を形成して不可逆的に酵素を阻害する。
+* 取り違えやすい組を比べる
+   * PPI（エソメプラゾール、オメプラゾール、ランソプラゾール）は、H+,K+-ATPase不可逆阻害。
+   * P-CAB（ボノプラザン）は、H+,K+-ATPase可逆的・カリウムイオン競合的阻害。
+   * H2受容体遮断薬（ファモチジン）は、H2受容体遮断。`,phone:"この問題で問われているのは、薬理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[41,14,14,14,17]},{no:36,subj:"薬理",fine:"薬理",label:"【第108回】問36",stem:`テーマ　* 用語の解像度 * ロペラミド塩酸塩は、腸管神経系（アウエルバッハ神経叢）のオピオイドμ受容体を刺激し、アセチルコリン
+次の選択肢のうち、正解はどれか。`,choices:["ロペラミドの止瀉作用は、オピオイドδ受容体刺激によるものではない","ロペラミドの止瀉作用は、オピオイドμ受容体刺激に関わる","ロペラミドの止瀉作用は、オピオイドκ受容体刺激によるものではない","ロペラミドの止瀉作用は、ドパミンD2受容体遮断によるものではない","ロペラミドの止瀉作用は、セロトニン5-HT3受容体遮断によるものではない"],answer:2,notType:!1,teach:`【解き方】
+ロペラミドの作用部位（腸管のアウエルバッハ神経叢におけるオピオイドμ受容体）を素早く想起する。
+
+【必要な知識】
+* 用語の解像度
+   * ロペラミド塩酸塩は、腸管神経系（アウエルバッハ神経叢）のオピオイドμ受容体を刺激し、アセチルコリン放出を抑制することで腸管運動を抑制する。中枢移行性が低いため、通常用量では鎮痛・依存性をほとんど示さずに強力な止瀉作用を発揮する。
+* 出題意図と背景
+   * 下痢症治療薬の標準薬であるロペラミドの作用受容体を問う基礎問題。`,phone:"この問題で問われているのは、薬理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,35,18,16,16]},{no:37,subj:"薬理",fine:"薬理",label:"【第108回】問37",stem:`テーマ　* 用語の解像度 * トピロキソスタットは、非プリン型のキサンチンオキシダーゼ（XOR）阻害薬
+次の選択肢のうち、正解はどれか。`,choices:["ブコロームは、腎外性排泄促進およびURAT1阻害による尿酸排泄促進作用を示す","ベンズブロマロンは、URAT1を阻害して尿酸の再吸収を抑え、尿酸排泄を促進する","ドチヌラドは、URAT1を選択的に阻害して尿酸排泄を促進する","トピロキソスタットは、キサンチンオキシダーゼを阻害することで尿酸の生合成を低下させる","ラスブリカーゼは、尿酸をアラントインへ分解する酵素製剤である"],answer:4,notType:!1,teach:`【解き方】
+高尿酸血症治療薬の薬効分類（尿酸生成抑制薬 vs 尿酸排泄促進薬 vs 尿酸分解酵素）を整理し、キサンチンオキシダーゼ阻害薬を選ぶ。
+
+【必要な知識】
+* 用語の解像度
+   * トピロキソスタットは、非プリン型のキサンチンオキシダーゼ（XOR）阻害薬。ヒポキサンチンからキサンチン、キサンチンから尿酸への代謝を抑制して尿酸生合成を低下させる。
+* 取り違えやすい組を比べる
+   * 尿酸生成抑制（XO阻害）は、トピロキソスタット、フェブキソスタット、アロプリノール。
+   * 尿酸排泄促進（URAT1阻害）は、ブコローム、ベンズブロマロン、ドチヌラド。
+   * 尿酸分解は、ラスブリカーゼ（遺伝子組み換え尿酸オキシダーゼ）。`,phone:"この問題で問われているのは、薬理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,13,14,48,12]},{no:38,subj:"薬理",fine:"薬理",label:"【第108回】問38",stem:`テーマ　* 用語の解像度 * エボロクマブは、PCSK9（前駆蛋白転換酵素サブチリシン/ケキシン9型）に対するヒト型モノクローナ
+次の選択肢のうち、正解はどれか。`,choices:["コレスチミドは、腸管内で胆汁酸を吸着し糞中への排泄を促進する","エゼチミブは、小腸粘膜のNPC1L1を阻害してコレステロール吸収を抑制する","ロミタピドは、MTPを阻害してVLDLの合成・分泌を抑制する","エボロクマブは、LDL受容体に対するPCSK9の結合を阻害する","ロスバスタチンは、HMG-CoA還元酵素を阻害してコレステロール合成を抑制する"],answer:4,notType:!1,teach:`【解き方】
+PCSK9阻害抗体（エボロクマブ）の標的分子と作用機序を識別する。
+
+【必要な知識】
+* 用語の解像度
+   * エボロクマブは、PCSK9（前駆蛋白転換酵素サブチリシン/ケキシン9型）に対するヒト型モノクローナル抗体。PCSK9がLDL受容体に結合して分解に導くプロセスの結合を邪魔することで、肝細胞表面のLDL受容体数を増加させ、血清LDL-コレステロールを著しく低下させる。
+* 取り違えやすい組を比べる
+   * コレスチミドは、陰イオン交換樹脂（胆汁酸吸着）。
+   * エゼチミブは、小腸コレステロールトランスポーター（NPC1L1）阻害。
+   * ロミタピドは、ミクロソームトリグリセリド転送蛋白（MTP）阻害。
+   * エボロクマブは、PCSK9阻害抗体。
+   * ロスバスタチンは、HMG-CoA還元酵素阻害。`,phone:"この問題で問われているのは、薬理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,15,15,43,14]},{no:39,subj:"薬理",fine:"薬理",label:"【第108回】問39",stem:`テーマ　* 用語の解像度 * デガレリクスは、GnRH（性腺刺激ホルモン放出ホルモン）受容体拮抗薬（アンタゴニスト）
+次の選択肢のうち、正解はどれか。`,choices:["デガレリクスは、アンドロゲン受容体を直接遮断することを主作用としない","デガレリクスは、5α還元酵素を阻害することを主作用としない","デガレリクスは、GnRH（性腺刺激ホルモン放出ホルモン）受容体を遮断する","デガレリクスは、アロマターゼを阻害することを主作用としない","デガレリクスは、LH受容体を直接刺激することを主作用としない"],answer:3,notType:!1,teach:`【解き方】
+デガレリクスがGnRH受容体のアゴニスト（刺激薬）かアンタゴニスト（遮断薬）かを正確に判別する。
+
+【必要な知識】
+* 用語の解像度
+   * デガレリクスは、GnRH（性腺刺激ホルモン放出ホルモン）受容体拮抗薬（アンタゴニスト）。LHおよびFSHの分泌を速やかに抑制し、テストステロン濃度を急激に低下させる。フレアアップ（初期の一時的なLH/テストステロン上昇現象）を起こさない点がリュープロレリンなどのGnRHアゴニストと異なる。
+* 取り違えやすい組を比べる
+   * GnRH受容体拮抗薬（アンタゴニスト）は、デガレリクス、レルゴリクス（フレアアップなし）。
+   * GnRH受容体脱感作薬（アゴニスト）は、リュープロレリン、ゴセレリン（初期にフレアアップあり）。`,phone:"この問題で問われているのは、薬理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,15,37,16,16]},{no:40,subj:"薬理",fine:"薬理",label:"【第108回】問40",stem:`テーマ　* 用語の解像度 * ブリモニジンは、選択的アドレナリンα2受容体刺激薬
+次の選択肢のうち、正解はどれか。`,choices:["ブリモニジンは、アドレナリンα1受容体遮断を主作用とする緑内障治療薬ではない","ブリモニジンは、アドレナリンβ受容体遮断を主作用とする緑内障治療薬ではない","ブリモニジンは、アドレナリンα2受容体を刺激することにより眼圧を低下させる","ブリモニジンは、ムスカリンM3受容体刺激を主作用とする緑内障治療薬ではない","ブリモニジンは、プロスタノイドFP受容体刺激を主作用とする緑内障治療薬ではない"],answer:3,notType:!1,teach:`【解き方】
+緑内障治療薬としてのブリモニジンの受容体サブタイプへの作用（α2刺激）を特定する。
+
+【必要な知識】
+* 用語の解像度
+   * ブリモニジンは、選択的アドレナリンα2受容体刺激薬。交感神経末端からのノルアドレナリン放出抑制による房水産生抑制と、ブドウ膜強膜流出路からの房水排出促進の二つの機序により眼圧を低下させる。
+* 取り違えやすい組を比べる
+   * α2受容体刺激（緑内障治療）は、ブリモニジン。
+   * β受容体遮断（緑内障治療）は、チモロール、カルテオロール（房水産生抑制）。
+   * α1受容体遮断（緑内障治療）は、ブナゾシン（房水流出促進）。`,phone:"この問題で問われているのは、薬理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,17,36,16,16]},{no:41,subj:"薬剤",fine:"薬剤",label:"【第108回】問41",stem:`テーマ　* 用語の解像度 * ミカエリス・メンテン式は、担体介在輸送（能動輸送や促進拡散）や代謝酵素反応など、容量飽和現象を示す
+次の選択肢のうち、正解はどれか。`,choices:["(Vmax + C) / (Km × C) は、ミカエリス・メンテン式として誤りである","(Km × C) / (Vmax + C) は、ミカエリス・メンテン式として誤りである","(Vmax × Km) / (C + Km) は、ミカエリス・メンテン式として誤りである","(Km + C) / (Vmax × C) は、ミカエリス・メンテン式として誤りである","薬物の輸送速度 v を表す正しいミカエリス・メンテン式は (Vmax × C) / (Km + C) である"],answer:5,notType:!1,teach:`【解き方】
+ミカエリス・メンテンの酵素反応速度式・飽和型輸送速度式の基本形 v = (Vmax × C)/(Km + C) を想起する。
+
+【必要な知識】
+* 用語の解像度
+   * ミカエリス・メンテン式は、担体介在輸送（能動輸送や促進拡散）や代謝酵素反応など、容量飽和現象を示す反応を表す式。
+   * vは、輸送速度、Vmaxは、最大輸送速度、Kmは、ミカエリス定数（最大速度の半分の速度を与える基質濃度）、Cは、薬物濃度。
+* よく出る誤りの形
+   * 分子と分母の組み合わせの間違い（例えばKmとCの位置関係の取り違え）。`,phone:"この問題で問われているのは、薬剤の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[18,15,16,14,37]},{no:42,subj:"薬剤",fine:"薬剤",label:"【第108回】問42",stem:`テーマ　* 用語の解像度 * プロパンテリンは、抗コリン薬
+次の選択肢のうち、正解はどれか。`,choices:["リボフラビンは、胃内容排出速度を低下させる代表的抗コリン薬ではない","プロパンテリンは、抗コリン作用により胃内容排出速度（GER）を低下させる","メトクロプラミドは、消化管運動を促進し、胃内容排出速度を高める","ドンペリドンは、消化管運動を促進し、胃内容排出速度を高める","モサプリドは、5-HT4受容体刺激により消化管運動を促進し、胃内容排出速度を高める"],answer:2,notType:!1,teach:`【解き方】
+胃排泄速度（GER、Gastric Emptying Rate）を「遅延（低下）」させる薬物（副交感神経抑制薬＝抗コリン薬、抗ヒスタミン薬等）と、「促進」させる薬物（消化管運動機能改善薬）を判別する。
+
+【必要な知識】
+* 用語の解像度
+   * プロパンテリンは、抗コリン薬。消化管平滑筋のムスカリン受容体を遮断し、消化管運動を抑制するため、胃内容排出速度（GER）を著しく低下させる（遅延させる）。
+* 取り違えやすい組を比べる
+   * GER低下（排出遅延）は、プロパンテリン（抗コリン薬）、アトロピン、オピオイド系薬剤、高脂食。
+   * GER増大（排出促進）は、メトクロプラミド、ドンペリドン、モサプリド（消化管運動促進薬）。`,phone:"胃排泄速度（GER、Gastric Emptying Rate）を「遅延（低下）」させる薬物（副交感神経抑制薬＝抗コリン薬、抗ヒスタミン薬等）と、「促進」させる薬物（消化管運動機能改善薬）を判別する。",aud:[15,40,14,16,15]},{no:43,subj:"薬剤",fine:"薬剤",label:"【第108回】問43",stem:`テーマ　* 用語の解像度 * 脳毛細血管内皮細胞は、血液脳関門（BBB）の主たる実体
+次の選択肢のうち、正解はどれか。`,choices:["脳毛細血管の周細胞（ペリサイト）は、BBBの支持組織であるが、密着結合による主たるバリア構造そのものではない","微小膠細胞（ミクログリア）は、脳内における中枢神経系の免疫担当細胞である","星状膠細胞（アストロサイト）は、血管内皮細胞に足突起を伸ばして機能を支援するが、BBBの主たる密着結合バリアの本体ではない","少突起膠細胞（オリゴデンドロサイト）は、中枢神経系で髄鞘を形成する細胞である","血液脳関門（BBB）の実体となる密着結合を形成する細胞は、脳毛細血管内皮細胞である"],answer:5,notType:!1,teach:`【解き方】
+血液脳関門（BBB）の解剖学的・生理学的バリアの実体として、細胞間に密着結合（タイトジャンクション）を形成している主要細胞を特定する。
+
+【必要な知識】
+* 用語の解像度
+   * 脳毛細血管内皮細胞は、血液脳関門（BBB）の主たる実体。細胞間がタイトジャンクション（密着結合）で強く接着しており、さらにP-糖たん白質などの排泄トランスポーターが存在することで脂溶性や特定の輸送体を利用できない物質の中枢移行を厳しく制限する。
+* 出題意図と背景
+   * BBBの構成要素（血管内皮細胞、アストロサイト足突起、ペリサイト）のうち、実質的なバリア構造（密着結合）を形成する細胞を明確に認識しているかを問う。`,phone:"血液脳関門（BBB）の解剖学的・生理学的バリアの実体として、細胞間に密着結合（タイトジャンクション）を形成している主要細胞を特定する。",aud:[13,14,15,14,44]},{no:44,subj:"薬剤",fine:"薬剤",label:"【第108回】問44",stem:`テーマ　* 基本骨格・官能基・物理化学的特徴 * テモカプリルは、ACE阻害薬（プロドラッグ）
+次の選択肢のうち、正解はどれか。`,choices:["構造1（テモカプリル）は、エステル構造を有し、カルボキシルエステラーゼにより加水分解を受ける","構造2（テガフール）は、エステラーゼによる加水分解を主代謝経路としない","構造3（イミプラミン）は、エステラーゼによる加水分解を受けない","構造4（インドメタシン）は、カルボキシルエステラーゼによる加水分解の主要な対象ではない","構造5（モルヒネ）は、主にUDP-グルクロン酸転移酵素による抱合代謝を受ける"],answer:1,notType:!1,teach:`【解き方】
+カルボキシルエステラーゼ（エステラーゼ）による加水分解を受ける「エステル構造（-COOR）」を持つプロドラッグ化合物を化学構造から探す。
+
+【必要な知識】
+* 基本骨格・官能基・物理化学的特徴
+   * テモカプリルは、ACE阻害薬（プロドラッグ）。分子内にエチルエステル構造を有しており、生体内のカルボキシルエステラーゼによって加水分解され、活性体のテモカプリラート（ジカルボン酸体）へ変換される。
+* 取り違えやすい組を比べる
+   * 構造1 テモカプリル（エステル構造保有）→エステラーゼで加水分解。
+   * 構造2 テガフール（5-FUのプロドラッグ、CYP2A6等で代謝）。
+   * 構造3 イミプラミン（三環系抗うつ薬、N-脱メチル化等）。
+   * 構造4 インドメタシン（アミド構造保有）。
+   * 構造5 モルヒネ（グルクロン酸配糖化等）。`,phone:"この問題で問われているのは、薬剤の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[42,13,14,18,13]},{no:45,subj:"薬剤",fine:"薬剤",label:"【第108回】問45",stem:`テーマ　* 用語の解像度 * イヌリンは、血清タンパク結合を行わず、糸球体で自由にろ過され、尿細管での再吸収および分泌を全く受け
+次の選択肢のうち、正解はどれか。`,choices:["イヌリンの主な腎排泄過程は、糸球体ろ過である","イヌリンは、近位尿細管での能動的な再吸収をほとんど受けない","イヌリンは、近位尿細管での能動的な分泌を受けない","イヌリンは、受動的な再吸収をほとんど受けない","イヌリンは、遠位尿細管での能動的な分泌を受けない"],answer:1,notType:!1,teach:`【解き方】
+腎機能指標（GFR測定）に用いられるイヌリンの腎排泄における動態（糸球体ろ過のみを受け、再吸収も尿細管分泌もされない）を答える。
+
+【必要な知識】
+* 用語の解像度
+   * イヌリンは、血清タンパク結合を行わず、糸球体で自由にろ過され、尿細管での再吸収および分泌を全く受けない多糖類。このため、イヌリンの腎クリアランスは糸球体ろ過量（GFR）と完全に一致し、GFRのゴールデンスタンダード指標として用いられる。
+* 取り違えやすい組を比べる
+   * イヌリン、クレアチニンは、糸球体ろ過（GFRの指標）。
+   * パラアミノ馬尿酸（PAH）は、糸球体ろ過＋尿細管分泌（腎血漿流量RPFの指標）。`,phone:"腎機能指標（GFR測定）に用いられるイヌリンの腎排泄における動態（糸球体ろ過のみを受け、再吸収も尿細管分泌もされない）を答える。",aud:[38,17,13,18,14]},{no:46,subj:"薬剤",fine:"薬剤",label:"【第108回】問46",stem:`テーマ　* 数式とパラメータの関係 * AUC = D/CL （CLは、クリアランス、Dは、投与量） * 線形モデルではクリアラ
+次の選択肢のうち、正解はどれか。`,choices:["線形モデルにおいて、全身クリアランス（CL）は投与量に比例せず一定である","線形モデルにおいて、分布容積（Vd）は投与量に比例せず一定である","線形モデルにおいて、消失速度定数（ke）は投与量に比例せず一定である","線形モデルにおいて、消失半減期（t1/2）は投与量に比例せず一定である","線形1-コンパートメントモデルに従う薬物を静脈内投与したとき、血中濃度時間曲線下面積（AUC）は投与量に比例する"],answer:5,notType:!1,teach:`【解き方】
+線形1-コンパートメントモデルにおける薬物動態パラメータのうち、静脈内投与時に投与量（D）に直接「正比例」するものを特定する。
+
+【必要な知識】
+* 数式とパラメータの関係
+   * AUC = D/CL （CLは、クリアランス、Dは、投与量）
+   * 線形モデルではクリアランス（CL）や分布容積（Vd）、消失半減期（t1/2）、消失速度定数（ke）は投与量依存性を持たず一定の値をとる。したがって、AUCおよび初期血中濃度（C₀ = D / Vd）は投与量 D に直接比例する。
+* よく出る誤りの形
+   * 非線形モデルでのパラメータ挙動と混同させる問題に注意。`,phone:"この問題で問われているのは、薬剤の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,17,20,15,32]},{no:47,subj:"薬剤",fine:"薬剤",label:"【第108回】問47",stem:`テーマ　* 用語の解像度 * プロプラノロールは、脂溶性が高いβ受容体遮断薬であり、経口投与後に肝臓で著しい初回通過効果（肝代謝
+次の選択肢のうち、正解はどれか。`,choices:["セファクロルは、主に未変化体のまま腎臓から排泄される腎排泄型薬物である","ゲンタマイシンは、主に糸球体ろ過により腎臓から排泄される腎排泄型薬物である","メトトレキサートは、主に腎臓から排泄される薬剤である","プロプラノロールは、高い肝抽出率を持つ代表的な肝代謝型薬物である","レボフロキサシンは、主に未変化体のまま腎臓から排泄される腎排泄型薬物である"],answer:4,notType:!1,teach:`【解き方】
+掲げられた薬物の中から、腎排泄型ではなく「肝代謝型薬物」（初回通過効果を大きく受け、肝臓で主に代謝される薬物）を選択する。
+
+【必要な知識】
+* 用語の解像度
+   * プロプラノロールは、脂溶性が高いβ受容体遮断薬であり、経口投与後に肝臓で著しい初回通過効果（肝代謝）を受ける代表的な肝代謝型薬物。
+* 取り違えやすい組を比べる
+   * 肝代謝型は、プロプラノロール、リドカイン、ニフェジピン、テオフィリン。
+   * 腎排泄型は、セファクロル、ゲンタマイシン、メトトレキサート、レボフロキサシン、ジゴキシン。`,phone:"この問題で問われているのは、薬剤の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,15,15,34,19]},{no:48,subj:"薬剤",fine:"薬剤",label:"【第108回】問48",stem:`テーマ　* 用語の解像度 * メトホルミンは、ビグアナイド系糖尿病治療薬
+次の選択肢のうち、正解はどれか。`,choices:["ジゴキシンは、安全域が狭くTDMの対象となる","メトホルミンは、一般的なTDMの対象薬ではない","バルプロ酸は、中毒域と有効域の確認のためTDMの対象となる","リチウム（炭酸リチウム）は、中毒防止のためTDMの対象となる","バンコマイシンは、腎毒性・有効性管理のためTDMの対象となる"],answer:2,notType:!1,teach:`【解き方】
+TDM（薬物血中濃度モニタリング）の対象となる「安全域が狭い薬物」と、対象外の薬物を整理して除外する。
+
+【必要な知識】
+* 用語の解像度
+   * メトホルミンは、ビグアナイド系糖尿病治療薬。有効域と中毒域が極めて接近しているわけではなく、通常の臨床において定期的なTDM実施対象とは指定されていない。
+* 代表的なTDM対象薬
+   * 循環器は、ジゴキシン、ジソピラミド、テオフィリン。
+   * 抗てんかん薬は、バルプロ酸、フェニトイン、カルバマゼピン。
+   * 精神神経系は、炭酸リチウム。
+   * 抗菌薬・抗真菌薬は、バンコマイシン、アミノグリコシド系、ボリコナゾール。
+   * 免疫抑制薬は、タクロリムス、シクロスポリン。`,phone:"TDM（薬物血中濃度モニタリング）の対象となる「安全域が狭い薬物」と、対象外の薬物を整理して除外する。",aud:[19,39,14,13,15]},{no:49,subj:"薬剤",fine:"薬剤",label:"【第108回】問49",stem:`テーマ　* 用語の解像度 * かさ密度は、粉体の質量をその全体の体積（空隙を含む）で割った値
+次の選択肢のうち、正解はどれか。`,choices:["かさ比容積は、小さいほど粉体の流動性が良好となる","安息角は、小さいほど粉体の流動性が良好となる（概ね30度以下で良好）","かさ密度は、大きくなるほど粉体の充填性が向上し、流動性が改善する傾向を示す","内部摩擦係数は、小さいほど粒子間の摩擦抵抗が減少し、流動性が良好となる","空隙率は、小さいほど粒子が密に充填され、一般に流動性が良好となる"],answer:3,notType:!1,teach:`【解き方】
+粉体の流動性を向上させるために「大きく（高く）すべき」パラメータと、「小さく（低く）すべき」物性値の相関関係を整理する。
+
+【必要な知識】
+* 用語の解像度
+   * かさ密度は、粉体の質量をその全体の体積（空隙を含む）で割った値。かさ密度が大きい粉体は充填性が高く、粒子間の架橋が形成されにくいため流動性が良好となる傾向がある。
+* 取り違えやすい組を比べる
+   * 流動性が良い粉体の特徴
+      * 大きくすべきものは、かさ密度。
+      * 小さくすべきものは、安息角（小さいほど崩れやすく流れやすい）、かさ比容積（かさ密度の逆数）、内部摩擦係数、空隙率。`,phone:"粉体の流動性を向上させるために「大きく（高く）すべき」パラメータと、「小さく（低く）すべき」物性値の相関関係を整理する。",aud:[17,16,34,17,16]},{no:50,subj:"薬剤",fine:"薬剤",label:"【第108回】問50",stem:`テーマ　レオロジー
+次の選択肢のうち、正解はどれか。`,choices:["水は、粘度が剪断速度に依存しないニュートン流動を示す","グリセリンは、ニュートン流動を示す","カルメロースナトリウム水溶液は、剪断速度の増加に伴い粘度が低下する擬塑性流動を示す","デンプン濃厚水性懸濁液は、ダイラタント流動を示す","ワセリンは、降伏値を有する塑性流動を示す"],answer:4,notType:!1,teach:`【解き方】
+剪断速度（または剪断応力）の増加に伴い流動抵抗（粘度）が増大する「ダイラタント流動」を示す典型例を選ぶ。
+
+【必要な知識】
+* 用語の解像度
+   * ダイラタント流動は、剪断応力を加えると体積が膨張し、粘性が増大する流動現象（剪断濃密化現象）。デンプン濃厚水性懸濁液（コーンスターチを水に溶かしたもの）がその代表例である。
+* 取り違えやすい組を比べる
+   * ニュートン流動は、水、グリセリン、単純な溶液。
+   * 塑性流動（降伏値を伴う）は、軟膏剤、マヨネーズ。
+   * 擬塑性流動（剪断速度増大で粘度低下）は、高分子水溶液（カルメロースナトリウム液など）。
+   * ダイラタント流動は、デンプン濃厚水性懸濁液。`,phone:"この問題で問われているのは「レオロジー」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,15,15,39,14]},{no:51,subj:"薬剤",fine:"薬剤",label:"【第108回】問51",stem:`テーマ　* 用語の解像度 * トローチ剤は、口腔内で徐々に溶解又は崩壊させ、口腔、咽頭などの局所に適用する口腔用錠剤
+次の選択肢のうち、正解はどれか。`,choices:["舌下錠は、舌下に挟み粘膜から速やかに吸収させて全身作用を期待する製剤である","バッカル錠は、頬と歯茎の間に適用し粘膜から全身作用を期待する製剤である","口腔内崩壊錠は、唾液で速やかに崩壊させて水なしで服用できる全身作用等の製剤である","トローチ剤は、口腔内で徐々に溶解又は崩壊させ、口腔、咽頭などの局所に適用する口腔用錠剤である","咀嚼錠は、噛み砕いて服用する錠剤である"],answer:4,notType:!1,teach:`【解き方】
+日本薬局方製剤総則における各口腔用錠剤（トローチ剤、バッカル錠、舌下錠等）の適用方法・目的の定義と合致させる。
+
+【必要な知識】
+* 用語の解像度
+   * トローチ剤は、口腔内で徐々に溶解又は崩壊させ、口腔、咽頭などの局所に適用する口腔用錠剤。噛み砕かずに時間をかけて溶かす。
+* 取り違えやすい組を比べる
+   * トローチ剤は、局所作用を目的として口腔内で徐々に溶かす。
+   * バッカル錠は、歯茎と頬の間に挟み、粘膜から吸収させて全身作用を期待する。
+   * 舌下錠は、舌下に投与し、速やかに粘膜から吸収させて全身作用（肝初回通過効果の回避）を期待する（例えばニトログリセリン）。`,phone:"日本薬局方製剤総則における各口腔用錠剤（トローチ剤、バッカル錠、舌下錠等）の適用方法・目的の定義と合致させる。",aud:[18,18,13,38,13]},{no:52,subj:"薬剤",fine:"薬剤",label:"【第108回】問52",stem:`テーマ　* 用語の解像度 * 吸入粉末剤（DPI、Dry Powder Inhaler）は、固体の微粒子エアゾールとして吸入する
+次の選択肢のうち、正解はどれか。`,choices:["定量噴霧式容器を用いて吸入するのは、主に吸入エアゾール剤である","吸入粉末剤は、固体粒子のエアゾールとして吸入する製剤である","吸入粉末剤は、容器内に噴射剤を充填して用いる製剤ではない","吸入粉末剤は、通例、密閉容器に保存する（気密容器限定ではない）","ネブライザーを用いて吸入するのは、吸入液剤である"],answer:2,notType:!1,teach:`【解き方】
+吸入用製剤の分類（吸入エアゾール剤、吸入粉末剤、吸入液剤）における「吸入粉末剤（DPI）」の正確な定義を選択する。
+
+【必要な知識】
+* 用語の解像度
+   * 吸入粉末剤（DPI、Dry Powder Inhaler）は、固体の微粒子エアゾールとして吸入する製剤。フロンなどの噴射剤を含まず、患者自身の吸入力によって粉末を吸入・分散させる。
+* 取り違えやすい組を比べる
+   * 吸入粉末剤は、噴射剤不使用、固体粒子のエアゾール。
+   * 吸入エアゾール剤（pMDI）は、定量噴霧容器、フロン等の噴射剤を充填。
+   * 吸入液剤は、ネブライザー等を用いて吸入。`,phone:"この問題で問われているのは、薬剤の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[12,44,17,13,14]},{no:53,subj:"薬剤",fine:"薬剤",label:"【第108回】問53",stem:`テーマ　* 用語の解像度 * 親水クリームは、水中油型（o/w型）乳剤性基剤（バニシングクリーム）
+次の選択肢のうち、正解はどれか。`,choices:["白色軟膏は、油脂性基剤に分類される","親水ワセリンは、油中水型（w/o型）乳剤性基剤（吸水軟膏）に分類される","親水クリームは、水中油型（o/w型）乳剤性基剤に分類される","単軟膏は、油脂性基剤に分類される","マクロゴール軟膏は、水溶性基剤に分類される"],answer:3,notType:!1,teach:`【解き方】
+軟膏基剤の4分類（油脂性、水溶性、懸濁性、乳剤性は、o/w型・w/o型）を整理し、o/w型（水中油型）に属するものを選択する。
+
+【必要な知識】
+* 用語の解像度
+   * 親水クリームは、水中油型（o/w型）乳剤性基剤（バニシングクリーム）。水で洗い流しやすく、分泌物の多い患部に適する。
+* 取り違えやすい組を比べる
+   * 油脂性基剤は、白色軟膏、単軟膏、白色ワセリン。
+   * 乳剤性基剤（w/o型）は、親水ワセリン、精製ラノリン（吸水軟膏）。
+   * 乳剤性基剤（o/w型）は、親水クリーム。
+   * 水溶性基剤は、マクロゴール軟膏。`,phone:"この問題で問われているのは、薬剤の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[19,14,36,14,17]},{no:54,subj:"薬剤",fine:"薬剤",label:"【第108回】問54",stem:`テーマ　* 用語の解像度 * 受動的ターゲティングは、キャリアの物理化学的性質（粒径、表面特性等）を利用し、生体の解剖学的・生理
+次の選択肢のうち、正解はどれか。`,choices:["前立腺がん等に対する選択的低分子薬物投与は、キャリアを利用した受動的ターゲティング製剤ではない","プロドラッグ化は、化学的修飾による膜透過性や代謝安定性の改善技術であり、粒子径制御による受動的ターゲティングとは区別される","ポリエチレングリコール（PEG）修飾リポソーム製剤は、EPR効果等を利用した受動的ターゲティングを目的とする","抗体薬物複合体（ADC）製剤は、抗原抗体反応を利用した能動的ターゲティングを目的とする","磁性微粒子を用い外部磁力で標的部位に集積させる手法は、物理的ターゲティングに分類される"],answer:3,notType:!1,teach:`【解き方】
+DDSにおける「受動的ターゲティング（Passive Targeting）」と「能動的ターゲティング（Active Targeting）」を判別する。
+
+【必要な知識】
+* 用語の解像度
+   * 受動的ターゲティングは、キャリアの物理化学的性質（粒径、表面特性等）を利用し、生体の解剖学的・生理的特徴（腫瘍組織でのEPR効果など）に従って薬物を集積させる手法。PEG修飾リポソーム製剤（ステルスリポソーム）は網内系（RES）での捕捉を回避し、EPR効果によりがん組織へ受動的に集積する。
+* 取り違えやすい組を比べる
+   * 受動的ターゲティングは、PEG修飾リポソーム、ナノ粒子（EPR効果の利用）。
+   * 能動的ターゲティングは、抗体薬物複合体（ADC）、リガンド結合リポソーム（特定受容体等の分子識別）。`,phone:"この問題で問われているのは、薬剤の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,13,44,16,14]},{no:55,subj:"薬剤",fine:"薬剤",label:"【第108回】問55",stem:`テーマ　* 用語の解像度 * マイクロニードルは、皮膚表面に微細な針を刺入し、角質層に小孔（マイクロホール）を形成させることで、
+次の選択肢のうち、正解はどれか。`,choices:["マイクロニードルは、皮膚表面に微細な針で小孔を形成することにより、高分子薬物の経皮吸収性を改善する","イオントフォレシスは、微弱な電気エネルギーを利用してイオン性薬物の吸収を促進する手法である","エレクトロポレーションは、高電圧パルスを瞬時に印加して膜構造を乱す手法である","ソノフォレシスは、超音波振動を利用して経皮吸収性を高める手法である","ジェットインジェクションは、高速の気体圧・液体圧で薬液を皮膚内に直接噴射する手法である"],answer:1,notType:!1,teach:`【解き方】
+皮膚角質層を物理的に穿孔して高分子薬物等の透過性を飛躍的に高める物理的方法を選択する。
+
+【必要な知識】
+* 用語の解像度
+   * マイクロニードルは、皮膚表面に微細な針を刺入し、角質層に小孔（マイクロホール）を形成させることで、通常は皮膚を通らない高分子化合物やタンパク質・ワクチン等の経皮吸収性を著しく向上させる技術。
+* 取り違えやすい組を比べる
+   * マイクロニードルは、微細な物理的針で小孔形成。
+   * イオントフォレシスは、微弱電流（電場）によるイオン性薬物の電気移動。
+   * エレクトロポレーションは、高電圧パルスによる一時的な細胞膜・角質層の小孔形成。
+   * ソノフォレシスは、超音波空洞現象（キャビテーション）を利用した吸収促進。
+   * ジェットインジェクションは、無針高圧噴射による薬液注入。`,phone:"この問題で問われているのは、薬剤の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[43,13,14,14,16]},{no:56,subj:"病態",fine:"病態",label:"【第108回】問56",stem:`テーマ　頭痛の分類と臨床症状
+次の選択肢のうち、正解はどれか。`,choices:["筋緊張性頭痛は、頭部全体が締め付けられるような持続的な非拍動性の痛みを特徴とする","片頭痛は、頭部片側または両側の拍動性頭痛であり、光過敏や音過敏、悪心・嘔吐を伴うことが多い","群発頭痛は、片側の眼窩部や側頭部における激しい刺すような痛みを特徴とし、流涙や鼻汁などの自律神経症状を伴う","くも膜下出血による頭痛は、突然発症する人生で経験したことがないほどの劇的な頭痛を特徴とする","脳腫瘍による頭痛は、腫瘍の増大に伴い慢性的に増悪し、早朝に増強するモーニング・ヘドエイクなどを特徴とする。"],answer:3,notType:!1,teach:`【解き方】
+眼窩部や眼の奥に突き刺さるような激痛、流涙や鼻閉などの自律神経症状を伴う特徴的な一次性頭痛を特定する。
+
+【必要な知識】
+* 用語の解像度
+群発頭痛は20代から40代の男性に多く、夜間や睡眠中に片側の眼窩周囲から側頭部にかけての激しい痛みが数週間から数ヶ月間（群発期）毎日同一時間に発生する一次性頭痛。
+* 出題意図と背景
+代表的な一次性頭痛（緊張型頭痛、片頭痛、群発頭痛）と危険な二次性頭痛（くも膜下出血、脳腫瘍など）の症状の相違を正しく理解しているかを問う。
+* 出題された内容
+眼窩部の激痛を特徴とする頭痛の鑑別。
+* よく出る誤りの形
+片頭痛（拍動性痛、光・音過敏）や筋緊張性頭痛（締め付けられるような非拍動性痛）との特徴の混同。
+* 取り違えやすい組を比べる
+片頭痛は女性に多く拍動性。群発頭痛は男性に多く眼窩周囲の激痛と自律神経症状（流涙・縮瞳・鼻閉）を伴う。`,phone:"この問題で問われているのは「頭痛の分類と臨床症状」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[12,17,41,16,14]},{no:57,subj:"病態",fine:"病態",label:"【第108回】問57",stem:`テーマ　凝固系検査の異常
+次の選択肢のうち、正解はどれか。`,choices:["鉄欠乏性貧血では、血清鉄の低下やフェリチンの低下がみられるが、PTは正常である","抗リン脂質抗体症候群では、APTTの延長が特徴的であるが、PTは通常延長しない","播種性血管内凝固症候群（DIC）では、凝固因子の著しい消費に伴い、プロトロンビン時間（PT）が延長する","血友病Aは第VIII因子の欠損によるため、APTTが延長するがPTは正常に保たれる","腎性貧血では、エリスロポエチンの生産低下に伴う赤血球数の減少がみられるが、PTは正常である"],answer:3,notType:!1,teach:`【解き方】
+PT（プロトロンビン時間）は外因系および共通系の凝固因子（II、V、VII、X）の異常を反映する。各疾患の凝固・造血系の病態生理を整理して判定する。
+
+【必要な知識】
+* 用語の解像度
+播種性血管内凝固症候群（DIC）は全身の微小血管内で持続的な凝固反応が活性化し、凝固因子や血小板が大量に消費される病態。PT延長、APTT延長、FDP上昇、フィブリノゲン低下がみられる。
+   * 出題意図と背景
+主要な血液疾患および凝固異常における検査値の変化の正確な理解を問う。
+   * 出題された内容
+PT（プロトロンビン時間）が延長する疾患の同定。
+   * よく出る誤りの形
+血友病A（第VIII因子欠損）におけるAPTT延長とPT正常の関係の誤認。抗リン脂質抗体症候群でのAPTT延長（in vitro）との混同。
+   * 取り違えやすい組を比べる
+血友病は内因系凝固因子の異常なのでAPTTのみ延長しPTは正常。DICは内外因系全ての凝固因子が消費されるためPT・APTTともに延長する。`,phone:"各疾患の凝固・造血系の病態生理を整理して判定する。",aud:[16,16,40,15,13]},{no:58,subj:"病態",fine:"病態",label:"【第108回】問58",stem:`テーマ　抗血小板薬・抗凝固薬の副作用の特徴
+次の選択肢のうち、正解はどれか。`,choices:["イコサペント酸エチルは、高脂血症や閉塞性動脈硬化症に用いられるが、TTPの発症リスクは極めて低い","クロピドグレル硫酸塩は、重大な副作用として血栓性血小板減少性紫斑病（TTP）を引き起こす可能性があるため、投与開始初期は血小板数や赤血球数の推移に注意を要する","サルポグレラート塩酸塩は、5-HT2受容体遮断薬であり、TTPの主要な原因薬物とはならない","ダビガトランエテキシラートメタンスルホン酸塩は、直接トロンビン阻害薬であり、主な副作用は出血である","ワルファリンカリウムは、ビタミンK拮抗作用を持つ抗凝固薬であり、主な副作用は出血症状である"],answer:2,notType:!1,teach:`【解き方】
+血栓性血小板減少性紫斑病（TTP）は、チエノピリジン系抗血小板薬（特にクロピドグレルやチクロピジン）の重大な副作用として知られる。
+
+【必要な知識】
+* 用語の解像度
+TTPはADAMTS13（von Willebrand因子切断酵素）の活性低下などにより、全身の微小血管内に血小板血栓が多発する疾患。血小板減少、破砕赤血球を伴う微小血管障害性溶血性貧血、神経症状、発熱、腎機能障害を主徴とする。
+      * 出題意図と背景
+循環器系薬剤の安全管理における特定副作用の知識を問う。
+      * 出題された内容
+TTPを引き起こす代表的な抗血小板薬の選択。
+      * よく出る誤りの形
+他の抗血小板薬（サルポグレラート等）や直接作用型経口抗凝固薬（DOAC）、ワルファリンにおけるTTPのリスクの誤解。
+      * 取り違えやすい組を比べる
+クロピドグレル（チエノピリジン系）はTTPのリスクが高く、投与開始後2ヶ月以内は定期的な血液検査が推奨される。`,phone:"この問題で問われているのは「抗血小板薬・抗凝固薬の副作用の特徴」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[11,50,13,14,12]},{no:59,subj:"病態",fine:"病態",label:"【第108回】問59",stem:`テーマ　パーキンソン病の四大症状
+次の選択肢のうち、正解はどれか。`,choices:["眼瞼下垂は、重症筋無力症などに特徴的な症状である","口渇は、抗コリン薬の副作用などでみられるが、パーキンソン病の主症状ではない","パーキンソン病では動作時振戦ではなく、静止時振戦が特徴的に認められる","パーキンソン病では自律神経症状として高血圧よりも起立性低血圧が問題となる","無動は、パーキンソン病の4大主要症状の1つである"],answer:5,notType:!1,teach:`【解き方】
+パーキンソン病の4大症状（静止時振戦、筋固縮、無動、姿勢反射障害）を把握し、他の症状と区別する。
+
+【必要な知識】
+* 用語の解像度
+無動（アキネジア）／徐動（ブラジキネジア）は、動作の開始が遅れたり、動作全体が小さく遅くなったりする状態であり、パーキンソン病の核となる運動症状である。
+         * 出題意図と背景
+パーキンソン病の臨床症状を正確に判別できるかを確認する。
+         * 出題された内容
+パーキンソン病に特徴的な症状の選択。
+         * よく出る誤りの形
+振戦の性質の取り違え（静止時振戦と動作時振戦の混同）。
+         * 取り違えやすい組を比べる
+パーキンソン病の振戦は「静止時振戦」であり、小脳性疾患などでみられる「意図振戦・動作時振戦」とは異なる。`,phone:"この問題で問われているのは「パーキンソン病の四大症状」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,14,14,13,43]},{no:60,subj:"病態",fine:"病態",label:"【第108回】問60",stem:`テーマ　CYPの基質特異性
+次の選択肢のうち、正解はどれか。`,choices:["フェニトインは主にCYP2C9によって代謝されるため、CYP2C9の遺伝子多型がその体内動態やクリアランスに大きな影響を及ぼす","NAT2（N-アセチルトランスフェラーゼ2）の遺伝子多型は、イソニアジドやプロカインアミドの代謝に影響を与える","CYP2D6の遺伝子多型は、プロプラノロールやプロフェノン、トリシクリック抗うつ薬などの代謝に影響を与える","UGT1A1の遺伝子多型は、抗悪性腫瘍薬イリノテカンの活性代謝物（SN-38）のグルクロン酸抱合に影響を与える","CYP2C19の遺伝子多型は、オメプラゾールやクロピドグレルの代謝・活性化に大きく影響する"],answer:1,notType:!1,teach:`【解き方】
+抗てんかん薬であるフェニトインの主代謝酵素がCYP2C9およびCYP2C19であることを 想起し、特に寄与率の高い代謝経路を選ぶ。
+
+【必要な知識】
+* 用語の解像度
+CYP2C9はフェニトインの主要な代謝酵素（4'-水酸化反応）であり、CYP2C92や3などの遺伝子多型（酵素活性低下型）が存在すると、血中濃度が著しく上昇し中毒症状を起こしやすくなる。
+            * 出題意図と背景
+個別化医療の観点から、遺伝子多型が薬物動態に影響を与える臨床上重要な薬物と酵素のペアの知識を問う。
+            * 出題された内容
+フェニトインの代謝に最も寄与する遺伝子多型酵素。
+            * よく出る誤りの形
+フェニトイン＝CYP2C9、ワルファリン＝CYP2C9、イソニアジド＝NAT2、タモキシフェン／イミプラミン＝CYP2D6、イリノテカン＝UGT1A1、クロピドグレル／オメプラゾール＝CYP2C19の混同。
+            * 取り違えやすい組を比べる
+フェニトインとワルファリンの代謝には主にCYP2C9が関与する。オメプラゾールやボリコナゾールにはCYP2C19が強く関与する。`,phone:"この問題で問われているのは「CYPの基質特異性」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[41,16,12,16,15]},{no:61,subj:"病態",fine:"病態",label:"【第108回】問61",stem:`テーマ　間欠性跛行
+次の選択肢のうち、正解はどれか。`,choices:["閉塞性動脈硬化症（ASO）では、下肢の血流障害により歩行時に下肢の痛みや緊迫感が生じ、休むと回復する間欠性跛行がみられる","筋ジストロフィーでは、進行性の筋力低下や筋萎縮が主症状であり、間欠性跛行は特徴的ではない","変形性膝関節症では、膝関節の荷重時痛や可動域制限が主な症状である","痛風では、第一中足趾関節などに突発的な劇痛を伴う急性関節炎が発症する","関節リウマチでは、朝の関節のこわばりや多発性の滑膜炎による関節破壊が主症状である"],answer:1,notType:!1,teach:`【解き方】
+歩行時に下肢の痛みや痺れが生じ、休憩により軽快する「間欠性跛行」の主な原因疾患（血管性と神経性）を理解する。
+
+【必要な知識】
+* 用語の解像度
+間欠性跛行は、閉塞性動脈硬化症（ASO）や腰部脊柱管狭窄症などで認められる特徴的症状。ASOでは動脈血流障害による虚血が原因となる。
+               * 出題意図と背景
+高齢化に伴い増加している動脈硬化性疾患の代表的な症状の理解を確認する。
+               * 出題された内容
+間欠性跛行を呈する疾患の同定。
+               * よく出る誤りの形
+整形外科的疾患や関節疾患（痛風、関節リウマチ、変形性膝関節症）の局所症状との混同。
+               * 取り違えやすい組を比べる
+変形性膝関節症は運動開始時の関節痛が中心であり、歩行継続による持続的虚血性の痛み（間欠性跛行）とは病態が異なる。`,phone:"この問題で問われているのは「間欠性跛行」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[44,15,14,13,14]},{no:62,subj:"病態",fine:"病態",label:"【第108回】問62",stem:`テーマ　急性膵炎
+次の選択肢のうち、正解はどれか。`,choices:["急性膵炎の初期においてヘモグロビン量自体が直ちに減少するわけではなく、濃縮により上昇することもある","急性膵炎では、自己消化に伴い血中リパーゼ活性や血中アミラーゼ活性が著しく上昇する","急性膵炎では、炎症反応の亢進に伴い白血球数が増加する","急性膵炎では、激しい心窩部痛（上腹部痛）が認められる","急性膵炎における放散痛は、右腕ではなく背部へと放散するのが特徴的である"],answer:4,notType:!1,teach:`【解き方】
+急性膵炎の診断基準（上腹部痛、血中・尿中膵酵素の上昇、画像異常）を頭に入れ、適合する臨床所見を選ぶ。
+
+【必要な知識】
+* 用語の解像度
+急性膵炎は、何らかの理由で膵酵素が膵臓内で活性化し自他消化を起こす無菌性炎症。主要症状は劇的な上腹部痛（心窩部痛）、背部放散痛。検査では血中アミラーゼやリパーゼの「上昇」、白血球数やCRPの「上昇」がみられる。
+                  * 出題意図と背景
+緊急を要する急性腹症である急性膵炎の基本的な徴候と検査所見の理解を問う。
+                  * 出題された内容
+急性膵炎で認められる特徴的な所見。
+                  * よく出る誤りの形
+膵酵素活性の低下（誤りは、著しく上昇する）、白血球数の減少（誤りは、炎症に伴い増加する）。放散痛の部位の誤り（右腕ではなく背部）。
+                  * 取り違えやすい組を比べる
+急性胆嚢炎では右上腹部痛や右肩への放散痛がみられるが、急性膵炎では心窩部痛と背部への放散痛が典型である。`,phone:"この問題で問われているのは「急性膵炎」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,13,16,45,13]},{no:63,subj:"病態",fine:"病態",label:"【第108回】問63",stem:`テーマ　アジソン病における特徴的所見の同定
+次の選択肢のうち、正解はどれか。`,choices:["アジソン病では、アルドステロン低下に伴い低血圧が認められる","アジソン病では、コルチゾール低下に伴い低血糖が認められる","アジソン病では、食欲不振や代謝低下に伴い体重減少が認められる","アジソン病では、ACTHの過剰分泌に伴い皮膚や粘膜へのメラニン沈着（色素沈着）が特徴的に認められる","アジソン病では、全身倦怠感や易疲労性が現れ、活動性は低下する"],answer:4,notType:!1,teach:`【解き方】
+アジソン病（慢性原発性副腎皮質機能低下症）におけるコルチゾールおよびアルドステロンの分泌低下に伴う身体所見・検査異常を整理する。
+
+【必要な知識】
+* 用語の解像度
+アジソン病では、コルチゾールの低下によりACTHネガティブフィードバックが解除され、ACTHおよびMSH（メラニン細胞刺激ホルモン）が増加するため皮膚や粘膜に「色素沈着」が生じる。また低血圧、低血糖、体重減少、全身倦怠感がみられる。
+                     * 出題意図と背景
+クッシング症候群（過剰）とアジソン病（低下）の病態生理的対比の理解を問う。
+                     * 出題された内容
+アジソン病における特徴的所見の同定。
+                     * よく出る誤りの形
+高血圧・高血糖・体重増加（これらはクッシング症候群の特徴）。
+                     * 取り違えやすい組を比べる
+クッシング症候群は、高血圧、高血糖、満月様顔貌、中心性肥満。アジソン病は、低血圧、低血糖、色素沈着、体重減少。`,phone:"アジソン病（慢性原発性副腎皮質機能低下症）におけるコルチゾールおよびアルドステロンの分泌低下に伴う身体所見・検査異常を整理する。",aud:[13,17,15,40,15]},{no:64,subj:"病態",fine:"病態",label:"【第108回】問64",stem:`テーマ　マクロライド少量長期療法
+次の選択肢のうち、正解はどれか。`,choices:["イソプロピルウノプロストンは、プロスタグランジン関連化合物であり緑内障の点眼治療に用いられる","ムピロシンカルシウム水和物は、MRSA除菌用の外用抗菌薬である","メトキサレンは、尋常性白斑の治療などに用いられる光化学療法（PUVA療法）用薬である","ナフトピジルは、選択的α1D遮断作用を持つ前立腺肥大症に伴う排尿障害改善薬である","クラリスロマイシンは14員環マクロライド系抗菌薬であり、慢性副鼻腔炎に対して少量長期投与が行われる"],answer:5,notType:!1,teach:`【解き方】
+慢性副鼻腔炎やびまん性汎細気管支炎（DPB）に対する「マクロライド系抗菌薬の少量長期投与（免疫調節・抗炎症作用目的）」に用いられる薬剤を選択する。
+
+【必要な知識】
+* 用語の解像度
+14員環マクロライド（エリスロマイシン、クラリスロマイシン、ロキサスロマイシン）や15員環マクロライド（アジスロマイシン）は、抗菌作用とは別に気道分泌抑制や抗炎症作用を持ち、慢性副鼻腔炎の治療に用いられる。
+                        * 出題意図と背景
+特定の疾患に対して抗菌作用以外の免疫調節作用を期待して投与される製剤の知識を問う。
+                        * 出題された内容
+慢性副鼻腔炎に適用されるマクロライド系薬物の特定。
+                        * よく出る誤りの形
+他領域の薬剤（緑内障治療薬、外用抗菌薬、皮膚科用薬、前立腺肥大症薬）との混同。
+                        * 取り違えやすい組を比べる
+イソプロピルウノプロストンは、緑内障治療薬（FP受容体作動薬）。ナフトピジルは、前立腺肥大症に伴う排尿障害改善薬（α1遮断薬）。`,phone:"この問題で問われているのは「マクロライド少量長期療法」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[11,11,12,16,50]},{no:65,subj:"病態",fine:"病態",label:"【第108回】問65",stem:`テーマ　光線過敏症を誘発する外用薬
+次の選択肢のうち、正解はどれか。`,choices:["ビソプロロールフマル酸塩のテープ剤は、頻脈性不整脈や本態性高血圧症に用いられるβ1遮断薬であり、光線過敏症の主要原因ではない","ケトプロフェンが配合されたテープ剤は、光化学反応により強い光線過敏症を引き起こすため、遮光保護が必須である","オキシブチニン塩酸塩のテープ剤は、過活動膀胱の治療に用いられる抗コリン薬である","硝酸イソソルビドのテープ剤は、狭心症の発作予防に用いられる血管拡張薬である","ツロブテロールのテープ剤は、気管支喘息や気管支炎の治療に用いられるβ2刺激薬である"],answer:2,notType:!1,teach:`【解き方】
+経皮吸収型非ステロイド性消炎鎮痛薬（NSAIDs）の貼付剤のうち、日光（紫外線）に当たることで重篤な光線過敏症を起こしやすい成分（ベンゾフェノン骨格を持つもの）を特定する。
+
+【必要な知識】
+* 用語の解像度
+ケトプロフェンテープは、紫外線（主にUVA）に暴露されることで光化学反応を起こし、接触皮膚炎や光線過敏症を発症する。貼付中だけでなく剥がした後数週間は太陽光を避ける必要がある。
+                           * 出題意図と背景
+日常診療で頻用される貼付剤の重篤な局所副作用と服薬指導上の注意点の理解を問う。
+                           * 出題された内容
+光線過敏症を起こしやすいテープ剤成分の同定。
+                           * よく出る誤りの形
+他の経皮吸収型製剤（ビソプロロール、オキシブチニン、硝酸イソソルビド、ツロブテロール）での光線過敏症リスクの混同。
+                           * 取り違えやすい組を比べる
+ケトプロフェンやチアプロフェン酸はベンゾフェノン骨格を含み、著しい光線過敏症を起こしやすい。`,phone:"経皮吸収型非ステロイド性消炎鎮痛薬（NSAIDs）の貼付剤のうち、日光（紫外線）に当たることで重篤な光線過敏症を起こしやすい成分（ベンゾフェノン骨格を持つもの）を特定する。",aud:[14,43,15,15,13]},{no:66,subj:"病態",fine:"病態",label:"【第108回】問66",stem:`テーマ　プロトコール評価・尿路障害防止
+次の選択肢のうち、正解はどれか。`,choices:["アセタゾラミドナトリウム注は、尿中への炭酸水素イオン排泄を促進して尿をアルカリ化し、高用量メトトレキサートの排泄促進と腎障害予防に用いられる","ピペラシリンナトリウム注は広域ペニシリン系抗菌薬であり、感染症の治療に用いられる","フィルグラスチム注はG-CSF製剤であり、がん化学療法による好中球減少症の改善に用いられる","フロセミド注はループ利尿薬であり、体液過剰の改善に用いられるが、単独で尿アルカリ化をもたらすものではない","メスナ注は、シクロホスファミドやイホスファミドによる出血性膀胱炎の予防に用いられる"],answer:1,notType:!1,teach:`【解き方】
+高用量メトトレキサート（MTX）療法において、MTXの尿路系での結晶化・沈殿による腎障害を予防するための「尿のアルカリ化」目的の併用薬を導く。
+
+【必要な知識】
+* 用語の解像度
+高用量メトトレキサート療法では、酸性尿下でMTXやその代謝物（7-OH-MTX）が尿細管で結晶化し急性腎障害を引き起こす。これを防ぐために炭酸水素ナトリウムの点滴や、炭酸脱水酵素阻害薬である「アセタゾラミド」の投与により尿pHを7.0以上に保つ（アルカリ化する）。
+                              * 出題意図と背景
+がん化学療法の安全な実施に必要な支持療法薬の作用機序と選択理由の理解を確認する。
+                              * 出題された内容
+高用量MTX救援療法における尿アルカリ化薬の選択。
+                              * よく出る誤りの形
+シクロホスファミド等による出血性膀胱炎防止薬（メスナ）や、発熱性白血球減少症対策（フィルグラスチム）とのプロトコール上の混同。
+                              * 取り違えやすい組を比べる
+アセタゾラミドは、炭酸脱水酵素を阻害し、HCO3-の再吸収を抑制して尿をアルカリ化する。メスナは、アクロレインと結合してシクロホスファミドの出血性膀胱炎を予防する。`,phone:"この問題で問われているのは「プロトコール評価・尿路障害防止」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[44,17,12,13,14]},{no:67,subj:"病態",fine:"病態",label:"【第108回】問67",stem:`テーマ　非定型病原体と抗菌薬選択
+次の選択肢のうち、正解はどれか。`,choices:["アシクロビル錠は抗ヘルペスウイルス薬であり、ヘルペスウイルス感染症に用いられる","イベルメクチン錠は抗寄生虫薬であり、疥癬や糞線虫症に用いられる","テビペネムピボキシル細粒は経口カルバペネム系抗菌薬であり、細胞壁合成阻害作用を持つため、細胞壁を持たないマイコプラズマには無効である","アジスロマイシン錠はマクロライド系抗菌薬であり、細胞壁を持たないマイコプラズマ肺炎の治療に用いられる","リネゾリド錠はオキサゾリジノン系抗菌薬であり、MRSAやVREなどの多剤耐性球菌感染症に用いられる"],answer:4,notType:!1,teach:`【解き方】
+マイコプラズマ（Mycoplasma pneumoniae）は細胞壁を持たない非定型病原体であるため、細胞壁合成阻害薬（ペニシリン系やセフェム系）は無効。タンパク質合成阻害作用を持つマクロライド系（アジスロマイシン等）やテトラサイクリン系、ニューキノロン系が治療薬となる。
+
+【必要な知識】
+* 用語の解像度
+マイコプラズマ肺炎は若年者に多く見られる市中肺炎。細胞壁を欠くためβ-ラクタム系抗生物質は効果がなく、50Sリボソームに結合しタンパク質合成を阻害するマクロライド系薬（アジスロマイシン、クラリスロマイシンなど）が第一選択となる。
+                                 * 出題意図と背景
+病原微生物の構造的特徴（細胞壁の有無）と抗菌薬の作用機序の適合性の理解を問う。
+                                 * 出題された内容
+マイコプラズマ肺炎に有効な治療薬の選択。
+                                 * よく出る誤りの形
+テビペネムピボキシル（カルバペネム系は、細胞壁合成阻害のためマイコプラズマには無効）を選択してしまう誤り。
+                                 * 取り違えやすい組を比べる
+テビペネムピボキシルは、ペニシリン耐性肺炎球菌（PRSP）などに有効。アジスロマイシンは、マイコプラズマやクラミジアなどの細胞壁を持たない非定型細菌に有効。`,phone:"この問題で問われているのは「非定型病原体と抗菌薬選択」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[12,18,15,43,12]},{no:68,subj:"病態",fine:"病態",label:"【第108回】問68",stem:`テーマ　精神神経症状に適用される方剤
+次の選択肢のうち、正解はどれか。`,choices:["葛根湯は、感冒の初期や肩こりなどに用いられる解表剤である","大建中湯は、腹部冷感や腹部膨満感を伴う下痢や便秘、術後イレウスの予防に用いられる","抑肝散は、神経症や不眠症のほか、脳梗塞後遺症や認知症に伴う興奮やイライラ症状の改善に用いられる","五苓散は、水分の不均衡によるむくみ、頭痛、下痢、嘔吐などに用いられる","猪苓湯は、尿量減少、排尿痛、血尿などの尿路系症状に用いられる"],answer:3,notType:!1,teach:`【解き方】
+「興奮、いらだち、怒り、神経過敏」などの肝気鬱結・肝風内動による精神症状を抑える代表的な方剤（抑肝散）を選ぶ。
+
+【必要な知識】
+* 用語の解像度
+抑肝散（ヨクカンサン）は、神経症、不眠症、小児夜泣きのほか、認知症や脳梗塞後遺症に伴うBPSD（行動・心理症状は、イライラ、焦燥感、興奮、攻撃性など）に対して高いエビデンスを持ち頻用される。
+                                    * 出題意図と背景
+高齢化社会において需要が高まっている認知症・脳血管障害の精神症状に対する漢方薬の臨床適応の知識を問う。
+                                    * 出題された内容
+脳梗塞後遺症の興奮症状を緩和する漢方処方の選択。
+                                    * よく出る誤りの形
+他の有名方剤（葛根湯は、風邪、大建中湯は、腹部冷感・腸閉塞、五苓散／猪苓湯は、水代謝異常・尿路症状）との目的適応の取り違え。
+                                    * 取り違えやすい組を比べる
+五苓散・猪苓湯は「水」の異常（浮腫・下痢・尿量異常）を改善する利水剤。抑肝散は「気・血」の変調による神経興奮を鎮める。`,phone:"「興奮、いらだち、怒り、神経過敏」などの肝気鬱結・肝風内動による精神症状を抑える代表的な方剤（抑肝散）を選ぶ。",aud:[13,12,48,14,13]},{no:69,subj:"病態",fine:"病態",label:"【第108回】問69",stem:`テーマ　医薬品情報のソースと性質
+次の選択肢のうち、正解はどれか。`,choices:["医薬品リスク管理計画（RMP）は、医薬品の開発段階から販売後まで一貫した安全対策を実施するための計画書である","重篤副作用疾患別対応マニュアルは、厚生労働省が作成した重篤な副作用の早期発見・対応のための指針である","緊急安全性情報（イエローペーパー）は、緊急かつ重大な注意喚起が必要な場合に発出される情報である","医薬品安全対策情報（DSU）は、医療用医薬品の「使用上の注意」の改訂情報等を定期的（年10回）にとりまとめた情報源である","医療用医薬品製品情報概要は、製薬企業が自社製品の適正使用のために作成するパンフレット等の解説文書である"],answer:4,notType:!1,teach:`【解き方】
+医薬品の「使用上の注意」改訂情報を定期的にとりまとめ、日本病院薬剤師会などが発行している情報源（DSU）を選択する。
+
+【必要な知識】
+* 用語の解像度
+医薬品安全対策情報（DSUは、Drug Safety Update）は、医療用医薬品の添付文書における「使用上の注意」等の改訂情報をとりまとめた冊子（Web情報）であり、日本病院薬剤師会が毎月発行している。
+                                       * 出題意図と背景
+薬剤師が日常業務で収集・活用すべき主要な医薬品情報源（DI）の名称と内容の正確な把握を問う。
+                                       * 出題された内容
+「使用上の注意」改訂情報を取りまとめた情報源の同定。
+                                       * よく出る誤りの形
+イエローペーパー（緊急安全性情報）やブルーグレー（RMP）など、緊急性や目的の異なる情報ツールとの誤認。
+                                       * 取り違えやすい組を比べる
+DSUは、定期的な使用上の注意の改訂情報のまとめ。緊急安全性情報（イエローペーパー）は、重篤な副作用発現時等に緊急に行う警告情報。`,phone:"この問題で問われているのは「医薬品情報のソースと性質」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,14,12,49,11]},{no:70,subj:"病態",fine:"病態",label:"【第108回】問70",stem:`テーマ　データの尺度分類
+次の選択肢のうち、正解はどれか。`,choices:["分類尺度（名義尺度）は、大小関係のない単なる区分やカテゴリを表す尺度である","間隔尺度は、値の差に意味があるが、絶対的なゼロ点を持たない尺度（温度など）である","名義尺度は、性別や血液型のように対象を識別・分類するための尺度である","パフォーマンスステータス（PS）は、全身状態の程度を段階的に並べた順序尺度に分類される","比例尺度（比率尺度）は、絶対的なゼロ点が存在し、値の比率にも意味がある尺度（身長、体重など）である"],answer:4,notType:!1,teach:`【解き方】
+パフォーマンスステータス（PS）は、患者の全身状態を「0 正常」「1 軽度の症状」「2 歩行可能で日中の50%以上は起居」「3 日中の50%以上は就床」「4 終日就床」のように順序関係を持った段階で評価する指標であることを理解する。
+
+【必要な知識】
+* 用語の解像度
+データ尺度には4種類ある。
+                                             1. 名義尺度は、分類のみ（血液型、性別）
+                                             2. 順序尺度は、大小・順序関係あり、間隔は均一でない（PS、がんのステージ、疼痛スコア）
+                                             3. 間隔尺度は、順序と等しい間隔（摂氏体温、西暦）
+                                             4. 比例（比率）尺度は、絶対的なゼロが存在する（身長、体重、血圧）
+                                             * 出題意図と背景
+統計解析を行う前提となる各種データの尺度分類の理解を問う。
+                                             * 出題された内容
+パフォーマンスステータス（PS）が属する尺度の同定。
+                                             * よく出る誤りの形
+数字がついていることから間隔尺度や比例尺度と勘違いする誤り。
+                                             * 取り違えやすい組を比べる
+順序尺度（PSなど）は数値の差に物理的意味はない（0と1の差と、3と4の差は同じ重みとは限らない）。間隔尺度は数値の差に等しい意味がある。`,phone:"この問題で問われているのは「データの尺度分類」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,13,12,45,13]},{no:71,subj:"法規",fine:"法規",label:"【第108回】問71",stem:`テーマ　薬剤師法第1条は、薬剤師の任務
+次の選択肢のうち、正解はどれか。`,choices:["医療の質という言葉は、薬剤師法第1条の規定文言には含まれない","地域連携という言葉は、薬剤師法第1条の規定文言には含まれない","薬剤師法第1条において、薬剤師は薬事衛生をつかさどることで「公衆衛生」の向上及び増進に寄与すると規定されている","健康サポートという言葉は、薬剤師法第1条の規定文言には含まれない","薬剤師の経済的利益という言葉は、法第1条の目的規定とは無関係である。"],answer:3,notType:!1,teach:`【解き方】
+薬剤師法第1条の条文テキストを正確に記憶し、空欄に入る理念語句を選択する。
+
+【必要な知識】
+* 用語の解像度
+薬剤師法第1条「薬剤師は、調剤、医薬品の供給その他薬事衛生をつかさどることによって、公衆衛生の向上及び増進に寄与し、もって国民の健康な生活を確保するものとする。」
+                                                * 出題意図と背景
+薬剤師の根本的な存在意義と社会的責務を定めた基本条文の理解を確認する。
+                                                * 出題された内容
+薬剤師法第1条の空欄補完。
+                                                * よく出る誤りの形
+「医療の質」や「地域連携」など近年の医療キーワードへの惑わされ。
+                                                * 取り違えやすい組を比べる
+医師法第1条（医療及び保健指導）、薬剤師法第1条（薬事衛生、公衆衛生の向上及び増進）。`,phone:"この問題で問われているのは、法規の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,14,36,16,18]},{no:72,subj:"法規",fine:"法規",label:"【第108回】問72",stem:`テーマ　日本の薬学者とその業績
+次の選択肢のうち、正解はどれか。`,choices:["モルヒネは、ドイツの薬剤師ゼルテュルナーによってアヘンから世界で初めて単離された","エフェドリンは、長井長義によって生薬マオウ（麻黄）から世界で初めて単離抽出された","アトロピンは、ベラドンナから単離されたアルカロイドであり、長井長義の業績ではない","サリチル酸は、ヤナギの皮から抽出された成分をもとに合成された歴史を持つ","コカインは、コカの葉から抽出されたアルカロイドであり、長井長義の業績ではない"],answer:2,notType:!1,teach:`【解き方】
+近代日本薬学の祖である長井長義博士が、1885年にマオウ（麻黄）から単離・結晶化したアルカロイドを特定する。
+
+【必要な知識】
+* 用語の解像度
+長井長義（ながい ながよし）は、生薬マオウから交感神経刺激作用を持つアルカロイドである「エフェドリン」を単離精製した。後に古賀賢太郎らによりエフェドリンからのメタンフェタミン合成なども行われた。
+                                                   * 出題意図と背景
+日本の薬学史における金字塔的業績と人物のマッチングを問う。
+                                                   * 出題された内容
+長井長義により単離された成分。
+                                                   * よく出る誤りの形
+ゼルテュルナーによるモルヒネ単離（1806年）やアトロピン、コカインの発見との人物的混同。
+                                                   * 取り違えやすい組を比べる
+モルヒネは、ドイツの薬剤師ゼルテュルナーがアヘンから分離。エフェドリンは、日本の長井長義が麻黄から分離。`,phone:"近代日本薬学の祖である長井長義博士が、1885年にマオウ（麻黄）から単離・結晶化したアルカロイドを特定する。",aud:[14,46,12,14,14]},{no:73,subj:"法規",fine:"法規",label:"【第108回】問73",stem:`テーマ　保健師助産師看護師法
+次の選択肢のうち、正解はどれか。`,choices:["保健師は、厚生労働大臣の免許を受けて、保健指導を行うことを業とする者である","助産師は、厚生労働大臣の免許を受けて、助産又は妊婦、じょく婦若しくは新生児の指導を行うことを業とする女性である","看護師は、厚生労働大臣の免許を受けて、傷病者若しくはじょく婦に対する療養上の世話又は診療の補助を行うことを業とする者である","介護福祉士は、専門的知識及び技術をもって、身体上又は精神上の障害がある者に対する介護を行う者である","介護支援専門員（ケアマネジャー）は、要介護者等からの相談に応じ、ケアプランの作成や調整を行う者である"],answer:3,notType:!1,teach:`【解き方】
+保健師助産師看護師法（保助看法）第5条に規定された「看護師」の定義文言そのものを確認する。
+
+【必要な知識】
+* 用語の解像度
+保助看法による定義
+                                                         * 看護師は、厚生労働大臣の免許を受けて、傷病者若しくはじょく婦に対する療養上の世話又は診療の補助を行うことを業とする者。
+                                                         * 保健師は、保健指導を行うことを業とする者。
+                                                         * 助産師は、助産又は妊婦、じょく婦若しくは新生児の指導を行うことを業とする女性。
+                                                         * 出題意図と背景
+チーム医療を構成する主要他職種の法的な定義と業務範囲の正確な理解を問う。
+                                                         * 出題された内容
+「療養上の世話又は診療の補助」を行う職種の同定。
+                                                         * よく出る誤りの形
+介護保険法や社会福祉士及び介護福祉士法に根拠を持つ職種（介護福祉士、介護支援専門員）との根拠法の混同。
+                                                         * 取り違えやすい組を比べる
+看護師の二大業務は「療養上の世話」と「診療の補助」。介護福祉士の業務は「身体上の介護」等であり「診療の補助」は含まない。`,phone:"保健師助産師看護師法（保助看法）第5条に規定された「看護師」の定義文言そのものを確認する。",aud:[16,17,37,15,15]},{no:74,subj:"法規",fine:"法規",label:"【第108回】問74",stem:`テーマ　GXPsの定義
+次の選択肢のうち、正解はどれか。`,choices:["GCPは、医薬品の臨床試験（治験）の実施に関する基準である","GLPは、医薬品の非臨床安全性試験の実施に関する基準である","GMPは、医薬品の「製造所」における製造管理及び品質管理の基準である","GQPは、医薬品の「製造販売業者」が対応すべき品質管理の基準である","GVPは、医薬品の「製造販売業者」が対応すべき製造販売後安全管理の基準である"],answer:4,notType:!1,teach:`【解き方】
+医薬品等の「品質管理（Quality）」に関する製造販売業者の遵守基準省令であるGQP（Good Quality Practice）を選択する。
+
+【必要な知識】
+* 用語の解像度
+                                                            * GQPは、品質管理の基準（製造販売業者）
+                                                            * GMPは、製造管理及び品質管理の基準（製造所・製造業者）
+                                                            * GVPは、製造販売後安全管理の基準
+                                                            * GCPは、臨床試験の実施基準
+                                                            * GLPは、非臨床試験（安全性試験）の実施基準
+                                                            * 出題意図と背景
+医薬品のライフサイクル全体を支える信頼性保証基準（GXP省令）の役割分担の正確な整理を問う。
+                                                            * 出題された内容
+製造販売業者が対応すべき品質管理基準省令の同定。
+                                                            * よく出る誤りの形
+製造所の基準である「GMP」と、製造販売業者の基準である「GQP」の取り違え。
+                                                            * 取り違えやすい組を比べる
+GQPは「製造販売業者」が市場に流通する製品全体の品質管理を行う基準。GMPは「製造工場」での製品の製造管理・品質管理の基準。`,phone:"この問題で問われているのは「GXPsの定義」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[21,16,17,31,15]},{no:75,subj:"法規",fine:"法規",label:"【第108回】問75",stem:`テーマ　ソリブジン事件
+次の選択肢のうち、正解はどれか。`,choices:["ソリブジンは、フルオロウラシル系抗悪性腫瘍薬との相互作用によりDPDを阻害し、市販直後に多数の死亡例を伴う重篤な骨髄抑制を引き起こした","サリドマイドは、催奇形性による血管新生阻害等によりアザラシ症などの胎児障害を引き起こした","クロロキンは、腎慢性疾患への使用などに伴いクロロキン網膜症を引き起こした","キノホルムは、整腸剤として使用され、亜急性脊髄視神経障害（スモンは、SMON）を引き起こした","ゲフィチニブは、分子標的薬であり、市販直後に急性肺障害・間質性肺炎が多発し社会問題となった。"],answer:1,notType:!1,teach:`【解き方】
+1993年に抗ウイルス薬ソリブジンと抗悪性腫瘍薬フルオロウラシル（5-FU）系薬の併用により、重篤な血液障害（白血球減少等）が起きて多数の患者が死亡した薬害事件を特定する。
+
+【必要な知識】
+* 用語の解像度
+ソリブジンの代謝物（ブロモビニルウラシルは、BVU）が、5-FUの代謝分解酵素であるジヒドロピリミジンデヒドロゲナーゼ（DPD）を不可逆的に阻害する。これにより5-FUの血中濃度が急激に上昇し、重篤な骨髄抑制が惹起された。
+                                                               * 出題意図と背景
+薬物相互作用に起因する代表的な薬害事件の機序と歴史的教訓の理解を問う。
+                                                               * 出題された内容
+フルオロウラシルとの相互作用で重大な薬害を起こした薬物の選択。
+                                                               * よく出る誤りの形
+他の中毒・薬害事例（サリドマイドは、催奇形性、キノホルムは、スモン病、クロロキンは、網膜症）との原因物質の誤認。
+                                                               * 取り違えやすい組を比べる
+ソリブジン事件は「薬物相互作用」が原因で起きた薬害。サリドマイドやキノホルムは単剤自体の副作用・毒性が原因となった薬害。`,phone:"この問題で問われているのは「ソリブジン事件」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[50,11,12,12,15]},{no:76,subj:"法規",fine:"法規",label:"【第108回】問76",stem:`テーマ　定義と概念
+次の選択肢のうち、正解はどれか。`,choices:["定義文における該当部分は「置換」ではない","レギュラトリーサイエンスは、科学技術の成果を人と社会との調和の上で最も望ましい姿に「調整」するための科学と定義されている","定義文における該当部分は「修飾」ではない","定義文における該当部分は「管理」ではない","定義文における該当部分は「制限」ではない"],answer:2,notType:!1,teach:`【解き方】
+第4次科学技術基本計画等に示されているレギュラトリーサイエンス（Regulatory Science）の公的定義の空欄を補完する。
+
+【必要な知識】
+* 用語の解像度
+レギュラトリーサイエンスとは、「科学技術の成果を人と社会との調和の上で最も望ましい姿に『調整』するための科学」と定義される。医薬品や医療機器等の品質、有効性および安全性評価の基準策定に直結する。
+                                                                  * 出題意図と背景
+薬学教育および薬政において極めて重要な基幹概念であるレギュラトリーサイエンスの根幹定義の理解を問う。
+                                                                  * 出題された内容
+定義文中の「調整」というキーワードの特定。
+                                                                  * よく出る誤りの形
+単なる「管理」や「制限」といった強権的なニュアンスを持つ単語への誤引。
+                                                                  * 取り違えやすい組を比べる
+レギュラトリーサイエンスは科学を単に「規制（制限・管理）する」のではなく、社会にとって最適な形に「調整する」科学である点に本質がある。`,phone:"この問題で問われているのは「定義と概念」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,37,15,17,15]},{no:77,subj:"法規",fine:"法規",label:"【第108回】問77",stem:`テーマ　審議会・諮問機関
+次の選択肢のうち、正解はどれか。`,choices:["医道審議会は、医師・歯科医師の免許取消や行政処分、薬剤師の処分（薬剤師分科会）などを審議する機関である","薬事・食品衛生審議会は、医薬品の承認審査や安全対策などを審議する機関である","国民健康保険連合会（国保連）は、市町村国保のレセプト審査支払業務などを行う組織である","中央社会保険医療協議会（中医協）は、診療報酬改定や薬価基準の改定に関する厚生労働大臣の諮問機関である","社会保険診療報酬支払基金は、被用者保険のレセプト審査及び支払業務を行う機関である"],answer:4,notType:!1,teach:`【解き方】
+診療報酬の改定や薬価の改定について、厚生労働大臣からの諮問を受けて審議・答申を行う厚生労働省の審議会（中医協）を選択する。
+
+【必要な知識】
+* 用語の解像度
+中央社会保険医療協議会（中医協は、ちゅういきょう）は、診療報酬の額、薬価基準および材料価格基準の改定などについて審議する厚生労働大臣の諮問機関である。支払い側、診療側、公益委員で構成される。
+                                                                     * 出題意図と背景
+医療経済および薬物治療コスト（薬価）の決定プロセスの中心となる組織の役割を問う。
+                                                                     * 出題された内容
+診療報酬改定の諮問先の同定。
+                                                                     * よく出る誤りの形
+審査支払機関（支払基金、国保連）や、医師・薬剤師の資格処分等を審議する審議会（医道審議会）との混同。
+                                                                     * 取り違えやすい組を比べる
+中央社会保険医療協議会（中医協）は、診療報酬や薬価の改定を審議。社会保険診療報酬支払基金は、レセプト（診療報酬請求書）の審査と支払を行う。`,phone:"この問題で問われているのは「審議会・諮問機関」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[11,11,15,48,15]},{no:78,subj:"法規",fine:"法規",label:"【第108回】問78",stem:`テーマ　費用対効果分析・QALY
+次の選択肢のうち、正解はどれか。`,choices:["患者の医療費は費用効用分析における「費用」の要素であり、QALYの内部に加味されるアウトカム指標ではない","介護に要する費用は「費用」の計算要素であり、QALYの内部指標ではない","QALY（質調整生存年）は、生存期間に患者の「生活の質（QOL）」を加味して算出する指標である","処方薬剤数はQALYの計算要素には含まれない","平均寿命自体ではなく、介入による個人の生存期間の延長とQOLの変化がQALYの算出に用いられる"],answer:3,notType:!1,teach:`【解き方】
+費用効用分析（Cost-Utility Analysis）で用いられる指標であるQALY（Quality-Adjusted Life Yearは、質調整生存年）の構成要素（生存期間 × QOL）を理解する。
+
+【必要な知識】
+* 用語の解像度
+QALYは、「完全な健康状態での1年間」を1.0とし、生存期間（年）に健康関連の「生活の質（QOL）」の重み付け（0.0〜1.0）を乗じて算出される指標である。
+                                                                        * 出題意図と背景
+薬価制度に導入されている費用対効果評価の基幹指標であるQALYの概念を問う。
+                                                                        * 出題された内容
+QALYに含まれる構成要素の特定。
+                                                                        * よく出る誤りの形
+費用（医療費・介護費）そのものをQALYの計算に組み込んでしまう誤り（費用は分子に位置し、QALYは分母のアウトカムに位置する）。
+                                                                        * 取り違えやすい組を比べる
+費用効果分析は、アウトカムを物理的単位（生存年数など）で測定。費用効用分析は、アウトカムをQOLを加味したQALYで測定。`,phone:"この問題で問われているのは「費用対効果分析・QALY」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,16,40,13,18]},{no:79,subj:"法規",fine:"法規",label:"【第108回】問79",stem:`テーマ　ビーチャムとチルドレスの生命倫理4原則
+次の選択肢のうち、正解はどれか。`,choices:["自律尊重の原則は、生命倫理の4原則に含まれる","無危害の原則は、生命倫理の4原則に含まれる","善行の原則は、生命倫理の4原則に含まれる","医学の進歩は、ビーチャムとチルドレスの生命倫理の4原則には含まれない","正義の原則は、生命倫理の4原則に含まれる"],answer:4,notType:!1,teach:`【解き方】
+Beauchamp & Childress が提唱した「生命倫理の4原則」（自律尊重原則、無危害原則、善行原則、正義原則）に含まれないものを除外する。
+
+【必要な知識】
+* 用語の解像度
+生命倫理の4原則
+                                                                              1. 自律尊重（Autonomy）は、患者の自己決定権を尊重する。
+                                                                              2. 無危害（Non-maleficence）は、患者に危害を与えない。
+                                                                              3. 善行（Beneficence）は、患者の利益になることを行う。
+                                                                              4. 正義（Justice）は、医療資源の公平な分配を行う。
+                                                                              * 出題意図と背景
+医療者が遵守すべき倫理的行動指針の根本フレームワークの正確な知識を問う。
+                                                                              * 出題された内容
+4原則に含まれない要素の特定。
+                                                                              * よく出る誤りの形
+「医学の進歩」を善行や倫理原則の一部と錯覚してしまう誤り（医学の進歩は個々の患者に対する直接の原則ではない）。
+                                                                              * 取り違えやすい組を比べる
+善行の原則（患者の利益を図る）と医学の進歩（研究的側面）は異なる。研究成果より目の前の患者の倫理的原則が優先される。`,phone:"この問題で問われているのは「ビーチャムとチルドレスの生命倫理4原則」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[19,17,16,32,16]},{no:80,subj:"法規",fine:"法規",label:"【第108回】問80",stem:`テーマ　自己表現・アサーション
+次の選択肢のうち、正解はどれか。`,choices:["ラポールとは、医療者と患者との間の信頼関係のことである","パターナリズムとは、医療者が強い立場から患者の意思に代わって決定を下す父権主義のことである","アサーションとは、他者の価値観に配慮しつつ、自分の欲求や考え、気持ちを適切に表現することである","ミラーリングとは、相手の動作や言動を鏡のように真似ることで親近感を得る技法である","コーチングとは、対話を通じて相手の潜在能力を引き出し、目標達成を支援する技法である"],answer:3,notType:!1,teach:`【解き方】
+他者の権利や価値観を尊重しつつ、自分の意見や気持ちを適切かつ誠実に伝えるコミュニケーション技法（アサーション）を選択する。
+
+【必要な知識】
+* 用語の解像度
+アサーション（Assertion）は、相手を尊重しながら、自分の考えや主張を適切に表現するコミュニケーション態度。非主張的（受動的）態度や攻撃的態度の双方を回避する。
+                                                                                 * 出題意図と背景
+患者や多職種との円滑かつ対等な関係構築に必要なコミュニケーション用語の概念を問う。
+                                                                                 * 出題された内容
+適切な自己表現スキルの名称の同定。
+                                                                                 * よく出る誤りの形
+ラポール（信頼関係）やパターナリズム（威圧的父権主義）との用語の取り違え。
+                                                                                 * 取り違えやすい組を比べる
+アサーションは、互いを尊重した対等な主張。パターナリズムは、医療者が指導的・支配的立場に立ち決定する関係。`,phone:"この問題で問われているのは「自己表現・アサーション」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,11,47,12,15]},{no:81,subj:"実務",fine:"実務",label:"【第108回】問81",stem:`テーマ　職種間コミュニケーション
+次の選択肢のうち、正解はどれか。`,choices:["各職種の専門性を尊重し理解することは、チーム医療を推進する","患者の情報を多職種間で迅速に共有することは、チーム医療を円滑にする","定期的なカンファレンスを実施することは、チーム医療の質を高める","共通の治療目標を設定することは、多職種連携を強力にする","各職種独自の略語を使用することは、他職種の誤解や情報伝達エラーを招き、チーム医療を妨げる要因となる"],answer:5,notType:!1,teach:`【解き方】
+多職種連携（Interprofessional Collaboration）において、意思疎通の齟齬や医療事故を引き起こす原因となり得る不適切な行動を識別する。
+
+【必要な知識】
+* 用語の解像度
+各職種に固有の専門用語や「独自の略語」の使用は、他職種による誤解や解釈の誤り（伝達エラー）を生むため、チーム医療を阻害する大きな要因となる。共通言語や国際標準表記を用いるべきである。
+                                                                                    * 出題意図と背景
+安全なチーム医療を提供するための情報共有における注意点の理解を問う。
+                                                                                    * 出題された内容
+チーム医療を妨げる要因の特定。
+                                                                                    * よく出る誤りの形
+独自の略語（例えば薬剤名や病名の勝手な短縮）を効率化に貢献すると勘違いする誤り。
+                                                                                    * 取り違えやすい組を比べる
+標準化された用語の使用は、チームの理解を促進する。独自の略語の使用は、チーム内の情報共有を阻害しエラーを誘発する。`,phone:"多職種連携（Interprofessional Collaboration）において、意思疎通の齟齬や医療事故を引き起こす原因となり得る不適切な行動を識別する。",aud:[14,12,17,13,44]},{no:82,subj:"実務",fine:"実務",label:"【第108回】問82",stem:`テーマ　実務操作と投与条件
+次の選択肢のうち、正解はどれか。`,choices:["脂肪乳剤は遮光カバーを必須とする製剤ではない","脂肪乳剤を他の栄養輸液製剤や薬剤と直接混合すると、凝集・乳化崩壊を起こすため混合してはならない","脂肪乳剤の粒子径は目詰まりを起こすため、通常の0.22μm輸液フィルターを通してはならない","脂肪乳剤は通常、点滴静注で行われ、シリンジポンプでの投与を必須とするものではない","脂肪乳剤は、急激な投与による副作用を避けるため、3時間以上かけてゆっくり投与する"],answer:5,notType:!1,teach:`【解き方】
+静注用脂肪乳剤（イントラリポス等）の物性的特徴（エマルションの崩壊、水滴化）および生理的影響（遊離脂肪酸上昇による代謝不全）を予防するための適切な投与速度・手技を導く。
+
+【必要な知識】
+* 用語の解像度
+20%脂肪乳剤の投与速度は、脂肪の代謝能力を考慮し「0.1g/kg/時間以下」とされており、250mL（脂肪50g）であれば体重50kgの人で最長10時間、少なくとも「3時間以上」かけてゆっくり投与する必要がある。
+注意点
+                                                                                          1. 水溶性製剤や他薬との混合は乳化崩壊（油滴分離）を起こすため原則不可。
+                                                                                          2. 輸液フィルター（0.22μm等）を通すと粒子が詰まるため使用しない（脂肪粒子径は約0.2μm）。
+                                                                                          * 出題意図と背景
+脂肪乳剤の安全管理・投与手技における禁忌事項と適正使用規定の理解を問う。
+                                                                                          * 出題された内容
+脂肪乳剤投与時の最も適切な条件の選択。
+                                                                                          * よく出る誤りの形
+他輸液への混合（NG）、輸液フィルターの使用（NGは、目詰まりを起こす）。
+                                                                                          * 取り違えやすい組を比べる
+通常の高カロリー輸液は、微粒子除去のため輸液フィルターを使用する。脂肪乳剤は、脂肪粒子がフィルターに捕捉・閉塞するためフィルターを通さない。`,phone:"静注用脂肪乳剤（イントラリポス等）の物性的特徴（エマルションの崩壊、水滴化）および生理的影響（遊離脂肪酸上昇による代謝不全）を予防するための適切な投与速度・手技を導く。",aud:[13,13,16,14,44]},{no:83,subj:"実務",fine:"実務",label:"【第108回】問83",stem:`テーマ　薬袋の記載事項
+次の選択肢のうち、正解はどれか。`,choices:["調剤した薬剤師の氏名は、薬剤師法に基づき薬袋に必ず記載しなければならない","処方した医師の氏名は、薬剤師法で定められた薬袋の必須記載事項ではない","使用上の注意は、薬袋の法的必須記載事項ではない","処方箋発行日は、処方箋の記載事項であり、薬袋の法的必須記載事項ではない","医薬品名は実務上記載されるが、薬剤師法第16条で規定された薬袋の絶対的法的記載事項ではない"],answer:1,notType:!1,teach:`【解き方】
+薬剤師法施行規則第16条により規定されている「薬袋への必須記載事項」を正しく記憶しているかを確かめる。
+
+【必要な知識】
+* 用語の解像度
+薬袋の記載事項（薬剤師法施行規則第16条）
+                                                                                                1. 患者の氏名
+                                                                                                2. 用法・用量
+                                                                                                3. 調剤年月日
+                                                                                                4. 調剤した薬局の名称及び所在地
+                                                                                                5. 調剤した薬剤師の氏名
+                                                                                                * 出題意図と背景
+調剤業務の最終製品となる薬袋の法的記載要件の正確な知識を問う。
+                                                                                                * 出題された内容
+薬袋に必ず記載しなければならない法定項目の特定。
+                                                                                                * よく出る誤りの形
+医師の氏名や医薬品名が薬剤師法上の「薬袋必須記載事項」に含まれるという勘違い（医薬品名は患者への情報提供として通常記載されるが、法第16条の絶対的記載義務規定ではない）。
+                                                                                                * 取り違えやすい組を比べる
+処方箋の記載事項は、医師氏名、処方年月日など。薬袋の記載事項は、調剤した薬剤師氏名、調剤年月日、薬局名称・所在地など。`,phone:"薬剤師法施行規則第16条により規定されている「薬袋への必須記載事項」を正しく記憶しているかを確かめる。",aud:[39,15,15,15,16]},{no:84,subj:"実務",fine:"実務",label:"【第108回】問84",stem:`テーマ　併用禁忌の組み合わせ
+次の選択肢のうち、正解はどれか。`,choices:["セベラマー塩酸塩は、リン吸着薬でありPPIと併用禁忌ではない","エンパグリフロジンは、SGLT2阻害薬でありPPIと併用禁忌ではない","アタザナビル硫酸塩は、PPIとの併用により胃内pHが上昇して胃液中溶解性が著しく低下し血中濃度が低下するため、併用禁忌である","沈降炭酸カルシウムは、PPIと併用禁忌ではない","レパグリニドは、速効型インスリン分泌促進薬でありPPIと併用禁忌ではない"],answer:3,notType:!1,teach:`【解き方】
+プロトンポンプ阻害薬（PPI）による胃内pHの上昇（アルカリ化）により、溶解性・吸収性が著しく低下して血中濃度が減少し効果が消失するため併用禁忌に指定されている薬物（アタザナビル等）を同定する。
+
+【必要な知識】
+* 用語の解像度
+抗HIV薬であるアタザナビル（レイアタッツ）やリルピビリンは、酸性環境下で溶解・吸収される。PPI（オメプラゾール、ボノプラザン等）の強固な酸分泌抑制作用により胃内pHが上昇すると、これらの薬剤の吸収が著しく低下し治療効果が得られなくなる（耐性出現のリスク）ため「併用禁忌」となっている。
+                                                                                                   * 出題意図と背景
+臨床上極めて重要な「pH変動に基づく吸収阻害」の併用禁忌組み合わせの知識を問う。
+                                                                                                   * 出題された内容
+PPIと併用禁忌の医薬品の選択。
+                                                                                                   * よく出る誤りの形
+他疾患用薬（セベラマー、エンパグリフロジン等）との明確な相互作用区分の曖昧さ。
+                                                                                                   * 取り違えやすい組を比べる
+沈降炭酸カルシウムは、PPIとの併用で吸収が低下する可能性はあるが併用禁忌ではない。アタザナビルは、著しい血中濃度低下を招くため併用禁忌である。`,phone:"この問題で問われているのは「併用禁忌の組み合わせ」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,16,36,17,14]},{no:85,subj:"実務",fine:"実務",label:"【第108回】問85",stem:`テーマ　放射性医薬品の取扱い施設・設備
+次の選択肢のうち、誤っているものはどれか。`,choices:["クリーンベンチは気流が作業者側に吹き出るため被曝の危険性があり、放射性医薬品の調製作業に使用してはならない（安全キャビネット等を用いる）","放射性医薬品の保管は、適切なシールド（鉛など）が施された専用の貯蔵設備で行わなければならない","放射性医薬品を取り扱う区域は、指定された放射線管理区域内でなければならない","調製時は、作業者の外部被ばくを低減するために鉛ガラスや鉛ブロックなどの遮蔽物を使用する","放射性医薬品の廃棄は、放射性廃棄物として定められた法規に従って処理しなければならない。"],answer:1,notType:!0,teach:`【解き方】
+放射性医薬品を調製する際、作業者への被ばく防止および外部環境への放射性物質漏洩を防止するための局所排気装置・作業環境に関する記述の誤りを抜く。
+
+【必要な知識】
+* 用語の解像度
+クリーンベンチは「奥から作業者手前方向に向かって無菌エアを吹き出す」構造であるため、放射性医薬品の調製に使用すると作業者が内部の被曝・汚染物質を直接浴びることになり危険極まりなく絶対に使用してはならない。調製は放射線管理区域内のホットラボ内に設置された「安全キャビネット」や「ドラフトチャンバー（鉛シールド付）」で行う。
+                                                                                                      * 出題意図と背景
+放射性医薬品を安全に取り扱うための設備選択と作業者の被曝防止・環境防護の原則の理解を確認する。
+                                                                                                      * 出題された内容
+放射性医薬品の調製環境に関する誤った記述の選択。
+                                                                                                      * よく出る誤りの形
+無菌操作を行うからという理由でクリーンベンチを正解（適切な環境）と誤認する形。
+                                                                                                      * 取り違えやすい組を比べる
+クリーンベンチは、風が作業者側に吹く（無菌調製用）。安全キャビネットは、風を作業者側に吐出させず吸引・循環する（抗がん剤や放射性医薬品の安全防護用）。`,phone:"放射性医薬品を調製する際、作業者への被ばく防止および外部環境への放射性物質漏洩を防止するための局所排気装置・作業環境に関する記述の誤りを抜く。",aud:[41,15,14,16,14]},{no:86,subj:"実務",fine:"実務",label:"【第108回】問86",stem:`テーマ　感染経路の分類
+次の選択肢のうち、正解はどれか。`,choices:["角化型疥癬は、極めて強い感染力を持つヒゼンダニによる「接触感染」が主経路である","クロストリディオイデス・ディフィシル感染症は、芽胞を介した「接触感染」が主経路である","流行性角結膜炎（アデノウイルス）は、眼分泌物などを介した「接触感染」が主経路である","マイコプラズマ肺炎は、患者の咳やくしゃみによる「飛沫感染」が主な感染経路である","腸管出血性大腸菌感染症（EHEC）は、汚染された飲食物を介した「経口感染」が主経路である"],answer:4,notType:!1,teach:`【解き方】
+代表的な感染症の感染経路（空気感染、飛沫感染、接触感染、経口感染）を比較整理し、飛沫感染に分類されるものを識別する。
+
+【必要な知識】
+* 用語の解像度
+飛沫感染は、咳やくしゃみなどによって放出された飛沫（5μm以上）を吸い込むことで感染する。マイコプラズマ肺炎、インフルエンザ、百日咳、風疹などが代表的である。
+                                                                                                         * 出題意図と背景
+院内感染対策において適切な防具・隔離法を選択するための各種感染症の感染経路の知識を問う。
+                                                                                                         * 出題された内容
+飛沫感染する感染症の特定。
+                                                                                                         * よく出る誤りの形
+接触感染（疥癬、C. ディフィシル、流行性角結膜炎）や経口感染との混同。
+                                                                                                         * 取り違えやすい組を比べる
+空気感染（麻疹、水痘、結核は、飛沫核5μm未満）。飛沫感染（マイコプラズマ肺炎、インフルエンザ）。`,phone:"代表的な感染症の感染経路（空気感染、飛沫感染、接触感染、経口感染）を比較整理し、飛沫感染に分類されるものを識別する。",aud:[12,15,13,44,16]},{no:87,subj:"実務",fine:"実務",label:"【第108回】問87",stem:`テーマ　透析患者への禁忌成分
+次の選択肢のうち、正解はどれか。`,choices:["ヒマシ油は、瀉下薬でありアルミニウムを含まない","アミノ安息香酸エチルは、局所麻酔作用を持つ胃腸薬成分でありアルミニウムを含まない","アルジオキサは、アルミニウムを含有する粘膜修復薬であり、透析患者ではアルミニウム脳症のリスクがあるため使用を避ける","オキセサゼインは、局所麻酔作用を有する胃腸薬成分でありアルミニウムを含まない","テプレノンは、胃粘膜保護薬でありアルミニウムを含まない"],answer:3,notType:!1,teach:`【解き方】
+透析療法を受けている患者において、アルミニウム脳症や骨軟化症を引き起こすリスクがあるため使用が禁忌（避けるべき）となっている「アルミニウム含有成分」を一般用医薬品から探す。
+
+【必要な知識】
+* 用語の解像度
+アルジオキサ（スクラルファートや合成ヒドロタルサイト等も同様）はアルミニウムを含む胃粘膜保護製剤である。透析患者ではアルミニウムの排泄障害によりアルミニウム脳症や骨病変を発症する危険があるため禁忌である。
+                                                                                                            * 出題意図と背景
+OTC医薬品の指導販売における患者基本情報（人工透析の有無）確認の重要性と禁忌成分の知識を問う。
+                                                                                                            * 出題された内容
+透析患者で服用を避けるべきOTC配合成分の同定。
+                                                                                                            * よく出る誤りの形
+他の胃腸薬成分（テプレノンやオキセサゼインなどは、アルミニウムを含まない）との構造・金属イオン含有の混同。
+                                                                                                            * 取り違えやすい組を比べる
+アルジオキサは、アルミニウムを含有（透析患者禁忌）。テプレノン／レバミピドは、アルミニウムを含まないため透析患者に使用可能。`,phone:"この問題で問われているのは「透析患者への禁忌成分」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[19,19,32,16,14]},{no:88,subj:"実務",fine:"実務",label:"【第108回】問88",stem:`テーマ　ノンエンベロープウイルスの消毒
+次の選択肢のうち、正解はどれか。`,choices:["消毒用エタノールは、ノロウイルスに対する不活化効果が不十分である","次亜塩素酸ナトリウムは、ノロウイルスに汚染されたリネン類や環境の消毒に最も適している","クロルヘキシジングルコン酸塩は、エンベロープを持たないノロウイルスには無効である","ベンザルコニウム塩化物（逆性石けん）は、ノロウイルスには効果がない","ポビドンヨードは皮膚消毒等に用いられるが、リネン類の消毒滅菌には適さない"],answer:2,notType:!1,teach:`【解き方】
+ノロウイルスのような小型ノンエンベロープウイルスに対して失活効果を示す消毒薬（次亜塩素酸ナトリウム、過酸化酢酸等）を選択する。
+
+【必要な知識】
+* 用語の解像度
+ノロウイルスは膜（エンベロープ）を持たないウイルスであるため、消毒用エタノールや塩化ベンザルコニウムなどの消毒薬には抵抗性を示す。中〜高レベル消毒薬である「次亜塩素酸ナトリウム（0.02%〜0.1%）」や加熱処理（85℃ 1分以上）が有効である。
+                                                                                                               * 出題意図と背景
+施設・病院等で頻発するノロウイルス感染症における正しい環境・リネン消毒法の知識を問う。
+                                                                                                               * 出題された内容
+ノロウイルス汚染リネンに適した消毒薬の同定。
+                                                                                                               * よく出る誤りの形
+一般細菌に有効なエタノールやクロルヘキシジン、ベンザルコニウムを選択してしまう誤り。
+                                                                                                               * 取り違えやすい組を比べる
+エンベロープあり（インフルエンザ等）は、エタノール有効。エンベロープなし（ノロ、ロタ等）は、エタノール無効、次亜塩素酸ナトリウム有効。`,phone:"この問題で問われているのは「ノンエンベロープウイルスの消毒」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,46,12,13,15]},{no:89,subj:"実務",fine:"実務",label:"【第108回】問89",stem:`テーマ　要指導医薬品の販売規制
+次の選択肢のうち、正解はどれか。`,choices:["要指導医薬品は、インターネット等の特定販売を行うことが認められていない","要指導医薬品は、配置販売業において取り扱うことはできない","要指導医薬品を販売する際、薬剤師は使用する者の年齢や他の医薬品の使用状況等を確認しなければならない","正当な理由（病状により本人が来店できない等）がある場合は、使用者本人以外の代理人への販売も認められる","要指導医薬品の情報提供および対面指導は、登録販売者ではなく薬剤師が行わなければならない"],answer:3,notType:!1,teach:`【解き方】
+医薬品医療機器等法（薬機法）における「要指導医薬品」の販売ルール（対面販売原則、購入者の年齢確認、薬剤師による情報提供義務など）を正確に評価する。
+
+【必要な知識】
+* 用語の解像度
+要指導医薬品の販売ルール
+                                                                                                                     1. インターネット等の特定販売は不可（対面販売のみ）。
+                                                                                                                     2. 配置販売は不可。
+                                                                                                                     3. 使用する者の年齢、他の医薬品の使用状況等の確認が必須である。
+                                                                                                                     4. 原則として使用者本人のみに販売するが、正当な理由があれば代理人可。
+                                                                                                                     5. 情報提供・指導を行うのは「薬剤師」に限られる。
+                                                                                                                     * 出題意図と背景
+医療用から市販化されて間もないスイッチ直後品目などが含まれる要指導医薬品の安全管理制度の理解を問う。
+                                                                                                                     * 出題された内容
+要指導医薬品の日常販売ルールにおける正しい記述の選択。
+                                                                                                                     * よく出る誤りの形
+代理人購入の絶対禁止や、年齢確認義務の有無の誤解。
+                                                                                                                     * 取り違えやすい組を比べる
+要指導医薬品は、対面販売限定、ネット販売禁止、薬剤師のみ販売・情報提供可。第1類医薬品は、ネット販売可能、薬剤師のみ販売・情報提供可。`,phone:"この問題で問われているのは「要指導医薬品の販売規制」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,16,40,14,16]},{no:90,subj:"実務",fine:"実務",label:"【第108回】問90",stem:`テーマ　腎機能に応じた薬物投与量調節
+次の選択肢のうち、正解はどれか。`,choices:["レボフロキサシン水和物は主として腎臓から排泄されるため、用法・用量を検討する上でクレアチニンクリアランス（Ccr）の確認が最も重要である","血清アルブミン値は、タンパク結合率が高い薬物（ワルファリン等）の動態に影響するが、レボフロキサシンの減量基準の主指標ではない","AST・ALT値は肝機能の指標であるが、腎排泄型薬物であるレボフロキサシンの用量調節における最重要情報ではない","血清ナトリウム値は、レボフロキサシンの用量設計の直接の基準にはならない","血小板数は、レボフロキサシンの基本用量設定における最重要パラメータではない。"],answer:1,notType:!1,teach:`【解き方】
+ニューキノロン系抗菌薬であるレボフロキサシン水和物（クラビット）の体内動態特性（腎排泄型薬物）を理解し、投与量設計に必要な臨床指標を選ぶ。
+
+【必要な知識】
+* 用語の解像度
+レボフロキサシンは投与量の大部分（約80%以上）が未変化体のまま腎臓から尿中へ排泄される「腎排泄型薬物」である。腎機能が低下している患者（Ccr低下）では血中半減期が著しく延長し副作用リスクが高まるため、クレアチニンクリアランス（Ccr）やeGFRに応じた減量や投与間隔の延長が必要である。
+                                                                                                                        * 出題意図と背景
+薬物の排泄経路と患者の臓器機能に応じた適正用量設計の必須知識を問う。
+                                                                                                                        * 出題された内容
+レボフロキサシンの用量検討に最も重要な患者情報の同定。
+                                                                                                                        * よく出る誤りの形
+肝代謝型薬物の指標（AST/ALTなど）や、関係のない血清電解質などを最重要視してしまう誤り。
+                                                                                                                        * 取り違えやすい組を比べる
+腎排泄型薬物（レボフロキサシン、バンコマイシンなど）は、Ccr・eGFRが最重要。肝代謝型薬物（テオフィリン、ワルファリンなど）は、肝機能・CYP阻害薬の併用が重要。`,phone:"この問題で問われているのは「腎機能に応じた薬物投与量調節」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[37,15,14,17,17]}]},
+{exam:109,qs:[{no:1,subj:"物化生",fine:"物理",label:"【第109回】問1",stem:`テーマ　水分子は酸素原子の孤立電子対の影響で折れ線構造をとるため、C-O結合のような単一結合の極性が相殺されず、永久双極子モーメ
+次の選択肢のうち、正解はどれか。`,choices:["ベンゼンは平面正六角形構造を有し、分子全体として高い対称性を持つため、双極子モーメントはゼロであり無極性分子である","メタンは炭素原子を中心に水素原子が配置された正四面体構造をとり、電荷の偏りが相殺されるため無極性分子である","二酸化炭素は炭素を中心とした直線状の構造をとり、2つのC=O結合による極性が互いに反対方向へ等しく働くため相殺されて無極性分子である","水は酸素原子に2対の非共有電子対が存在するため折れ線形の構造をとり、O-H結合の極性が相殺されずに残るため永久双極子モーメントを持つ","四塩化炭素は炭素を中心に塩素原子が配置された正四面体構造をとり、C-Cl結合の極性が空間的に相殺されるため無極性分子である"],answer:4,notType:!1,teach:`【解き方】
+極性共有結合を持つ分子において、分子の対称性や立体形状から偶発的な極性の相殺が起こるか否かを判断する。幾何学構造が直線状や三方平面、正四面体の場合はベクトルが相殺されて無極性（双極性モーメントがゼロ）となり、非対称な折れ線形や三角錐形の場合は永久双極子モーメントを持つ。
+
+【必要な知識】
+1. 用語の解像度
+永久双極子モーメントとは、分子内の電荷の偏りによって常時生じている極性の大きさを表す物理量である。
+2. 出題意図、背景
+分子の立体構造と電気陰性度の差から、分子全体の極性の有無を正しく判定できるかを評価する。
+3. 出題された内容
+水分子は酸素原子の孤立電子対の影響で折れ線構造をとるため、C-O結合のような単一結合の極性が相殺されず、永久双極子モーメントを持つ。
+4. よく出る誤りの形
+構造式を平面上で直線的に捉えてしまい、二酸化炭素や四塩化炭素のように極性が打ち消し合う分子と混同させる。
+5. 取り違えやすい組を比べる
+水（折れ線形は、極性あり）と二酸化炭素（直線形は、無極性）、メタン（正四面体形は、無極性）と四塩化炭素（正四面体形は、無極性）。`,phone:"極性共有結合を持つ分子において、分子の対称性や立体形状から偶発的な極性の相殺が起こるか否かを判断する。",aud:[17,18,12,39,14]},{no:2,subj:"物化生",fine:"物理",label:"【第109回】問2",stem:`テーマ　クーマシーブリリアントブルー（CBB）はタンパク質の塩基性残基や疎水性領域と非共有結合し、青色色素として視認可能にする
+次の選択肢のうち、正解はどれか。`,choices:["ニンヒドリンは、主にアミノ酸やペプチドの第一級アミンと反応して紫青色（ルーフマン紫）を呈色する検出試薬である","臭化エチジウム（EtBr）は、塩基対間に挿入（インターカレーション）することでDNAやRNAなどの核酸を検出する試薬である","o-フタルアルデヒド（OPA）は、チオール存在下で第一級アミンと反応し高感度な蛍光生成物を生じるアミノ酸分析用試薬である","フルオレセインイソチオシアネート（FITC）は、タンパク質や抗体を蛍光標識するために用いられる修飾試薬である","クーマシーブリリアントブルー（CBB）は、SDS-PAGE分離後のゲルにおいてタンパク質を非破壊的に青色着色する最も一般的な染色試薬である"],answer:5,notType:!1,teach:`【解き方】
+SDS-PAGEにおけるタンパク質の可視化に使用する試薬と、他の生体分子（核酸、アミノ酸、蛍光標識試薬など）の検出試薬を明確に識別・分離する。
+
+【必要な知識】
+1. 用語の解像度
+SDSポリアクリルアミドゲル電気泳動（SDS-PAGE）は、タンパク質を分子量に応じて分離する手法である。
+   2. 出題意図、背景
+各分析手法において用いられる特異的検出試薬の用途と対応関係の定着度を問う。
+   3. 出題された内容
+クーマシーブリリアントブルー（CBB）はタンパク質の塩基性残基や疎水性領域と非共有結合し、青色色素として視認可能にする。
+   4. よく出る誤りの形
+DNA検出試薬である臭化エチジウムや、アミノ酸検出試薬であるニンヒドリンをタンパク質ゲルの染色試薬として選択させる。
+   5. 取り違えやすい組を比べる
+クーマシーブリリアントブルー（SDS-PAGE後のタンパク質染色）と臭化エチジウム（DNAアガロースゲル染色）。`,phone:"SDS-PAGEにおけるタンパク質の可視化に使用する試薬と、他の生体分子（核酸、アミノ酸、蛍光標識試薬など）の検出試薬を明確に識別・分離する。",aud:[12,14,14,15,45]},{no:3,subj:"物化生",fine:"物理",label:"【第109回】問3",stem:`テーマ　β-壊変によって中性子が陽子に変わるため、原子番号はZからZ+1へ増加し、質量数Aは不変となる
+次の選択肢のうち、正解はどれか。`,choices:["α壊変はヘリウムの原子核を放出する壊変であり、生成する娘核種の原子番号は2減少しかつ質量数は4減少する","β-壊変では中性子が陽子と電子に変化して電子を放つため、質量数は変化せず原子番号が1増加した娘核種が生成する","β+壊変では陽子が中性子と陽電子に変化して陽電子を放つため、質量数は変化せず原子番号が1減少した娘核種が生成する","軌道電子捕獲（EC）では原子核がK殻などの軌道電子を取り込んで陽子を中性子に変えるため、質量数は変化せず原子番号が1減少する","核異性体転移（γ転移）では励起状態の原子核がγ線を放出して基底状態へ移行するため、原子番号も質量数も変化しない"],answer:2,notType:!1,teach:`【解き方】
+放射性核種の壊変様式に伴う原子番号（Z）と質量数（A）の変化ルールを正確に記憶しておく。中性子が陽子に変化するβ-壊変では、質量数が変化せず原子番号が1増加する。
+
+【必要な知識】
+1. 用語の解像度
+β-壊変は、核内の1個の中性子が陽子、電子（β-線）、および反電子ニュートリノに崩壊する現象である。
+      2. 出題意図、背景
+各種放射線壊変における原子核内部の粒子変換と、核種の数値変化（原子番号・質量数）の法則性を評価する。
+      3. 出題された内容
+β-壊変によって中性子が陽子に変わるため、原子番号はZからZ+1へ増加し、質量数Aは不変となる。
+      4. よく出る誤りの形
+β+壊変（陽子が中性子に化け、原子番号が1減少）やα壊変（原子番号2減少、質量数4減少）と混同させる。
+      5. 取り違えやすい組を比べる
+β-壊変（Zが1増加、A不変）とβ+壊変・軌道電子捕獲（Zが1減少、A不変）。`,phone:"放射性核種の壊変様式に伴う原子番号（Z）と質量数（A）の変化ルールを正確に記憶しておく。",aud:[17,38,15,13,17]},{no:4,subj:"物化生",fine:"物理",label:"【第109回】問4",stem:`テーマ　粉末X線回折パターンにおける回折角2θ
+次の選択肢のうち、正解はどれか。`,choices:["粉末X線回折パターンにおける散乱線と透過光線のなす角度は回折角2θで表され、グラフの横軸パラメータとして用いられる","θは入射X線と結晶格子面とのなす角（ブラッグ角）であり、回折パターンの横軸としては直接用いられず2θが使われる","θ/2という数値は、粉末X線回折における回折角度の幾何学的表現として用いられない","√θというパラメータは、回折パターンの横軸設定において物理的意味を持たない","sinθはブラッグの式（2d sinθ = nλ）に登場する数値処理上の関数であり、回折チャートの横軸表示値ではない"],answer:1,notType:!1,teach:`【解き方】
+粉末X線回折測定（PXRD）のプロット軸の標準的な表示形式を知識として直接引き出す。ブラッグの法則（2d sinθ = nλ）における入射角θに対し、回折角は2θとして検出器で計測される。
+
+【必要な知識】
+1. 用語の解像度
+粉末X線回折パターンは、横軸に回折角2θ（度）、縦軸に回折強度をとって記録したチャートである。
+         2. 出題意図、背景
+結晶多形の同定や結晶性の評価に用いられる分析機器のデータ表示に関する基礎的定量を把握しているかを問う。
+         3. 出題された内容
+入射光と格子面のなす角をθと定義したとき、散乱・回折される光の振れ幅（散乱角）は2θで表される。
+         4. よく出る誤りの形
+単なる格子面角度θやその三角関数値sinθを誤って横軸パラメータとして選択させる。
+         5. 取り違えやすい組を比べる
+入射角（θ）と散乱・回折角（2θ）。`,phone:"粉末X線回折測定（PXRD）のプロット軸の標準的な表示形式を知識として直接引き出す。ブラッグの法則（2d sinθ = nλ）における入射角θに対し、回折角は2θとして検出器で計測される。",aud:[45,16,12,15,12]},{no:5,subj:"物化生",fine:"物理",label:"【第109回】問5",stem:`テーマ　pKa = 4.2、C = 0.01（10^-2）のとき、pH = 1/2 × (4.2 - (-2)) = 1/2 ×
+次の選択肢のうち、正解はどれか。`,choices:["1.5という値は、0.01 mol/Lの弱酸のpHとしては酸性が強すぎ、計算結果と合致しない","弱酸のpH近似式 pH = 1/2 (pKa - log C) に pKa = 4.2 および C = 10^-2 を代入すると pH = 3.1 となり、選択肢の3.0に最も近い","4.5という値は、pKa（4.2）よりも大きく、0.01 mol/L酸性溶液の実際のpHよりも塩基側へずれている","6.0という値は、ほぼ中性付近であり、0.01 mol/L安息香酸水溶液の酸性度を表す数値として不適切である","7.5という値は塩基性領域の数値であり、弱酸の水溶液を示す値として誤りである"],answer:2,notType:!1,teach:`【解き方】
+弱酸の水溶液のpH計算公式「pH = 1/2 (pKa - log C)」を利用する。濃度C = 0.01 mol/L = 10^-2 mol/Lよりlog C = -2となるため、公式へ代入して解を導出する。
+
+【必要な知識】
+1. 用語の解像度
+一塩基弱酸の水溶液における水素イオン濃度は、[H+] = √(Ka × C) で近似され、負の常用対数をとることでpH式が導かれる。
+            2. 出題意図、背景
+解離定数pKaと初期濃度Cから弱酸性溶液のpHを迅速かつ正確に算出できる解法能力を問う。
+            3. 出題された内容
+pKa = 4.2、C = 0.01（10^-2）のとき、pH = 1/2 × (4.2 - (-2)) = 1/2 × 6.2 = 3.1。よって最も近い値は3.0である。
+            4. よく出る誤りの形
+強酸としてそのままpH = -log(0.01) = 2.0と計算したり、公式の係数1/2を掛け忘れて誤った選択肢を選ばせる。
+            5. 取り違えやすい組を比べる
+弱酸のpH計算公式「pH = 1/2 (pKa - log C)」と弱塩基のpH計算公式「pH = 14 - 1/2 (pKb - log C)」。`,phone:"濃度C = 0.01 mol/L = 10^-2 mol/Lよりlog C = -2となるため、公式へ代入して解を導出する。",aud:[13,45,14,15,13]},{no:6,subj:"物化生",fine:"化学",label:"【第109回】問6",stem:`テーマ　選択肢の中で炭素数が最も多いのはペンタン異性体（炭素数5）のペンタン、イソペンタン、ネオペンタンであり、そのうち直鎖状で
+次の選択肢のうち、正解はどれか。`,choices:["ブタン（炭素数4の直鎖）は、炭素数5のペンタン類に比べて分子量が小さく分子間力が弱いため沸点がより低い","ペンタンは炭素数5の直鎖アルカンであり、異性体の中で最も大きな表面積を持ち分子間力が強いため同圧下で沸点が最も高い","イソブタン（炭素数4の分岐）は、炭素数が4と小さく沸点はペンタンより著しく低い","イソペンタン（炭素数5の1枝分かれ）はペンタンと同分子量であるが、分岐構造により分子の表面積が小さくなり沸点がペンタンより低い","ネオペンタン（炭素数5の2枝分かれ）は最も球形に近く分子の表面積が小さいため、炭素数5の異性体の中で最も沸点が低い"],answer:2,notType:!1,teach:`【解き方】
+アルカンの沸点は、分子量（炭素数）が大きいほどファンデルワールス力が強くなって高くなる。また、同一分子量（構造異性体）で比較した場合は、分子の表面積が広く相互作用しやすい直鎖状の化合物の方が、球形に近く表面積が小さい枝分かれ化合物よりも沸点が高くなる。
+
+【必要な知識】
+1. 用語の解像度
+ファンデルワールス力は分子間に働く分散力であり、分子の幾何学的表面積と分子量に比例して増大する。
+               2. 出題意図、背景
+有機化合物の物理的性質（沸点）が、炭素鎖の長さおよび分岐度（分子形状）によってどのように変化するかという基本原理を問う。
+               3. 出題された内容
+選択肢の中で炭素数が最も多いのはペンタン異性体（炭素数5）のペンタン、イソペンタン、ネオペンタンであり、そのうち直鎖状で表面積が最大となるペンタン（CH3CH2CH2CH2CH3）が最高の沸点を示す。
+               4. よく出る誤りの形
+分岐が多いネオペンタンの方がコンパクトで沸点が高いと取り違えさせる。
+               5. 取り違えやすい組を比べる
+直鎖アルカン（表面積大→沸点高）と分岐アルカン（表面積小→沸点低）。`,phone:"アルカンの沸点は、分子量（炭素数）が大きいほどファンデルワールス力が強くなって高くなる。また、同一分子量（構造異性体）で比較した場合は、分子の表面積が広く相互作用しやすい直鎖状の化合物の方が、球形に近く表面積が小さい枝分かれ化合物よりも沸点が高くなる。",aud:[17,42,13,13,15]},{no:7,subj:"物化生",fine:"化学",label:"【第109回】問7",stem:`テーマ　三重項酸素（3O2）は基底状態（最底エネルギー状態）の酸素分子であり、反応性が低い安定な状態であるため活性酸素種には含ま
+次の選択肢のうち、正解はどれか。`,choices:["一重項酸素（1O2）は、電子のスピン状態が変化した励起状態の酸素分子であり、強い酸化力を有する活性酸素種である","三重項酸素（3O2）は基底状態の通常の酸素分子であり、反応性が著しく高められた種ではないため活性酸素種ではない","スーパーオキシドアニオンラジカル（•O2-）は、酸素分子が1電子還元を受けて生じる代表的な活性酸素種である","ヒドロキシラジカル（•OH）は、極めて高い極性と反応性を持つ最強の酸化力を持った活性酸素種である","過酸化水素（H2O2）はフリーラジカルではないものの、生体内で容易にヒドロキシラジカルへ変換される活性酸素種である"],answer:2,notType:!1,teach:`【解き方】
+活性酸素種（ROS）に該当する分子（スーパーオキシドアニオン、ヒドロキシラジカル、過酸化水素、一重項酸素）のリストを把握し、通常の大気中に存在する安定な基底状態の酸素分子（三重項酸素）を除外する。
+
+【必要な知識】
+1. 用語の解像度
+活性酸素種とは、基底状態の酸素分子よりも反応性が高められた酸素の同素体や誘導体の総称である。
+                  2. 出題意図、背景
+生体内酸化ストレスや薬物代謝に関わる活性酸素種の分類と、通常状態の酸素分子との違いを理解しているかを問う。
+                  3. 出題された内容
+三重項酸素（3O2）は基底状態（最底エネルギー状態）の酸素分子であり、反応性が低い安定な状態であるため活性酸素種には含まれない。
+                  4. よく出る誤りの形
+非ラジカル型活性酸素である過酸化水素（H2O2）や一重項酸素（1O2）を「ラジカルでないから活性酸素ではない」と錯覚させる。
+                  5. 取り違えやすい組を比べる
+三重項酸素（基底状態・活性酸素でない）と一重項酸素（励起状態・活性酸素である）。`,phone:"活性酸素種（ROS）に該当する分子（スーパーオキシドアニオン、ヒドロキシラジカル、過酸化水素、一重項酸素）のリストを把握し、通常の大気中に存在する安定な基底状態の酸素分子（三重項酸素）を除外する。",aud:[14,44,12,13,17]},{no:8,subj:"物化生",fine:"化学",label:"【第109回】問8",stem:`テーマ　シクロヘキサノンオキシムに硫酸を作用させると、炭素-炭素結合が窒素上へ移行して環が拡大し、ε-カプロラクタムを与えるベッ
+次の選択肢のうち、正解はどれか。`,choices:["シクロヘキサノンとフェニルマグネシウムブロミド（グリニャール試薬）の反応は、カルボニル炭素への有機金属試薬の求核付加反応である","シクロヘキサノールに濃硫酸を作用させてシクロヘキセンを得る反応は、酸触媒によるアルコールの脱水反応（E1脱離反応）である","シクロヘキサノンにヒドロキシルアミンを反応させてオキシムを得る反応は、水が脱離して進行する脱水縮合反応である","シクロヘキサノンオキシムに硫酸を作用させてε-カプロラクタムを得る反応は、骨格の転位を伴うベックマン転位反応である","シクロヘキサノンに水素化ホウ素ナトリウム（NaBH4）を作用させてシクロヘキサノールを得る反応は、カルボニル基の還元反応である"],answer:4,notType:!1,teach:`【解き方】
+有機反応の型（求核付加、脱水・脱離、縮合、転位、還元）を基質と生成物の骨格変化から見極める。骨格内の原子配列や環構造が再編される反応が「転位反応」である。
+
+【必要な知識】
+1. 用語の解像度
+ベックマン転位（Beckmann rearrangement）は、ケトオキシムに強酸触媒を作用させることで、アミド（環状ケトンの場合はラクタム）を生成する転位反応である。
+                     2. 出題意図、背景
+代表的な有機人名反応の反応形式（転位反応）を正確に認識できているかを問う。
+                     3. 出題された内容
+シクロヘキサノンオキシムに硫酸を作用させると、炭素-炭素結合が窒素上へ移行して環が拡大し、ε-カプロラクタムを与えるベックマン転位が進行する。
+                     4. よく出る誤りの形
+オキシムを生成する脱水縮合反応や、グリニャール試薬の求核付加反応と転位反応を混同させる。
+                     5. 取り違えやすい組を比べる
+シクロヘキサノンオキシムの生成（縮合反応）とオキシムからのラクタム生成（ベックマン転位反応）。`,phone:"有機反応の型（求核付加、脱水・脱離、縮合、転位、還元）を基質と生成物の骨格変化から見極める。",aud:[14,16,16,38,16]},{no:9,subj:"物化生",fine:"化学",label:"【第109回】問9",stem:`テーマ　第1段階はカルボカチオン中間体の生成（活性化エネルギーE1）、第2段階は塩化物イオンの求核攻撃による中間体からの生成物へ
+次の選択肢のうち、正解はどれか。`,choices:["E1は、反応物（エチレン＋塩化水素）から第1遷移状態（プロトン付加の山）までのエネルギー差であり、第1段階の活性化エネルギーである","E1 - E2は幾何学的な数値差を表すのみであり、どの過程の活性化エネルギーとも対応しない","E3は、カルボカチオン中間体（エネルギーの谷）から第2遷移状態（塩化物イオンの攻撃の山）までのエネルギー差であり、塩化物イオンが求核攻撃する第2段階の活性化エネルギーである","E2 + E3は、反応物から第2遷移状態までの全体のエネルギー差であり、第2段階単独の活性化エネルギーではない","E4は、反応物と生成物（クロロエタン）の間の全体エネルギー変化（反応熱）を示す値である"],answer:3,notType:!1,teach:`【解き方】
+多段階反応のエネルギープロファイル（反応座標とポテンシャルエネルギーの関係図）を解読する。中間体（谷）から次の遷移状態（山）までのエネルギー差が、その段階（第2段階）の活性化エネルギーとなる。
+
+【必要な知識】
+1. 用語の解像度
+活性化エネルギーとは、ある状態から遷移状態に達するまでに必要な最小のエネルギー差である。
+                        2. 出題意図、背景
+エチレンへの塩化水素の付加反応（2段階反応）のエネルギー線図から、各反応段階の活性化エネルギーの定義を正しく理解しているか検証する。
+                        3. 出題された内容
+第1段階はカルボカチオン中間体の生成（活性化エネルギーE1）、第2段階は塩化物イオンの求核攻撃による中間体からの生成物への移行（中間体のエネルギー準位から第2遷移状態の頂点までの差であるE3）である。
+                        4. よく出る誤りの形
+第2段階の活性化エネルギーを原点（反応物）からの高さ（E2 + E3）と錯覚させる。
+                        5. 取り違えやすい組を比べる
+第1段階の活性化エネルギー（E1）と第2段階の活性化エネルギー（E3）。`,phone:"この問題で問われているのは、化学の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,13,39,17,14]},{no:10,subj:"物化生",fine:"化学",label:"【第109回】問10",stem:`テーマ　ロートコンに含まれるアトロピン等の抗コリン作用により、膀胱排尿筋が緩み内括約筋が収縮するため、排尿困難や尿閉を引き起こし
+次の選択肢のうち、正解はどれか。`,choices:["ゲンノショウコはタンニン（ゲラニイン）を含有し、整腸・止瀉薬として用いられ、抗コリン作用による排尿障害への顕著な悪影響はない","センブリはセコイリドイド配糖体（スウェルチアマリン等）を含有し、苦味健胃薬として用いられる","ケツメイシはアントラキノン誘導体を含有し、緩下や整腸の目的で用いられる","ロートコンはアトロピンやスコポラミンなどの抗コリン成分を含有するため、排尿筋を弛緩させて排尿障害を悪化させる可能性が最も高い","オウバクはベルベリンを含有し、イソキノリンアルカロイドによる整腸や消炎の目的で用いられる"],answer:4,notType:!1,teach:`【解き方】
+生薬に含まれる有効成分の薬理作用（抗コリン作用など）と臨床的な禁忌・副作用（副交感神経抑制による排尿障害の悪化、前立腺肥大症患者への禁忌）を直接結びつける。
+
+【必要な知識】
+1. 用語の解像度
+ロートコン（ナス科）は、トロパンアルカロイドであるl-ヒヨスチアミンやアトロピン、スコポラミンを含有する生薬である。
+                           2. 出題意図、背景
+代表的生薬の含有成分と、副交感神経遮断作用に伴う副作用（排尿障害、目のかすみ、口渇等）の関連を問う。
+                           3. 出題された内容
+ロートコンに含まれるアトロピン等の抗コリン作用により、膀胱排尿筋が緩み内括約筋が収縮するため、排尿困難や尿閉を引き起こし排尿障害を悪化させる。
+                           4. よく出る誤りの形
+止瀉作用を持つゲンノショウコや、健胃作用を持つセンブリ等の他の生薬の適応と混同させる。
+                           5. 取り違えやすい組を比べる
+ロートコン（副交感神経遮断・抗コリン作用→排尿障害悪化）とオウバク（苦味健胃・消炎）。`,phone:"生薬に含まれる有効成分の薬理作用（抗コリン作用など）と臨床的な禁忌・副作用（副交感神経抑制による排尿障害の悪化、前立腺肥大症患者への禁忌）を直接結びつける。",aud:[16,10,13,47,14]},{no:11,subj:"物化生",fine:"生物",label:"【第109回】問11",stem:`テーマ　第8脳神経である内耳神経は、内耳の蝸牛からの音信号（聴覚）および前庭・半規管からの位置・運動信号を脳幹へ伝える
+次の選択肢のうち、正解はどれか。`,choices:["嗅覚を主に伝えるのは、第1脳神経である嗅神経である","視覚を主に伝えるのは、第2脳神経である視神経である","聴覚（および平衡感覚）を主に伝えるのは、第8脳神経である内耳神経（聴神経）である","味覚を伝えるのは、主に第7脳神経（顔面神経は、舌前2/3）および第9脳神経（舌咽神経は、舌後1/3）である","顔面などの触覚（体性感覚）を伝えるのは、第5脳神経である三叉神経である"],answer:3,notType:!1,teach:`【解き方】
+12対存在する脳神経の番号・名称・主な支配機能（感覚・運動・副交感）の対応関係を正確に整理・記憶しておく。
+
+【必要な知識】
+1. 用語の解像度
+第8脳神経（内耳神経 / 聴神経）は、蝸牛神経（聴覚）と前庭神経（平衡感覚）からなる感覚神経である。
+                              2. 出題意図、背景
+人間の特殊感覚（視覚、嗅覚、聴覚、味覚、前庭感覚）を伝達する脳神経の基礎知識を評価する。
+                              3. 出題された内容
+第8脳神経である内耳神経は、内耳の蝸牛からの音信号（聴覚）および前庭・半規管からの位置・運動信号を脳幹へ伝える。
+                              4. よく出る誤りの形
+第1脳神経（嗅神経）、第2脳神経（視神経）、第7・9脳神経（味覚）と番号を入れ替えて選ばせる。
+                              5. 取り違えやすい組を比べる
+第8脳神経（内耳神経は、聴覚・平衡感覚）と第7脳神経（顔面神経は、味覚前2/3等）・第9脳神経（舌咽神経は、味覚後1/3等）。`,phone:"12対存在する脳神経の番号・名称・主な支配機能（感覚・運動・副交感）の対応関係を正確に整理・記憶しておく。",aud:[16,15,36,15,18]},{no:12,subj:"物化生",fine:"生物",label:"【第109回】問12",stem:`テーマ　ミトコンドリアは独自のエレクトロン輸送系酵素やtRNA、rRNAをコードする独自DNAを保持している
+次の選択肢のうち、正解はどれか。`,choices:["ペルオキシソームは長鎖脂肪酸のβ酸化や過酸化水素の分解を行うが、独自DNAは有しない","ミトコンドリアは核DNAとは別に、独自の環状DNA（ミトコンドリアDNA）を保持している","リソソームは加水分解酵素を含み不要物の分解を行うが、独自DNAは有しない","ゴルジ体はタンパク質の修飾や仕分けを行うが、独自DNAは有しない","小胞体はタンパク質合成や脂質合成の場であるが、独自DNAは有しない"],answer:2,notType:!1,teach:`【解き方】
+細胞内小器官のうち、独自のDNA（環状二本鎖DNA）とリボソームを持ち、自律的に増殖可能な構造物（細胞内共生説に基づくミトコンドリアおよび葉緑体）を知識から選出する。
+
+【必要な知識】
+1. 用語の解像度
+ミトコンドリアDNA（mtDNA）は、細胞核のゲノムDNAとは独立して存在し、母系遺伝する独自の遺伝情報である。
+                                 2. 出題意図、背景
+真核細胞におけるオルガネラの機能構造と進化的背景（細胞内共生説）の定着度を問う。
+                                 3. 出題された内容
+ミトコンドリアは独自のエレクトロン輸送系酵素やtRNA、rRNAをコードする独自DNAを保持している。
+                                 4. よく出る誤りの形
+単膜系オルガネラであるペルオキシソームやリソソームが独自DNAを持つと誤認させる。
+                                 5. 取り違えやすい組を比べる
+ミトコンドリア（独自のDNAを持つ）とペルオキシソーム（脂質代謝・カタラーゼ含有だがDNAは持たない）。`,phone:"この問題で問われているのは、生物の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,38,15,13,18]},{no:13,subj:"物化生",fine:"生物",label:"【第109回】問13",stem:`テーマ　ビタミンA誘導体であるレチノイン酸は、核内受容体であるRARやRXRに結合して遺伝子発現を制御する
+次の選択肢のうち、正解はどれか。`,choices:["ナイアシン（ビタミンB3）は、NAD+やNADP+などの補酵素の前駆体となる水溶性ビタミンである","ピリドキシン（ビタミンB6）は、アミノ酸代謝の補酵素であるピリドキサールリン酸（PLP）の前駆体となる水溶性ビタミンである","パントテン酸（ビタミンB5）は、補酵素A（CoA）の構成成分となる水溶性ビタミンである","レチノール（ビタミンA）は、レチノイン酸受容体（RAR）などの核内受容体に結合するレチノイン酸の前駆体である","ビオチン（ビタミンB7）は、脱炭酸・カルボキシル化反応の補酵素として働く水溶性ビタミンである"],answer:4,notType:!1,teach:`【解き方】
+核内受容体（レチノイン酸受容体RAR、レチノイドX受容体RXRなど）のリガンドとなる生体内高分子の合成ルートと、その出発物質となる脂溶性ビタミン（ビタミンA = レチノール）を結びつける。
+
+【必要な知識】
+1. 用語の解像度
+レチノール（ビタミンA1）は、生体内で酸化されてレチノイン酸（オールトランスレチノイン酸や9-シスレチノイン酸）に代謝され、核内受容体の脂質リガンドとして機能する。
+                                    2. 出題意図、背景
+水溶性ビタミンと脂溶性ビタミンの機能差（補酵素として働くか、脂溶性シグナル分子・核内受容体リガンドとして働くか）の理解を問う。
+                                    3. 出題された内容
+ビタミンA誘導体であるレチノイン酸は、核内受容体であるRARやRXRに結合して遺伝子発現を制御する。
+                                    4. よく出る誤りの形
+補酵素として酵素反応を助ける水溶性ビタミン（ナイアシンやピリドキシン）を核内受容体の前駆体と取り違えさせる。
+                                    5. 取り違えやすい組を比べる
+レチノール（ビタミンAは、核内受容体リガンド前駆体）と水溶性ビタミン類（B群・Cは、補酵素構成成分）。`,phone:"この問題で問われているのは、生物の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,16,14,40,13]},{no:14,subj:"物化生",fine:"生物",label:"【第109回】問14",stem:`テーマ　LDLは全脂質中のコレステロール割合が最大（約50%）であり、肝臓から末梢組織へコレステロールを輸送する役割を担う
+次の選択肢のうち、正解はどれか。`,choices:["キロミクロンは小腸から吸収された小腸由来の外因性トリグリセリドを主成分とし、これを末梢へ運搬する","超低密度リポタンパク質（VLDL）は、肝臓で合成された内因性トリグリセリドを主成分とする","中間密度リポタンパク質（IDL）はVLDLからLDLへの代謝の中間体であり、トリグリセリドとコレステロールを共に含む","低密度リポタンパク質（LDL）は、組成中のコレステロール割合が最も高く、肝臓から全身の組織へコレステロールを運搬する","高密度リポタンパク質（HDL）はタンパク質割合が最も高く、末梢組織から過剰なコレステロールを回収して肝臓へ逆転送する"],answer:4,notType:!1,teach:`【解き方】
+5種のリポタンパク質（キロミクロン、VLDL、IDL、LDL、HDL）の「主要構成成分（トリグリセリドかコレステロールエステルか）」と「主たる運搬経路（外因性脂質、内因性脂質、コレステロール逆転送）」の組み合わせマトリクスから判断する。
+
+【必要な知識】
+1. 用語の解像度
+低密度リポタンパク質（LDL）は、VLDLが血中で代謝されて生じる粒子であり、コレステロールの含有率が最も高く、末梢組織へコレステロールを供給する（悪玉コレステロールと呼ばれる）。
+                                       2. 出題意図、背景
+脂質代謝におけるリポタンパク質の役割分担と、高コレステロール血症等の病態基盤に関する理解を問う。
+                                       3. 出題された内容
+LDLは全脂質中のコレステロール割合が最大（約50%）であり、肝臓から末梢組織へコレステロールを輸送する役割を担う。
+                                       4. よく出る誤りの形
+食事由来のトリグリセリドを運ぶキロミクロンや、回収役であるHDLと機能を混同させる。
+                                       5. 取り違えやすい組を比べる
+LDL（肝臓から末梢へコレステロールを運ぶ・コレステロール割合最高）とHDL（末梢から肝臓へコレステロールを引き抜く・タンパク質割合最高）。`,phone:"この問題で問われているのは、生物の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,14,17,37,15]},{no:15,subj:"物化生",fine:"生物",label:"【第109回】問15",stem:`テーマ　樹状細胞は最も強力なプロフェッショナル抗原提示細胞であり、MHCクラスIとMHCクラスIIの両方の分子を表面に高発現して
+次の選択肢のうち、正解はどれか。`,choices:["樹状細胞は、MHCクラスI分子とMHCクラスII分子の両方を高発現し、ヘルパーT細胞およびキラーT細胞へ抗原提示できる代表的な抗原提示細胞である","キラーT細胞（CD8+ T細胞）は、抗原提示を受ける側のエフェクター細胞であり、自らが抗原提示細胞として機能するわけではない","好中球は強い食作用と殺菌能を持つが、MHCクラスIIを常時発現して抗原提示を行う機能は一般的ではない","巨核球は骨髄中に存在し、血小板を産生・放出する細胞であり、抗原提示能を持たない","制御性T細胞（Treg）は免疫応答を抑制的に制御するリンパ球であり、抗原提示を行う細胞ではない"],answer:1,notType:!1,teach:`【解き方】
+抗原提示細胞（APCは、樹状細胞、マクロファージ、B細胞など）の特性を整理する。一般的な有核細胞は自己の細胞内由来抗原をMHCクラスIで提示するが、プロフェッショナル抗原提示細胞（特に樹状細胞）は外来性抗原を食作用で取り込んでMHCクラスIIに提示するだけでなく、クロスプレゼンテーション機能によってMHCクラスIにも提示できる。
+
+【必要な知識】
+1. 用語の解像度
+MHCクラスI分子はすべての有核細胞に発現しCD8+キラーT細胞に抗原提示する。MHCクラスII分子は特定の抗原提示細胞に発現しCD4+ヘルパーT細胞に抗原提示する。
+                                          2. 出題意図、背景
+獲得免疫系の始動において中心的な役割を果たす抗原提示細胞のMHC分子発現特性を評価する。
+                                          3. 出題された内容
+樹状細胞は最も強力なプロフェッショナル抗原提示細胞であり、MHCクラスIとMHCクラスIIの両方の分子を表面に高発現して抗原提示を行う。
+                                          4. よく出る誤りの形
+T細胞や無核の血球（巨核球）が抗原提示細胞であるかのような誤った選択肢を選ばせる。
+                                          5. 取り違えやすい組を比べる
+樹状細胞（MHCクラスIおよびIIの両方を発現し強力に提示）とキラーT細胞（MHC提示を受ける側のリンパ球）。`,phone:"抗原提示細胞（APCは、樹状細胞、マクロファージ、B細胞など）の特性を整理する。一般的な有核細胞は自己の細胞内由来抗原をMHCクラスIで提示するが、プロフェッショナル抗原提示細胞（特に樹状細胞）は外来性抗原を食作用で取り込んでMHCクラスIIに提示するだけでなく、クロスプレゼンテーション機能によってMHCクラスIにも提示できる。",aud:[39,12,16,17,16]},{no:16,subj:"衛生",fine:"衛生",label:"【第109回】問16",stem:`テーマ　一時点での調査により要因と疾病の関係を調べるのは横断的研究であり、時間的経過を追わないため因果関係の確定には制約がある（
+次の選択肢のうち、正解はどれか。`,choices:["症例対照研究は、対象を病気の有無で分け、過去の要因への曝露状況を比較する後向きの分析疫学研究である","縦断的研究は、対象集団を一定期間追跡し時間を追って調査する研究手法の総称（コホート研究など）である","介入研究は、研究者が治療や予防法などの介入を行い、その効果や安全性を検証する実験疫学手法である","コホート研究は、対象を要因への曝露有無で分け、将来に向かって追跡し発症率を比較する前向きの分析疫学研究である","横断的研究は、ある一時点における疾病の有無と要因の保有状況を調査し、その関連や有病率を明らかにする研究手法である"],answer:5,notType:!1,teach:`【解き方】
+疫学研究手法の分類（観察研究 vs 介入研究、横断 vs 縦断、過去の要因追跡 vs 未来の追跡）キーワードを抽出する。「一時点」「疾病の有無と要因の保有状況を同時に調査」は横断的研究の絶対的な定義である。
+
+【必要な知識】
+1. 用語の解像度
+横断的研究（Cross-sectional study）は、ある単一の時点で対象集団の要因曝露と病気の有無を同時に調査し、有病率や関連性を検討する疫学手法である。
+                                             2. 出題意図、背景
+各種疫学研究デザインの基本的概念と、調査の時間的軸組み（過去・現在・未来）の違いを区別できているかを問う。
+                                             3. 出題された内容
+一時点での調査により要因と疾病の関係を調べるのは横断的研究であり、時間的経過を追わないため因果関係の確定には制約がある（前向き・後向きの概念がない）。
+                                             4. よく出る誤りの形
+過去の曝露歴を調べる症例対照研究や、未来へ追跡するコホート研究の定義と混同させる。
+                                             5. 取り違えやすい組を比べる
+横断的研究（ある一時点・有病率）とコホート研究（要因で分けて未来へ追跡・罹患率）および症例対照研究（病気の有無で分けて過去へ遡る）。`,phone:"疫学研究手法の分類（観察研究 vs 介入研究、横断 vs 縦断、過去の要因追跡 vs 未来の追跡）キーワードを抽出する。",aud:[15,12,16,12,45]},{no:17,subj:"衛生",fine:"衛生",label:"【第109回】問17",stem:`テーマ　HPVワクチンは子宮頸がん予防を目的として予防接種法に基づく定期接種（HPVワクチンの積極的勧奨再開など）が実施されてい
+次の選択肢のうち、正解はどれか。`,choices:["ヒト単純ヘルペスウイルス（HSV）は、水疱を生じる性器ヘルペス等の原因となるが、子宮頸がんの主要要因ではなく公的予防接種もない","梅毒トレポネーマは梅毒の病原菌であり、抗菌薬で治療されるが、子宮頸がんの予防接種対象ではない","クラミジア・トラコマチスは性感染症のクラミジア感染症の原因菌であるが、子宮頸がん予防ワクチンの対象ではない","ヒトパピローマウイルス（HPV）は子宮頸がんの主なリスク要因であり、公的に予防接種が勧奨されている","淋菌は淋菌感染症の原因菌（細菌）であり、子宮頸がんの直接的な原因ではなく予防ワクチンも存在しない"],answer:4,notType:!1,teach:`【解き方】
+子宮頸がんの主因となる病原体と、公的に推奨されているHPVワクチン（ヒトパピローマウイルスワクチン）の対象感染症を結びつける。
+
+【必要な知識】
+1. 用語の解像度
+ヒトパピローマウイルス（HPVは、Human Papillomavirus）の高リスク型（16型、18型など）の持続感染が、子宮頸がん発症の主要な原因である。
+                                                2. 出題意図、背景
+がん予防のための予防接種政策および感染症要因（HPV）に関する公衆衛生知識を問う。
+                                                3. 出題された内容
+HPVワクチンは子宮頸がん予防を目的として予防接種法に基づく定期接種（HPVワクチンの積極的勧奨再開など）が実施されている。
+                                                4. よく出る誤りの形
+性感染症の起因菌である梅毒トレポネーマやクラミジア、淋菌などをがんの予防接種要因として誤選択させる。
+                                                5. 取り違えやすい組を比べる
+ヒトパピローマウイルス（子宮頸がん要因・ワクチンあり）とヒト単純ヘルペスウイルス（ヘルペス脳炎や性器ヘルペス起因ウイルス）。`,phone:"この問題で問われているのは、衛生の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,16,18,38,14]},{no:18,subj:"衛生",fine:"衛生",label:"【第109回】問18",stem:`テーマ　石綿（アスベスト）を取り扱う業務は、中皮腫や肺がん等の重篤な健康障害を引き起こすため、石綿障害予防規則等に基づき特殊健康
+次の選択肢のうち、正解はどれか。`,choices:["石綿（アスベスト）の粉じんを発散する場所における業務は、労働安全衛生法により事業者に特殊健康診断の実施が義務付けられている","重量物を取り扱う業務は腰痛予防対策指針の対象であるが、法令で義務付けられた特殊健康診断の対象業務ではない","著しく暑熱な場所における業務は熱中症予防対策が必要であるが、法令上の特殊健康診断義務業務には指定されていない","電子計算機への入力を反復して行う業務（VDT作業）は情報機器作業ガイドラインに基づく健康管理が行われるが、法定の特殊健康診断義務対象ではない","著しい騒音を発する場所における業務は騒音障害防止のためのガイドラインに基づく健康診断が推奨されるが、本問の選択肢の中で最も明確に法定義務化されているのは石綿業務である"],answer:1,notType:!1,teach:`【解き方】
+労働安全衛生法において事業者に「特殊健康診断」の実施が法的に義務付けられている特定有害業務（石綿、放射線、特定化学物質、鉛、有機溶剤等）と、一般健康診断やガイドライン指導で対応する業務を識別する。
+
+【必要な知識】
+1. 用語の解像度
+特殊健康診断は、有害な業務に従事する労働者の健康障害を防止するために、法令で指定された業務（石綿業務など）に対して義務付けられている健康診断である。
+                                                   2. 出題意図、背景
+労働衛生管理における健康管理（法定の特殊健康診断対象業務）に関する法規・知識を問う。
+                                                   3. 出題された内容
+石綿（アスベスト）を取り扱う業務は、中皮腫や肺がん等の重篤な健康障害を引き起こすため、石綿障害予防規則等に基づき特殊健康診断の実施が義務付けられている。
+                                                   4. よく出る誤りの形
+VDT作業（電子計算機入力）や重量物取り扱い作業など、ガイドラインで作業管理・健康管理が定められているものを法令上の「特殊健康診断義務業務」と混同させる。
+                                                   5. 取り違えやすい組を比べる
+石綿粉じん業務（特殊健康診断の法定義務あり）と騒音作業・VDT作業（ガイドライン等に基づく管理や健診推奨）。`,phone:"この問題で問われているのは、衛生の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[46,16,11,14,13]},{no:19,subj:"衛生",fine:"衛生",label:"【第109回】問19",stem:`テーマ　食事摂取基準の概念図における推奨量の位置づけ
+次の選択肢のうち、正解はどれか。
+
+【図の内容（言葉による定義）】
+概念図の点Aは、不足のリスクが0.025（2.5%）となる位置を指す。`,choices:["耐用上限量（UL）は、習慣的な過剰摂取による健康障害のリスクがほぼゼロである上限の摂取量であり、グラフの最も右側に位置する","食事摂取基準の概念図において、不足のリスクが0.025（2.5%）となる点Aは推奨量（RDA）を示している","目安量（AI）は、推定平均必要量が策定できない場合に十分な摂取量を維持している集団の摂取量から設定される指標であり、本概念図の確率理論曲線上には直接置かれない","推定平均必要量（EAR）は、集団内における半数の人が必要量を満たす（不足リスク0.5 = 50%）摂取量である","目標量（DG）は、生活習慣病の一次予防を目的として設定された指標であり、不足リスクの正規分布曲線とは異なる基準で設定される"],answer:2,notType:!1,teach:`【解き方】
+「日本人の食事摂取基準」における摂取量と不足・過剰リスクの概念図の曲線・数値を頭に描く。不足のリスクが50%（0.5）となる中央値が「推定平均必要量」、不足のリスクが2.5%（0.025 ほぼゼロに近く大多数を満たす）となる点が「推奨量」である。
+
+【必要な知識】
+1. 用語の解像度
+推奨量（RDAは、Recommended Dietary Allowance）は、特定の性・年齢階級に属する人々の大部分（97〜98%）が充足する量であり、推定平均必要量 ＋ (2 × 標準偏差) で算出される。
+                                                      2. 出題意図、背景
+食事摂取基準の各指標（推定平均必要量、推奨量、目安量、耐用上限量、目標量）の定義と、統計学的正規分布図上の位置づけの正確な理解を問う。
+                                                      3. 出題された内容
+不足リスクの確率が0.025（2.5%）となる位置Aは、集団の97.5%の必要量を満たす「推奨量」に該当する。
+                                                      4. よく出る誤りの形
+不足リスクが50%（0.5）である推定平均必要量（EAR）と位置Aを混同させる。
+                                                      5. 取り違えやすい組を比べる
+推奨量（不足リスク2.5%）と推定平均必要量（不足リスク50%）。`,teachTables:[{title:"食事摂取基準の指標",head:["指標","定義・位置づけ"],rows:[["推定平均必要量（EAR）","集団の半数が必要量を満たす摂取量（不足のリスク50%）"],["推奨量（RDA）","大部分（97〜98%）が充足する量（不足のリスク2.5%、推定平均必要量＋2×標準偏差）"],["目安量（AI）","推定平均必要量が策定できない場合に、十分な摂取量を維持している集団の摂取量から設定"],["耐用上限量（UL）","習慣的な過剰摂取による健康障害のリスクがほぼゼロである上限の摂取量"],["目標量（DG）","生活習慣病の一次予防を目的として設定"]]}],phone:"「日本人の食事摂取基準」における摂取量と不足・過剰リスクの概念図の曲線・数値を頭に描く。",aud:[15,43,14,14,14]},{no:20,subj:"衛生",fine:"衛生",label:"【第109回】問20",stem:`テーマ　くん煙時に発生する煙成分に含まれるホルムアルデヒドや有機酸、フェノール類が、微生物のタンパク質を凝固・変性させて殺菌・静
+次の選択肢のうち、正解はどれか。`,choices:["乾燥は、食品中の水分を除去して水分活性（Aw）を低下させることで微生物の増殖を抑制する物理的保存法である","塩蔵は、食塩を加えることで高浸透圧環境を作り出し、水分活性を下げて脱水・抑菌する保存法である","くん煙は、煙に含まれるホルムアルデヒド、フェノール類、有機酸などの殺菌・静菌作用および乾燥作用により食品の保存性を高める処理法である","冷蔵は、低温環境にすることで微生物の増殖速度や酵素反応を抑制する保存法である","糖漬は、高濃度の糖を加えて浸透圧を高め、遊離水分子を拘束して微生物の利用可能な水分を奪う保存法である"],answer:3,notType:!1,teach:`【解き方】
+食品保存法の原理と、そこで生じる特異的な化学物質（殺菌・保存成分）を対応させる。「くん煙（燻製）」の工程で木材の熱分解生成物から生じるホルムアルデヒドやフェノール類、有機酸（酢酸等）の殺菌作用を導き出す。
+
+【必要な知識】
+1. 用語の解像度
+くん煙（燻製）法は、発煙材（サクラ等の木材）を燻焼させて生じた煙（ホルムアルデヒド、フェノール類、カルボニル化合物、有機酸など）を食品に吸着させ、殺菌・脱水・抗酸化を行う保存法である。
+                                                         2. 出題意図、背景
+伝統的な食品保存技術の理化学的メカニズム（有効成分の及ぼす保存作用）を理解しているか問う。
+                                                         3. 出題された内容
+くん煙時に発生する煙成分に含まれるホルムアルデヒドや有機酸、フェノール類が、微生物のタンパク質を凝固・変性させて殺菌・静菌作用を発揮する。
+                                                         4. よく出る誤りの形
+水分の活性度（Aw）を下げる物理的処理（乾燥、塩蔵、糖漬）と、煙による化学的保存処理（くん煙）を混同させる。
+                                                         5. 取り違えやすい組を比べる
+くん煙（煙に含まれるホルムアルデヒド等の化学物質で保存性を高める）と塩蔵・糖漬（脱水・浸透圧の上昇により微生物繁殖を抑える）。`,phone:"食品保存法の原理と、そこで生じる特異的な化学物質（殺菌・保存成分）を対応させる。",aud:[14,15,44,15,12]},{no:21,subj:"衛生",fine:"衛生",label:"【第109回】問21",stem:`テーマ　メタンフェタミンは第2級アミノ基を有するためシモン反応で青色を呈する
+次の選択肢のうち、正解はどれか。`,choices:["メタンフェタミンは構造中に第2級アミノ基を持つため、シモン試薬と反応して青色を呈する（シモン反応陽性）","アンフェタミンは第1級アミノ基を持つため、第2級アミンに特異的なシモン反応では呈色（青色）しない","モルヒネの確認には、フェノール性水酸基や芳香環を利用するマルキス試薬（赤紫色に呈色）などが用いられる","コカインの確認には、チオシアン酸コバルト試薬（青色沈殿が生じる）などが用いられる","テトラヒドロカンナビノール（THC）の確認には、ファストブルーB塩試薬（赤紫色に呈色）などが用いられる"],answer:1,notType:!1,teach:`【解き方】
+覚醒剤・麻薬等の鑑識呈色反応における呈色試薬と化学構造特異性（第1級アミン vs 第2級アミンなど）を連結する。シモン反応は「第2級アミン（メタンフェタミンなど）」に反応して青色を呈する。
+
+【必要な知識】
+1. 用語の解像度
+シモン（Simon）反応は、ニトロプルシドナトリウムとアセトアルデヒドを試薬として用い、第2級アミン（メタンフェタミン、MDMA等）と反応して青色に呈色する呈色試験である。
+                                                            2. 出題意図、背景
+薬物乱用における法医化学的鑑別試薬（マルキス反応、シモン反応、サイモン反応等）の反応対象構造を正しく識別できるか問う。
+                                                            3. 出題された内容
+メタンフェタミンは第2級アミノ基を有するためシモン反応で青色を呈する。一方、アンフェタミンは第1級アミノ基を有するためシモン反応では呈色しない（マルキス反応等で識別）。
+                                                            4. よく出る誤りの形
+第1級アミンであるアンフェタミンや、モルヒネ（マルキス反応で紫赤色）、コカイン（チオシアン酸コバルトで青色錯体）と呈色試薬を混同させる。
+                                                            5. 取り違えやすい組を比べる
+メタンフェタミン（第2級アミンは、シモン反応陽性で青色）とアンフェタミン（第1級アミンは、シモン反応陰性）。`,phone:"覚醒剤・麻薬等の鑑識呈色反応における呈色試薬と化学構造特異性（第1級アミン vs 第2級アミンなど）を連結する。",aud:[42,13,13,15,17]},{no:22,subj:"衛生",fine:"衛生",label:"【第109回】問22",stem:`テーマ　遺伝毒性発がん物質は分子1個でもDNAに損傷を与え得るため閾値（無毒性量）を設定できず、数学的モデルから計算された実質安
+次の選択肢のうち、正解はどれか。`,choices:["許容一日摂取量（ADI）は、食品添加物など意図的に使用される「閾値が存在する」化学物質に対して、NOAELに安全係数をかけて設定される","耐容一日摂取量（TDI）は、環境汚染物質など非意図的に混入する「閾値が存在する」有害物質に対して設定される","実質安全量（VSD）は、閾値が存在しないとされる遺伝毒性発がん物質のリスク評価において用いられる許容リスクレベルに基づく指標である","急性参照用量（ARfD）は、化学物質が24時間以内の短い間に単回または複数回摂取された場合の健康影響に対する安全基準値である","無毒性量（NOAEL）は、毒性試験において有害影響が観察されない最大の投与量であり、閾値が存在する物質のリスク評価の出発点となる"],answer:3,notType:!1,teach:`【解き方】
+発がん物質のリスク評価において、閾値（しきいち）が存在しないとみなされる「遺伝毒性発がん物質」に適用される評価指標を知識から引き出す。閾値がない場合は実質安全量（VSDは、Virtually Safe Dose）を用い、閾値が存在する非遺伝毒性物質・毒性物質では無毒性量（NOAEL）から許容一日摂取量（ADI）や耐容一日摂取量（TDI）を算出する。
+
+【必要な知識】
+1. 用語の解像度
+実質安全量（VSD）とは、遺伝毒性発がん物質のように閾値が存在しない化学物質において、生涯にわたり摂取し続けても発がんリスクが無視できる程度（例えば10^-5〜10^-6以下）に低いとされる一日摂取量である。
+                                                               2. 出題意図、背景
+毒性学におけるリスク評価法において、「閾値あり（ADI/TDI）」と「閾値なし（VSD）」の基本的考え方の違いを評価する。
+                                                               3. 出題された内容
+遺伝毒性発がん物質は分子1個でもDNAに損傷を与え得るため閾値（無毒性量）を設定できず、数学的モデルから計算された実質安全量（VSD）が用いられる。
+                                                               4. よく出る誤りの形
+閾値が存在することを前提としたADI（意図的添加物）やTDI（非意図的汚染物質）、無毒性量（NOAEL）を遺伝毒性発がん物質の指標として選択させる。
+                                                               5. 取り違えやすい組を比べる
+遺伝毒性発がん物質（閾値なし→VSD）と非遺伝毒性発がん物質・一般的な毒物（閾値あり→NOAELからADIやTDIを算出）。`,phone:"閾値がない場合は実質安全量（VSDは、Virtually Safe Dose）を用い、閾値が存在する非遺伝毒性物質・毒性物質では無毒性量（NOAEL）から許容一日摂取量（ADI）や耐容一日摂取量（TDI）を算出する。",aud:[11,16,44,16,13]},{no:23,subj:"衛生",fine:"衛生",label:"【第109回】問23",stem:`テーマ　骨髄などの造血組織や生殖腺、腸管上皮は細胞分裂が極めて盛んで未分化な細胞を多く含むため、選択肢の中で放射線感受性が最も高
+次の選択肢のうち、正解はどれか。`,choices:["神経組織は高度に分化を終えており細胞分裂を行わないため、放射線に対する感受性は極めて低い","造血組織（骨髄）は幹細胞による分裂・増殖頻度が非常に高いため、ベルゴニー・トリボンドーの法則に従い放射線感受性が最も高い","皮膚組織（上皮）も比較的感受性は高い部類に入るが、造血組織やリンパ組織に比べると感受性は低い","筋肉組織は分化した細胞からなり細胞分裂がほとんど行われないため、放射線感受性は極めて低い","脂肪組織は代謝活動を行っているが細胞分裂は活発ではなく、放射線に対する感受性は低い"],answer:2,notType:!1,teach:`【解き方】
+放射線感度に関する「ベルゴニー・トリボンドーの法則（Bergonié-Tribondeau law）」を適用する。「未分化な細胞ほど」「細胞分裂頻度が高い細胞ほど」「将来の細胞分裂回数が長い組織ほど」放射線に対する感受性が高い。
+
+【必要な知識】
+1. 用語の解像度
+ベルゴニー・トリボンドーの法則は、各種生体組織の放射線感受性の高低を決定づける細胞生理学的原則である。
+                                                                  2. 出題意図、背景
+放射線の生体影響（確定性影響・早期障害など）における各組織の感度差を正しく理解しているか問う。
+                                                                  3. 出題された内容
+骨髄などの造血組織や生殖腺、腸管上皮は細胞分裂が極めて盛んで未分化な細胞を多く含むため、選択肢の中で放射線感受性が最も高い。
+                                                                  4. よく出る誤りの形
+高度に分化し細胞分裂をほとんど行わない神経組織や筋肉組織の感受性を高いと勘違いさせる。
+                                                                  5. 取り違えやすい組を比べる
+造血組織・リンパ組織（感受性は、極めて高）と神経組織・筋肉組織（感受性は、極めて低）。`,phone:"「未分化な細胞ほど」「細胞分裂頻度が高い細胞ほど」「将来の細胞分裂回数が長い組織ほど」放射線に対する感受性が高い。",aud:[14,40,14,14,18]},{no:24,subj:"衛生",fine:"衛生",label:"【第109回】問24",stem:`テーマ　UV-Cや短波長のUV-Bの大部分は成層圏のオゾン層で吸収されて地上には届かないため、地上で光化学オキシダント生成に寄与
+次の選択肢のうち、正解はどれか。`,choices:["遠赤外線は熱作用（振動励起）を持つ波長の長い電磁波であり、電子励起を伴う光化学オキシダント生成の反応源とはならない","近赤外線も主に熱的効果をもたらす光線であり、NO2を光分解してオキシダントを生じさせるエネルギーを持たない","可視光線は人間の視覚を刺激する光（400〜700 nm）であり、光化学反応を強く駆動する主因ではない","地上に到達する非電離放射線のうち、UV-A（長波長紫外線は、320〜400 nm）は窒素酸化物等の光分解・光化学反応を引き起こし、光化学オキシダントを生成させる主要因子である","UV-C（短波長紫外線は、280 nm未満）は強力な光化学作用を持つが、成層圏のオゾン層によって完全に吸収されるため地上には到達しない"],answer:4,notType:!1,teach:`【解き方】
+大気汚染物質である光化学オキシダント（オゾンやPANなど）の発生メカニズムを理解する。工場や自動車から排出された窒素酸化物（NOx）や炭化水素（VOC）が、地表に到達する主要な太陽紫外線である「UV-A（320〜400 nm）」を吸収して光化学反応を起こす。
+
+【必要な知識】
+1. 用語の解像度
+光化学オキシダントは、一酸化窒素や二酸化窒素、炭化水素などが太陽光に含まれる近紫外線（主にUV-A）のエネルギーを受けて光化学反応を起こし、オゾン（O3）やペルオキシアセチルナイトレート（PAN）等の強酸化性物質を生成する現象である。
+                                                                     2. 出題意図、背景
+電磁波・放射線の波長区分（UV-A, UV-B, UV-C）と、地表での光化学反応およびオゾン層による吸収の関係を評価する。
+                                                                     3. 出題された内容
+UV-Cや短波長のUV-Bの大部分は成層圏のオゾン層で吸収されて地上には届かないため、地上で光化学オキシダント生成に寄与するのは最も地上放射量の多いUV-A（一部長波長UV-B含む）である。
+                                                                     4. よく出る誤りの形
+地表に到達しない強烈なUV-C（280 nm未満）や、エネルギーの低い赤外線を選択させる。
+                                                                     5. 取り違えやすい組を比べる
+UV-A（地上に豊富に到達し光化学スモッグの原因となる）とUV-C（オゾン層で遮断され地上には届かない）。`,phone:"この問題で問われているのは、衛生の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,16,15,41,14]},{no:25,subj:"衛生",fine:"衛生",label:"【第109回】問25",stem:"下図は、環境基本法で規定されている7種類の公害（典型七公害）の種類別公害苦情件数の推移を示したものである。アに該当するのはどれか。1つ選べ。",choices:["悪臭","振動","水質汚濁","騒音","大気汚染"],answer:4,notType:!1,teach:`【解き方】
+公害基本法・環境基本法に基づく「典型七公害」（大気汚染、水質汚濁、土壌汚染、騒音、振動、地盤沈下、悪臭）における、近年の地方公共団体への「公害苦情件数」の割合データを記憶から検索する。生活騒音や工事騒音を含む「騒音」が毎年圧倒的首位（全体の3割以上）を占める。
+
+【必要な知識】
+1. 用語の解像度 公害等調整委員会が毎年発表する「公害苦情調査結果報告書」において、典型七公害の中で苦情件数が最も多いのは「騒音」、次いで「大気汚染」「悪臭」の順である。
+2. 出題意図、背景現代の環境行政における典型七公害の現状と、国民の生活環境問題の動向に関する認識を問う。
+3. 出題された内容近年の公害苦情件数推移グラフにおいて、最も上位（ア）に位置するのは身近な生活問題に直結する「騒音」である。
+4. よく出る誤りの形歴史的な大公害である「大気汚染」や「水質汚濁」が現代の苦情件数でも最多であると錯覚させる。
+5. 取り違えやすい組を比べる騒音（現代の苦情件数1位）と大気汚染（2位）、悪臭（3位）。`,phone:"公害基本法・環境基本法に基づく「典型七公害」（大気汚染、水質汚濁、土壌汚染、騒音、振動、地盤沈下、悪臭）における、近年の地方公共団体への「公害苦情件数」の割合データを記憶から検索する。",aud:[14,14,14,42,16],fig:{svg:'<svg viewBox="0 0 994 1112" role="img" aria-label="第109回 問25の図"><image href="data:image/webp;base64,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" width="994" height="1112"/></svg>'}},{no:26,subj:"薬理",fine:"薬理",label:"【第109回】問26",stem:`テーマ　バレニクリンは、α4β2ニコチン性アセチルコリン受容体部分刺激薬
+次の選択肢のうち、正解はどれか。`,choices:["シアナミドはアルデヒド脱水素酵素を阻害する抗酒薬である","ナロキソンはオピオイド受容体拮抗薬であり、オピオイド中毒の治療に用いられる","ニコチンはニコチン性アセチルコリン受容体完全刺激薬であり、ニコチン置換療法に用いられる","バレニクリンはα4β2ニコチン性アセチルコリン受容体部分刺激薬であり、禁煙補助薬として用いられる","フルマゼニルはベンゾジアゼピン受容体拮抗薬であり、ベンゾジアゼピン系薬による呼吸抑制等の解除に用いられる"],answer:4,notType:!1,teach:`【解き方】
+禁煙補助薬の作用機序に関する基本的な知識を問う問題である。受容体サブタイプと薬理作用の組み合わせを正確に記憶しているかがポイントとなる。
+
+【必要な知識】
+1. 用語の解像度
+禁煙補助薬は、ニコチン依存症の喫煙者に対して禁煙を補助する薬剤。ニコチン製剤と非ニコチン製剤（バレニクリン）がある。
+ニコチン性アセチルコリン受容体部分刺激薬は、α4β2ニコチン受容体に結合し、部分刺激薬（部分アゴニスト）として作用する。
+2. 出題意図、背景
+禁煙治療で用いられる薬剤の作用機序の区別は、頻出項目である。特にバレニクリンの「部分刺激作用」がドパミン放出を適度に維持し、切望感や離脱症状を和らげる機序の理解が問われている。
+3. 出題された内容
+バレニクリンは、α4β2ニコチン性アセチルコリン受容体部分刺激薬。
+4. よく出る誤りの形
+フルマゼニルをベンゾジアゼピン系受容体拮抗薬ではなく禁煙補助薬と取り違える。
+ナロキソンをオピオイド受容体拮抗薬ではなくアセチルコリン受容体関連と誤認する。
+5. 取り違えやすい組を比べる
+バレニクリン（α4β2ニコチン受容体部分刺激薬）とニコチン（完全刺激薬、置換療法）。
+ナロキソン（オピオイドμ受容体拮抗薬）とフルマゼニル（ベンゾジアゼピン受容体拮抗薬）。`,phone:"禁煙補助薬の作用機序に関する基本的な知識を問う問題である。受容体サブタイプと薬理作用の組み合わせを正確に記憶しているかがポイントとなる。",aud:[13,14,19,39,15]},{no:27,subj:"薬理",fine:"薬理",label:"【第109回】問27",stem:`テーマ　瞳孔、消化管、膀胱、心臓などのトーンと節遮断時の変化
+次の選択肢のうち、正解はどれか。`,choices:["心臓では副交感神経（迷走神経）が優位に働いているため、自律神経節遮断薬により副交感神経の抑止が解除され、心拍数は増加する","瞳孔括約筋は副交感神経優位に支配されているため、自律神経節遮断薬により散瞳が起こる","消化管運動は副交感神経優位に支配されているため、自律神経節遮断薬により消化管運動は抑制される","排尿筋は副交感神経支配が優位であるため、自律神経節遮断薬により排尿は抑制（尿閉）される","温熱性発汗（汗腺）は交感神経支配（節後繊維はアセチルコリン作動性）であるため、自律神経節遮断薬により発汗は抑制される"],answer:2,notType:!1,teach:`【解き方】
+自律神経節遮断薬は交感神経節と副交感神経節の両方のN1（NN）受容体を遮断する。各器官において支配的に働いている（優位な）自律神経系が取り除かれた結果、どのような反応が現れるかを推論する。
+
+【必要な知識】
+1. 用語の解像度
+自律神経節遮断薬は、自律神経節のN1受容体（NN受容体）を遮断し、交感神経系・副交感神経系双方の節後繊維への刺激伝達を抑制する薬物（ヘキサメトニウム等）。
+   2. 出題意図、背景
+自律神経節遮断薬の作用は、単にすべての機能を抑制するのではなく「日常的にどちらの神経が優位に張力（トーン）を保っているか」の裏返しとして現れるという生理学的原理の理解を問うている。
+   3. 出題された内容
+瞳孔、消化管、膀胱、心臓などのトーンと節遮断時の変化。
+瞳孔の興奮性・優位性は、瞳孔括約筋（副交感神経支配）が優位であるため、節遮断により副交感神経のトーンが消失し、散瞳が生じる。
+   4. よく出る誤りの形
+自律神経節遮断により交感神経系のみが遮断されると勘違いし、すべての器官で副交感神経優位の反応が起きると誤認する。
+   5. 取り違えやすい組を比べる
+瞳孔括約筋（副交感神経支配→節遮断で散瞳）と瞳孔散大筋（交感神経支配）。
+心臓の洞調律（副交感神経優位→節遮断で心拍数増加）と血管抵抗（交感神経優位→節遮断で血管拡張・血圧低下）。`,phone:"各器官において支配的に働いている（優位な）自律神経系が取り除かれた結果、どのような反応が現れるかを推論する。",aud:[16,36,14,17,17]},{no:28,subj:"薬理",fine:"薬理",label:"【第109回】問28",stem:`テーマ　下垂体前葉におけるドパミンD2受容体の遮断によるプロラクチン分泌抑制の解除
+次の選択肢のうち、正解はどれか。`,choices:["線条体でのドパミンD2受容体遮断は、パーキンソニズムやアカシジアなどの錐体外路症状を引き起こす","線条体でのセロトニン5-HT2A受容体遮断は、ドパミン系を解除して錐体外路症状を軽減させる","前頭前野でのドパミンD2受容体遮断は、認知機能低下や陰性症状に関連する","下垂体前葉においてプロラクチン分泌を直接抑制するのはドパミンD2受容体刺激であり、セロトニン5-HT2A受容体遮断ではない","下垂体前葉でのドパミンD2受容体を遮断することにより、ドパミンによるプロラクチン分泌抑制が解除され、高プロラクチン血症を引き起こす"],answer:5,notType:!1,teach:`【解き方】
+リスペリドンの副作用である高プロラクチン血症が、どの部位のどの受容体を遮断することによって生じるかを、解剖学的部位と受容体サブタイプの組み合わせで判断する。
+
+【必要な知識】
+1. 用語の解像度
+高プロラクチン血症は、下垂体前葉からのプロラクチン分泌が増加した状態。乳汁漏出、無月経、性機能障害などを引き起こす。
+ドパミン（DA）は、下垂体前葉からのプロラクチン分泌を抑制的に調節している（プロラクチン抑制因子として機能）。
+      2. 出題意図、背景
+非定型抗精神病薬（SDA）の薬理作用と部位特異的な副作用機序の理解を問う。
+      3. 出題された内容
+下垂体前葉におけるドパミンD2受容体の遮断によるプロラクチン分泌抑制の解除。
+      4. よく出る誤りの形
+抗精神病薬の主作用部位である「中脳-辺縁系」や副作用（錐体外路症状）部位である「黒質-線条体」と「下垂体前葉」を混同する。
+5-HT2A受容体遮断がプロラクチン分泌を高めると誤認する。
+      5. 取り違えやすい組を比べる
+下垂体前葉のD2受容体遮断（高プロラクチン血症）と黒質線条体のD2受容体遮断（錐体外路症状、EPS）。`,phone:"この問題で問われているのは「下垂体前葉におけるドパミンD2受容体の遮断によるプロラクチン分泌抑制の解除」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,12,16,16,41]},{no:29,subj:"薬理",fine:"薬理",label:"【第109回】問29",stem:`テーマ　アバタセプトは抗原提示細胞上のCD80/CD86に結合し、T細胞上のCD28との結合を競合的に阻害することでT細胞の活性
+次の選択肢のうち、正解はどれか。`,choices:["CD28はT細胞上に発現する分子であり、アバタセプトの直接の結合標的ではない。アバタセプトはCD80/CD86への結合においてCD28と競合する","CTLA-4（細胞傷害性Tリンパ球抗原-4）はアバタセプトを構成するタンパク質の一部であり、治療効果発現の標的分子そのものではない","アバタセプトは抗原提示細胞上のCD80/CD86に結合し、T細胞のCD28を介した共刺激シグナル伝達を阻害する","IL-6受容体を標的とするのはトシリズマブである","TNF-αを標的とするのはインフリキシマブやアダリムマブ、エタネルセプトなどである"],answer:3,notType:!1,teach:`【解き方】
+アバタセプトの化学構造的特徴（CTLA-4の細胞外領域とIgG1のFc領域の融合タンパク質）から、抗原提示細胞上のどの分子に結合してT細胞の共同刺激信号を阻害するかを導き出す。
+
+【必要な知識】
+1. 用語の解像度
+アバタセプトは、ヒトCTLA-4の細胞外領域とヒトIgG1のFc領域からなる融合タンパク質。
+CD80/CD86 抗原提示細胞（マクロファージやB細胞など）の表面に発現する共刺激分子。T細胞上のCD28と結合してT細胞を活性化する。
+         2. 出題意図、背景
+関節リウマチにおける生物学的製剤のターゲット分子の正確な把握。
+         3. 出題された内容
+アバタセプトは抗原提示細胞上のCD80/CD86に結合し、T細胞上のCD28との結合を競合的に阻害することでT細胞の活性化を抑制する。
+         4. よく出る誤りの形
+アバタセプト自身がCTLA-4構造を持つため、標的分子を「CTLA-4」や「CD28」と取り違える。
+         5. 取り違えやすい組を比べる
+アバタセプトの標的（CD80/CD86）と、トシリズマブの標的（IL-6受容体）、インフリキシマブ/アダリムマブの標的（TNF-α）。`,phone:"この問題で問われているのは、薬理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[11,12,48,14,15]},{no:30,subj:"薬理",fine:"薬理",label:"【第109回】問30",stem:`テーマ　メナテトレノンはγ-グルタミルカルボキシラーゼの補酵素として作用し、オステオカルシンのグルタミン酸残基のγ-カルボキシ化
+次の選択肢のうち、正解はどれか。`,choices:["メナテトレノン（ビタミンK2）は、オステオカルシンのグルタミン酸残基のγ-カルボキシ化を促進し、骨形成を促進・骨代謝を改善する","エルカトニンはウナギのカルシトニン誘導体であり、破骨細胞上のカルシトニン受容体に作用して骨吸収を抑制する","カルシトリオールは活性型ビタミンD3であり、小腸からのCa吸収促進や骨代謝調節を行う","テリパラチドは副甲状腺ホルモン（PTH）製剤であり、間欠投与により骨形成を促進する","イプリフラボンはエストロゲン様作用等により骨吸収を抑制するフラボン誘導体である"],answer:1,notType:!1,teach:`【解き方】
+骨質改善・骨粗鬆症治療薬のなかで、ビタミンK2製剤であるメナテトレノンの固有の作用機序（γ-グルタミルカルボキシラーゼのコファクター）を特定する。
+
+【必要な知識】
+1. 用語の解像度
+オステオカルシンは、骨形成指標となる非コラーゲン性タンパク質。γ-カルボキシ化（Gla化）されることでカルシウムイオンやヒドロキシアパタイトへの結合能を得る。
+メナテトレノンは、ビタミンK2製剤。
+            2. 出題意図、背景
+骨粗鬆症治療薬の多様な作用機序の識別。
+            3. 出題された内容
+メナテトレノンはγ-グルタミルカルボキシラーゼの補酵素として作用し、オステオカルシンのグルタミン酸残基のγ-カルボキシ化を促進する。
+            4. よく出る誤りの形
+活性型ビタミンD3製剤（カルシトリオール）とビタミンK2製剤（メナテトレノン）の作用機序の混同。
+            5. 取り違えやすい組を比べる
+メナテトレノン（γ-カルボキシ化促進）とエルカトニン（カルシトニン誘導体、破骨細胞の機能抑制・鎮痛作用）。`,phone:"この問題で問われているのは、薬理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[42,14,17,13,14]},{no:31,subj:"薬理",fine:"薬理",label:"【第109回】問31",stem:`テーマ　リオシグアトの可溶性グアニル酸シクラーゼ（sGC）刺激作用
+次の選択肢のうち、正解はどれか。`,choices:["アルプロスタジルはプロスタグランジンE1（PGE1）製剤であり、EP受容体を刺激して血管拡張作用を示す","シルデナフィルはPDE5を選択的に阻害し、cGMP分解を抑制することで血管拡張作用を示す","ベラプロストはプロスタグランジンI2（PGI2）誘導体であり、IP受容体を刺激して血管拡張作用を示す","リオシグアトは可溶性グアニル酸シクラーゼ（sGC）を直接刺激し、cGMPの産生を増加させることで血管拡張作用を示す","マシテンタンはエンドセリン受容体拮抗薬であり、エンドセリン-1による血管収縮を抑制する"],answer:4,notType:!1,teach:`【解き方】
+肺高血圧症治療薬などの血管拡張薬において、可溶性グアニル酸シクラーゼ（sGC）を直接刺激する薬剤を選択する。
+
+【必要な知識】
+1. 用語の解像度
+可溶性グアニル酸シクラーゼ（sGC）は、一酸化窒素（NO）の受容体として機能し、GTPからcGMPを生成する酵素。
+リオシグアトは、可溶性グアニル酸シクラーゼ（sGC）刺激薬。内因性NOに対するsGCの感度を高めるとともに、NO非依存的にsGCを直接刺激する。
+               2. 出題意図、背景
+肺高血圧症治療薬における異なる作用機序（PGI2誘導体、PDE5阻害薬、sGC刺激薬、エンドセリン受容体拮抗薬）の判別。
+               3. 出題された内容
+リオシグアトの可溶性グアニル酸シクラーゼ（sGC）刺激作用。
+               4. よく出る誤りの形
+cGMP分解を阻害するホスホジエステラーゼ5（PDE5）阻害薬（シルデナフィル）と、cGMP生成を促進するsGC刺激薬（リオシグアト）の混同。
+               5. 取り違えやすい組を比べる
+リオシグアト（sGC刺激）とシルデナフィル（PDE5阻害）、マシテンタン（エンドセリン受容体拮抗）。`,phone:"この問題で問われているのは「リオシグアトの可溶性グアニル酸シクラーゼ（sGC）刺激作用」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[11,15,14,46,14]},{no:32,subj:"薬理",fine:"薬理",label:"【第109回】問32",stem:`テーマ　トラネキサム酸によるプラスミンのフィブリン結合阻害（繊溶抑制）
+次の選択肢のうち、正解はどれか。`,choices:["フィトナジオンはビタミンK1製剤であり、肝臓での血液凝固因子の合成を促進する","プロタミンは硫酸ヘパリンの中和薬（ヘパリンの負電荷に結合）である","トラネキサム酸はプラスミンやプラスミノゲンのリジン結合部位に結合し、プラスミンのフィブリンへの結合を抗阻害して繊溶運動を抑制する","ヘモコアグラーゼはトロンビン様作用を示し、フィブリノゲンからフィブリンモノマーを生成させる","カルバゾクロムスルホン酸は毛細血管の抵抗性を高め、血管透過性を抑制して止血作用を示す"],answer:3,notType:!1,teach:`【解き方】
+抗フィブリン溶解薬（止血薬）の代表であるトラネキサム酸の分子レベルでの作用機構を把握しているかを問う問題である。
+
+【必要な知識】
+1. 用語の解像度
+プラスミンは、フィブリンを分解（繊溶）する酵素。
+トラネキサム酸は、抗プラスミン薬。プラスミンおよびプラスミノゲンのリジン結合部位（LBS）に結合し、フィブリンへの結合を阻害する。
+                  2. 出題意図、背景
+止血薬の作用部位・機序の区別。
+                  3. 出題された内容
+トラネキサム酸によるプラスミンのフィブリン結合阻害（繊溶抑制）。
+                  4. よく出る誤りの形
+血液凝固因子活性化薬（ヘモコアグラーゼ等）やビタミンK製剤（フィトナジオン）の機序との誤認。
+                  5. 取り違えやすい組を比べる
+トラネキサム酸（プラスミンのフィブリン結合阻害）とカルバゾクロムスルホン酸（毛細血管抵抗性増大・透過性抑制）。`,phone:"この問題で問われているのは「トラネキサム酸によるプラスミンのフィブリン結合阻害（繊溶抑制）」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,15,48,11,11]},{no:33,subj:"薬理",fine:"薬理",label:"【第109回】問33",stem:`テーマ　メフルシドの遠位尿細管におけるNa+-Cl-共輸送体阻害作用
+次の選択肢のうち、正解はどれか。`,choices:["心房性ナトリウム利尿ペプチド（ANP）受容体刺激作用を持つ利尿薬にはカルペリチドがある","バソプレシンV2受容体遮断作用を持つ利尿薬にはトノバプタンやモバプタン、サムスカ（トルバプタン）がある","上皮性Na+チャネル（ENaC）遮断作用を持つ利尿薬にはトリアムテレンやアミロライドがある","メフルシドはチアジド類似利尿薬であり、遠位尿細管でのNa+-Cl-共輸送体を阻害して利尿作用を示す","Na+-K+-2Cl-共輸送体（NKCC2）阻害作用を持つのはフロセミドなどのループ利尿薬である"],answer:4,notType:!1,teach:`【解き方】
+利尿薬の分類問題である。メフルシドがチアジド類似利尿薬（非チアジド系）であり、チアジド系利尿薬と同様の輸送体阻害作用を持つことを思い浮かべる。
+
+【必要な知識】
+1. 用語の解像度
+メフルシドは、チアジド類似（非チアジド系）利尿薬。
+Na+-Cl-共輸送体（NCC）は、遠位尿細管管腔側に存在し、Na+とCl-の再吸収を担う。
+                     2. 出題意図、背景
+利尿薬の作用部位とターゲット輸送体/受容体の知識の整理。
+                     3. 出題された内容
+メフルシドの遠位尿細管におけるNa+-Cl-共輸送体阻害作用。
+                     4. よく出る誤りの形
+メフルシドをループ利尿薬（Na+-K+-2Cl-共輸送体阻害）やカリウム保持性利尿薬（上皮性Na+チャネル遮断）と取り違える。
+                     5. 取り違えやすい組を比べる
+チアジド系・チアジド類似薬（Na+-Cl-共輸送体阻害は、遠位尿細管）とループ利尿薬（Na+-K+-2Cl-共輸送体阻害は、ヘンレループ粗大上行脚）。`,phone:"この問題で問われているのは「メフルシドの遠位尿細管におけるNa+-Cl-共輸送体阻害作用」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,16,15,42,13]},{no:34,subj:"薬理",fine:"薬理",label:"【第109回】問34",stem:`テーマ　ウメクリジニウムのアセチルコリンM3受容体遮断による気管支収縮抑制作用
+次の選択肢のうち、正解はどれか。`,choices:["ホスホジエステラーゼ（PDE）阻害作用を示す気管支拡張薬の代表はテオフィリンやアミノフィリンである","アデノシンA1受容体遮断作用を併せ持つ気管支拡張薬はテオフィリンである","アドレナリンβ2受容体刺激作用を持つのはサルメテロールやインダカテロール、ビランテロールなどである","ウメクリジニウムは長時間作用性抗コリン薬（LAMA）であり、気管支平滑筋のアセチルコリンM3受容体を遮断して気管支収縮を抑制する","エラスターゼ阻害作用を示すのはシベレスタット（急性肺障害治療薬）である"],answer:4,notType:!1,teach:`【解き方】
+気管支喘息およびCOPDの治療薬であるウメクリジニウム（長時間作用性抗コリン薬は、LAMA）の薬理分類・受容体作用を問う問題である。
+
+【必要な知識】
+1. 用語の解像度
+ウメクリジニウムは、長時間作用性吸入抗コリン薬（LAMA）。
+M3受容体は、気管支平滑筋に存在し、アセチルコリンにより刺激されると気管支収縮を引き起こす。
+                        2. 出題意図、背景
+COPD治療における吸入抗コリン薬（LAMA）および吸入β2刺激薬（LABA）の明確な区別。
+                        3. 出題された内容
+ウメクリジニウムのアセチルコリンM3受容体遮断による気管支収縮抑制作用。
+                        4. よく出る誤りの形
+ウメクリジニウムの語尾からアドレナリン受容体関連薬と誤認する。
+                        5. 取り違えやすい組を比べる
+ウメクリジニウム（M3遮断は、LAMA）とビランテロール（β2刺激は、LABA）、テオフィリン（PDE阻害/アデノシン受容体遮断）。`,phone:"この問題で問われているのは「ウメクリジニウムのアセチルコリンM3受容体遮断による気管支収縮抑制作用」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,13,14,45,14]},{no:35,subj:"薬理",fine:"薬理",label:"【第109回】問35",stem:`テーマ　トリメブチンのオピオイドμ（およびκ）受容体刺激作用
+次の選択肢のうち、正解はどれか。`,choices:["ドパミンD2受容体遮断作用により消化管運動を促進するのはドンペリドンやメトクロプラミド、イトプリドなどである","コリンエステラーゼ阻害作用を併せ持ち消化管運動を促進するのはイトプリドやアコチアミドなどである","アセチルコリンM3受容体を直接刺激するのはアセクリジンやベサニコールである","セロトニン5-HT4受容体刺激作用により消化管運動を促進するのはモサプリドである","トリメブチンは消化管壁内のオピオイド受容体（μ、κ）に刺激的に作用し、消化管運動を双方向に調節する"],answer:5,notType:!1,teach:`【解き方】
+トリメブチンの「消化管運動調整作用」という独特な特徴（消化管運動亢進・抑制の両方向へ働く）が、どの受容体を介しているかを知識として引き出す。
+
+【必要な知識】
+1. 用語の解像度
+トリメブチンは、消化管運動調律薬。消化管内線維アセチルコリン・ドパミン・オピオイド系に作用するが、主たる機序は消化管のオピオイド受容体（μ、κ）刺激。
+消化管運動調整は、消化管運動低下時にはアセチルコリン遊離を促進し、亢進時にはアセチルコリン遊離を抑制する。
+                           2. 出題意図、背景
+機能性消化管障害治療薬におけるトリメブチンの特異な作用機構の理解。
+                           3. 出題された内容
+トリメブチンのオピオイドμ（およびκ）受容体刺激作用。
+                           4. よく出る誤りの形
+イトプリド（D2遮断＋AChE阻害）やモサプリド（5-HT4刺激）の機序と混同する。
+                           5. 取り違えやすい組を比べる
+トリメブチン（オピオイド受容体刺激）、モサプリド（5-HT4受容体刺激）、イトプリド（D2受容体遮断＋AChE阻害）。`,phone:"この問題で問われているのは「トリメブチンのオピオイドμ（およびκ）受容体刺激作用」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,13,16,15,39]},{no:36,subj:"薬理",fine:"薬理",label:"【第109回】問36",stem:`テーマ　ロミタピドのMTP阻害作用
+次の選択肢のうち、正解はどれか。`,choices:["エゼチミブは小腸の小腸コレステロールトランスポーター（NPC1L1）を阻害し、コレステロール吸収を抑制する","エボロクマブはPCSK9に対するモノクローナル抗体であり、LDLRの分解を抑制して血中LDLコレステロールを低下させる","ロミタピドはミクロソームトリグリセリド転送タンパク質（MTP）を阻害し、VLDLやカイロミクロンの形成を抑制する","アトルバスタチンはHMG-CoA還元酵素を阻害し、コレステロールの合成を抑制する","ペマフィブラートはPPARαを選択的に刺激し、トリグリセリド低下作用を示す"],answer:3,notType:!1,teach:`【解き方】
+脂質異常症治療薬の中で「ミクロソームトリグリセリド転送タンパク質（MTP）阻害」という新規かつ特徴的な作用機序を持つ薬剤を選び出す。
+
+【必要な知識】
+1. 用語の解像度
+ミクロソームトリグリセリド転送タンパク質（MTP）は、小腸および肝臓において、アポB含有リポタンパク質（VLDLやカイロミクロン）の形成・分泌に必要なタンパク質。
+ロミタピドは、MTP阻害薬。高コレステロール血症（特にホモ接合体家族性高コレステロール血症）の治療に用いられる。
+                              2. 出題意図、背景
+家族性高コレステロール血症などで用いられる特殊な機序の脂質異常症治療薬の理解。
+                              3. 出題された内容
+ロミタピドのMTP阻害作用。
+                              4. よく出る誤りの形
+NPC1L1阻害薬（エゼチミブ）やPCSK9阻害薬（エボロクマブ）と混同する。
+                              5. 取り違えやすい組を比べる
+ロミタピド（MTP阻害）、エゼチミブ（小腸コレステロールトランスポーターNPC1L1阻害）、エボロクマブ（PCSK9阻害抗体）。`,phone:"この問題で問われているのは「ロミタピドのMTP阻害作用」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,14,45,12,16]},{no:37,subj:"薬理",fine:"薬理",label:"【第109回】問37",stem:`テーマ　オクトレオチドのソマトスタチン受容体刺激作用と消化管ホルモン産生腫瘍への応用
+次の選択肢のうち、正解はどれか。`,choices:["オクトレオチドはソマトスタチン受容体を刺激し、消化管ホルモン産生腫瘍に伴う諸症状（消化管ホルモンの過剰分泌による症状）を改善する","ソマトレリンは成長ホルモン放出ホルモン（GHRH）誘導体であり、下垂体前葉からのGH分泌を促進する（診断用）","ソマトロピンはヒト成長ホルモン（GH）製剤であり、成長ホルモン分泌不全性低身長症などの治療に用いられる","プロチレリンは甲状腺刺激ホルモン放出ホルモン（TRH）誘導体であり、TSHやプロラクチンの分泌を促進する","ペグビソマントは成長ホルモン（GH）受容体拮抗薬であり、先端巨大症の治療に用いられる"],answer:1,notType:!1,teach:`【解き方】
+ソマトスタチン誘導体・関連薬の名称（オクトレオチド等）と、それぞれの適応や受容体作用（刺激か拮抗か）を整理して判断する。
+
+【必要な知識】
+1. 用語の解像度
+ソマトスタチンは、下垂体前葉ホルモン（GHなど）や胃腸ホルモンの分泌を汎用に抑制するペプチド。
+オクトレオチドは、ソマトスタチン持続性誘導体。ソマトスタチン受容体を刺激し、成長ホルモンや各種消化管ホルモン（インスリノーマ、ガストリノーマ等）の分泌を抑制する。
+                                 2. 出題意図、背景
+下垂体・内分泌系ペプチド製剤の作用と適応の正確な把握。
+                                 3. 出題された内容
+オクトレオチドのソマトスタチン受容体刺激作用と消化管ホルモン産生腫瘍への応用。
+                                 4. よく出る誤りの形
+ソマトレリン（GH放出ホルモン）やソマトロピン（GH製剤）、ペグビソマント（GH受容体拮抗薬）との混同。
+                                 5. 取り違えやすい組を比べる
+オクトレオチド（ソマトスタチン受容体刺激）とペグビソマント（GH受容体拮抗薬）。`,phone:"この問題で問われているのは「オクトレオチドのソマトスタチン受容体刺激作用と消化管ホルモン産生腫瘍への応用」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[43,16,15,12,14]},{no:38,subj:"薬理",fine:"薬理",label:"【第109回】問38",stem:`テーマ　アプレミラストのPDE4阻害による抗炎症作用
+次の選択肢のうち、正解はどれか。`,choices:["マキサカルシトールは活性型ビタミンD3誘導体であり、表皮細胞の増殖抑制および分化誘導作用を示す","エトレチナートは合成レチノイド（ビタミンA誘導体）であり、レチノイン酸受容体に結合して表皮角化を正常化する","アプレミラストはPDE4を選択的に阻害して細胞内cAMP濃度を高め、炎症性サイトカインの産生を抑制する","セクキヌマブはヒト型抗IL-17Aモノクローナル抗体である","ブロダルマブはヒト型抗IL-17受容体Aモノクローナル抗体である"],answer:3,notType:!1,teach:`【解き方】
+尋常性乾癬治療薬の中から、「PDE4阻害」という低分子の経口治療薬（アプレミラスト）の作用機序を選択する。
+
+【必要な知識】
+1. 用語の解像度
+PDE4（ホスホジエステラーゼ4）は、免疫細胞・炎症細胞内に多く存在し、cAMPを分解する酵素。
+アプレミラストは、小分子経口PDE4阻害薬。細胞内cAMPを上昇させ、TNF-α、IL-23、IL-17等の炎症性サイトカインの産生を抑える。
+                                    2. 出題意図、背景
+乾癬治療薬（外用ビタミンD3誘導体、レチノイド、生物学的製剤、経口PDE4阻害薬）の分類と標的の理解。
+                                    3. 出題された内容
+アプレミラストのPDE4阻害による抗炎症作用。
+                                    4. よく出る誤りの形
+抗IL-17A抗体（セクキヌマブ）や抗IL-17受容体A抗体（ブロダルマブ）などの生物学的製剤の機序と混同する。
+                                    5. 取り違えやすい組を比べる
+アプレミラスト（経口PDE4阻害薬）とマキサカルシトール（外用ビタミンD3誘導体）、セクキヌマブ（抗IL-17A抗体）。`,phone:"この問題で問われているのは「アプレミラストのPDE4阻害による抗炎症作用」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,16,43,12,15]},{no:39,subj:"薬理",fine:"薬理",label:"【第109回】問39",stem:`テーマ　ニューキノロン系抗菌薬の作用機序（DNAジャイレースおよびトポイソメラーゼIVの阻害）
+次の選択肢のうち、正解はどれか。`,choices:["構造式はニューキノロン系抗菌薬（シプロフロキサシン等）を示しており、DNAジャイレースおよびトポイソメラーゼIVを阻害して細菌のDNA複製を抑制する","テトラサイクリン系抗菌薬は4つの六員環が縮合した骨格を持ち、30Sリボソームに結合してタンパク質合成を阻害する","アミノグリコシド系抗菌薬はアミノ糖とアミノシクロトールが結合した構造を持ち、30Sリボソームに結合してタンパク質合成を阻害する","ペネム系/ペニシリン系抗菌薬はβ-ラクタム環を持ち、細胞壁合成（ペプチドグリカン合成）を阻害する","マクロライド系抗菌薬は大環状ラクトン環を持ち、50Sリボソームに結合してタンパク質合成を阻害する"],answer:1,notType:!1,teach:`【解き方】
+問題文に示された構造式（キノロン骨格、6位フッ素、3位カルボキシ基）と「DNAジャイレースおよびトポイソメラーゼIV阻害」という特徴から、ニューキノロン系抗菌薬（シプロフロキサシンなど）を同定する。
+
+【必要な知識】
+1. 用語の解像度
+DNAジャイレース（細菌のトポイソメラーゼII）/トポイソメラーゼIVは、細菌のDNA複製時に超コイル構造を解消する必須酵素。
+ニューキノロン系抗菌薬は、1,4-ジヒドロ-4-オキソキノリン-3-カルボン酸の6位にフッ素原子（F）を導入した骨格を持ち、両酵素を阻害する。
+                                       2. 出題意図、背景
+化学構造の基本骨格と作用機序の結び付け。
+                                       3. 出題された内容
+6位にフッ素（F）、3位にカルボキシ基（COOH）、4位にオキソ基（=O）を持つキノロン骨格構造と、DNAジャイレース/トポイソメラーゼIV阻害。
+                                       4. よく出る誤りの形
+他系統の抗生物質の基本骨格（β-ラクタム環、テトラサイクリン骨格、アミノグリコシド糖鎖、マクロライド環）と見誤る。
+                                       5. 取り違えやすい組を比べる
+ニューキノロン系（DNAジャイレース/トポイソメラーゼIV阻害）とリファンピシン（RNAポリメラーゼ阻害）。`,phone:"この問題で問われているのは、薬理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[40,15,17,14,14]},{no:40,subj:"薬理",fine:"薬理",label:"【第109回】問40",stem:`テーマ　ビンクリスチンのチュブリン結合・微小管重合阻害作用
+次の選択肢のうち、正解はどれか。`,choices:["シスプラチンはプラチナ（白金）製剤であり、DNA鎖間または鎖内に架橋を形成してDNA複製を阻害する","メトトレキサートは葉酸代謝拮抗薬であり、ジヒドロ葉酸還元酵素（DHFR）を阻害する","ビンクリスチンはチュブリンに結合して微小管の重合を阻害し、細胞分裂をM期で停止させる","フルオロウラシルはピリミジン代謝拮抗薬であり、チミジル酸合成酵素（TS）を阻害する","ブレオマイシンは抗がん性抗生物質であり、DNAを切断して複製を阻害する"],answer:3,notType:!1,teach:`【解き方】
+抗悪性腫瘍薬の作用機序のうち、「チュブリン結合による微小管重合阻害」に該当する薬剤（ビンカアルカロイド系）を選択する。
+
+【必要な知識】
+1. 用語の解像度
+ビンクリスチンは、ビンカアルカロイド系抗悪性腫瘍薬。
+微小管重合阻害は、チュブリンに結合して微小管への重合を阻害し、紡錘体形成を妨げてM期で細胞周期を停止させる。
+                                          2. 出題意図、背景
+抗悪性腫瘍薬（アルキル化薬、代謝拮抗薬、微小管作用薬、抗がん性抗生物質）の作用機序と作用周期の明確な区分。
+                                          3. 出題された内容
+ビンクリスチンのチュブリン結合・微小管重合阻害作用。
+                                          4. よく出る誤りの形
+同じ微小管作用薬であるパクリタキセルやドセタキセル（微小管の「脱重合阻害・安定化」）とビンカアルカロイド系（微小管の「重合阻害」）の作用を逆にする。
+                                          5. 取り違えやすい組を比べる
+ビンクリスチン（微小管重合阻害）とパクリタキセル（微小管脱重合阻害/過剰安定化）。`,phone:"この問題で問われているのは「ビンクリスチンのチュブリン結合・微小管重合阻害作用」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[12,17,42,12,17]},{no:41,subj:"薬剤",fine:"薬剤",label:"【第109回】問41",stem:`テーマ　膜透過速度は膜の厚さ（L）に「反比例」し、表面積、拡散係数、分配係数、濃度差には「比例」する
+次の選択肢のうち、正解はどれか。`,choices:["膜の有効表面積（A）は分子に位置するため、透過速度と比例する","薬物の膜中の拡散係数（D）は分子に位置するため、透過速度と比例する","膜の厚さ（L）は分母に位置するため、薬物の透過速度と反比例する","薬物の膜への分配係数（K）は分子に位置するため、透過速度と比例する","膜両面の薬物濃度の差（C1 - Cout）は分子に位置するため、透過速度と比例する"],answer:3,notType:!1,teach:`【解き方】
+Fickの第一法則（受動拡散による膜透過速度の式）を思い浮かべ、透過速度 (dQ/dt) または透過係数 (P) と各パラメータ（膜面積 A、分配係数 K、拡散係数 D、膜の厚さ L、濃度差 ΔC）の比例・反比例関係を確認する。
+
+【必要な知識】
+1. 用語の解像度
+Fickの拡散第一法則は、速度 dQ/dt = (D × A × K / L) × (C1 - Cout)
+ここで、Dは拡散係数、Aは有効表面積、Kは分配係数、Lは膜の厚さ、(C1 - Cout)は膜両端の濃度差。
+                                             2. 出題意図、背景
+受動輸送による薬物透過の物理化学的法則の理解。
+                                             3. 出題された内容
+膜透過速度は膜の厚さ（L）に「反比例」し、表面積、拡散係数、分配係数、濃度差には「比例」する。
+                                             4. よく出る誤りの形
+膜の厚さ（L）が分母に来ることを忘れて比例関係と勘違いする。
+                                             5. 取り違えやすい組を比べる
+比例するパラメータ（A, D, K, ΔC）と反比例するパラメータ（L）。`,phone:"Fickの第一法則（受動拡散による膜透過速度の式）を思い浮かべ、透過速度 (dQ/dt) または透過係数 (P) と各パラメータ（膜面積 A、分配係数 K、拡散係数 D、膜の厚さ L、濃度差 ΔC）の比例・反比例関係を確認する。",aud:[18,20,30,16,16]},{no:42,subj:"薬剤",fine:"薬剤",label:"【第109回】問42",stem:`テーマ　小腸上皮細胞におけるP-糖タンパク質の局在と輸送方向
+次の選択肢のうち、正解はどれか。`,choices:["P-糖タンパク質は小腸上皮細胞の管腔側膜に局在し、薬物を細胞内から管腔側へ排出する（矢印1）","矢印2は管腔側から細胞内への吸収輸送を示しており、PEPT1（ペプチドトランスポーター1）などが該当する","矢印3は双方向の受動拡散などを示し、P-糖タンパク質の排出輸送とは異なる","矢印4は基底膜側（血管側）からの排出輸送を示し、小腸上皮のP-糖タンパク質の局在とは異なる","矢印5は基底膜側（血管側）からの取り込み輸送を示す"],answer:1,notType:!1,teach:`【解き方】
+P-糖タンパク質（P-gp）の生体内における局在（小腸上皮細胞では管腔側/刷子縁膜）と、その輸送方向（細胞内から管腔側への排出）を模式図と合致させる。
+
+【必要な知識】
+1. 用語の解像度
+P-糖タンパク質（P-gp / ABCB1）は、ATP受容型一次性能動輸送体（ABCトランスポーター）。
+局在と機能は、小腸上皮細胞の管腔側（頂端膜/刷子縁膜）に存在し、細胞内に入った異物・薬物を消化管腔内へ汲み出す（排出輸送）。
+                                                2. 出題意図、背景
+主要なトランスポーター（P-gp、PEPT1、OATP、OCT等）の膜局在（管腔側 vs 血管基底側）および輸送方向の正確な把握。
+                                                3. 出題された内容
+小腸上皮細胞におけるP-糖タンパク質は「管腔側」に発現し、「細胞内から管腔側」へ薬物を排出する（矢印1）。
+                                                4. よく出る誤りの形
+P-gpを基底膜側（血管側）に局在していると誤認したり、管腔からの吸収方向（矢印2）と勘違いする。
+                                                5. 取り違えやすい組を比べる
+P-糖タンパク質（管腔側で細胞内→管腔へ排出）とPEPT1（管腔側で管腔→細胞内へ吸収）。`,fig:{svg:'<svg viewBox="0 0 340 208" role="img" aria-label="小腸上皮細胞における輸送方向の模式図（矢印1から5）"><rect x="30" y="6" width="280" height="26" fill="#e0f2fe"/><text x="140" y="24" font-size="11" fill="#1e293b">管腔側</text><rect x="60" y="44" width="220" height="106" fill="#fef9c3" stroke="#475569" stroke-width="1.5" fill="none"/><text x="146" y="102" font-size="11" fill="#1e293b">上皮細胞</text><rect x="30" y="162" width="280" height="26" fill="#fee2e2"/><text x="118" y="180" font-size="11" fill="#1e293b">血管側（基底膜側）</text><line x1="96" y1="138" x2="96" y2="16" stroke="#0284c7" stroke-width="2.2"/><path d="M96 16 l-4 8 M96 16 l4 8" stroke="#0284c7" stroke-width="2.2" fill="none"/><circle cx="78" cy="77" r="9" fill="#0284c7"/><text x="78" y="81" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text><line x1="140" y1="16" x2="140" y2="138" stroke="#0284c7" stroke-width="2.2"/><path d="M140 138 l-4 -8 M140 138 l4 -8" stroke="#0284c7" stroke-width="2.2" fill="none"/><circle cx="158" cy="77" r="9" fill="#0284c7"/><text x="158" y="81" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text><line x1="196" y1="16" x2="196" y2="138" stroke="#0284c7" stroke-width="2.2"/><path d="M196 16 l-4 8 M196 16 l4 8 M196 138 l-4 -8 M196 138 l4 -8" stroke="#0284c7" stroke-width="2.2" fill="none"/><circle cx="214" cy="77" r="9" fill="#0284c7"/><text x="214" y="81" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text><line x1="110" y1="150" x2="110" y2="182" stroke="#0284c7" stroke-width="2.2"/><path d="M110 182 l-4 -8 M110 182 l4 -8" stroke="#0284c7" stroke-width="2.2" fill="none"/><circle cx="92" cy="166" r="9" fill="#0284c7"/><text x="92" y="170" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text><line x1="216" y1="182" x2="216" y2="150" stroke="#0284c7" stroke-width="2.2"/><path d="M216 150 l-4 8 M216 150 l4 8" stroke="#0284c7" stroke-width="2.2" fill="none"/><circle cx="234" cy="166" r="9" fill="#0284c7"/><text x="234" y="170" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text></svg>'},phone:"この問題で問われているのは「小腸上皮細胞におけるP-糖タンパク質の局在と輸送方向」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[42,14,17,13,14]},{no:43,subj:"薬剤",fine:"薬剤",label:"【第109回】問43",stem:`テーマ　血漿タンパク質に結合した薬物濃度 = 全薬物濃度 [B] - 非結合型薬物濃度 [C] = [B] - [C]
+次の選択肢のうち、正解はどれか。`,choices:["[B] + [C] は結合型濃度を表す式ではない","[A] + [B] は結合型濃度を表す式ではない","[A] - [B] は初期濃度と平衡後血漿側濃度の差であり、結合型濃度ではない","[A] - [C] は初期濃度と非結合型濃度の差であり、結合型濃度を表さない","平衡時において、タンパク質を含まない右側の薬物濃度 [C] は非結合型薬物濃度に等しい。したがって、タンパク質を含む左側の全薬物濃度 [B] から [C] を引いた [B] - [C] が血漿タンパク質に結合した薬物濃度となる"],answer:5,notType:!1,teach:`【解き方】
+平衡透析法の原理を整理する。透析膜を透過できるのは「非結合型（遊離型）薬物」のみであり、平衡時には「左側の非結合型濃度 = 右側の非結合型濃度 = [C]」となる。左側には「結合型 + 非結合型 = [B]」が存在する。
+
+【必要な知識】
+1. 用語の解像度
+平衡透析法は、半透膜を用いて血漿タンパク質と薬物の結合能・結合率を測定する方法。
+透析平衡時は、膜を通過できる非結合型薬物の濃度は、膜の両側（左室と右室）で等しくなる。
+全薬物濃度 [B]（タンパク質が存在する側）は、[B] = (非結合型薬物濃度) + (タンパク質結合型薬物濃度)。
+非結合型薬物濃度 [C]（タンパク質が存在しない側）は、[C] = (非結合型薬物濃度)。
+                                                   2. 出題意図、背景
+タンパク結合測定における物理化学的平衡関係の数学的解釈。
+                                                   3. 出題された内容
+血漿タンパク質に結合した薬物濃度 = 全薬物濃度 [B] - 非結合型薬物濃度 [C] = [B] - [C]。
+                                                   4. よく出る誤りの形
+開始前の薬物濃度 [A] を用いて [A] - [C] や [A] - [B] と誤って計算してしまう。
+                                                   5. 取り違えやすい組を比べる
+平衡後の血漿側の全濃度 [B] と非血漿側の濃度 [C] の差（[B] - [C]）。`,phone:"平衡透析法の原理を整理する。透析膜を透過できるのは「非結合型（遊離型）薬物」のみであり、平衡時には「左側の非結合型濃度 = 右側の非結合型濃度 = [C]」となる。",aud:[15,17,14,12,42]},{no:44,subj:"薬剤",fine:"薬剤",label:"【第109回】問44",stem:`テーマ　ヒト肝臓において最も発現量が多い分子種はCYP3A4である
+次の選択肢のうち、正解はどれか。`,choices:["CYP1A2の肝臓における発現量は約13%であり、最も多くはない","CYP2C19の肝臓における発現量は数%程度である","CYP2D6の肝臓における発現量は約2%と非常に少ない","CYP2E1の肝臓における発現量は約7%である","CYP3A4はヒト肝臓において全CYP量の約30%を占め、最も発現量が多い"],answer:5,notType:!1,teach:`【解き方】
+ヒト肝臓に存在するシトクロムP450（CYP）分子種の中で、分子種ごとの「存在比率（発現量）」に関する定型的知識を問う問題である。
+
+【必要な知識】
+1. 用語の解像度
+シトクロムP450（CYP）は、薬物代謝の第I相反応を担う主要な酵素群。
+CYP3A4 ヒト肝臓における全CYP含有量の約30%（最高）を占め、臨床で使用される全医薬品の約50%の代謝に関与する。
+                                                      2. 出題意図、背景
+ヒト肝臓における主要CYP分子種の発現量順位の記憶。
+発現量順位は、CYP3A4（約30%） > CYP2C9（約20%） > CYP1A2（約13%） > CYP2E1（約7%） > CYP2A6 > CYP2D6（約2%）。
+                                                      3. 出題された内容
+ヒト肝臓において最も発現量が多い分子種はCYP3A4である。
+                                                      4. よく出る誤りの形
+薬物代謝の関与割合が高いCYP2D6を、発現量自体も多いと誤認する（CYP2D6は発現量は少ないが基質特異性が広い）。
+                                                      5. 取り違えやすい組を比べる
+CYP3A4（肝発現量トップ・代謝関与トップ）とCYP2D6（発現量は僅か数%だが多くの薬物を代謝）。`,phone:"ヒト肝臓に存在するシトクロムP450（CYP）分子種の中で、分子種ごとの「存在比率（発現量）」に関する定型的知識を問う問題である。",aud:[16,18,14,15,37]},{no:45,subj:"薬剤",fine:"薬剤",label:"【第109回】問45",stem:`テーマ　プラバスタチンの主要消失経路が胆汁中排泄であること
+次の選択肢のうち、正解はどれか。`,choices:["カナマイシン（アミノグリコシド系）は親水性が高く、ほとんどが代謝されずに腎臓から糸球体濾過により排泄される","プラバスタチンは肝臓のトランスポーターを介して取り込まれ、未変化体および代謝物として主に胆汁中に排泄される","リチウムは無機イオンであり、ほぼ全量が腎臓から排泄される","メトトレキサートは主に腎臓（糸球体濾過および尿細管分泌）から排泄される","エナラプリル（エナラプリラト）は主に腎臓から排泄される"],answer:2,notType:!1,teach:`【解き方】
+与えられた薬物の中から、体内消失経路として「腎排泄型」ではなく「胆汁中排泄（腸肝循環等を含む）」を主経路とする薬剤を識別する。
+
+【必要な知識】
+1. 用語の解像度
+胆汁中排泄は、分子量が比較的大きく（ヒトで約300〜500以上）、両親媒性構造や特定のトランスポーター（OATP, MRP2等）の基質となる薬物が選択的に排泄される経路。
+プラバスタチンは、OATP1B1により肝取り込みを受け、MRP2等により胆汁中へ排泄される。
+                                                         2. 出題意図、背景
+代表的薬物の主消失経路（腎排泄型 vs 肝・胆汁排泄型）の分類。
+                                                         3. 出題された内容
+プラバスタチンの主要消失経路が胆汁中排泄であること。
+                                                         4. よく出る誤りの形
+水溶性薬物や小分子であるリチウム、カナマイシンなどを胆汁中排泄型と勘違いする。
+                                                         5. 取り違えやすい組を比べる
+プラバスタチン（胆汁中排泄型）とメトトレキサート、カナマイシン、エナラプリル、リチウム（いずれも主に腎排泄型）。`,phone:"与えられた薬物の中から、体内消失経路として「腎排泄型」ではなく「胆汁中排泄（腸肝循環等を含む）」を主経路とする薬剤を識別する。",aud:[13,40,15,16,16]},{no:46,subj:"薬剤",fine:"薬剤",label:"【第109回】問46",stem:"体内動態が線形1-コンパートメントモデルに従う薬物を1日1回経口投与し、定常状態における平均薬物血中濃度を0.2 mg/Lとしたい。この薬物の全身クリアランスを0.4 L/h/kg、バイオアベイラビリティを0.4とすると、1回あたりの投与量（mg/kg）として最も近い値はどれか。1つ選べ。",choices:["1","2","5","10","20"],answer:3,notType:!1,teach:`【解き方】
+定常状態における平均血中濃度 (Css) と、1日1回経口投与（投与間隔 τ = 24 h）における1回投与量 (D) の関係式を用いて計算する。公式は Css = (F × D) / (CL × τ)変形して投与量 D を求めると、D = (Css × CL × τ) / F
+
+【必要な知識】
+1. 用語の解像度 定常状態平均血中濃度 （Css）は、0.2 mg/L全身クリアランス （CL）は、0.4 L/h/kgバイオアベイラビリティ （F）は、0.4投与間隔 （τ）は、1日1回経口投与のため 24 h
+2. 出題意図、背景線形1コンパートメントモデルにおける定常状態平均血中濃度の計算能力を問う。
+3. 計算プロセスD = (Css × CL × τ) / FD = (0.2 mg/L × 0.4 L/h/kg × 24 h) / 0.4D = 0.2 × 24 = 4.8 mg/kgよって最も近い値は 5 mg/kg（選択肢3）。
+4. よく出る誤りの形投与間隔 τ を 24 時間と置くのを忘れたり、F の割り算を掛け算と間違える。
+5. 取り違えやすい組を比べる公式の分子（F × D）と分母（CL × τ）の位置関係。`,phone:"定常状態における平均血中濃度 (Css) と、1日1回経口投与（投与間隔 τ = 24 h）における1回投与量 (D) の関係式を用いて計算する。",aud:[14,14,42,14,16]},{no:47,subj:"薬剤",fine:"薬剤",label:"【第109回】問47",stem:`テーマ　シクロスポリンのTDM分析には全血試料が用いられる
+次の選択肢のうち、正解はどれか。`,choices:["テイコプラニンのTDMでは、血清または血漿試料が用いられる","バルプロ酸ナトリウムのTDMでは、血清または血漿試料が用いられる","フェニトインのTDMでは、血清または血漿試料が用いられる","シクロスポリンは赤血球への分布割合が非常に高いため、全血試料を用いて薬物血中濃度分析を行う","ジゴキシンのTDMでは、血清または血漿試料が用いられる"],answer:4,notType:!1,teach:`【解き方】
+TDM（薬物血中濃度モニタリング）において、一般的な「血漿」や「血清」ではなく、「全血」を測定試料とする薬剤（赤血球内分布が非常に高い薬剤）を選択する。
+
+【必要な知識】
+1. 用語の解像度
+全血試料は、赤血球などの血球成分を分離せずに測定する試料。
+シクロスポリン / タクロリムスは、免疫抑制薬。赤血球への移行・結合性が著しく高いため、血漿/血清分離を行うと測定値が遠心分離温度などに大きく影響される。そのため全血を用いてTDMを行う。
+                                                               2. 出題意図、背景
+TDM対象薬における測定試料（全血 vs 血清/血漿）の違いとその理由の理解。
+                                                               3. 出題された内容
+シクロスポリンのTDM分析には全血試料が用いられる。
+                                                               4. よく出る誤りの形
+多くのTDM対象薬（ジゴキシン、フェニトイン、バルプロ酸等）が血清/血漿を用いるため、すべて血清で測定すると勘違いする。
+                                                               5. 取り違えやすい組を比べる
+シクロスポリン・タクロリムス（全血試料）とジゴキシン・フェニトイン・バルプロ酸・テイコプラニン（血清または血漿試料）。`,phone:"この問題で問われているのは「シクロスポリンのTDM分析には全血試料が用いられる」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,15,16,34,19]},{no:48,subj:"薬剤",fine:"薬剤",label:"【第109回】問48",stem:`テーマ　粒子径、結晶性、pH、粘度は溶出性に影響するが、タンパク結合率は影響しない
+次の選択肢のうち、正解はどれか。`,choices:["薬物の粒子径が小さいほど表面積が増大するため、溶出速度は大きくなる（影響を与える）","薬物の結晶性（無晶形か結晶形か、結晶多形など）は溶解度 Cs を変化させるため、溶出性に影響を与える","タンパク結合率は血漿中に移行した後の現象に関するパラメータであり、経口固形製剤からの溶出速度には影響を及ぼさない","溶液のpHは弱電解質薬物の溶解度 Cs （イオン化率）を変化させるため、溶出性に影響を与える","溶液の粘度が高くなると拡散係数 D が低下するため、溶出速度は低下する（影響を与える）"],answer:3,notType:!1,teach:`【解き方】
+経口固形製剤からの「溶出速度」に関与する物理化学的因子（Noyes-Whitneyの式）を理解し、生体内に入った後の現象である「タンパク結合率」が溶出性に直接影響しないことを見抜く。
+
+【必要な知識】
+1. 用語の解像度
+Noyes-Whitneyの式は、dC/dt = (D × A / V × h) × (Cs - C)
+ここで、dC/dtは溶出速度、Dは拡散係数（粘度に反比例）、Aは表面積（粒子径に反比例）、Csは溶解度（結晶性やpHに依存）。
+                                                                  2. 出題意図、背景
+製剤の溶出速度に影響を与える因子（Noyes-Whitney式を構成する物理化学的要素）と体内動態パラメータ（タンパク結合率）の峻別。
+                                                                  3. 出題された内容
+粒子径、結晶性、pH、粘度は溶出性に影響するが、タンパク結合率は影響しない。
+                                                                  4. よく出る誤りの形
+弱電解質という記述に引っ張られてpHや溶解度以外の因子を選択してしまう。
+                                                                  5. 取り違えやすい組を比べる
+溶出に影響する因子（粒子径、結晶形、溶媒のpH、溶媒の粘度）と、吸収・分布に影響する因子（血漿タンパク結合率）。`,phone:"この問題で問われているのは「粒子径、結晶性、pH、粘度は溶出性に影響するが、タンパク結合率は影響しない」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,18,38,17,14]},{no:49,subj:"薬剤",fine:"薬剤",label:"【第109回】問49",stem:`テーマ　滴重法が液体の表面張力測定法であること
+次の選択肢のうち、正解はどれか。`,choices:["溶解度法は溶解度や分配係数、複合体形成などを測定する方法である","沈降法（アンドレアゼンピペット法など）は、粉体の粒子径分布を測定する方法である","吸着法（BET法など）は、粉体の比表面積を測定する方法である","滴重法は、管口から落ちる液滴の重さが液体の表面張力に比例することを利用した表面張力測定法である","反応速度法は、薬物の分解速度や安定性を評価する方法である"],answer:4,notType:!1,teach:`【解き方】
+物性測定法に関する基礎知識から、「表面張力」を測定する手法（滴重法、輪脱法、毛細管上昇法など）を選択する。
+
+【必要な知識】
+1. 用語の解像度
+滴重法（Tateの法則）は、ノズルから滴下する液滴の重量（または体積）から液体の表面張力を測定する方法。
+沈降法は、粉体の粒子径測定法。
+吸着法は、粉体の比表面積測定法。
+                                                                     2. 出題意図、背景
+物理薬剤学における液相・固相の物性評価法の分類。
+                                                                     3. 出題された内容
+滴重法が液体の表面張力測定法であること。
+                                                                     4. よく出る誤りの形
+粉体の比表面積測定法（吸着法）や粒子径測定法（沈降法）を液体の表面張力測定と混同する。
+                                                                     5. 取り違えやすい組を比べる
+滴重法（表面張力測定）と沈降法（粉体粒子径測定）、吸着法（粉体比表面積測定）。`,phone:"この問題で問われているのは、薬剤の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,14,14,45,13]},{no:50,subj:"薬剤",fine:"薬剤",label:"【第109回】問50",stem:`テーマ　アルプロスタジルとα-シクロデキストリンによる包接化
+次の選択肢のうち、正解はどれか。`,choices:["アスコルビン酸は水溶性抗酸化剤として薬物の酸化分解を防止するために用いられる","α-シクロデキストリンは環状オリゴ糖であり、アルプロスタジルのような疎水性薬物を分子内に包接して包接化合物を形成し、安定化させる","カルメロースナトリウムは結合剤や崩壊剤、増粘剤として用いられる高分子化合物である","エデト酸ナトリウム水和物はキレート剤（金属イオン封鎖剤）として微量金属による酸化を防止する","パラオキシ安息香酸ブチルは防腐剤（保存剤）として用いられる"],answer:2,notType:!1,teach:`【解き方】
+疎水性薬物（アルプロスタジル等）を包接することによって水溶化・安定化を図る包接化合物（ホスト分子）を選択する。
+
+【必要な知識】
+1. 用語の解像度
+α-シクロデキストリンは、グルコースがα-1,4-結合で6個環状に連なった環状オリゴ糖。空洞内部が疎水性、外部が親水性を示し、疎水性薬物を包接して包接化合物（アルプロスタジル アルファデクス）を形成し安定化・水溶化する。
+                                                                        2. 出題意図、背景
+製剤工夫における包接化技術（シクロデキストリンの利用）の理解。
+                                                                        3. 出題された内容
+アルプロスタジルとα-シクロデキストリンによる包接化。
+                                                                        4. よく出る誤りの形
+抗酸化剤（アスコルビン酸等）やキレート剤（エデト酸塩等）の安定化機構と包接化の混同。
+                                                                        5. 取り違えやすい組を比べる
+シクロデキストリン（包接による水溶化・安定化）とエデト酸ナトリウム（金属イオン封鎖による酸化防止）。`,phone:"この問題で問われているのは「アルプロスタジルとα-シクロデキストリンによる包接化」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[12,50,12,13,13]},{no:51,subj:"薬剤",fine:"薬剤",label:"【第109回】問51",stem:`テーマ　舌下錠の定義（口腔粘膜からの速やかな吸収）
+次の選択肢のうち、正解はどれか。`,choices:["溶解錠は用時水などに溶解して使用する錠剤であり、口腔用錠剤の分類ではない","舌下錠は舌下に適用し、有効成分を速やかに溶解させて口腔粘膜から直接全身血流へ吸収させる錠剤である","チュアブル錠は咀嚼して服用する錠剤であり、主に消化管から吸収される","口腔内崩壊錠は唾液により口腔内で速やかに崩壊するが、薬物自体は飲み込まれて主として消化管から吸収される","発泡錠は水中で有機酸と炭酸水素塩が反応して発泡しながら溶解・分散する錠剤である"],answer:2,notType:!1,teach:`【解き方】
+日本薬局方における各種口腔用錠剤の定義および適用部位・目的を整理する。「口腔粘膜からの速やかな吸収」を目的とする錠剤を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+舌下錠は、有効成分を舌下で速やかに溶解させ、口腔粘膜から吸収させることを目的とする口腔用錠剤（ニトログリセリン等）。初回通過効果を回避できる。
+口腔内崩壊錠（OD錠）は、唾液で速やかに崩壊するが、薬物は飲み込まれて小腸から吸収される。
+                                                                           2. 出題意図、背景
+局方製剤総則における口腔用錠剤の定義と吸収部位の区別。
+                                                                           3. 出題された内容
+舌下錠の定義（口腔粘膜からの速やかな吸収）。
+                                                                           4. よく出る誤りの形
+「口腔内崩壊錠（OD錠）」を「口腔粘膜から吸収される錠剤」と誤認する（OD錠は水なしで飲めるが、主たる吸収部位は胃・小腸である）。
+                                                                           5. 取り違えやすい組を比べる
+舌下錠（口腔粘膜から直接吸収、初回通過回避）と口腔内崩壊錠（口腔内で崩壊し、消化管から吸収）。`,phone:"日本薬局方における各種口腔用錠剤の定義および適用部位・目的を整理する。「口腔粘膜からの速やかな吸収」を目的とする錠剤を選ぶ。",aud:[13,42,15,16,14]},{no:52,subj:"薬剤",fine:"薬剤",label:"【第109回】問52",stem:`テーマ　円錐針入度測定装置（ダイヤルゲージ・円錐・試料台）を用いる「半固形製剤の流動学的測定法」
+次の選択肢のうち、正解はどれか。`,choices:["崩壊試験法は、規定のバスケットと水槽を用いて錠剤やカプセル剤の崩壊性を評価する","眼軟膏剤の金属性異物試験法は、加温ろ過後に金属異物を顕微鏡で計測する","半固形製剤の流動学的測定法（特に円錐針入度測定法）では、ダイヤルゲージ、円錐（針）、試料台を備えた装置を用いて稠度（硬さ）を測定する","粘着力試験法は、傾斜板やプローブタック試験機などを用いて貼付剤の粘着力を測定する","吸入剤の空気力学的粒度測定法は、カスケードインパクターなどを用いてエアゾール等の粒子径を測定する"],answer:3,notType:!1,teach:`【解き方】
+日本薬局方の一般試験法のうち、「ダイヤルゲージ」「円錐」「試料台」を備えた装置を用いる試験法（円錐針入度試験＝半固形製剤の流動学的測定法）を特定する。
+
+【必要な知識】
+1. 用語の解像度
+半固形製剤の流動学的測定法は、軟膏剤やクリーム剤などの半固形製剤の稠度（硬さ・展延性）を測定する方法。
+円錐針入度試験は、規定の質量と形状を持つ円錐を試料台上の試料に落とし、一定時間内に進入した深さをダイヤルゲージで測定する。
+                                                                              2. 出題意図、背景
+日局一般試験法の装置構成と測定目的の結び付け。
+                                                                              3. 出題された内容
+円錐針入度測定装置（ダイヤルゲージ・円錐・試料台）を用いる「半固形製剤の流動学的測定法」。
+                                                                              4. よく出る誤りの形
+眼軟膏剤の金属性異物試験法（顕微鏡使用）や吸入剤の空気力学的粒度測定法（インピンジャー/インパクター使用）と混同する。
+                                                                              5. 取り違えやすい組を比べる
+半固形製剤の流動学的測定法（円錐針入度測定）と粘着力試験法（テープ等の粘着力測定）。`,phone:"この問題で問われているのは、薬剤の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[12,12,48,15,13]},{no:53,subj:"薬剤",fine:"薬剤",label:"【第109回】問53",stem:`テーマ　濃グリセリンが等張化剤として用いられること
+次の選択肢のうち、正解はどれか。`,choices:["エタノールは主に溶剤や保存剤として用いられる","ポリソルベート80は非イオン性界面活性剤であり、可溶化剤や乳化剤として用いられる","塩酸はpH調節剤として用いられる","クロロブタノールは保存剤（防腐剤）や局所麻酔剤として用いられる","濃グリセリンは浸透圧を調製するための等張化剤として注射剤等に用いられる"],answer:5,notType:!1,teach:`【解き方】
+注射剤や点眼剤等の製剤添加物において、「等張化剤」として用いられる物質（塩化ナトリウム、D-マンニトール、濃グリセリンなど）を選び出す。
+
+【必要な知識】
+1. 用語の解像度
+等張化剤は、製剤の浸透圧を体液（血漿や涙液）と等しくするために添加する物質。塩化ナトリウム、葡萄糖、濃グリセリン、D-マンニトールなどが用いられる。
+濃グリセリンは、注射剤や点眼剤で等張化剤および溶剤・安定化剤として利用される。
+                                                                                 2. 出題意図、背景
+代表的な製剤添加物とその用途分類の正確な理解。
+                                                                                 3. 出題された内容
+濃グリセリンが等張化剤として用いられること。
+                                                                                 4. よく出る誤りの形
+ポリソルベート80（界面活性剤・可溶化剤）やクロロブタノール（防腐剤・保存剤）を等張化剤と勘違いする。
+                                                                                 5. 取り違えやすい組を比べる
+濃グリセリン（等張化剤・溶剤）とポリソルベート80（界面活性剤・可溶化剤）、クロロブタノール（保存剤・防腐剤）。`,phone:"この問題で問われているのは、薬剤の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,18,13,17,35]},{no:54,subj:"薬剤",fine:"薬剤",label:"【第109回】問54",stem:`テーマ　ピロー包装は一次包装（PTP等）を包む二次包装である
+次の選択肢のうち、正解はどれか。`,choices:["ブリスター包装は医薬品と直接接する一次包装である","PTP（Press Through Package）包装は医薬品と直接接する一次包装である","ストリップ包装は医薬品と直接接する一次包装である","ピロー包装は、PTP包装やストリップ包装などの一次包装された製剤をさらに遮光や防湿等の目的で包む二次包装（外装）である","プラスチックバッグ（輸液バッグ等）は薬剤と直接接する一次包装である"],answer:4,notType:!1,teach:`【解き方】
+医薬品の包装における「一次包装（直接の容器・被包）」と「二次包装（一次包装をさらに保護・集積する外装）」の定義を区別する。
+
+【必要な知識】
+1. 用語の解像度
+一次包装は、医薬品本体（素錠や液剤など）と直接接触する包装。PTP包装、ストリップ包装、ブリスター包装、プラスチックバッグ、直接のガラス瓶など。
+二次包装は、一次包装された製品をさらにひとまとめに保護・防湿・遮光するための外袋や外箱。ピロー包装（PTPシートをさらに包装するアルミピロー等）や個装箱など。
+                                                                                    2. 出題意図、背景
+医薬品の品質保持のための包装分類の理解。
+                                                                                    3. 出題された内容
+ピロー包装は一次包装（PTP等）を包む二次包装である。
+                                                                                    4. よく出る誤りの形
+PTP包装やブリスター包装を二次包装と誤認する。
+                                                                                    5. 取り違えやすい組を比べる
+一次包装（PTP包装、ストリップ包装、ブリスター包装）と二次包装（ピロー包装、個装箱）。`,phone:"医薬品の包装における「一次包装（直接の容器・被包）」と「二次包装（一次包装をさらに保護・集積する外装）」の定義を区別する。",aud:[18,18,13,38,13]},{no:55,subj:"薬剤",fine:"薬剤",label:"【第109回】問55",stem:`テーマ　浸透圧ポンプ型製剤の外殻（放出制御膜）には「半透膜」が用いられる
+次の選択肢のうち、正解はどれか。`,choices:["糖衣は味のマスキングや外観向上を目的とし、放出制御機能を持つ半透膜ではない","浸透圧ポンプ型経口徐放性製剤の放出制御膜には、水のみを透過させる半透膜が用いられる","腸溶性皮膜は胃液で溶解せず小腸で溶解する膜であり、浸透圧駆動の膜とは異なる","生分解性皮膜は生体内で徐々に分解される膜であり、本製剤の半透膜の役割とは異なる","イオン交換樹脂膜はイオン交換反応により放出を制御する膜であり、浸透圧ポンプには用いられない"],answer:2,notType:!1,teach:`【解き方】
+浸透圧ポンプ型経口徐放性製剤（OROSなど）の作動原理を想起する。水分を通すが薬物は通さない「半透膜」から水を吸入し、プッシュ層が膨張して薬物を押出す仕組みを特定する。
+
+【必要な知識】
+1. 用語の解像度
+浸透圧ポンプ型製剤（OROS）は、錠剤内部が薬物層とプッシュ層（膨潤性高分子）に分かれており、全体が「半透膜」で被覆されている。
+半透膜は、水分子を選択的に透過させる膜（酢酸セルロース等）。消化管内の水が半透膜を通って侵入し、プッシュ層が膨張することでレーザー孔（薬物放出口）から一定速度（0次放出）で薬物が放出される。
+                                                                                       2. 出題意図、背景
+DDS（ドラッグデリバリーシステム）における浸透圧を利用した放出制御製剤の構成要素の理解。
+                                                                                       3. 出題された内容
+浸透圧ポンプ型製剤の外殻（放出制御膜）には「半透膜」が用いられる。
+                                                                                       4. よく出る誤りの形
+腸溶性皮膜や生分解性皮膜を放出口付き浸透圧ポンプの膜と勘違いする。
+                                                                                       5. 取り違えやすい組を比べる
+半透膜（水のみを透過させて浸透圧を生み出す）と腸溶性皮膜（pH依存的に溶解する膜）。`,phone:"水分を通すが薬物は通さない「半透膜」から水を吸入し、プッシュ層が膨張して薬物を押出す仕組みを特定する。",aud:[12,47,15,11,15]},{no:56,subj:"病態",fine:"病態",label:"【第109回】問56",stem:`テーマ　神経筋接合部ACh受容体に対する自己抗体による筋力低下＝重症筋無力症
+次の選択肢のうち、正解はどれか。`,choices:["イートン・ランバート症候群（筋無力症症候群）は、主に小細胞肺がんなどに併発し、神経筋接合部前膜の電位依存性カルシウムチャネル（VGCC）に対する自己抗体が原因となる","重症筋無力症は、神経筋接合部のアセチルコリン受容体に対する自己抗体が産生されることにより筋力低下をきたす自己免疫疾患である","ギラン・バレー症候群は、感染などを契機に末梢神経の髄鞘や軸索に対する自己免疫反応が惹起されて起こる急性多発神経炎である","進行性筋ジストロフィーは、ジストロフィン遺伝子などの異常により骨筋細胞自体が変性・壊死する遺伝性疾患である","筋萎縮性側索硬化症（ALS）は、上位および下位の運動ニューロンが選択的に変性・脱落する進行性の神経変性疾患である"],answer:2,notType:!1,teach:`【解き方】
+神経筋接合部におけるアセチルコリン受容体（AChR）に対する自己抗体が関与する疾患を直ちに取り出す。疾患名と病態生理の1対1対応を正確に想起することが鍵となる。
+
+【必要な知識】
+1. 用語の解像度 重症筋無力症は、神経筋接合部後膜のアセチルコリン受容体に対する自己抗体により伝達障害が起き、筋力低下と易疲労性を呈する自己免疫疾患である。
+2. 出題の意図と背景は、神経変性疾患や自己免疫性の神経筋疾患の病態機序を区別できているかを問うている。
+3. 出題された内容は、神経筋接合部ACh受容体に対する自己抗体による筋力低下＝重症筋無力症。
+4. よく出る誤りの形は、イートン・ランバート症候群（電圧依存性カルシウムチャネル抗体）やギラン・バレー症候群（末梢神経の脱髄・軸索変性）との混同。
+5. 取り違えやすい組を比べると、重症筋無力症（シナプス後膜ACh受容体抗体）とイートン・ランバート症候群（シナプス前膜VGCC抗体）。`,phone:"疾患名と病態生理の1対1対応を正確に想起することが鍵となる。",trap:1,aud:[23,46,10,9,12]},{no:57,subj:"病態",fine:"病態",label:"【第109回】問57",stem:`テーマ　短い筋収縮・意識消失の自覚なし＝ミオクロニー発作
+次の選択肢のうち、正解はどれか。`,choices:["複雑部分発作（焦点意識障害発作）は、意識障害を伴い、自動症などを呈する発作である","欠神発作は、数秒から数十秒の突然の意識中断を主症状とし、運動障害は乏しい発作である","強直間代発作は、意識障害とともに全身の強直性痙攣とそれに続く間代性痙攣を起こす発作である","ミオクロニー発作は、身体の一部または全身に瞬間的な筋収縮が起こり、発作持続時間が短く、意識消失の自覚が無いことが多い発作である","脱力発作は、全身または一部の筋緊張が突然消失し、崩れ落ちるように転倒する発作である"],answer:4,notType:!1,teach:`【解き方】
+「身体の一部または全身の短い筋収縮」「発作時間が短い」「意識消失の自覚がない」というキーワードから、全般発作の一種であるミオクロニー発作を導き出す。
+
+【必要な知識】
+1. 用語の解像度 ミオクロニー発作は、突発的な素早い筋肉の収縮（ピクッとする動き）を特徴とし、意識障害を自覚しないことが多い発作である。
+2. 出題の意図と背景は、各種てんかん発作の臨床症状の特徴を正確に把握しているかを問うている。
+3. 出題された内容は、短い筋収縮・意識消失の自覚なし＝ミオクロニー発作。
+4. よく出る誤りの形は、欠神発作（短時間の意識消失、運動障害は軽微）や強直間代発作（意識障害と全身の強直・間代抽痙）との混同。
+5. 取り違えやすい組を比べると、ミオクロニー発作（瞬間的な筋収縮）と脱力発作（突発的な筋緊張低下による転倒）。`,phone:"出題の意図は、各種てんかん発作の臨床症状の特徴を正確に把握しているかを問うている。",trap:3,aud:[12,10,25,42,11]},{no:58,subj:"病態",fine:"病態",label:"【第109回】問58",stem:`テーマ　メチルフェニデート塩酸塩の適応＝ナルコレプシー（およびADHD）
+次の選択肢のうち、正解はどれか。`,choices:["閉塞隅角緑内障には、メチルフェニデート塩酸塩は眼圧上昇の恐れがあるため禁忌である","重症うつ病に対してメチルフェニデート塩酸塩（リタリン）は現在適応外（禁忌）となっている","糖尿病性腎症に対してメチルフェニデート塩酸塩は使用されない","くも膜下出血に対してメチルフェニデート塩酸塩は使用されない","メチルフェニデート塩酸塩は日中の耐えがたい睡魔を特徴とするナルコレプシーに適用される"],answer:5,notType:!1,teach:`【解き方】
+中枢神経刺激薬であるメチルフェニデート塩酸塩（徐放錠は、コンサータ、細粒は、リタリン）の適応症を素早く想起する。
+
+【必要な知識】
+1. 用語の解像度 メチルフェニデート塩酸塩はドパミンおよびノルアドレナリンの再取り込みを阻害する中枢神経刺激薬である。適応はナルコレプシー（リタリン）およびADHD（コンサータ）である。
+2. 出題の意図と背景は、中枢神経作動薬の適応疾患の正確な把握。
+3. 出題された内容は、メチルフェニデート塩酸塩の適応＝ナルコレプシー（およびADHD）。
+4. よく出る誤りの形は、他の精神神経疾患や禁忌疾患（緑内障など）との混同。
+5. 取り違えやすい組を比べると、ナルコレプシー適用薬（メチルフェニデート、モダフィニル）とADHD適用薬（アトモキセチン、グアンファシン等）。`,phone:"出題の意図は、中枢神経作動薬の適応疾患の正確な把握。",aud:[17,14,17,18,34]},{no:59,subj:"病態",fine:"病態",label:"【第109回】問59",stem:`テーマ　高ナトリウム血症に禁忌＝トルバプタン
+次の選択肢のうち、正解はどれか。`,choices:["トルバプタンはバソプレシンV2受容体拮抗薬であり、水排泄を増加させて血中Na濃度をさらに上昇させるため、高ナトリウム血症の患者に禁忌である","エプレレノンは選択的アルドステロン受容体拮抗薬であり、Na排泄を促進するため高ナトリウム血症の禁忌ではない","エナラプリルマレイン酸塩はACE阻害薬であり、高ナトリウム血症の直接の禁忌ではない","カルベジロールはβ/α1遮断薬であり、高ナトリウム血症の直接の禁忌ではない","フロセミドはループ利尿薬であり、Na排泄を強烈に促進するため高ナトリウム血症の治療に用いられることがある"],answer:1,notType:!1,teach:`【解き方】
+高ナトリウム血症の病態（血中Na濃度の異常上昇）を考慮し、水のみを排泄させて血中Naをさらに濃縮させてしまう水利尿薬（V2受容体拮抗薬）を選択する。
+
+【必要な知識】
+1. 用語の解像度 トルバプタンはバソプレシンV2受容体拮抗薬であり、電解質排泄を伴わない「水利尿」を引き起こすため、高ナトリウム血症ではさらにNa濃度が上昇し禁忌となる。
+2. 出題の意図と背景は、各種利尿薬・阻害薬の水・電解質代謝への影響と禁忌事項の理解。
+3. 出題された内容は、高ナトリウム血症に禁忌＝トルバプタン。
+4. よく出る誤りの形は、フロセミドなどナトリウム排泄を促す利尿薬との混同。
+5. 取り違えやすい組を比べると、トルバプタン（水利尿→血清Na上昇リスク）とフロセミド/エプレレノン（電解質利尿）。`,phone:"出題の意図は、各種利尿薬・阻害薬の水・電解質代謝への影響と禁忌事項の理解。",trap:5,aud:[39,13,10,13,25]},{no:60,subj:"病態",fine:"病態",label:"【第109回】問60",stem:`テーマ　スプーン状爪＝鉄欠乏性貧血
+次の選択肢のうち、正解はどれか。`,choices:["臨床所見としてスプーン状爪（匙状爪）が認められる疾患は鉄欠乏性貧血である","巨赤芽球性貧血では、ハンター舌炎や感覚障害・運動麻痺などの神経症状が認められる","自己免疫性溶血性貧血では、黄疸や脾腫、尿の黒色化などが認められる","腎性貧血では、エリスロポエチン低下による一般的な貧血症状（倦怠感や顔面蒼白）がみられるが、スプーン状爪は特徴的ではない","骨髄異形成症候群（MDS）では、全血球減少に伴う感染症や出血傾向がみられる"],answer:1,notType:!1,teach:`【解き方】
+「スプーン状爪（匙状爪）」という特異的な物理的所見（身体所見）と貧血の分類を直接結びつける。
+
+【必要な知識】
+1. 用語の解像度 スプーン状爪（Spoon nail / Koilonychia）は、鉄欠乏性貧血に特徴的な組織の鉄欠乏所見（他には舌炎、嚥下障害＝Plummer-Vinson症候群など）である。
+2. 出題の意図と背景は、貧血のタイプ別の特徴的臨床所見の知識を問う。
+3. 出題された内容は、スプーン状爪＝鉄欠乏性貧血。
+4. よく出る誤りの形は、巨赤芽球性貧血の所見（ハンター舌炎、神経症状）との混同。
+5. 取り違えやすい組を比べると、鉄欠乏性貧血（匙状爪）と巨赤芽球性貧血（Hunter舌炎・亜急性連合性脊髄変性症）。`,phone:"出題の意図は、貧血のタイプ別の特徴的臨床所見の知識を問う。",trap:2,aud:[45,23,9,12,11]},{no:61,subj:"病態",fine:"病態",label:"【第109回】問61",stem:`テーマ　QT延長→多形性心室頻拍
+次の選択肢のうち、正解はどれか。`,choices:["洞停止は洞結節の刺激生成異常による徐脈性不整脈であり、QT延長が直接の原因ではない","洞房ブロックは洞結節から心房への刺激伝導障害であり、QT延長が直接の原因ではない","心房細動は心房内の無秩序な電気的興奮による上室性不整脈である","発作性上室頻拍は房室結節などを介するリエントリーによる上室性不整脈である","心電図上でQT間隔が延長すると、多形性心室頻拍（Torsades de pointes）が生じやすくなる"],answer:5,notType:!1,teach:`【解き方】
+心電図のQT延長が誘発する致命的な心室性不整脈（トルサード・ド・ポアンツは、Torsades de pointes）を想起する。
+
+【必要な知識】
+1. 用語の解像度 QT延長は再分極の遅延を意味し、これが早期後再分極（EAD）を引き起こして多形性心室頻拍（Torsades de pointes）へ移行するリスクが高まる。
+2. 出題の意図と背景は、薬剤性心疾患・不整脈の機序と危険性の理解。
+3. 出題された内容は、QT延長→多形性心室頻拍。
+4. よく出る誤りの形は、上室性不整脈（心房細動や発作性上室頻拍）や徐脈性不整脈（洞停止）との混同。
+5. 取り違えやすい組を比べると、多形性心室頻拍（QT延長に起因）と単形性心室頻拍。`,phone:"出題の意図は、薬剤性心疾患・不整脈の機序と危険性の理解。",trap:4,aud:[9,10,11,22,48]},{no:62,subj:"病態",fine:"病態",label:"【第109回】問62",stem:`テーマ　副腎皮質ステロイドが適用される腎疾患＝特発性膜性腎症
+次の選択肢のうち、正解はどれか。`,choices:["腎硬化症は高血圧による腎小動脈硬化が原因であり、治療の中心は降圧薬である","糖尿病性腎症は代謝異常と微小血管障害が原因であり、血糖管理と降圧が治療の中心である","痛風腎は尿酸塩結晶の沈着が原因であり、尿酸降下薬が用いられる","多発性嚢胞腎は遺伝性疾患であり、サムスカ（トルバプタン）などが用いられる","特発性膜性腎症は免疫複合体が関与するネフローゼ症候群であり、副腎皮質ステロイドが適用される"],answer:5,notType:!1,teach:`【解き方】
+免疫抑制療法（ステロイドなど）が有効な自己免疫性・免疫複合体性の腎疾患を選択する。
+
+【必要な知識】
+1. 用語の解像度 特発性膜性腎症は、抗PLA2R抗体などの自己抗体・免疫複合体が糸球体基底膜に沈着して生じるネフローゼ症候群の原因疾患であり、副腎皮質ステロイドが治療に用いられる。
+2. 出題の意図と背景は、各種腎疾患におけるステロイド薬の適応の整理。
+3. 出題された内容は、副腎皮質ステロイドが適用される腎疾患＝特発性膜性腎症。
+4. よく出る誤りの形は、高血圧や代謝異常が原病である腎硬化症・糖尿病性腎症などでのステロイド使用の誤解。
+5. 取り違えやすい組を比べると、膜性腎症（ステロイド適応）と糖尿病性腎症（ステロイド非適応・血糖管理主軸）。`,phone:"この問題で問われているのは「副腎皮質ステロイドが適用される腎疾患」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",trap:2,aud:[11,24,11,10,44]},{no:63,subj:"病態",fine:"病態",label:"【第109回】問63",stem:`テーマ　ポリカルボフィルカルシウムの適応＝過敏性腸症候群（IBS）
+次の選択肢のうち、正解はどれか。`,choices:["術後イレウスなどの腸管閉塞のある患者には、腸管内容物を増量させるため禁忌である","ポリカルボフィルカルシウムは脱カルシウムによりカルシウムが一部吸収されるため、高カルシウム血症には慎重投与または注意が必要である","ポリカルボフィルカルシウムは過敏性腸症候群（IBS）における便通異常の改善に適用される","重篤な腎不全患者にはカルシウム負荷や高カルシウム血症の恐れがあるため推奨されない","虫垂炎などの急性腹症には禁忌である"],answer:3,notType:!1,teach:`【解き方】
+高分子ポリマーであるポリカルボフィルカルシウム（コロネル、ポリフル）の適応症を素早く想起する。
+
+【必要な知識】
+1. 用語の解像度 ポリカルボフィルカルシウムは、消化管内で水と結合して便の水分量を調節（保水および吸水）する高吸水性樹脂であり、過敏性腸症候群（IBS）の便秘型・下痢型の両方に適用される。
+2. 出題の意図と背景は、消化器疾患治療薬の適応と薬効メカニズムの確認。
+3. 出題された内容は、ポリカルボフィルカルシウムの適応＝過敏性腸症候群（IBS）。
+4. よく出る誤りの形は、急性炎症性疾患（虫垂炎）や閉塞性疾患（イレウス）への誤用（これらには禁忌）。
+5. 取り違えやすい組を比べると、ポリカルボフィルカルシウム（IBS治療）と高カルシウム血症治療薬。`,phone:"出題の意図は、消化器疾患治療薬の適応と薬効メカニズムの確認。",trap:5,aud:[12,10,41,12,25]},{no:64,subj:"病態",fine:"病態",label:"【第109回】問64",stem:`テーマ　尿路結石合併の痛風＝尿酸生成抑制薬（トピロキソスタット）を選択
+次の選択肢のうち、正解はどれか。`,choices:["ベンズブロマロンは尿酸排泄促進薬であり、尿中尿酸排泄量を増加させて尿路結石を悪化させるため不適切である","コルヒチンは痛風発作の前兆期に用いられる発作予防・抑制薬であり、慢性期の尿酸降下薬ではない","ドチヌラドは選択的尿酸再吸収阻害薬（排泄促進薬）であり、結石患者には不適切である","トピロキソスタットは尿酸生成抑制薬（キサンチンオキシダーゼ阻害薬）であり、尿中尿酸排泄を増やさないため尿路結石を伴う痛風患者に最適である","プロベネシドは尿酸排泄促進薬であり、結石患者には不適切である"],answer:4,notType:!1,teach:`【解き方】
+「尿路結石を有する痛風患者」という条件から、尿中尿酸排泄を増やさず（結石を悪化させない）、尿酸の生成自体を抑える「尿酸生成抑制薬」を選択する。
+
+【必要な知識】
+1. 用語の解像度 尿路結石併発例では、尿酸排泄促進薬（ベンズブロマロン、ドチヌラド、プロベネシド）は尿中尿酸濃度を高めて結石を助長するため避け、キサンチンオキシダーゼ阻害薬などの「尿酸生成抑制薬」（アロプリノール、フェブキソスタット、トピロキソスタット）を選択する。
+2. 出題の意図と背景は、高尿酸血症・痛風の病態に応じた薬物選択の妥当性。
+3. 出題された内容は、尿路結石合併の痛風＝尿酸生成抑制薬（トピロキソスタット）を選択。
+4. よく出る誤りの形は、結石があるのに尿酸排泄促進薬（ベンズブロマロン等）を選んでしまう誤り。
+5. 取り違えやすい組を比べると、尿酸生成抑制薬（トピロキソスタット等は、結石OK）と尿酸排泄促進薬（ベンズブロマロン等は、結石NG）。`,phone:"出題の意図は、高尿酸血症・痛風の病態に応じた薬物選択の妥当性。",trap:1,aud:[26,14,12,37,11]},{no:65,subj:"病態",fine:"病態",label:"【第109回】問65",stem:`テーマ　手術非適応のクッシング症候群治療薬＝ミトタン
+次の選択肢のうち、正解はどれか。`,choices:["チアマゾールは抗甲状腺薬であり、バセドウ病などの甲状腺機能亢進症に用いられる","ミトタンは副腎皮質萎縮作用を有し、手術適応とならないクッシング症候群（副腎がん等）の治療に用いられる","デスモプレシン酢酸塩水和物は合成バソプレシン誘導体であり、中枢性尿崩症の治療に用いられる","レボチロキシンナトリウム水和物は甲状腺ホルモン製剤であり、甲状腺機能低下症に用いられる","メチロシンはチロシン水酸化酵素阻害薬であり、褐色細胞腫におけるカテコラミン過剰産生の抑制に用いられる"],answer:2,notType:!1,teach:`【解き方】
+副腎皮質ホルモン過剰症であるクッシング症候群のうち、手術不能例や外科的療法の適応とならない場合に使用される副腎皮質ホルモン合成阻害・副腎細胞毒性薬（ミトタン）を選択する。
+
+【必要な知識】
+1. 用語の解像度 ミトタンは副腎皮質細胞を選択的に破壊・萎縮させ、ステロイドホルモン合成を抑制する薬剤で、手術不能な副腎がんやクッシング症候群に用いられる。
+2. 出題の意図と背景は、内分泌疾患とその薬物療法における特異的な治療薬の知識。
+3. 出題された内容は、手術非適応のクッシング症候群治療薬＝ミトタン。
+4. よく出る誤りの形は、他疾患の治療薬（甲状腺、尿崩症、褐色細胞腫治療薬など）との混同。
+5. 取り違えやすい組を比べると、ミトタン（クッシング症候群）とメチロシン（褐色細胞腫でのカテコラミン合成阻害）。`,phone:"出題の意図は、内分泌疾患とその薬物療法における特異的な治療薬の知識。",aud:[14,39,16,15,16]},{no:66,subj:"病態",fine:"病態",label:"【第109回】問66",stem:`テーマ　壊死組織除去効果を持つ褥瘡外用薬＝ブロメライン
+次の選択肢のうち、正解はどれか。`,choices:["アルプロスタジルアルファデクスはPGE1製剤であり、局所血流改善・微小循環改善作用を有する","ブロメラインはタンパク質分解酵素であり、褥瘡における壊死組織の融解・除去作用を有する","ポビドンヨードは殺菌消毒作用を有する","ジメチルイソプロピルアズレンは消炎・抗炎症作用を有する","トレチノイントコフェリルは肉芽形成促進および上皮化促進作用を有する"],answer:2,notType:!1,teach:`【解き方】
+褥瘡治療薬の中で、「壊死組織の融解・除去（デブリードマン）」作用を持つタンパク質分解酵素製剤を選択する。
+
+【必要な知識】
+1. 用語の解像度 ブロメラインはパイナップル酵素由来のタンパク分解酵素であり、褥瘡の壊死組織を分解・清掃・除去する効果を有する。
+2. 出題の意図と背景は、褥瘡の病期（黒色期・黄色期・赤色期・白色期）に応じた外用薬の使い分け。
+3. 出題された内容は、壊死組織除去効果を持つ褥瘡外用薬＝ブロメライン。
+4. よく出る誤りの形は、肉芽形成促進薬や血行促進薬、消毒薬との作用の混同。
+5. 取り違えやすい組を比べると、ブロメライン（壊死組織除去）とアルプロスタジル（血行促進）やトレチノイントコフェリル（肉芽形成促進）。`,phone:"出題の意図は、褥瘡の病期（黒色期・黄色期・赤色期・白色期）に応じた外用薬の使い分け。",trap:5,aud:[12,40,11,13,24]},{no:67,subj:"病態",fine:"病態",label:"【第109回】問67",stem:`テーマ　日本国内の肝硬変の原因ウイルス頻度第1位＝C型肝炎
+次の選択肢のうち、正解はどれか。`,choices:["A型肝炎は経口感染により急性肝炎を引き起こすが、慢性化しないため肝硬変の原因にはならない","B型肝炎は持続感染により肝硬変の原因となるが、我が国での頻度はC型肝炎より低い","我が国において、肝硬変の原因となるウイルス性肝炎として最も頻度が高いのはC型肝炎である","D型肝炎はB型肝炎ウイルス共存下でのみ感染・増殖する不完全ウイルスであり、日本での頻度は極めてまれである","E型肝炎は主に経口感染による急性肝炎であり、通常の免疫状態では慢性化して肝硬変に至ることはない"],answer:3,notType:!1,teach:`【解き方】
+日本国内における肝硬変および肝細胞がんの最大の誘因・原因となるウイルス型（C型＞B型）の優先順位の知識を取り出す。
+
+【必要な知識】
+1. 用語の解像度 我が国における肝硬変の主要原因は、C型肝炎ウイルス（HCV）感染が最も多く（全体の約60％前後）、次いでB型肝炎ウイルス（HBV）、アルコール性、MASH（代謝異常関連脂肪肝炎）の順となる。
+2. 出題の意図と背景は、日本の肝疾患疫学に関する基本的事実の確認。
+3. 出題された内容は、日本国内の肝硬変の原因ウイルス頻度第1位＝C型肝炎。
+4. よく出る誤りの形は、経口感染を起こすA型・E型や、B型との順位逆転。
+5. 取り違えやすい組を比べると、C型肝炎（日本の肝硬変・肝がん原因の第1位）とB型肝炎（第2位）。`,phone:"日本国内における肝硬変および肝細胞がんの最大の誘因・原因となるウイルス型（C型＞B型）の優先順位の知識を取り出す。",trap:1,aud:[26,11,39,11,13]},{no:68,subj:"病態",fine:"病態",label:"【第109回】問68",stem:`テーマ　発現ベクターから産生される組換え体医薬品の本体＝タンパク質
+次の選択肢のうち、正解はどれか。`,choices:["DNAは遺伝情報を保持する分子であり、組換えタンパク質医薬品の生産物本体ではない","RNAは転写産物であり、組換えタンパク質医薬品の精製目的物質ではない","ゲノムは細胞の全遺伝情報である","目的遺伝子を挿入した発現ベクターを細胞に導入し、翻訳・産生されたタンパク質を精製して組換え体医薬品とする","脂質は遺伝子発現によって直接コード・産生される生成物ではない"],answer:4,notType:!1,teach:`【解き方】
+分子生物学の基本ドグマ（DNA→RNA→タンパク質）および組換えDNA技術によるバイオ医薬品（インスリンや抗体など）の本体がタンパク質であることを理解していれば解ける。
+
+【必要な知識】
+1. 用語の解像度 組換え体医薬品（バイオ医薬品）は、目的タンパク質の遺伝子を発現ベクターに組み込み、宿主細胞に導入して「タンパク質」を産生・精製したものである。
+2. 出題の意図と背景は、バイオ医薬品の基本製法と物質的実体の理解。
+3. 出題された内容は、発現ベクターから産生される組換え体医薬品の本体＝タンパク質。
+4. よく出る誤りの形は、遺伝子そのもの（DNAやゲノム）が製品本体であるとする誤解。
+5. 取り違えやすい組を比べると、タンパク質（組換え体医薬品の本体）とRNA/DNA（核酸医薬品の本体）。`,phone:"分子生物学の基本ドグマ（DNA→RNA→タンパク質）および組換えDNA技術によるバイオ医薬品（インスリンや抗体など）の本体がタンパク質であることを理解していれば解ける。",trap:3,aud:[11,11,23,43,12]},{no:69,subj:"病態",fine:"病態",label:"【第109回】問69",stem:"下図の1〜5は、既存薬Xを対照とした新薬Yの非劣性を検討した5つの臨床試験の結果について、両群の差の95％信頼区間を示したものである。あらかじめ設定された非劣性マージンが-Δのとき、両側5％水準で非劣性が結論づけられるのはどれか。1つ選べ。",choices:["図中の1","図中の2","図中の3","図中の4","図中の5"],answer:4,notType:!1,teach:`【解き方】
+非劣性試験の統計的判定条件を適用する。非劣性マージンを「-Δ」とした場合、両群の差の95%信頼区間の「下限値」が「-Δ」以上（-Δより右側）に存在することが非劣性立証の必要十分条件である。
+
+【必要な知識】
+1. 用語の解像度 非劣性試験では、「新薬が既存薬に対して許容範囲-Δ以上に劣っていないこと」を検証する。95%信頼区間の下限が-Δを上回っていれば（-Δ以上であれば）、統計的に非劣性が証明される。
+2. 出題意図、背景臨床試験（EBM・疫学）における非劣性試験の信頼区間の読み取り能力。
+3. 出題された内容信頼区間の下限が非劣性限界-Δ以上であれば非劣性が結論づけられる。
+4. よく出る誤りの形0を含んでいるかどうかで優越性と混同すること。
+5. 取り違えやすい組を比べると非劣性の条件（下限が-Δ以上）と優越性の条件（下限が0超過）。`,phone:"非劣性試験の統計的判定条件を適用する。非劣性マージンを「-Δ」とした場合、両群の差の95%信頼区間の「下限値」が「-Δ」以上（-Δより右側）に存在することが非劣性立証の必要十分条件である。",aud:[14,14,14,42,16],fig:{svg:'<svg viewBox="0 0 993 876" role="img" aria-label="第109回 問69の図"><image href="data:image/webp;base64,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" width="993" height="876"/></svg>'}},{no:70,subj:"病態",fine:"病態",label:"【第109回】問70",stem:`テーマ　生殖細胞系列遺伝子に対するコンパニオン診断＝BRCA1/2
+次の選択肢のうち、正解はどれか。`,choices:["ALK融合遺伝子は非小細胞肺がんなどの腫瘍組織に生じる獲得性の体細胞遺伝子変異である","BRAF遺伝子変異は悪性黒色腫や大腸がんなどの腫瘍組織に生じる体細胞遺伝子変異である","BRCA1/2遺伝子変異検査は、遺伝性乳がん卵巣がん症候群などを対象とした生殖細胞系列遺伝子に対するコンパニオン診断である","EGFR遺伝子変異は非小細胞肺がんなどの腫瘍組織に生じる体細胞遺伝子変異である","KRAS遺伝子変異は大腸がんや肺がんなどの腫瘍組織に生じる体細胞遺伝子変異である"],answer:3,notType:!1,teach:`【解き方】
+がんゲノム医療における「生殖細胞系列遺伝子（Germline mutationは、親から遺伝する変異）」と「体細胞遺伝子変異（Somatic mutationは、後天的ながん細胞局所の変異）」を識別する。
+
+【必要な知識】
+1. 用語の解像度 BRCA1/BRCA2遺伝子変異は、遺伝性乳がん卵巣がん症候群（HBOC）の原因となる「生殖細胞系列」の遺伝子変異であり、オラパリブなどのPARP阻害薬のコンパーニオン診断として用いられる。
+2. 出題の意図と背景は、コンパニオン診断薬とゲノム医療における遺伝変異分類の知識。
+3. 出題された内容は、生殖細胞系列遺伝子に対するコンパニオン診断＝BRCA1/2。
+4. よく出る誤りの形は、EGFRやKRASなどの体細胞（腫瘍組織限定）変異との混同。
+5. 取り違えやすい組を比べると、生殖細胞系列変異（BRCA1/2 全身の全細胞に存在・遺伝する）と体細胞変異（EGFR, ALK, KRAS, BRAFは、がん組織のみ）。`,phone:"がんゲノム医療における「生殖細胞系列遺伝子（Germline mutationは、親から遺伝する変異）」と「体細胞遺伝子変異（Somatic mutationは、後天的ながん細胞局所の変異）」を識別する。",aud:[15,15,38,17,15]},{no:71,subj:"法規",fine:"法規",label:"【第109回】問71",stem:`テーマ　患者のQOL向上で最も重要視すべき点＝患者の人間としての尊厳
+次の選択肢のうち、正解はどれか。`,choices:["医療における患者のQOL（生活の質）を考える際に最も重要視すべきなのは、患者の人間としての尊厳である","家族の意思も考慮されるが、本人中心の概念であるQOLにおいて最も優先されるべきは患者自身の尊厳である","費用対効果は医療経済上の評価軸であり、患者のQOLの根幹ではない","医療者の経済的利益を優先することは生命倫理に反する","医学の進歩は手段であり、患者のQOLそのものの最優先思想ではない"],answer:1,notType:!1,teach:`【解き方】
+医療倫理および患者中心の医療（QOLは、Quality of Life）における根本原則である「人間の尊厳の保持」を選択する。
+
+【必要な知識】
+1. 用語の解像度 QOL（生活の質・生命の質）を高める医療において最優先されるべき思想は、患者一人ひとりの自己決定権と「人間としての尊厳の尊重」である。
+2. 出題の意図と背景は、医療倫理・生命倫理の基本理念の確認。
+3. 出題された内容は、患者のQOL向上で最も重要視すべき点＝患者の人間としての尊厳。
+4. よく出る誤りの形は、経済的観点や医療者側の都合、家族の意向を最優先とする誤った選択肢。
+5. 取り違えやすい組を比べると、患者個人の尊厳（最優先）と家族の意思や費用対効果（二次的要素）。`,phone:"出題の意図は、医療倫理・生命倫理の基本理念の確認。",trap:4,aud:[46,10,12,23,9]},{no:72,subj:"法規",fine:"法規",label:"【第109回】問72",stem:`テーマ　要配慮個人情報に該当する項目＝病歴
+次の選択肢のうち、正解はどれか。`,choices:["生年月日は一般的な個人情報であり、要配慮個人情報には該当しない","病歴は、不当な差別や偏見を生じさせる恐れがあるため「要配慮個人情報」に該当する","住所は一般的な個人情報である","学歴は一般的な個人情報である","電話番号は一般的な個人情報である"],answer:2,notType:!1,teach:`【解き方】
+個人情報保護法における「要配慮個人情報」の定義（差別や不利益が生じないよう特に慎重な取扱いが求められる情報は、病歴、障害、犯罪歴、人種、信条など）に該当するものを選ぶ。
+
+【必要な知識】
+1. 用語の解像度 要配慮個人情報とは、不当な差別や偏見が生じる恐れがある情報（病歴、身体・知的障害、健康診断結果、犯罪歴、種族、信条など）を指す。
+2. 出題の意図と背景は、個人情報保護法改正に伴う医療情報の厳格な管理に関する知識の定着。
+3. 出題された内容は、要配慮個人情報に該当する項目＝病歴。
+4. よく出る誤りの形は、一般的な個人情報（住所、電話番号、生年月日など）との混同。
+5. 取り違えやすい組を比べると、要配慮個人情報（病歴・健診結果等）と一般の個人情報（氏名・住所・生年月日・電話番号）。`,phone:"出題の意図は、個人情報保護法改正に伴う医療情報の厳格な管理に関する知識の定着。",trap:5,aud:[12,38,11,11,28]},{no:73,subj:"法規",fine:"法規",label:"【第109回】問73",stem:`テーマ　薬剤師法に規定されている事項＝処方箋中の疑義の照会（第24条）
+次の選択肢のうち、正解はどれか。`,choices:["薬局の開設の許可は「医薬品医療機器等法（薬機法）」第4条に規定されている","管理薬剤師（薬局管理者）の責務は「医薬品医療機器等法（薬機法）」に規定されている","一般用医薬品の取扱いや分類・販売規制は「医薬品医療機器等法（薬機法）」に規定されている","処方箋中の疑義の照会は「薬剤師法」第24条に規定されている","薬剤師の守秘義務自体は刑法第134条（秘密漏示罪）などに規定されている"],answer:4,notType:!1,teach:`【解き方】
+薬剤師法に直接定められている規定（調剤、処方箋中の疑義照会、調剤拒否の禁止など）を、医薬品医療機器等法（薬機法）の規定と区別して特定する。
+
+【必要な知識】
+1. 用語の解像度 薬剤師法第24条には「処方箋中の疑義照会」が規定されている。薬局の開設許可や一般用医薬品の取扱いは薬機法、守秘義務は刑法等に規定されている。
+2. 出題の意図と背景は、薬剤師法と薬機法などの他法規の根拠条文の識別。
+3. 出題された内容は、薬剤師法に規定されている事項＝処方箋中の疑義の照会（第24条）。
+4. よく出る誤りの形は、管理薬剤師の責務や薬局開設許可（薬機法）を薬剤師法の規定と誤認すること。
+5. 取り違えやすい組を比べると、薬剤師法（疑義照会・調剤拒否・免許等）と薬機法（薬局開設許可・店舗管理者の責務等）。`,phone:"出題の意図は、薬剤師法と薬機法などの他法規の根拠条文の識別。",trap:2,aud:[10,26,12,38,14]},{no:74,subj:"法規",fine:"法規",label:"【第109回】問74",stem:`テーマ　市販直後調査の起点＝販売を開始した時
+次の選択肢のうち、正解はどれか。`,choices:["承認申請した時点ではない","承認を受けた時点ではない","市販直後調査の実施期間は「販売を開始した時」から6ヶ月間と規定されている","薬価基準に収載された時点ではない","RMP（医薬品リスク管理計画）策定時ではない"],answer:3,notType:!1,teach:`【解き方】
+新有効成分含有医薬品の「市販直後調査（GPSP）」の起算点（販売開始時）と実施期間（6ヶ月間）に関する数値を想起する。
+
+【必要な知識】
+1. 用語の解像度 市販直後調査は、新有効成分含有医薬品等の「販売開始後（販売を開始した時）」から6ヶ月間実施することが義務付けられている。
+2. 出題の意図と背景は、製造販売後安全管理体制（GVP/GPSP）における市販直後調査の開始タイミングの正確な知識。
+3. 出題された内容は、市販直後調査の起点＝販売を開始した時。
+4. よく出る誤りの形は、承認時や薬価収載時を起点とする誤り。
+5. 取り違えやすい組を比べると、販売開始時（市販直後調査の起点）と承認時/薬価収載時。`,phone:"新有効成分含有医薬品の「市販直後調査（GPSP）」の起算点（販売開始時）と実施期間（6ヶ月間）に関する数値を想起する。",aud:[14,16,39,17,14]},{no:75,subj:"法規",fine:"法規",label:"【第109回】問75",stem:`テーマ　日本薬局方の制定目的＝医薬品の性状及び品質の適正を図るため
+次の選択肢のうち、正解はどれか。`,choices:["薬機法第41条第1項において、日本薬局方は「医薬品の性状及び品質の適正」を図るために定められると規定されている","安定供給の確保は別の行政施策上の目標である","「有効性及び安全性の確保」は薬機法第1条（目的）等に掲げられている表現である","医療の安全確保は医療法などの目的理念である","良質かつ適切な医療の確保は医療法第1条の2などに規定されている"],answer:1,notType:!1,teach:`【解き方】
+日本薬局方（日局）の制定目的を定めた医薬品医療機器等法第41条第1項の条文穴埋め問題である。「性状及び品質の適正」という目的語を当てはめる。
+
+【必要な知識】
+1. 用語の解像度 薬機法第41条第1項「厚生労働大臣は、医薬品の性状及び品質の適正を図るため、薬事・食品衛生審議会の意見を聴いて、日本薬局方を定め、これを公示する。」
+2. 出題の意図と背景は、薬学の根幹基準である「日本薬局方」の法的定義・目的の正確な理解。
+3. 出題された内容は、日本薬局方の制定目的＝医薬品の性状及び品質の適正を図るため。
+4. よく出る誤りの形「有効性及び安全性の確保」など他条文の目的語との混同。
+5. 取り違えやすい組を比べると、日本薬局方の目的（性状及び品質の適正）と薬機法全体の目的（品質、有効性及び安全性の確保等）。`,phone:"日本薬局方（日局）の制定目的を定めた医薬品医療機器等法第41条第1項の条文穴埋め問題である。",aud:[45,12,14,16,13]},{no:76,subj:"法規",fine:"法規",label:"【第109回】問76",stem:`テーマ　地域の医療提供施設と連携する機能を持つ認定薬局＝地域連携薬局
+次の選択肢のうち、正解はどれか。`,choices:["医療連携薬局という名称ではなく「地域連携薬局」である","他の医療提供施設と連携し、地域における医薬品の適正使用の推進などを行う薬局として都道府県知事の認定を受けて称することができる名称は「地域連携薬局」である","多職種連携薬局という法令上の認定名称はない","医療機関連携薬局という名称ではない","医療介護連携薬局という名称ではない"],answer:2,notType:!1,teach:`【解き方】
+地域包括ケアシステムにおいて、他の医療機関等と連携し地域の医薬品適正使用を推進する薬局の認定名称（地域連携薬局）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度 医療法・薬機法に基づく認定薬局機能として、「地域連携薬局」（入退院時の連携や地域医療機関との情報共有）と「専門医療機関連系薬局」（がん等の専門的な薬物療法への対応）の2種が制定されている。
+2. 出題の意図と背景は、地域包括ケア推進に向けた認定薬局制度の理解。
+3. 出題された内容は、地域の医療提供施設と連携する機能を持つ認定薬局＝地域連携薬局。
+4. よく出る誤りの形は、専門医療機関連系薬局や、架空の「多職種連携薬局」などとの混同。
+5. 取り違えやすい組を比べると、地域連携薬局（地域医療連携・在宅）と専門医療機関連系薬局（がん専門薬物療法等）。`,phone:"出題の意図は、地域包括ケア推進に向けた認定薬局制度の理解。",trap:4,aud:[12,39,13,26,10]},{no:77,subj:"法規",fine:"法規",label:"【第109回】問77",stem:`テーマ　大麻取締法で「大麻」から除外される部位＝種子（および成熟した茎）
+次の選択肢のうち、正解はどれか。`,choices:["花穂は大麻取締法上の「大麻」（規制対象）に該当する","未熟な茎は大麻取締法上の「大麻」（規制対象）に該当する","葉は大麻取締法上の「大麻」（規制対象）に該当する","大麻草の「種子」および「成熟した茎」は、大麻取締法上の「大麻」から除外されている","根は大麻取締法上の「大麻」（規制対象）に含まれる"],answer:4,notType:!1,teach:`【解き方】
+大麻取締法における「大麻」の定義から除外されている部位（成熟した草根・茎およびその製品、種子およびその製品）を特定する。
+
+【必要な知識】
+1. 用語の解像度 大麻取締法上、「大麻」とは大麻草（カンナビス・サティバ・エル）及びその製品を指すが、「成熟した茎及びその製品」並びに「種子及びその製品」は除外されている。
+2. 出題の意図と背景は、規制対象物質の法的定義の例外規定の把握。
+3. 出題された内容は、大麻取締法で「大麻」から除外される部位＝種子（および成熟した茎）。
+4. よく出る誤りの形は、未熟な茎や葉、花穂を徐外対象と勘違いする誤り。
+5. 取り違えやすい組を比べると、規制対象（葉・花穂・未熟な茎）と規制除外（成熟した茎・種子）。`,phone:"出題の意図は、規制対象物質の法的定義の例外規定の把握。",trap:2,aud:[11,28,14,34,13]},{no:78,subj:"法規",fine:"法規",label:"【第109回】問78",stem:`テーマ　医療法上の医療提供施設＝調剤を実施する薬局
+次の選択肢のうち、正解はどれか。`,choices:["医療法において「調剤を実施する薬局」は医療提供施設として明記されている","店舗販売業の店舗は医薬品販売業者であり、医療法上の医療提供施設ではない","患者の居宅は医療を受ける場ではあるが、医療法上の医療提供施設の定義には含まれない","医療安全支援センターは医療法に基づき設置されるが、医療提供施設ではない","医療事故調査・支援センターは医療事故の調査機関であり、医療提供施設ではない"],answer:1,notType:!1,teach:`【解き方】
+医療法第1条の2第2項において「医療提供施設」として明記されている施設（病院、診療所、調剤を実施する薬局、介護老人保健施設、介護医療院）を選択する。
+
+【必要な知識】
+1. 用語の解像度 医療法上の「医療提供施設」には、病院、診療所、調剤を実施する薬局、介護老人保健施設、介護医療院が含まれる。店舗販売業などの販売業店舗は含まれない。
+2. 出題の意図と背景は、医療法における薬局の立ち位置（医療提供施設としての薬局）の確認。
+3. 出題された内容は、医療法上の医療提供施設＝調剤を実施する薬局。
+4. よく出る誤りの形は、ドラッグストア（店舗販売業）や個人の居宅を医療提供施設に含めてしまう誤り。
+5. 取り違えやすい組を比べると、調剤を実施する薬局（医療提供施設）と店舗販売業（販売業であり医療提供施設ではない）。`,phone:"この問題で問われているのは「医療法上の医療提供施設」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",trap:2,aud:[39,24,12,12,13]},{no:79,subj:"法規",fine:"法規",label:"【第109回】問79",stem:`テーマ　介護保険の保険者＝市町村及び特別区
+次の選択肢のうち、正解はどれか。`,choices:["国民健康保険組合は職域・地域医療保険の保険者であり、介護保険の保険者ではない","健康保険組合は被用者保険（医療保険）の保険者である","地方厚生局は厚生労働省の地方支分部局であり、保険者ではない","都道府県は介護保険の事業者指定や事業計画策定・支援を行うが、保険者そのものは市町村である","介護保険の保険者は「市町村及び特別区」である"],answer:5,notType:!1,teach:`【解き方】
+介護保険法において制度を運営する「保険者」の主体（市町村および特別区）を選択する。
+
+【必要な知識】
+1. 用語の解像度 介護保険制度の保険者は「市町村及び特別区（東京23区）」である。都道府県や健康保険組合は保険者ではない（都道府県は支援・財政安定化基金の設置などを行う）。
+2. 出題の意図と背景は、日本の社会保障制度（医療保険・介護保険）の運営主体の識別。
+3. 出題された内容は、介護保険の保険者＝市町村及び特別区。
+4. よく出る誤りの形は、都道府県や健康保険組合、国保組合を介護保険の保険者と混同する誤り。
+5. 取り違えやすい組を比べると、介護保険の保険者（市町村・特別区）と医療保険の保険者（健保組合・協会けんぽ・国保組合等）。`,phone:"出題の意図は、日本の社会保障制度（医療保険・介護保険）の運営主体の識別。",trap:1,aud:[23,12,12,11,42]},{no:80,subj:"法規",fine:"法規",label:"【第109回】問80",stem:`テーマ　死にゆく人の心理過程の第2段階＝怒り
+次の選択肢のうち、正解はどれか。`,choices:["受容は最終段階である「第5段階」である","取り引きは「第3段階」である","キューブラー＝ロスが提唱した死にゆく人の心理過程の第2段階は「怒り」である","否認（と孤立）は初期段階である「第1段階」である","抑うつは「第4段階」である"],answer:3,notType:!1,teach:`【解き方】
+キューブラー＝ロスが提唱した死の受容プロセスの5段階（第1段階は、否認、第2段階は、怒り、第3段階は、取引、第4段階は、抑うつ、第5段階は、受容）の順番を当てはめる。
+
+【必要な知識】
+1. 用語の解像度 死ぬ瞬間の心理過程（5段階）は、
+第1段階は、否認（Denial）
+第2段階は、怒り（Anger）
+第3段階は、取引（Bargaining）
+第4段階は、抑うつ（Depression）
+第5段階は、受容（Acceptance）
+2. 出題の意図と背景は、ターミナルケア・緩和医療における患者の心理的ステージの理解。
+3. 出題された内容は、死にゆく人の心理過程の第2段階＝怒り。
+4. よく出る誤りの形は、各段階の順序の逆転や誤認。
+5. 取り違えやすい組を比べると、第2段階（怒り）と第3段階（取引）。`,phone:"出題の意図は、ターミナルケア・緩和医療における患者の心理的ステージの理解。",aud:[18,15,41,14,12]},{no:81,subj:"実務",fine:"実務",label:"【第109回】問81",stem:`テーマ　クロタミトン＝鎮痒薬
+次の選択肢のうち、正解はどれか。`,choices:["クロタミトンは痒みを鎮める「鎮痒薬」成分として一般用医薬品の外用皮膚病薬等に配合される","クロルフェニラミンマレイン酸塩は抗ヒスタミン薬（アレルギー用薬、かぜ薬成分）であり、単独で催眠鎮静薬としては分類されない（ジフェンヒドラミン等は睡眠改善薬）","ペミロラストカリウムはケミカルメディエーター遊離抑制薬であり、アレルギー用点眼薬または内服薬として用いられる（鼻炎用点鼻薬の代表はクロモグリク酸やステロイド等）","テルビナフィン塩酸塩はアリルアミン系抗真菌薬であり、みずむし・たむし用薬（抗真菌薬）である","ビサコジルは刺激性瀉下薬であり、瀉下薬（便秘薬）に分類される"],answer:1,notType:!1,teach:`【解き方】
+OTC医薬品（一般用医薬品）の有効成分と薬効群（適応分野）の正しいペアを特定する。
+
+【必要な知識】
+1. 用語の解像度 クロタミトンは温感刺激・抗ヒスタミン様作用等を持ち、かゆみを抑える「鎮痒薬」の外用成分である。
+   2. 出題の意図と背景は、代表的OTC医薬品成分の効能・用途の理解。
+   3. 出題された内容は、クロタミトン＝鎮痒薬。
+   4. よく出る誤りの形は、クロルフェニラミン（抗ヒスタミン薬は、一般用では総合感冒薬・アレルギー用薬など）を単なる催眠鎮静薬としたり、点鼻薬・点眼薬成分の取り違え。
+   5. 取り違えやすい組を比べると、テルビナフィン（水虫用抗真菌薬）と抗アレルギー点眼薬。`,phone:"OTC医薬品（一般用医薬品）の有効成分と薬効群（適応分野）の正しいペアを特定する。",trap:2,aud:[49,22,9,9,11]},{no:82,subj:"実務",fine:"実務",label:"【第109回】問82",stem:`テーマ　バンコマイシン使用時の薬剤師の主業務＝測定結果に基づく投与設計の提案
+次の選択肢のうち、正解はどれか。`,choices:["治療方針や使用薬剤の最終決定は医師の役割である","静脈内投与後の経時的採血は看護師または医師（臨床検査技師）の役割である","発疹や副作用発現時の初期処置は医師や看護師の役割である","血中濃度やCRPの機器測定自体は主に臨床検査技師の役割である","血中濃度測定結果（TDM解析）に基づいて投与量や投与スケジュールの提案を行うのが薬剤師の主たる役割である"],answer:5,notType:!1,teach:`【解き方】
+チーム医療において、医師・看護師・検査技師・薬剤師の業務範囲・専門性を区分し、薬剤師が主導する「TDM（薬物血中濃度モニタリング）に基づく投与設計提案」を選択する。
+
+【必要な知識】
+1. 用語の解像度 バンコマイシンのTDMにおいて、血中濃度の解析や解析結果に基づく投与量・投与間隔の個別化プロトコル（投与設計）提案は薬剤師の最も重要な専門的役割である。採血や処置、診断は他職種の役割である。
+   2. 出題の意図と背景は、病棟薬剤師の専門的業務（TDM実践・薬物投与設計）の確認。
+   3. 出題された内容は、バンコマイシン使用時の薬剤師の主業務＝測定結果に基づく投与設計の提案。
+   4. よく出る誤りの形は、採血（看護師・臨床検査技師）や血清濃度測定（臨床検査技師）、治療決定（医師）を薬剤師の業務とする誤り。
+   5. 取り違えやすい組を比べると、投与設計の提案（薬剤師）と採血（看護師等）および検体検査測定（臨床検査技師）。`,phone:"出題の意図は、病棟薬剤師の専門的業務（TDM実践・薬物投与設計）の確認。",trap:2,aud:[11,24,12,11,42]},{no:83,subj:"実務",fine:"実務",label:"【第109回】問83",stem:`テーマ　一般用口内炎用薬に含まれるステロイド＝トリアムシノロンアセトニド
+次の選択肢のうち、正解はどれか。`,choices:["フルオシノロンアセトニドは主に皮膚用の医療用・一般用外用強ステロイドである","トリアムシノロンアセトニドはアフタ性口内炎に用いられる一般用医薬品（軟膏・貼付剤）の有効成分である","ベタメタゾン吉草酸エステルは主に皮膚用の医療用・一般用外用ステロイドである","デキサメタゾン酢酸エステルは皮膚用や眼科用等に用いられる","ヒドロコルチゾンは主に皮膚用等のステロイド外用成分である"],answer:2,notType:!1,teach:`【解き方】
+アフタ性口内炎に用いられる代表的なOTCステロイド口内炎貼付剤・軟膏（オルテクサー、トラフル軟膏など）の成分名を選択する。
+
+【必要な知識】
+1. 用語の解像度 トリアムシノロンアセトニドは、一般用医薬品の口内炎用薬（軟膏・貼付剤・スプレー）に広く用いられる合成副腎皮質ステロイド成分である。
+   2. 出題の意図と背景は、OTC医薬品における口内炎治療薬の有効成分の特定。
+   3. 出題された内容は、一般用口内炎用薬に含まれるステロイド＝トリアムシノロンアセトニド。
+   4. よく出る誤りの形は、他の皮膚用外用ステロイド（フルオシノロンアセトニドやベタメタゾン吉草酸エステル等）との混同。
+   5. 取り違えやすい組を比べると、トリアムシノロンアセトニド（口内炎用OTCステロイド）とその他の医療用/OTC皮膚用ステロイド。`,phone:"出題の意図は、OTC医薬品における口内炎治療薬の有効成分の特定。",trap:3,aud:[10,41,24,12,13]},{no:84,subj:"実務",fine:"実務",label:"【第109回】問84",stem:`テーマ　健康サポート薬局の要件＝個人情報に配慮した相談窓口の設置
+次の選択肢のうち、正解はどれか。`,choices:["健康サポート薬局の届出要件として、患者のプライバシーおよび個人情報に配慮した相談窓口（仕切り等）の設置が義務付けられている","休日を除く24時間の開局までは求められていない（開局時間要件は平日に一定時間以上、週末も開局等）","薬局内での無菌調剤室の設置は必須要件ではない","薬局での予防接種ワクチン調製は健康サポート薬局の届出要件ではない","専門薬剤師（がん専門薬剤師等）の配置は専門医療機関連系薬局の要件に近く、健康サポート薬局の要件ではない"],answer:1,notType:!1,teach:`【解き方】
+健康サポート薬局の省令・告示に基づく構造設備および運営要件（プライバシーに配慮した相談窓口、開局時間、資質のある薬剤師の配置等）から正解を選び出す。
+
+【必要な知識】
+1. 用語の解像度 健康サポート薬局の届出要件には、「個人情報に配慮した相談窓口の設置（パーテーションで仕切られた空間等）」、「平日は連続8時間以上・土日いずれか開局」、「健康サポート薬局研修を修了した薬剤師の常駐」などが規定されている。
+   2. 出題の意図と背景は、健康サポート薬局の要件に関する制度的知識。
+   3. 出題された内容は、健康サポート薬局の要件＝個人情報に配慮した相談窓口の設置。
+   4. よく出る誤りの形は、24時間開局（地域連携薬局等の要件や調剤基本料加算の要件）や無菌調剤室必須などの過度な条件との混同。
+   5. 取り違えやすい組を比べると、健康サポート薬局要件（プライバシー空間・健康相談機能）と無菌調剤施設/24時間対応。`,phone:"出題の意図は、健康サポート薬局の要件に関する制度的知識。",trap:5,aud:[44,11,11,12,22]},{no:85,subj:"実務",fine:"実務",label:"【第109回】問85",stem:`テーマ　乳児への散剤服薬方法＝少量の水でペースト状にし上あごや頬の内側に塗布して飲ませる
+次の選択肢のうち、正解はどれか。`,choices:["主成分の失活やヤケドの危険があるため、熱湯で溶かして飲ませるのは不適切である","1歳未満の乳児にハチミツを与えると「乳児ボツリヌス症」を起こす危険があるため禁忌である","生後3ヶ月の乳児に散剤を服用させる場合、少量の水を加えてペースト状にし、頬の内側や上あごに塗りつけ、すぐに水や白湯を飲ませるのが適切である","散剤とシロップ剤をあらかじめ作り置き・混ぜ置きしておくと、安定性や有効成分の低下を招くため不適切である","坐剤を冷やしすぎたり冷凍保管すると硬化して挿入時に粘膜を傷つける恐れや成分沈殿を起こすため、冷暗所（冷蔵庫のドアポケット等）で保存し、室温に戻すか適温で使用する"],answer:3,notType:!1,teach:`【解き方】
+乳児（生後3ヶ月）に対する服薬指導における安全性（1歳未満のハチミツ使用による乳児ボツリヌス症リスク）と適切な服薬手技（水でペースト状にして上あご等に塗布）の原則を適用する。
+
+【必要な知識】
+1. 用語の解像度
+   * 1歳未満の乳児にハチミツを与えることは「乳児ボツリヌス症」の発症リスクが高いため絶対禁忌。
+   * 乳児への散剤投与は、少量の水でペースト状にし、頬の内側や上あごに塗りつけた後、水や白湯を飲ませるのが推奨される。
+   * 熱湯での溶出（成分失活リスク）や前日からの混ぜ置き（安定性低下）は不適切。
+   2. 出題の意図と背景は、小児・乳児の服薬指導・投与方法における禁忌事項と正当手技の知識。
+   3. 出題された内容は、乳児への散剤服薬方法＝少量の水でペースト状にし上あごや頬の内側に塗布して飲ませる。
+   4. よく出る誤りの形は、1歳未満へのハチミツ混和の肯定（重大な事故につながる禁忌）。
+   5. 取り違えやすい組を比べると、ペースト塗布法（正解）と熱湯溶解やハチミツ混和（不適切・危険）。`,phone:"乳児（生後3ヶ月）に対する服薬指導における安全性（1歳未満のハチミツ使用による乳児ボツリヌス症リスク）と適切な服薬手技（水でペースト状にして上あご等に塗布）の原則を適用する。",trap:2,aud:[11,21,45,11,12]},{no:86,subj:"実務",fine:"実務",label:"【第109回】問86",stem:`テーマ　小柴胡湯の代表的副作用＝間質性肺炎
+次の選択肢のうち、正解はどれか。`,choices:["半夏瀉心湯はむしろ「口内炎」の治療に用いられる漢方薬である","芍薬甘草湯はカンゾウ（甘草）を含み、偽アルドステロン症による「低カリウム血症」を引き起こす（高カリウム血症ではない）","半夏厚朴湯は気分がふさぎ込む症状や不安神経症に用いられ、下痢が代表的副作用ではない","小柴胡湯の代表的な重大な副作用として「間質性肺炎」が知られている","黄連解毒湯はのぼせや不眠に用いられ、主な副作用は腸管系（腸管膜静脈硬化症の長期投与リスク等）であり、直接の腎機能障害は代表的ではない"],answer:4,notType:!1,teach:`【解き方】
+代表的な漢方製剤と特徴的な重大な副作用（小柴胡湯と間質性肺炎、芍薬甘草湯と偽アルドステロン症など）の対応関係を特定する。
+
+【必要な知識】
+1. 用語の解像度 小柴胡湯は、インターフェロン製剤との併用禁忌でも知られ、重大な副作用として「間質性肺炎」を引き起こすことがある。
+   2. 出題の意図と背景は、漢方薬の安全管理・重大な副作用の知識の定着。
+   3. 出題された内容は、小柴胡湯の代表的副作用＝間質性肺炎。
+   4. よく出る誤りの形は、芍薬甘草湯（カンゾウによる偽アルドステロン症→低カリウム血症）で「高カリウム血症」とする誤り。
+   5. 取り違えやすい組を比べると、小柴胡湯（間質性肺炎・肝機能障害）と甘草含有製剤（低カリウム血症）。`,phone:"出題の意図は、漢方薬の安全管理・重大な副作用の知識の定着。",trap:2,aud:[8,21,11,49,11]},{no:87,subj:"実務",fine:"実務",label:"【第109回】問87",stem:`テーマ　ペニシラミンの解毒対象＝鉛（または銅、水銀）
+次の選択肢のうち、正解はどれか。`,choices:["アセトアミノフェン中毒の解毒薬はアセチルシステイン（N-アセチルシステイン）である","ペニシラミンはキレート作用を有し、鉛などの重金属中毒の解毒薬として用いられる","テトロドトキシン（フグ毒）に対する特異的な解毒薬はなく、人工呼吸などの支持療法が中心となる","サリン（有機リン系中毒）の解毒薬はプラリドキシムヨウ化メチル（PAM）やアトロピンである","メタノール中毒の解毒薬はエタノールやホメピゾールである"],answer:2,notType:!1,teach:`【解き方】
+キレート剤であるペニシラミン（メタルカプターゼ）が解毒薬として用いられる重金属中毒の原因物質（銅・鉛・水銀など）を特定する。
+
+【必要な知識】
+1. 用語の解像度 ペニシラミンはチオール基（-SH基）を持つキレート剤であり、銅、鉛、水銀などの重金属と結合して尿中排泄を促進するため、これらの重金属中毒やウィルソン病（銅蓄積症）の解毒治療に用いられる。
+   2. 出題の意図と背景は、中毒症状に対する特異的解毒薬の知識。
+   3. 出題された内容は、ペニシラミンの解毒対象＝鉛（または銅、水銀）。
+   4. よく出る誤りの形は、アセトアミノフェン（解毒薬は、アセチルシステイン）やサリン（解毒薬は、プラリドキシム/PAM、アトロピン）との混同。
+   5. 取り違えやすい組を比べると、ペニシラミン（重金属・鉛中毒解毒）とN-アセチルシステイン（アセトアミノフェン中毒解毒）。`,phone:"出題の意図は、中毒症状に対する特異的解毒薬の知識。",trap:1,aud:[24,43,11,9,13]},{no:88,subj:"実務",fine:"実務",label:"【第109回】問88",stem:`テーマ　ノロウイルス汚染床の消毒薬＝次亜塩素酸ナトリウム
+次の選択肢のうち、正解はどれか。`,choices:["クロルヘキシジングルコン酸塩はノンエンベロープウイルスであるノロウイルスには無効である","グルタラールは高水準消毒薬であり人体・環境表面の広範散布には毒性の観点から用いられず、また床消毒には不適切である","ノロウイルスで汚染された床等の消毒には、次亜塩素酸ナトリウムが最も適している","ポビドンヨードは皮膚・粘膜等の消毒薬であり、床の広範囲消毒には用いられない","ベンザルコニウム塩化物は逆性石けんであり、ノロウイルスには無効である"],answer:3,notType:!1,teach:`【解き方】
+ノンエンベロープウイルスであるノロウイルスに対して有効な消毒薬（次亜塩素酸ナトリウム、加熱処理）を直ちに選択する。
+
+【必要な知識】
+1. 用語の解像度 ノロウイルスは脂質膜（エンベロープ）を持たないノンエンベロープウイルスであるため、消毒用エタノールや逆性石けん（ベンザルコニウム）、クロルヘキシジンは効果が乏しく、塩素系消毒薬（次亜塩素酸ナトリウム）が有効である（または85℃ 1分以上の加熱）。
+   2. 出題の意図と背景は、感染症対策・環境衛生における消毒薬の適用対象の区別。
+   3. 出題された内容は、ノロウイルス汚染床の消毒薬＝次亜塩素酸ナトリウム。
+   4. よく出る誤りの形は、アルコールや両性・陽イオン界面活性剤（ベンザルコニウム等）がノロウイルスに効くと誤解すること。
+   5. 取り違えやすい組を比べると、次亜塩素酸ナトリウム（ノンエンベロープウイルス・ノロに有効）とベンザルコニウム/クロルヘキシジン（エンベロープなしには無効）。`,phone:"出題の意図は、感染症対策・環境衛生における消毒薬の適用対象の区別。",trap:1,aud:[24,11,41,11,13]},{no:89,subj:"実務",fine:"実務",label:"【第109回】問89",stem:`テーマ　チーム医療で最も必要なこと＝職種間で医療情報を共有して意思決定する
+次の選択肢のうち、正解はどれか。`,choices:["チーム医療には国家資格者に限らず、無資格の無菌調製補助員や医療事務、患者本人・家族も構成員・連携対象に含まれる場合がある","医師の意見のみを最優先するのではなく、各職種が専門性を発揮して対等に意見を出し合う必要がある","共通の理解を得るために、専門用語ではなく他職種や患者に分かりやすい共通言語を使用すべきである","クリニカルパスは職種ごとにバラバラに作るのではなく、多職種が協働して一元化・共有化されたものを作成する","チーム医療を実践する上では、職種間で医療情報を共有して合意のもと意思決定することが最も重要である"],answer:5,notType:!1,teach:`【解き方】
+多職種連携・チーム医療の本質（共通の目標に向かい、患者情報を共有し、対等な立場で意思決定する）に合致する選択肢を選ぶ。
+
+【必要な知識】
+1. 用語の解像度 チーム医療とは、医療従事者が互いの専門性を尊重し、情報を共有しながら目的（患者中心の質の高い医療）のために協力・合意形成して意思決定するプロセスである。
+   2. 出題の意図と背景は、現代医療における多職種連携・チーム医療の基本概念の確認。
+   3. 出題された内容は、チーム医療で最も必要なこと＝職種間で医療情報を共有して意思決定する。
+   4. よく出る誤りの形は、医師の絶対的指揮権の肯定や、国家資格保持者限定などの排他的な記述。
+   5. 取り違えやすい組を比べると、情報共有と対等な意思決定（正解）と医師単独決定や職種ごとの孤立した作業（不適切）。`,phone:"出題の意図は、現代医療における多職種連携・チーム医療の基本概念の確認。",aud:[14,14,12,11,49]},{no:90,subj:"実務",fine:"実務",label:"【第109回】問90",stem:`テーマ　入院患者の麻薬処方箋に必ず記載する事項＝麻薬施用者の免許証の番号
+次の選択肢のうち、正解はどれか。`,choices:["患者の住所は、院内処方箋では記載を省略できる","処方箋の使用期間は、院内処方箋では記載を省略できる","麻薬施用者の免許証の番号は、院内処方箋でも省略できず、必ず記載しなければならない","麻薬業務所（診療施設）の名称は、院内処方箋では記載を省略できる","麻薬業務所（診療施設）の所在地は、院内処方箋では記載を省略できる"],answer:3,notType:!1,teach:`【解き方】
+入院患者に交付する麻薬処方箋は院内処方箋にあたり、記載を省略できる事項がある。省略できる項目を除外し、院内処方箋でも必ず記載する事項を選ぶ。
+
+【必要な知識】
+1. 用語の解像度 麻薬処方箋は、麻薬施用者（都道府県知事の免許を受けた医師・歯科医師等）だけが交付できる。患者の氏名・年齢、麻薬の品名・分量・用法用量、処方箋発行年月日、麻薬施用者の記名押印または署名と免許証の番号などが記載事項である。
+   2. 出題の意図と背景は、麻薬処方箋の記載事項のうち、院内処方箋で省略できるもの（患者の住所、処方箋の使用期間、麻薬診療施設の名称と所在地）と、省略できないものを区別できるかを問うている。
+   3. 出題された内容は、入院患者の麻薬処方箋に必ず記載する事項＝麻薬施用者の免許証の番号。
+   4. よく出る誤りの形は、院外処方箋の記載事項をそのまま当てはめ、患者の住所や処方箋の使用期間を必須と考える誤り。
+   5. 取り違えやすい組を比べると、院内処方箋（入院患者）では患者の住所・使用期間・診療施設の名称と所在地を省略できる。院外処方箋ではこれらも記載する。`,phone:"入院患者に交付する麻薬処方箋は院内処方箋にあたり、記載を省略できる事項がある。省略できる項目を除外し、院内処方箋でも必ず記載する事項を選ぶ。",aud:[17,15,37,15,16]}]},
+{exam:110,qs:[{no:1,subj:"物化生",fine:"物理",label:"【第110回】問1",stem:`テーマ　Zn/Zn2+（−0.763 V）とCu/Cu2+（+0.337 V）からなるダニエル電池の標準起電力は +1.100 
+次の選択肢のうち、正解はどれか。`,choices:["+0.213 V","+0.426 V","ダニエル電池の標準起電力は +1.100 V である","−0.426 V","−1.100 V"],answer:3,notType:!1,teach:`【解き方】
+1. 電池図 Zn | ZnSO4(aq) || CuSO4(aq) | Cu から、左側が負極（アノードは、酸化反応）、右側が正極（カソードは、還元反応）であることを読み取る。
+E°(負極) の式に、E°(Cu) ＝ +0.337 V、E°(Zn) ＝ −0.763 V を代入する。
+2. +0.337 − (−0.763) ＝ +1.100 V を算出する。
+
+【必要な知識】
+1. 用語の解像度
+・標準電極電位（E°）は、標準状態（25℃、1 bar、活量1）における半電池の還元反応の電位。値が大きいほど還元されやすく（酸化力が強い）、小さいほど酸化されやすい（還元力が強い）。
+・標準起電力（E°cell）は、電池の正極と負極の標準電極電位の差。自発的に進行する電池では正の値となる。
+2. 出題意図、背景
+電池の基本法則であるダニエル電池の起電力計算を通じて、酸化還元電位と極性の対応関係を理解しているかを確認する問題。
+3. 出題された内容
+Zn/Zn2+（−0.763 V）とCu/Cu2+（+0.337 V）からなるダニエル電池の標準起電力は +1.100 V である。
+4. よく出る誤りの形
+・負極と正極を逆にして E°(負極) − E°(正極) ＝ −1.100 V とする符号ミス。
+・引き算ではなく足し算をして +0.337 + (−0.763) ＝ −0.426 V とする計算ミス。
+5. 取り違えやすい組を比べる
+・ダニエル電池は、負極がZn（酸化は、Zn → Zn2+ + 2e−）、正極がCu（還元は、Cu2+ + 2e− → Cu）。
+・濃淡電池は、同じ電極・同じ電解質で濃度差により起電力を生じる電池。`,phone:"E°(負極) の式に、E°(Cu) ＝ +0.337 V、E°(Zn) ＝ −0.763 V を代入する。+0.337 − (−0.763) ＝ +1.100 V を算出する。",aud:[13,14,46,12,15]},{no:2,subj:"物化生",fine:"物理",label:"【第110回】問2",stem:"熱力学における「閉じた系」において、熱、物質及び仕事のうち、外界とやりとりができるものだけをすべて挙げたのはどれか。1つ選べ。",choices:["熱","物質","仕事","熱、仕事","物質、仕事","熱、物質"],answer:4,notType:!1,teach:`【解き方】
+熱力学における3つの系（孤立系・閉じた系・開いた系）の定義を想起する。
+「閉じた系（closed system）」は、物質の出入りはなく、エネルギー（熱と仕事）のみを外界とやりとりできる系である。
+「熱、仕事」の組合せである選択肢4を選ぶ。
+
+【必要な知識】
+1. 1. 用語の解像度
+2. ・閉じた系（閉鎖系）は、外界とエネルギー（熱・仕事）のやりとりはできるが、物質のやりとりはできない系。・開いた系（開放系）は、外界とエネルギーおよび物質の両方をやりとりできる系。・孤立系は、外界とエネルギーも物質も一切やりとりできない系。
+3. 2. 出題意図、背景
+4. 化学熱力学の最も基礎的な系の分類を正確に区別できるかを問う問題。
+5. 3. 出題された内容`,phone:"熱力学における3つの系（孤立系・閉じた系・開いた系）の定義を想起する。「閉じた系（closed system）」は、物質の出入りはなく、エネルギー（熱と仕事）のみを外界とやりとりできる系である。",aud:[11,11,11,42,11,14]},{no:3,subj:"物化生",fine:"物理",label:"【第110回】問3",stem:`テーマ　Fe(OH)3 の溶解度積は Ksp ＝ 27S^4 (mol/L)^4 である
+次の選択肢のうち、正解はどれか。`,choices:["3S^3 (mol/L)^3","4S^3 (mol/L)^3 はAB2型またはA2B型の難溶性塩の式である","9S^3 (mol/L)^3","9S^4 (mol/L)^4","Fe(OH)3の溶解度をS mol/Lとすると、Ksp ＝ 27S^4 (mol/L)^4 である"],answer:5,notType:!1,teach:`【解き方】
+1. 水酸化鉄（Ⅲ）の電離平衡式 Fe(OH)3 ⇄ Fe3+ + 3OH− を書く。
+   2. 純水中での溶解度を S mol/L とすると、平衡時の濃度は [Fe3+] ＝ S、[OH−] ＝ 3S となる。
+   3. 溶解度積 Ksp ＝ [Fe3+][OH−]^3 ＝ S × (3S)^3 ＝ 27S^4 (mol/L)^4 を算出する。
+
+【必要な知識】
+1. 用語の解像度
+・溶解度積（Ksp）は、難溶性塩の飽和溶液における構成イオン濃度の積（化学量論係数をべき乗とする）。温度のみに依存する定数。
+・溶解度（S）は、飽和溶液1 Lあたりに溶けている溶質の物質量（mol/L）。
+2. 出題意図、背景
+1 3型電解質（AB3型）の溶解度積と溶解度の関係式を導出できるかを問う基本問題。
+3. 出題された内容
+Fe(OH)3 の溶解度積は Ksp ＝ 27S^4 (mol/L)^4 である。
+4. よく出る誤りの形
+・係数3を3乗し忘れて 3S^4 や 9S^4 とするミス。
+・[OH−]の3乗を忘れて S × 3S ＝ 3S^2 とするミス。
+5. 取り違えやすい組を比べる
+・AB型（AgCl等）は、Ksp ＝ S^2。
+・AB2型（CaF2、Mg(OH)2等）は、Ksp ＝ 4S^3。
+・AB3型（Fe(OH)3、Al(OH)3等）は、Ksp ＝ 27S^4。`,phone:"水酸化鉄（Ⅲ）の電離平衡式 Fe(OH)3 ⇄ Fe3+ + 3OH− を書く。",aud:[16,17,14,19,34]},{no:4,subj:"物化生",fine:"物理",label:"【第110回】問4",stem:`テーマ　スピン量子数 1/2 の原子核が外部磁場中で2つのエネルギー準位に分かれる現象をゼーマン分裂という
+次の選択肢のうち、正解はどれか。`,choices:["化学シフトは、原子核周囲の電子による遮蔽効果の差によって共鳴周波数が基準物質からずれる現象である","McLafferty転位は、質量分析（MS）においてγ位水素の6員環状転位により開裂する反応である","ラジカル開裂は、質量分析（MS）等で共有結合の電子1個ずつが分かれてラジカルを生じる開裂である","超微細分裂は、ESRにおいて不対電子と近傍の原子核スピンとの相互作用によってシグナルが分裂する現象である","スピン量子数 1/2 の原子核が外部磁場中で2つのエネルギー準位に分かれる現象はゼーマン分裂である"],answer:5,notType:!1,teach:`【解き方】
+1. 「スピン量子数 1/2 の原子核」「外部磁場中」「2つのエネルギー準位に分かれる」というキーワードからNMR（核磁気共鳴）の原理を特定する。
+   2. 外部磁場によるエネルギー準位の分裂現象の名称である「ゼーマン分裂」を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・ゼーマン分裂は、磁気モーメントをもつ原子核（I ＝ 1/2 の 1H、13C 等）を外部磁場中に置くと、磁場に平行な安定準位と反平行な不安定準位の2つのエネルギー準位に分裂する現象。
+・超微細分裂は、不対電子と原子核のスピンの相互作用によりESR（電子スピン共鳴）スペクトルが分裂する現象。
+2. 出題意図、背景
+NMR法の基本原理であるゼーマン分裂の定義を、他の分光法・質量分析法の用語と区別できるか問う問題。
+3. 出題された内容
+スピン量子数 1/2 の原子核が外部磁場中で2つのエネルギー準位に分かれる現象をゼーマン分裂という。
+4. よく出る誤りの形
+・ESRの超微細分裂や、NMRの化学シフトと混同させる。
+5. 取り違えやすい組を比べる
+・ゼーマン分裂は、外部磁場による核スピン（または電子スピン）のエネルギー準位の分裂。
+・化学シフトは、周囲の電子密度の違いによる共鳴周波数のずれ（遮蔽効果）。
+・スピン-スピン結合（J結合）は、隣接する核スピン同士の相互作用によるピークの分裂。`,phone:"この問題で問われているのは、物理の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,14,14,12,46]},{no:5,subj:"物化生",fine:"物理",label:"【第110回】問5",stem:`テーマ　非解離性薬物X（計50 mmol、水相100 mL、有機相45 mmol、P ＝ 18）のとき、酢酸エチル相の体積は 5
+次の選択肢のうち、正解はどれか。`,choices:["水相中の薬物量は 5 mmol（濃度 0.05 mmol/mL）、酢酸エチル相中の濃度は 0.9 mmol/mL となり、体積は 45 ÷ 0.9 ＝ 50 mL である","100 mL","150 mL","200 mL","250 mL"],answer:1,notType:!1,teach:`【解き方】
+1. 全体の薬物量 50 mmol のうち酢酸エチル相が 45 mmol なので、水相に残った薬物量は 50 − 45 ＝ 5 mmol である。
+   2. 水相の体積は 100 mL なので、水相中の濃度は 5 mmol / 100 mL ＝ 0.05 mmol/mL。
+   3. 分配係数 P ＝ (酢酸エチル相中の濃度) / (水相中の濃度) ＝ 18 より、酢酸エチル相中の濃度は 0.05 × 18 ＝ 0.9 mmol/mL。
+   4. 酢酸エチル相の体積 V ＝ 物質量 / 濃度 ＝ 45 mmol / 0.9 mmol/mL ＝ 50 mL を得る。
+
+【必要な知識】
+1. 用語の解像度
+・分配係数（P）は、二相平衡において、同一分子種の有機相中濃度と水相中濃度の比。溶媒と温度が一定なら一定値をとる。
+2. 出題意図、背景
+物質収支（マスバランス）と分配係数の定義式を組み合わせて体積を求める基本的な定量計算問題。
+3. 出題された内容
+非解離性薬物X（計50 mmol、水相100 mL、有機相45 mmol、P ＝ 18）のとき、酢酸エチル相の体積は 50 mL である。
+4. よく出る誤りの形
+・水相中の物質量を 50 mmol のまま計算してしまう。
+・濃度ではなく物質量の比をそのまま分配係数 18 としてしまう。
+5. 取り違えやすい組を比べる
+・分配係数（P）は、非解離型のみを考慮した濃度比。
+・見かけの分配係数（D）は、解離型・非解離型すべての総濃度の比（pHに依存）。`,phone:"この問題で問われているのは「非解離性薬物X（計50 mmol、水相100 mL、有機相45 mmol、P 」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[40,16,16,15,13]},{no:6,subj:"物化生",fine:"化学",label:"【第110回】問6",stem:"以下のアルドヘキソースAのアノマーはどれか。1つ選べ。",choices:["図中の1","図中の2","図中の3","図中の4","図中の5"],answer:4,notType:!1,teach:`【解き方】
+題図のアルドヘキソースAはβ-D-グルコピラノースである（C1位のOHが上向き＝β、C2〜C4が下・上・下、C5のCH2OHが上向き）。
+アノマーとは環状ヘミアセタール形成時に生じる1位（アノマー炭素）の立体配置のみが異なるジアステレオマーである。
+題図Aと2〜5位の配置が全く同じで、1位のOHのみが下向き（α）になっている選択肢4を選ぶ。
+
+【必要な知識】
+1. 1. 用語の解像度
+2. ・アノマーは、単糖が環状構造（ヘミアセタールまたはヘミケタール）をとるときに新たに生じる不斉中心（アノマー炭素はアルドースではC1位、ケトースではC2位）の立体配置のみが異なる立体異性体（α体とβ体）。・エピマーは、複数の不斉炭素のうち、ただ1つの不斉炭素の立体配置だけが異なるジアステレオマー。アノマーはエピマーの一種である。
+3. 2. 出題意図、背景
+4. 糖のハース投影式からアノマー炭素（C1位）を特定し、立体配置の相違を正確に見抜けるかを問う問題。
+5. 3. 出題された内容`,phone:"題図のアルドヘキソースAはβ-D-グルコピラノースである（C1位のOHが上向き＝β、C2〜C4が下・上・下、C5のCH2OHが上向き）。",aud:[14,14,14,42,16],fig:{svg:'<svg viewBox="0 0 978 518" role="img" aria-label="第110回 問6の図"><image href="data:image/webp;base64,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" width="978" height="518"/></svg>'}},{no:7,subj:"物化生",fine:"化学",label:"【第110回】問7",stem:`テーマ　アルジオキサに含まれる金属元素
+次の選択肢のうち、正解はどれか。`,choices:["Li（リチウム）は炭酸リチウム（躁病・双極性障害治療薬）に含まれる","Mg（マグネシウム）は酸化マグネシウム（緩下剤・制酸剤）などに含まれる","題図の構造式はアルジオキサであり、含まれる金属元素MはAl（アルミニウム）である","Ca（カルシウム）は沈降炭酸カルシウムなどに含まれる","Zn（亜鉛）はポラプレジンク（胃潰瘍治療薬）などに含まれる"],answer:3,notType:!1,teach:`【解き方】
+1. 題図の構造を確認すると、アラントイン骨格（イミダゾリジン-2,4-ジオン環にウレイド基が結合）に金属Mが水酸化物（OH）を伴って配位した錯体である。
+   2. 胃粘膜保護・組織修復薬であるアルジオキサ（アラントインのジヒドロキシアルミニウム錯体）の構造であると特定する。
+   3. 含まれる金属元素Mとしてアルミニウム（Al）の選択肢3を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・アルジオキサは、ジヒドロキシアルミニウムアラントイネート。胃粘膜保護作用と組織修復促進作用をもつ消化性潰瘍治療薬。
+・構造式の特徴は、プリン塩基（尿酸）の酸化分解物であるアラントインに、Al(OH)2基が配位している。
+2. 出題意図、背景
+日本薬局方収載の代表的な含金属医薬品（アルジオキサ、スクラルファート等）の構造式と含有金属元素を結びつけられるかを問う問題。
+3. 出題された内容
+題図の薬物（アルジオキサ）に含まれる金属元素Mはアルミニウム（Al）である。
+4. よく出る誤りの形
+・制酸剤に多い Mg や Ca、あるいは炭酸リチウムの Li、ポラプレジンクの Zn と混同する。
+5. 取り違えやすい組を比べる
+・Alを含む消化性潰瘍薬は、アルジオキサ、スクラルファート（ショ糖硫酸エステルアルミニウム塩）。
+・Znを含む消化性潰瘍薬は、ポラプレジンク（L-カルノシン亜鉛錯体）。
+・Biを含む医薬品は、次硝酸ビスマス。`,phone:"題図の構造を確認すると、アラントイン骨格（イミダゾリジン-2,4-ジオン環にウレイド基が結合）に金属Mが水酸化物（OH）を伴って配位した錯体である。",aud:[16,14,40,15,15]},{no:8,subj:"物化生",fine:"化学",label:"【第110回】問8",stem:`テーマ　選択肢1〜5のフェノール類の中で最も酸性度が高いのはp-ニトロフェノールである
+次の選択肢のうち、正解はどれか。`,choices:["無置換のフェノールは基準となる酸性度（pKa約10.0）であり、電子求引基をもつp-ニトロフェノールより酸性度が低い","p-クレゾール（p-メチルフェノール）はメチル基の電子供与性によりフェノールより酸性度が低い","p-アミノフェノールはアミノ基の強い電子供与性（+R効果）によりフェノキシドを不安定化し、酸性度が低い","p-クロロフェノールはClの誘起効果（−I）でフェノールより酸性度が高いが、ニトロ基ほどの強い共鳴安定化はない","p-ニトロフェノールはニトロ基の強い電子求引性（−I効果および−R効果）によりフェノキシドイオンを最も強く安定化するため、酸性度が最も高い"],answer:5,notType:!1,teach:`【解き方】
+1. 選択肢1〜5はいずれもフェノール類（1 無置換フェノール、2 p-メチルフェノール、3 p-アミノフェノール、4 p-クロロフェノール、5 p-ニトロフェノール）である。
+   2. 酸性度が高いほど共役塩基であるフェノキシドイオンが安定化される。
+   3. パラ位に強い電子求引基（共鳴効果−Rおよび誘起効果−Iの両方で負電荷を安定化）をもつニトロ基（−NO2）の選択肢5を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・共鳴効果（R効果）と誘起効果（I効果）は、ニトロ基（−NO2）は強い−I効果と−R効果をもち、パラ位のフェノキシドイオンの負電荷を非局在化して著しく安定化させる。
+・酸性度（pKa）は、p-ニトロフェノール（約7.2）＞ p-クロロフェノール（約9.4）＞ フェノール（約10.0）＞ p-クレゾール（約10.3）＞ p-アミノフェノール（約10.5）。
+2. 出題意図、背景
+置換基の電子的効果（電子供与性・電子求引性）が芳香族化合物の酸性度に与える影響を評価できるかを問う問題。
+3. 出題された内容
+選択肢1〜5のフェノール類の中で最も酸性度が高いのはp-ニトロフェノール（選択肢5）である。
+4. よく出る誤りの形
+・アミノ基（−NH2）やメチル基（−CH3）などの電子供与基を電子求引基と誤認する。
+・ハロゲン（−Cl）は誘起効果では電子求引性だが、共鳴効果では電子供与性であるため、ニトロ基より酸性度上昇効果は弱い点を見落とす。
+5. 取り違えやすい組を比べる
+・強い電子求引基（酸性度上昇）は、−NO2、−CN、−COR、−SO3H。
+・電子供与基（酸性度低下、塩基性度上昇）は、−NH2、−OCH3、−CH3。`,phone:"この問題で問われているのは、フェノール類の酸性度の比較です。選択肢を一つずつ、酸性度を決める要素と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[18,15,15,14,38]},{no:9,subj:"物化生",fine:"化学",label:"【第110回】問9",stem:`テーマ　ベンジルカチオンに対してオルト位とパラ位にメトキシ基をもつ（2,4-ジメトキシベンジルカチオン）が最も安定である
+次の選択肢のうち、正解はどれか。`,choices:["無置換のベンジルカチオンであり、電子供与基による追加の共鳴安定化がない","パラ位にメトキシ基を1つもつ（p-メトキシベンジルカチオン）ため安定化されるが、オルト・パラの2箇所にメトキシ基をもつ選択肢4より安定性は低い","メタ位とパラ位にメトキシ基をもつが、メタ位のメトキシ基は共鳴により正電荷を非局在化できない","オルト位とパラ位の両方にメトキシ基（+R効果）をもち、いずれのメトキシ基も共鳴によってベンジルカチオンの正電荷を最も効果的に非局在化・安定化できる","オルト位とメタ位にメトキシ基をもつが、メタ位のメトキシ基は共鳴安定化に寄与しない"],answer:4,notType:!1,teach:`【解き方】
+1. ベンジルカチオン（電子不足の炭素陽イオン）は、電子供与基が共鳴効果（+R効果）によって正電荷を非局在化できるとき最も安定化される。
+   2. メトキシ基（−OCH3）は酸素の非共有電子対を芳香環へ供与できる電子供与基（+R効果）であり、オルト位およびパラ位に置換したときに正電荷を共鳴で安定化できる（メタ位では共鳴安定化できず、むしろ−I効果により不安定化する）。
+   3. オルト位とパラ位の両方にメトキシ基（2,4-ジメトキシ）が置換している選択肢4を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・ベンジルカチオンは、ベンゼン環に直結したCH2+基をもつカルボカチオン。ベンゼン環との共鳴により安定化される。
+・メトキシ基の電子的効果は、酸素の電気陰性度による誘起効果（−I）は電子求引性だが、非共有電子対の共鳴効果（+R）がそれを上回る強い電子供与性を示す（ただしオルト・パラ位のみに共鳴が及ぶ）。
+2. 出題意図、背景
+芳香環上の置換位置（オルト・メタ・パラ）による共鳴効果の有無がカルボカチオンの安定性に直結することを理解しているか問う問題。
+3. 出題された内容
+ベンジルカチオンに対してオルト位とパラ位にメトキシ基をもつ選択肢4（2,4-ジメトキシベンジルカチオン）が最も安定である。
+4. よく出る誤りの形
+・メトキシ基の数だけで判断し、メタ位置換体（3や5）を選んでしまう。
+・メタ位では共鳴寄与構造式が描けないことを見落とす。
+5. 取り違えやすい組を比べる
+・オルト・パラ位置換の−OCH3 +R効果によりカチオンを強く安定化。
+・メタ位置換の−OCH3 共鳴安定化できず、−I効果により無置換より不安定化する場合もある。`,phone:"メトキシ基（−OCH3）は酸素の非共有電子対を芳香環へ供与できる電子供与基（+R効果）であり、オルト位およびパラ位に置換したときに正電荷を共鳴で安定化できる（メタ位では共鳴安定化できず、むしろ−I効果により不安定化する）。",aud:[14,16,19,37,14]},{no:10,subj:"物化生",fine:"化学",label:"【第110回】問10",stem:`テーマ　インドールアルカロイド（ビンクリスチン）の生合成前駆体となるアミノ酸
+次の選択肢のうち、正解はどれか。`,choices:["オルニチンはアトロピン（トロパンアルカロイド）などの前駆体である","チロシンはモルヒネ（ベンジルイソキノリンアルカロイド）などの前駆体である","ビンクリスチン（インドールアルカロイド）の生合成前駆体となるアミノ酸はトリプトファンである","フェニルアラニンはエフェドリンなどの前駆体である","リシンはロベリン（ピペリジンアルカロイド）などの前駆体である"],answer:3,notType:!1,teach:`【解き方】
+1. ビンクリスチン（ビンカアルカロイド）の構造式中にインドール環（ベンゼン環＋ピロール環）が2つ含まれていることに着目する。
+   2. インドールアルカロイドの生合成前駆体となるアミノ酸は「トリプトファン」であることから選択肢3を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・インドールアルカロイドは、トリプトファン（インドール環をもつ芳香族アミノ酸）から生合成されるアルカロイド群。ビンクリスチン、ビンブラスチン、レセルピン、エルゴタミンなど。
+・構造式の特徴は、インドール骨格とジヒドロインドール骨格が結合した二量体（ダイマー）構造をもつ。
+2. 出題意図、背景
+天然物化学における主要アルカロイドの構造的特徴（含まれる複素環）と生合成前駆体アミノ酸の対応を問う問題。
+3. 出題された内容
+ビンクリスチンの生合成前駆体となるアミノ酸はトリプトファンである。
+4. よく出る誤りの形
+・チロシン・フェニルアラニン由来のイソキノリンアルカロイド（モルヒネ、ベルベリン等）と混同する。
+・オルニチン・リシン由来のアルカロイド（トロパン骨格、キノリチジン骨格等）と混同する。
+5. 取り違えやすい組を比べる
+・トリプトファン由来は、インドールアルカロイド（ビンクリスチン、レセルピン、キニーネ）。
+・チロシン・フェニルアラニン由来は、イソキノリンアルカロイド（モルヒネ、パパベリン）、コルヒチン、カプサイシン。
+・オルニチン由来は、トロパンアルカロイド（アトロピン、コカイン）、ニコチン。
+・リシン由来は、ピペリジン・キノリチジンアルカロイド（ロベリン、スパルテイン）。`,phone:"この問題で問われているのは「インドールアルカロイド（ビンクリスチン）の生合成前駆体となるアミノ酸」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,17,40,16,13]},{no:11,subj:"物化生",fine:"生物",label:"【第110回】問11",stem:`テーマ　血管平滑筋細胞を持たず血管内皮細胞と基底膜から構成され、物質交換が行われるのは毛細血管である
+次の選択肢のうち、正解はどれか。`,choices:["大動脈は弾性線維と血管平滑筋を含む厚い壁をもち、物質交換は行わない","細動脈は発達した血管平滑筋層をもち、血流と血圧の調節を担う抵抗血管である","毛細血管は血管平滑筋細胞を持たず、血管内皮細胞と基底膜から構成され、栄養成分や老廃物の物質交換が行われる","大静脈は平滑筋層や外膜をもち、逆流防止弁を備える","胸管は最大のリンパ管であり、平滑筋を含み、リンパ液を左静脈角へ戻す"],answer:3,notType:!1,teach:`【解き方】
+1. 「血管平滑筋細胞を持たず」「血管内皮細胞と基底膜から構成」「栄養成分や老廃物の物質交換が行われる」という特徴から、血管壁が最も薄い「毛細血管」を特定する。
+   2. 選択肢3を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・毛細血管は、細動脈と細静脈をつなぐ直径約5〜10 μmの血管。血管平滑筋や外膜を欠き、1層の内皮細胞とそれを支える基底膜のみからなり、組織との物質・ガス交換の場となる。
+・血管の基本3層構造は、内膜（内皮細胞＋基底膜）、中膜（平滑筋＋弾性線維）、外膜（結合組織）。動脈は静脈より中膜（平滑筋）が厚い。
+2. 出題意図、背景
+循環器系の解剖生理として、各種血管の構造的特徴と機能（物質交換・血圧調節・血液貯留）の対応を問う問題。
+3. 出題された内容
+血管平滑筋細胞を持たず血管内皮細胞と基底膜から構成され、物質交換が行われるのは毛細血管である。
+4. よく出る誤りの形
+・細動脈（抵抗血管であり平滑筋が発達して血圧調節に関与）と混同する。
+5. 取り違えやすい組を比べる
+・大動脈（弾性血管）は、弾性線維が豊富で拍動を吸収する。
+・細動脈（抵抗血管）は、平滑筋が発達し、血管径を変えて末梢血管抵抗（血圧）を調節する。
+・毛細血管（交換血管）は、内皮細胞と基底膜のみからなり物質交換を行う。
+・静脈（容量血管）は、壁が薄く弁をもち、全血液の多くを貯留する。`,phone:"この問題で問われているのは「血管平滑筋細胞を持たず血管内皮細胞と基底膜から構成され、物質交換が行われるの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,12,44,16,15]},{no:12,subj:"物化生",fine:"生物",label:"【第110回】問12",stem:`テーマ　プリン塩基の最終代謝産物（尿酸）
+次の選択肢のうち、正解はどれか。`,choices:["ヒポキサンチンの構造式であり、キサンチンオキシダーゼによってキサンチンへと酸化される中間体である","グアニンの構造式であり、グアニンデアミナーゼによりキサンチンへ変換される","アデニンの構造式であり、AMP等から脱アミノ化を経てヒポキサンチンになる","キサンチンの構造式であり、キサンチンオキシダーゼによって尿酸へ酸化される","尿酸（2,6,8-トリオキシプリン）の構造式であり、ヒトにおけるプリン塩基の最終代謝産物である"],answer:5,notType:!1,teach:`【解き方】
+1. ヒトにおけるプリン塩基（アデニン・グアニン）の最終代謝産物は「尿酸（uric acid）」であることを確認する。
+   2. 選択肢1〜5の構造式を見分けるは、1＝ヒポキサンチン（2位に酸素なし、6位に＝O）、2＝グアニン（2位にNH2、6位に＝O）、3＝アデニン（6位にNH2、酸素なし）、4＝キサンチン（2位と6位に＝O）、5＝尿酸（2位、6位、8位の3箇所に＝O）。
+   3. 3箇所にカルボニル基（トリアザケト型＝2,6,8-トリオキシプリン）をもつ選択肢5を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・尿酸（2,6,8-トリオキシプリン）は、ヒトおよび霊長類・鳥類などにおけるプリン塩基分解の最終産物。水に難溶で血中濃度上昇により痛風の原因となる。
+・構造式の特徴は、プリン骨格（ピリミジン環＋イミダゾール環）の2位、6位、8位すべてにオキソ基（＝O）をもつ。
+2. 出題意図、背景
+プリン代謝経路（アデニン・グアニン → ヒポキサンチン・キサンチン → 尿酸）の名称だけでなく、各中間体・最終産物の化学構造を識別できるかを問う問題。
+3. 出題された内容
+プリン塩基のヒトにおける最終代謝産物は尿酸であり、構造式は選択肢5である。
+4. よく出る誤りの形
+・中間体であるキサンチン（選択肢4、＝Oが2つ）やヒポキサンチン（選択肢1、＝Oが1つ）と取り違える。
+5. 取り違えやすい組を比べる
+・ヒポキサンチンは、6位に＝O（計1個）。
+・キサンチンは、2,6位に＝O（計2個）。
+・尿酸は、2,6,8位に＝O（計3個）。`,phone:"この問題で問われているのは「プリン塩基の最終代謝産物（尿酸）」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,19,15,15,35]},{no:13,subj:"物化生",fine:"生物",label:"【第110回】問13",stem:`テーマ　真核生物の転写開始時にRNAポリメラーゼⅡが結合するDNA上の領域はプロモーターである
+次の選択肢のうち、正解はどれか。`,choices:["イントロンはプレmRNAからスプライシングによって切り出される非翻訳領域である","エクソンはスプライシング後に成熟mRNAに残る領域である","プロモーターは真核生物において転写開始の際にRNAポリメラーゼⅡ（および基本転写因子）の結合に必要なDNA上の領域である","テロメアは真核生物の染色体末端にある繰り返し配列で、染色体の保護に関わる","ターミネーターは転写の終結を指令するDNA上の領域である"],answer:3,notType:!1,teach:`【解き方】
+1. 「転写開始の際に」「RNAポリメラーゼⅡの結合に必要なDNA上の領域」という記述から、転写開始点の上流に存在する「プロモーター」を特定する。
+   2. 選択肢3を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・プロモーターは、DNA上でRNAポリメラーゼや基本転写因子（TFIIDなど）が結合し、転写の開始位置と方向を決める塩基配列領域（例えばTATAボックス）。
+2. 出題意図、背景
+遺伝子発現（転写）の分子機構におけるDNA上の機能領域の名称と役割を正確に区別できるかを問う問題。
+3. 出題された内容
+真核生物の転写開始時にRNAポリメラーゼⅡが結合するDNA上の領域はプロモーターである。
+4. よく出る誤りの形
+・ターミネーター（転写終結領域）やイントロン（非コード領域でスプライシングにより除かれる）と混同する。
+5. 取り違えやすい組を比べる
+・プロモーターは、転写開始部位の近くにありRNAポリメラーゼが結合する領域。
+・エンハンサーは、遺伝子から離れた位置にあって転写を活性化する調節領域。
+・サイレンサーは、転写を抑制する調節領域。
+・ターミネーターは、転写の終結を指令する領域。`,phone:"この問題で問われているのは「真核生物の転写開始時にRNAポリメラーゼⅡが結合するDNA上の領域」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,11,49,13,14]},{no:14,subj:"物化生",fine:"生物",label:"【第110回】問14",stem:`テーマ　オステオカルシンとCa2+が結合できるようにするグルタミン酸残基の翻訳後修飾はカルボキシ化である
+次の選択肢のうち、正解はどれか。`,choices:["アセチル化はヒストンのリシン残基などに行われ、クロマチン構造を緩めて転写を活性化する","メチル化はDNAのシトシンやヒストンのリシン・アルギニン残基などに行われる","ミリストイル化はタンパク質のN末端グリシン残基にミリスチン酸を付加し、細胞膜への局在化に関わる","リン酸化はセリン・トレオニン・チロシン残基などに行われ、酵素活性やシグナル伝達を調節する","オステオカルシンとCa2+が結合できるようにするグルタミン酸残基の翻訳後修飾は（ビタミンK依存性のγ-）カルボキシ化である"],answer:5,notType:!1,teach:`【解き方】
+1. オステオカルシン（骨基質タンパク質）や血液凝固因子（Ⅱ、Ⅶ、Ⅸ、Ⅹ）は、グルタミン酸残基が「γ-カルボキシ化」されることでCa2+と結合できるようになる。
+   2. この反応には補酵素として還元型ビタミンKが必要である。
+   3. 選択肢5（カルボキシ化）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・γ-カルボキシ化（γ-グルタミルカルボキシラーゼによる修飾）は、タンパク質のグルタミン酸（Glu）残基のγ位にカルボキシ基（−COOH）を付加し、γ-カルボキシグルタミン酸（Gla）残基にする翻訳後修飾。2つのカルボキシ基によりCa2+をキレート結合できる。
+・オステオカルシンは、骨芽細胞で産生される非コラーゲン性タンパク質。ビタミンK依存的にカルボキシ化され、骨の石灰化に関与する。
+2. 出題意図、背景
+生化学および薬理学（ビタミンKと血液凝固・骨代謝薬メナテトレノン）をつなぐ重要な翻訳後修飾を問う問題。
+3. 出題された内容
+オステオカルシンとCa2+が結合できるようにするグルタミン酸残基の翻訳後修飾はカルボキシ化である。
+4. よく出る誤りの形
+・ヒストン修飾（アセチル化・メチル化）やシグナル伝達（リン酸化）などの一般的な翻訳後修飾と混同する。
+5. 取り違えやすい組を比べる
+・ビタミンK依存性カルボキシ化は、オステオカルシン、凝固因子Ⅱ・Ⅶ・Ⅸ・Ⅹ、プロテインC・S。
+・ビタミンC依存性水酸化（ヒドロキシ化）は、コラーゲンのプロリン・リシン残基。`,phone:"この反応には補酵素として還元型ビタミンKが必要である。",aud:[12,14,15,13,46]},{no:15,subj:"物化生",fine:"生物",label:"【第110回】問15",stem:`テーマ　ウイルスゲノムを中心として周囲を取り囲むタンパク質の殻はカプシドである
+次の選択肢のうち、正解はどれか。`,choices:["エンベロープは一部のウイルスの最外層を覆う宿主由来の脂質二重膜である","カプシドはウイルスゲノムを中心としてその周囲を取り囲むタンパク質の殻である","コアはウイルスゲノムとそれに結合するタンパク質（またはウイルス粒子の中心部）を指す","スパイクはエンベロープ表面などから突き出た糖タンパク質で、宿主細胞への吸着・侵入に関わる","ビリオンは感染能をもつ完成したウイルス粒子全体を指す"],answer:2,notType:!1,teach:`【解き方】
+1. 「ウイルスゲノムを中心としてその周囲を取り囲むタンパク質の殻」という定義から、「カプシド」を特定する。
+   2. 選択肢2を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・カプシドは、ウイルスゲノム（DNAまたはRNA）を取り囲んで保護するタンパク質の殻（カプソメアというサブユニットから構成される）。
+・エンベロープは、一部のウイルスが宿主細胞から出芽する際に獲得する脂質二重膜（宿主由来の膜にウイルス由来の糖タンパク質が埋め込まれている）。
+・ビリオンは、感染性をもつ完全なウイルス粒子全体。
+2. 出題意図、背景
+微生物学におけるウイルス粒子の基本構造（カプシド・エンベロープ・ビリオン等）の定義を正確に区別できるかを問う問題。
+3. 出題された内容
+ウイルスゲノムを中心として周囲を取り囲むタンパク質の殻はカプシドである。
+4. よく出る誤りの形
+・脂質二重膜である「エンベロープ」とタンパク質の殻である「カプシド」を取り違える。
+5. 取り違えやすい組を比べる
+・カプシドは、すべてのウイルスがもつタンパク質の殻。
+・エンベロープは、一部のウイルス（インフルエンザ、HIV、コロナ等）のみがもつ脂質二重膜（アルコールや界面活性剤で破壊される）。`,phone:"この問題で問われているのは「ウイルスゲノムを中心として周囲を取り囲むタンパク質の殻」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,48,16,12,11]},{no:16,subj:"衛生",fine:"衛生",label:"【第110回】問16",stem:`テーマ　人口動態統計における粗死亡率の推移
+次の選択肢のうち、正解はどれか。`,choices:["出生率（人口千対）は1950年の約28から低下傾向にあり、グラフの推移と異なる","合計特殊出生率は1人の女性が一生に産む子供の平均数であり、単位は人口千対ではない（1950年は3.65、2020年は1.33）","総再生産率は1人の女性が一生に産む女児の平均数であり、単位は人口千対ではない","粗死亡率（人口千対）は1950年の約10.9から1979〜1982年頃の約6.0まで低下した後、人口の高齢化により上昇し、2020年は約11.1となっている","年齢調整死亡率は高齢化の影響を補正しているため、1950年から一貫して低下している"],answer:4,notType:!1,teach:`【解き方】
+1. グラフの縦軸が「（人口千対）」、横軸が「1950〜2020年」であることを確認する。
+   2. 値の推移を読むは、1950年に約11、1960〜1980年代にかけて約6〜7で低下・横ばいとなり、1990年頃から高齢化に伴って上昇を続け、2020年に約11に達している（U字〜J字型の推移）。
+   3. 合計特殊出生率や総再生産率は「人口千対」ではないため除外。出生率は1950年の約28から右肩下がりで2020年は約7、年齢調整死亡率は高齢化の影響を除いているため右肩下がりに低下し続けている。よって高齢化で近年上昇している「粗死亡率」の選択肢4を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・粗死亡率は、ある年の全死亡数をその年の総人口で割り、1,000倍（人口千対）で表した指標。高齢者の割合が増えると上昇する。
+・年齢調整死亡率は、人口の年齢構成の変化（高齢化）の影響を取り除き、基準人口の年齢構成に当てはめて算出した死亡率。医療の進歩により戦後から一貫して低下している。
+2. 出題意図、背景
+我が国の人口動態統計の年次推移グラフを読み取り、粗死亡率と年齢調整死亡率・出生率のトレンドの違いを判別できるかを問う問題。
+3. 出題された内容
+1950年の約11から1980年頃に約6へ低下し、その後高齢化に伴い上昇して2020年に約11となっている人口千対の指標は粗死亡率である。
+4. よく出る誤りの形
+・年齢調整死亡率と粗死亡率を逆にしてしまう。
+・出生率（1950年は約28と高く、その後低下し続けて約7）と混同する。
+5. 取り違えやすい組を比べる
+・粗死亡率（人口千対）は、1980年代以降、高齢化により上昇傾向。
+・年齢調整死亡率（人口千対または十万対）は、高齢化の影響を除くため、一貫して低下傾向。
+・出生率（人口千対）は、1950年の約28から第2次ベビーブーム（1970年代前半）を経て一貫して低下し2020年は約6.8。`,phone:"値の推移を読むは、1950年に約11、1960〜1980年代にかけて約6〜7で低下・横ばいとなり、1990年頃から高齢化に伴って上昇を続け、2020年に約11に達している（U字〜J字型の推移）。出生率は1950年の約28から右肩下がりで2020年は約7、年齢調整死亡率は高齢化の影響を除いているため右肩下がりに低下し続けている。",aud:[17,15,15,40,13]},{no:17,subj:"衛生",fine:"衛生",label:"【第110回】問17",stem:`テーマ　選択肢のうち再興感染症に該当するのは結核である
+次の選択肢のうち、正解はどれか。`,choices:["結核は代表的な再興感染症である","クリプトスポリジウム症は1976年にヒトへの感染が確認された新興感染症である","重症急性呼吸器症候群（SARS）は2002〜2003年に流行した新興感染症である","レジオネラ症は1976年に発見された新興感染症である","ロタウイルス感染症は1973年に原因ウイルスが発見された新興感染症である"],answer:1,notType:!1,teach:`【解き方】
+1. 新興感染症（1970年代以降に新しく認識された感染症）と再興感染症（かつて制圧されつつあったが再び流行・問題となっている既知の感染症）の分類を思い出す。
+   2. 結核（1）、マラリア、デング熱、狂犬病などが代表的な再興感染症であることから選択肢1を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・再興感染症は、かつて流行していたが公衆衛生や治療法の進歩で一時減少したものの、薬剤耐性菌の出現や国際交流の活発化などにより再び増加・問題化している感染症（結核、マラリア、デング熱、狂犬病など）。
+・新興感染症は、1970年代以降に新たに発見された、あるいは局地的に存在していたものが急速に拡大した感染症（SARS、MERS、COVID-19、エボラ出血熱、クリプトスポリジウム症、レジオネラ症、ロタウイルス感染症、HIV/AIDSなど）。
+2. 出題意図、背景
+感染症法や公衆衛生における新興感染症と再興感染症の代表例を正確に分類できるかを問う問題。
+3. 出題された内容
+選択肢のうち再興感染症に該当するのは結核である。
+4. よく出る誤りの形
+・レジオネラ症やクリプトスポリジウム症を古い病気と誤認して再興感染症に分類してしまう。
+5. 取り違えやすい組を比べる
+・再興感染症の例えば、結核、マラリア、デング熱、百日咳、コレラ、狂犬病。
+・新興感染症の例えば、SARS、MERS、COVID-19、O157感染症、クリプトスポリジウム症、レジオネラ症、ロタウイルス感染症、プリオン病（vCJD）。`,phone:"新興感染症（1970年代以降に新しく認識された感染症）と再興感染症（かつて制圧されつつあったが再び流行・問題となっている既知の感染症）の分類を思い出す。",aud:[42,15,12,16,15]},{no:18,subj:"衛生",fine:"衛生",label:"【第110回】問18",stem:`テーマ　化学防護手袋の使用は労働衛生の5管理のうち作業管理に該当する
+次の選択肢のうち、正解はどれか。`,choices:["総括管理は、衛生管理者や産業医の選任、衛生委員会の設置など労働衛生管理体制を統括することである","健康管理は、一般・特殊健康診断の実施やその結果に基づく事後措置（就業制限・配置転換等）である","有害物質の経皮曝露を防ぐために化学防護手袋を使用することは、作業管理に該当する","労働衛生教育は、雇入れ時や作業内容変更時に行う安全衛生に関する教育・訓練である","作業環境管理は、作業環境測定や換気・局所排気装置の設置により作業環境中の有害因子を除去・低減することである"],answer:3,notType:!1,teach:`【解き方】
+1. 労働衛生の5管理（総括管理・作業環境管理・作業管理・健康管理・労働衛生教育）の定義を当てはめる。
+   2. 「化学防護手袋を使用する」という作業時の保護具着用・作業方法の適正化は「作業管理」に該当するため、選択肢3を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・作業管理は、有害物質に曝露しないような作業方法や作業手順の決定、呼吸用保護具や化学防護手袋などの保護具の適切な使用・管理。
+・作業環境管理は、作業環境測定の実施、局所排気装置の設置など、作業場そのものの環境を良好に保つ管理。
+2. 出題意図、背景
+産業保健における労働衛生の3管理（および教育・総括を加えた5管理）の具体例を正しく仕分けられるかを問う問題。
+3. 出題された内容
+化学防護手袋の使用は労働衛生の5管理のうち作業管理に該当する。
+4. よく出る誤りの形
+・作業環境管理（換気装置や環境測定）と作業管理（保護具の着用や作業姿勢・時間管理）を混同する。
+5. 取り違えやすい組を比べる
+・作業環境管理は、局所排気装置、作業環境測定、密閉化。
+・作業管理は、保護具（防毒マスク、化学防護手袋、耳栓）の着用、作業時間の制限、作業姿勢の改善。
+・健康管理は、健康診断、事後措置、作業配置転換。`,phone:"労働衛生の5管理（総括管理・作業環境管理・作業管理・健康管理・労働衛生教育）の定義を当てはめる。",aud:[12,12,50,12,14]},{no:19,subj:"衛生",fine:"衛生",label:"【第110回】問19",stem:`テーマ　腐敗アミン（ヒスタミン）の前駆体となるアミノ酸
+次の選択肢のうち、正解はどれか。`,choices:["リシンが脱炭酸されるとカダベリンが生じる","チロシンが脱炭酸されるとチラミンが生じる","題図の腐敗アミンはヒスタミンであり、前駆体となるアミノ酸はヒスチジンである","アルギニンはアグマチン（さらにプトレシン）などの前駆体となる","トリプトファンが脱炭酸されるとトリプタミンが生じる"],answer:3,notType:!1,teach:`【解き方】
+1. 題図の構造式は、イミダゾール環に −CH2CH2NH2 が結合した「ヒスタミン」である。
+   2. ヒスタミンは、アミノ酸の「ヒスチジン」がヒスチジン脱炭酸酵素により脱炭酸されて生じる腐敗アミン（アレルギー様食中毒の原因物質）であることから、選択肢3を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・ヒスタミンは、赤身魚（サバ、マグロなど）に多く含まれる遊離ヒスチジンが、細菌（モルガン菌など）のヒスチジン脱炭酸酵素によって分解されて生成する腐敗アミン。熱に強く加熱調理しても分解されず、喫食後に顔面紅潮・じんましんなどのアレルギー様食中毒を起こす。
+・構造式の特徴は、ヒスチジンのカルボキシ基（−COOH）が脱離してCO2となり、残ったイミダゾールエチルアミン構造。
+2. 出題意図、背景
+食中毒（化学性・自然毒・微生物性）に関連する腐敗アミンの構造式と前駆体アミノ酸の対応を問う問題。
+3. 出題された内容
+題図の腐敗アミン（ヒスタミン）の前駆体となるアミノ酸はヒスチジンである。
+4. よく出る誤りの形
+・カダベリン（リシン由来）やプトレシン（オルニチン/アルギニン由来）、チラミン（チロシン由来）と混同する。
+5. 取り違えやすい組を比べる
+・ヒスチジン → ヒスタミン（イミダゾール環、アレルギー様食中毒）。
+・リシン → カダベリン。
+・チロシン → チラミン。
+・トリプトファン → トリプタミン（セロトニンは5-ヒドロキシトリプトファン経由）。`,phone:"この問題で問われているのは「腐敗アミン（ヒスタミン）の前駆体となるアミノ酸」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,15,45,12,13]},{no:20,subj:"衛生",fine:"衛生",label:"【第110回】問20",stem:`テーマ　Aspergillus flavus が産生する主要な肝発がん物質はアフラトキシンB1である
+次の選択肢のうち、正解はどれか。`,choices:["シトリニンは主にPenicillium属などが産生し、腎毒性を示す","パツリンはPenicillium属などが産生し、消化管障害などを引き起こす","アフラトキシンB1はコウジカビ Aspergillus flavus が産生する主要な肝発がん物質である","フモニシンB1は主にFusarium属が産生するカビ毒である","デオキシニバレノールはFusarium属が産生するトリコテセン系カビ毒である"],answer:3,notType:!1,teach:`【解き方】
+1. 「コウジカビ Aspergillus flavus」「主要な肝発がん物質」の2点から、マイコトキシン（カビ毒）の「アフラトキシンB1」を特定する。
+   2. 選択肢3を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・アフラトキシンB1 Aspergillus flavus や A. parasiticus が産生するマイコトキシン。極めて強い肝発がん性をもつ。CYPによって8,9-エポキシドに代謝活性化され、DNAのグアニンN7位に付加体を形成してp53遺伝子などの変異を誘発する。
+2. 出題意図、背景
+食品衛生における主要なカビ毒（マイコトキシン）について、産生菌と標的臓器・毒性の対応を正確に記憶しているか問う問題。
+3. 出題された内容
+Aspergillus flavus が産生する主要な肝発がん物質はアフラトキシンB1である。
+4. よく出る誤りの形
+・シトリニン（ペニシリウム属が産生、腎毒性）やパツリン（リンゴジュース等で問題、ペニシリウム属など）と混同する。
+5. 取り違えやすい組を比べる
+・アフラトキシンB1 Aspergillus flavus、肝発がん性（極めて強い）。
+・シトリニン、オクラトキシンAは、腎毒性。
+・デオキシニバレノール（DON）、ニバレノールは、Fusarium属（赤カビ病）、嘔吐・下痢・造血障害。
+・フモニシンB1 Fusarium属、ウマ大脳白質軟化症・食道がんとの関連。
+・パツリンは、Penicillium属、リンゴ加工品で基準値設定。`,phone:"この問題で問われているのは「Aspergillus flavus が産生する主要な肝発がん物質」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,13,44,12,15]},{no:21,subj:"衛生",fine:"衛生",label:"【第110回】問21",stem:`テーマ　主に非意図的に生成することから化審法で規制されていないのはポリ塩化ジベンゾ-p-ジオキシンである
+次の選択肢のうち、正解はどれか。`,choices:["ポリ塩化ジベンゾ-p-ジオキシン（PCDD）は主に非意図的に生成するため、化審法では規制されていない","ポリ塩化ビフェニル（PCB）は化審法の第一種特定化学物質に指定されている","ペルフルオロ（オクタン-1-スルホン酸）（PFOS）は化審法の第一種特定化学物質に指定されている","ヘキサブロモビフェニルは化審法の第一種特定化学物質に指定されている","ビス（トリブチルスズ）＝オキシド（TBTO）は化審法の第一種特定化学物質に指定されている"],answer:1,notType:!1,teach:`【解き方】
+1. 化審法（化学物質の審査及び製造等の規制に関する法律）は、原則として「意図的に製造・輸入される化学物質」を規制対象としている。
+   2. 焼却過程などで「主に非意図的に生成する」ダイオキシン類（ポリ塩化ジベンゾ-p-ジオキシンは、PCDD）は化審法ではなくダイオキシン類対策特別措置法などで規制されるため、選択肢1を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・化審法（第一種特定化学物質）は、難分解性、高蓄積性、かつ人または高次捕食動物への長期毒性を有する化学物質。製造・輸入が原則禁止される（PCB、PFOS、ヘキサブロモビフェニル、TBTOなど）。
+・ポリ塩化ジベンゾ-p-ジオキシン（PCDD）は、廃棄物の焼却などで非意図的に生成するため、化審法の規制対象外である。
+2. 出題意図、背景
+化審法の第一種特定化学物質と、法規制の枠組み（意図的製造物 vs 非意図的生成物）の例外を理解しているかを問う問題。
+3. 出題された内容
+主に非意図的に生成することから化審法で規制されていないのはポリ塩化ジベンゾ-p-ジオキシンである。
+4. よく出る誤りの形
+・ダイオキシン類は毒性が強いため化審法の第一種特定化学物質に含まれていると誤解する。
+5. 取り違えやすい組を比べる
+・化審法の第一種特定化学物質の例えば、PCB、PFOS、PFOA、ヘキサブロモビフェニル、ビス（トリブチルスズ）＝オキシド（TBTO）、DDT、クロルデン。
+・化審法の規制対象外（非意図的生成）は、PCDD、PCDF（コプラナーPCBはPCBとして規制されるがダイオキシン類特措法の対象でもある）。`,phone:"化審法（化学物質の審査及び製造等の規制に関する法律）は、原則として「意図的に製造・輸入される化学物質」を規制対象としている。",aud:[31,19,17,16,17]},{no:22,subj:"衛生",fine:"衛生",label:"【第110回】問22",stem:`テーマ　非電離放射線のうち、眼の水晶体タンパク質の変性によってガラス工白内障を引き起こすのは赤外線である
+次の選択肢のうち、正解はどれか。`,choices:["UVAは皮膚の光老化（しわ・たるみ）や即時型黒化を引き起こす","UVBはサンバーン（紅斑）、皮膚がん、電気性眼炎などの主な原因となる","UVCはオゾン層でほぼ吸収されるが、殺菌灯などに含まれ、電気性眼炎を引き起こす","赤外線は熱作用により眼の水晶体タンパク質を変性させ、ガラス工白内障を引き起こす","可視光線は網膜で視覚情報として受容されるが、ガラス工白内障の原因ではない"],answer:4,notType:!1,teach:`【解き方】
+1. ガラス工、溶鉱炉作業者などが強い熱線に長期曝露されることで眼の水晶体タンパク質が熱変性して生じる白内障（ガラス工白内障・熱性白内障）は「赤外線」による障害である。
+   2. 選択肢4を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・非電離放射線は、物質を電離させるエネルギーをもたない電磁波（紫外線、可視光線、赤外線、マイクロ波など）。
+・赤外線（波長約760 nm〜1 mm）は、熱作用が強く、眼の奥（水晶体や網膜）に到達して水晶体タンパク質の熱変性を起こし、ガラス工白内障を引き起こす。
+2. 出題された内容
+非電離放射線のうち、眼の水晶体タンパク質の変性によってガラス工白内障を引き起こすのは赤外線である。
+3. よく出る誤りの形
+・紫外線（UVB・UVC）による「電気性眼炎（雪眼炎・雪目）」や角膜炎と混同する。
+4. 取り違えやすい組を比べる
+・赤外線は、熱作用 → ガラス工白内障（水晶体）、熱傷。
+・紫外線（特にUVB、UVC）は、光化学作用 → 電気性眼炎（角膜・結膜）、紅斑、皮膚がん。なおUVAは網膜や水晶体に一部達し光老化や白内障の一因ともなるが、ガラス工白内障の主因は赤外線である。`,phone:"この問題で問われているのは「非電離放射線のうち、眼の水晶体タンパク質の変性によってガラス工白内障を引き起こすの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,12,13,46,16]},{no:23,subj:"衛生",fine:"衛生",label:"【第110回】問23",stem:`テーマ　大腸菌の特異的検出に用いられる基質
+次の選択肢のうち、正解はどれか。`,choices:["o-ニトロフェニル-β-D-ガラクトピラノシド（ONPG）であり、β-ガラクトシダーゼの基質（大腸菌群の検出に用いる）である","5-ブロモ-4-クロロ-3-インドリル-β-D-ガラクトピラノシド（X-Gal）であり、β-ガラクトシダーゼの基質である","p-シアノフェニル-β-D-グルコピラノシド等であり、グルクロン酸配糖体ではない","4-メチルウンベリフェリル-β-D-グルクロニド（MUG）の構造式であり、大腸菌がもつβ-グルクロニダーゼによって分解され蛍光を発するため、大腸菌の特異的検出に用いられる","p-ニトロフェニル-β-D-グルコピラノシドであり、糖部分がグルコースであるためβ-グルクロニダーゼの基質ではない"],answer:4,notType:!1,teach:`【解き方】
+1. 水道水質基準において「大腸菌」は、大腸菌が特異的に産生する酵素「β-グルクロニダーゼ」の活性を利用して検出する（MMO-MUG法など）。
+   2. β-グルクロニダーゼの基質は、6位がカルボキシ基（−CO2H）に酸化された「グルクロン酸」のβ-グリコシド（配糖体）である。
+   3. 選択肢1〜5の糖部分を見比べ、6位が −CH2OH ではなく −CO2H（カルボン酸）になっている選択肢4を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・MMO-MUG培地法は、大腸菌群の検出（ONPGによるβ-ガラクトシダーゼ活性）と、大腸菌の特異的検出（MUGは、4-メチルウンベリフェリル-β-D-グルクロニドによるβ-グルクロニダーゼ活性、青色蛍光）を同時に行う試験法。
+・グルクロン酸の構造は、D-グルコースの6位のヒドロキシメチル基（−CH2OH）がカルボキシ基（−COOH）に酸化されたウロン酸。
+2. 出題意図、背景
+水道水質基準における大腸菌検査の原理（β-グルクロニダーゼ＋MUG）を、単なる丸暗記ではなく糖の化学構造（グルクロン酸とガラクトース・グルコースの区別）と結びつけて理解しているか問う問題。
+3. 出題された内容
+大腸菌を特異的に検出する基質は、β-グルクロニダーゼの基質である4-メチルウンベリフェリル-β-D-グルクロニド（MUGは、選択肢4）である。
+4. よく出る誤りの形
+・大腸菌群の検出に用いるβ-ガラクトシダーゼの基質（ONPGは、選択肢1やX-Galは、選択肢2）と混同する。
+5. 取り違えやすい組を比べる
+・大腸菌（糞便汚染の直接指標）は、β-グルクロニダーゼ活性 → 基質MUG（糖部分がグルクロン酸、6位がCO2H）。
+・大腸菌群は、β-ガラクトシダーゼ活性 → 基質ONPGなど（糖部分がガラクトース、4位OHが上向きで6位がCH2OH）。`,phone:"この問題で問われているのは「大腸菌の特異的検出に用いられる基質」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,16,14,38,15]},{no:24,subj:"衛生",fine:"衛生",label:"【第110回】問24",stem:`テーマ　湖沼で藍藻類や放線菌が産生するカビ臭の原因物質はジェオスミンである
+次の選択肢のうち、正解はどれか。`,choices:["クロラミンは塩素とアンモニア性窒素の反応で生じる結合残留塩素であり、カルキ臭などの原因になるが藍藻類のカビ臭物質ではない","ジェオスミンは湖沼で藍藻類や放線菌が産生するカビ臭の原因物質である","トリハロメタンはフミン質と塩素の反応で生成する消毒副生成物である","クロロフェノールはフェノール類と塩素の反応で生成する薬品臭（塩素臭）の原因物質である","ミクロシスチンは藍藻類（アオコ）が産生する肝毒性の環状ペプチド毒素である"],answer:2,notType:!1,teach:`【解き方】
+1. 「湖沼で藍藻類や放線菌が産生するカビ臭の原因物質」という記述から、「ジェオスミン」または「2-メチルイソボルネオール」を想起する。
+   2. 選択肢2（ジェオスミン）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・ジェオスミンは、富栄養化した湖沼などで藍藻類や放線菌が産生する、土臭・カビ臭の原因物質。水道水質基準の基準項目に設定されている（2-メチルイソボルネオールとともに基準値0.00001 mg/L以下）。
+2. 出題意図、背景
+水道水の異臭味（カビ臭）の原因物質と藍藻類が産生する肝毒物質（ミクロシスチン）などを区別できるかを問う問題。
+3. 出題された内容
+湖沼で藍藻類や放線菌が産生するカビ臭の原因物質はジェオスミンである。
+4. よく出る誤りの形
+・同じ藍藻類が産生する「ミクロシスチン（肝毒）」や、塩素消毒副生成物である「トリハロメタン」「クロロフェノール」「クロラミン」と混同する。
+5. 取り違えやすい組を比べる
+・カビ臭物質（藍藻類・放線菌）は、ジェオスミン、2-メチルイソボルネオール（粉末活性炭処理やオゾン＋生物活性炭処理で除去）。
+・藍藻類の肝毒は、ミクロシスチン。
+・塩素消毒由来の臭気は、クロロフェノール（薬品臭）、トリクロラミン（カルキ臭）。`,phone:"この問題で問われているのは「湖沼で藍藻類や放線菌が産生するカビ臭の原因物質」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,47,14,14,12]},{no:25,subj:"衛生",fine:"衛生",label:"【第110回】問25",stem:`テーマ　盆地や谷間などの低地に冷たい空気が流入して発生するのは地形性逆転層である
+次の選択肢のうち、正解はどれか。`,choices:["沈降性逆転層は高気圧圏内での空気の沈降と断熱圧縮により上空に暖気層ができて発生する","地形性逆転層は盆地や谷間などの低地に冷たい空気が流入して発生する","放射性逆転層は晴れた無風の夜間に放射冷却によって地表面付近が冷やされて発生する","移流性逆転層は暖かい空気が冷たい地表面や海面の上へ水平移動することで発生する","前線性逆転層は寒冷前線や温暖前線において暖気が寒気の上へ乗り上げることで発生する"],answer:2,notType:!1,teach:`【解き方】
+1. 「盆地や谷間などの低地に冷たい空気が流入して発生」という地形的要因から、「地形性逆転層」を特定する。
+   2. 選択肢2を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+・逆転層は、通常は高度が上がるほど気温が低下するが、上空に暖かい空気、地表付近に冷たい空気が分布して上空の方が気温が高くなる大気層。大気の鉛直対流が抑えられ、大気汚染物質が滞留しやすくなる。
+・地形性逆転層は、夜間に山の斜面などで冷やされた冷気が盆地や谷間の低地に流れ込み、上空の暖気の下に溜まることで発生する逆転層。
+2. 出題意図、背景
+大気汚染物質の滞留を引き起こす5種類の逆転層の発生メカニズムを正確に区別できるかを問う問題。
+3. 出題された内容
+盆地や谷間などの低地に冷たい空気が流入して発生するのは地形性逆転層である。
+4. よく出る誤りの形
+・放射冷却による「放射性逆転層（接地逆転層）」と混同する。
+5. 取り違えやすい組を比べる
+・地形性逆転層は、盆地・谷間に斜面から冷気が流入。
+・放射性逆転層（接地逆転層）は、晴れた夜間の放射冷却で地表面が冷えて発生。
+・沈降性逆転層は、高気圧圏内で空気が下降し断熱圧縮で温められて発生（光化学スモッグの原因）。
+・移流性逆転層は、暖かい空気が冷たい海面や地面の上に移動して発生。
+・前線性逆転層は、温暖前線や寒冷前線面で暖気が寒気の上に乗り上げて発生。`,phone:"この問題で問われているのは「盆地や谷間などの低地に冷たい空気が流入して発生するの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,41,13,17,12]},{no:26,subj:"薬理",fine:"薬理",label:"【第110回】問26",stem:`テーマ　回腸平滑筋の収縮に影響する薬物
+次の選択肢のうち、正解はどれか。`,choices:["ヒスタミンはH1受容体を刺激して単独で回腸平滑筋を収縮させる","アトロピンはムスカリン受容体の競合的遮断薬であり、アセチルコリンの最大収縮は低下させず曲線を右へ平行移動させる","ピリドスチグミンはコリンエステラーゼ阻害薬であり、アセチルコリンの作用を増強して曲線を左へ移動させる","パパベリンは単独では回腸を収縮させず、PDE阻害作用により平滑筋を直接弛緩させるため、アセチルコリンによる最大収縮を低下させる","ベタネコールはムスカリン受容体刺激薬であり、単独で回腸平滑筋を収縮させる"],answer:4,notType:!1,teach:`【解き方】
+1. 題図の濃度-反応曲線を確認すると、薬物X存在下（実線）ではアセチルコリン単独（破線）に比べて最大反応（Emax）が100％から約50％へ低下しており、ED50（50％収縮を引き起こす濃度）の移動はほとんど見られない。
+2. また「薬物X単独では収縮反応が生じなかった」とあるため、アゴニストではない。
+3. アセチルコリンに対して非競合的拮抗または機能的（生理学的）拮抗を示し、平滑筋を直接弛緩させる薬物Xとして「パパベリン」の選択肢4を選ぶ。
+
+【必要な知識】
+用語の解像度
+非競合的拮抗は、受容体以外の部位に結合したり不可逆的に結合したりして、アゴニストの最大反応（Emax）を低下させる拮抗様式。パパベリンはホスホジエステラーゼ（PDE）阻害により細胞内cAMPを増加させ、アセチルコリン受容体とは無関係に平滑筋を直接弛緩させるため、最大反応を低下させる。
+競合的拮抗は、アゴニストと同じ受容体部位を奪い合うため、濃度-反応曲線は最大反応を変えずに高濃度側（右）へ平行移動する（アトロピンなど）。
+出題意図、背景
+濃度-反応曲線の変化から薬物の作用様式（競合的拮抗 vs 非競合的拮抗 vs アゴニスト）を読み取る薬理学の基本原理を問う問題。
+出題された内容
+アセチルコリンの濃度-反応曲線の最大収縮を低下させ、単独では収縮を起こさない薬物Xはパパベリンである。
+よく出る誤りの形
+アセチルコリンの競合的拮抗薬であるアトロピン（選択肢2）と混同する。アトロピンは曲線を右に平行移動させるが、高濃度アセチルコリンで100％に達する。
+取り違えやすい組を比べる
+薬物名
+	作用機序
+	濃度-反応曲線の変化
+	アトロピン
+	ムスカリン受容体競合的遮断
+	Emax不変、曲線は右へ平行移動
+	パパベリン
+	PDE阻害による平滑筋直接弛緩
+	Emax低下、非競合的拮抗様の曲線`,phone:"また「薬物X単独では収縮反応が生じなかった」とあるため、アゴニストではない。",aud:[13,13,15,44,15]},{no:27,subj:"薬理",fine:"薬理",label:"【第110回】問27",stem:`テーマ　フェニレフリンの昇圧作用の機序はアドレナリンα1受容体刺激である
+次の選択肢のうち、正解はどれか。`,choices:["フェニレフリンはアドレナリンα1受容体を刺激して血管平滑筋を収縮させ、昇圧作用を示す","フェントラミンなどがアドレナリンα受容体遮断薬である","アドレナリンβ1受容体刺激はドブタミンなどの作用機序である","COMT阻害はエンタカポンなどのパーキンソン病治療薬の機序である","ノルアドレナリン再取り込み阻害はSNRIや三環系抗うつ薬、コカインなどの機序である"],answer:1,notType:!1,teach:`【解き方】
+1. フェニレフリンは選択的アドレナリンα1受容体刺激薬（血管収縮・鼻粘膜充血除去・散瞳）である。
+2. 昇圧作用の機序として「アドレナリンα1受容体刺激」の選択肢1を選ぶ。
+
+【必要な知識】
+用語の解像度
+* フェニレフリンは、カテコール環をもたない非カテコールアミン系の選択的α1受容体刺激薬。血管平滑筋のα1受容体を刺激して血管を収縮させ、末梢血管抵抗を上げて血圧を上昇させる。点眼薬では瞳孔散大筋のα1受容体を刺激して散瞳を起こす。
+出題意図、背景
+自律神経作用薬の受容体選択性と薬理作用（特に昇圧機序）を正確に把握しているか問う問題。
+出題された内容
+フェニレフリンの昇圧作用の機序はアドレナリンα1受容体刺激である。
+よく出る誤りの形
+β1受容体刺激（ドブタミンなど）やα2受容体刺激（クロニジンなど、中枢性降圧）と混同する。
+取り違えやすい組を比べる
+薬物名
+	主な受容体作用
+	主な薬理作用・用途
+	フェニレフリン
+	選択的α1受容体刺激
+	血管収縮（昇圧）、散瞳、鼻充血除去
+	ドブタミン
+	選択的β1受容体刺激
+	心収縮力増強
+	イソプレナリン
+	非選択的β1・β2受容体刺激
+	心拍出量増大、末梢血管拡張`,phone:"この問題で問われているのは「フェニレフリンの昇圧作用の機序」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[39,14,14,17,16]},{no:28,subj:"薬理",fine:"薬理",label:"【第110回】問28",stem:`テーマ　ピロカルピンが毛様体筋を収縮させる機序はアセチルコリンM3受容体刺激である
+次の選択肢のうち、正解はどれか。`,choices:["アドレナリンα1受容体遮断はブナゾシンなどの作用であり、瞳孔散大筋の弛緩に関わる","アドレナリンα2受容体刺激はブリモニジンなどの機序であり、房水産生抑制とぶどう膜強膜流出路からの房水流出促進を示す","アドレナリンβ2受容体は毛様体筋に存在し、刺激すると弛緩（遠見調節）する","アセチルコリンM2受容体は主に心臓に分布する","ピロカルピンはアセチルコリンM3受容体を刺激して毛様体筋を収縮させる"],answer:5,notType:!1,teach:`【解き方】
+1. ピロカルピンは直接型コリン作動薬（ムスカリン受容体刺激薬）であり、副交感神経興奮様の作用を示す。
+2. 眼の毛様体筋および瞳孔括約筋に分布するのはアセチルコリンM3受容体であることから、選択肢5を選ぶ。
+
+【必要な知識】
+用語の解像度
+* ピロカルピンは、ムスカリン受容体（特にM3受容体）を直接刺激し、毛様体筋収縮（近見調節・シュレム管開放による眼圧低下）および瞳孔括約筋収縮（縮瞳）を起こす。緑内障やシェーグレン症候群の口腔乾燥症状（唾液分泌促進）に用いられる。
+出題意図、背景
+眼の自律神経支配（毛様体筋＝M3収縮・β2弛緩、瞳孔括約筋＝M3、瞳孔散大筋＝α1）の受容体サブタイプを問う問題。
+出題された内容
+ピロカルピンが毛様体筋を収縮させる機序はアセチルコリンM3受容体刺激である。
+よく出る誤りの形
+M2受容体（心臓の洞房結節・房室結節に分布し心拍数低下）とM3受容体（平滑筋・外分泌腺）を混同する。
+取り違えやすい組を比べる
+受容体サブタイプ
+	主な分布部位
+	刺激時の主な生理反応
+	アセチルコリンM2受容体
+	心臓（Gi共役）
+	心拍数低下、伝導速度低下
+	アセチルコリンM3受容体
+	平滑筋、外分泌腺
+	平滑筋収縮（気管支・消化管・毛様体筋等）、分泌促進`,phone:"この問題で問われているのは「ピロカルピンが毛様体筋を収縮させる機序」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,16,13,16,41]},{no:29,subj:"薬理",fine:"薬理",label:"【第110回】問29",stem:`テーマ　ロクロニウムの筋弛緩作用に関わる作用点はアセチルコリンNM受容体である
+次の選択肢のうち、正解はどれか。`,choices:["ロクロニウムは神経筋接合部のアセチルコリンNM受容体を競合的に遮断して筋弛緩作用を示す","電位依存性Na+チャネル遮断は局所麻酔薬（リドカインなど）の作用機序である","リアノジン受容体遮断はダントロレンの作用機序である","コリンアセチルトランスフェラーゼはACh生合成酵素である","コリンエステラーゼ阻害はネオスチグミンやドネペジルの作用機序である"],answer:1,notType:!1,teach:`【解き方】
+1. ロクロニウムは非脱分極性（競合的）筋弛緩薬である。
+2. 骨格筋の神経筋接合部（運動終板）にある「アセチルコリンNM受容体」を競合的に遮断するため、選択肢1を選ぶ。
+
+【必要な知識】
+用語の解像度
+* ロクロニウムは、ステロイド骨格をもつ非脱分極性筋弛緩薬。神経筋接合部のニコチン性アセチルコリンNM受容体を競合的に遮断し、骨格筋を弛緩させる。拮抗薬（リバース薬）は包接により作用を消失させるスガマデクスである。
+出題意図、背景
+末梢性筋弛緩薬の作用点（NM受容体）を、中枢性筋弛緩薬や他の筋弛緩機序（ダントロレンのリアノジン受容体等）と区別できるか問う問題。
+出題された内容
+ロクロニウムの筋弛緩作用に関わる作用点はアセチルコリンNM受容体である。
+よく出る誤りの形
+ダントロレンの作用点であるリアノジン受容体（選択肢3）と混同する。
+取り違えやすい組を比べる
+薬物名
+	作用部位・機序
+	特記事項
+	ロクロニウム
+	神経筋接合部のNM受容体遮断
+	非脱分極性筋弛緩薬（拮抗薬は、スガマデクス）
+	スキサメトニウム
+	神経筋接合部のNM受容体持続刺激
+	脱分極性筋弛緩薬
+	ダントロレン
+	筋小胞体のリアノジン受容体（RyR1）遮断
+	悪性高熱症治療薬`,phone:"この問題で問われているのは「ロクロニウムの筋弛緩作用に関わる作用点」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[45,15,11,15,14]},{no:30,subj:"薬理",fine:"薬理",label:"【第110回】問30",stem:`テーマ　オレキシン受容体を選択的に遮断して睡眠を誘導するのはレンボレキサントである
+次の選択肢のうち、正解はどれか。`,choices:["ヒドロキシジンはヒスタミンH1受容体遮断薬である","リルマザホンはベンゾジアゼピン系（プロドラッグ）であり、GABAA受容体BZD結合部位に結合する","レンボレキサントはオレキシン受容体（OX1・OX2）を選択的に遮断して睡眠を誘導する","ゾピクロンは非ベンゾジアゼピン系であり、GABAA受容体に作用する","ペントバルビタールはバルビツール酸系であり、GABAA受容体に作用する"],answer:3,notType:!1,teach:`【解き方】
+1. 「オレキシン受容体を選択的に遮断することで、睡眠を誘導する」という記述から、オレキシン受容体拮抗薬（〜レキサント）を探す。
+2. 選択肢3（レンボレキサント）を選ぶ。
+
+【必要な知識】
+用語の解像度
+* レンボレキサントは、デュアルオレキシン受容体（OX1RおよびOX2R）拮抗薬。覚醒を維持するオレキシン神経系を抑制することで、生理的な睡眠を誘導する。反跳性不眠や依存性が少ない。
+出題意図、背景
+催眠薬（不眠症治療薬）の作用機序別分類（GABAA受容体作動薬、メラトニン受容体作動薬、オレキシン受容体拮抗薬）を正確に識別できるか問う問題。
+出題された内容
+オレキシン受容体を選択的に遮断して睡眠を誘導するのはレンボレキサントである。
+よく出る誤りの形
+ベンゾジアゼピン系（リルマザホン）や非ベンゾジアゼピン系（ゾピクロン）と混同する。
+取り違えやすい組を比べる
+分類
+	代表的な薬物名（語尾等）
+	作用機序
+	オレキシン受容体拮抗薬
+	レンボレキサント、スボレキサント（〜レキサント）
+	オレキシンOX1/OX2受容体遮断
+	メラトニン受容体作動薬
+	ラメルテオン
+	メラトニンMT1/MT2受容体刺激
+	非ベンゾジアゼピン系
+	ゾピクロン、ゾルピデム
+	GABAA受容体ω1サブタイプ選択的刺激`,phone:"この問題で問われているのは「オレキシン受容体を選択的に遮断して睡眠を誘導するの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,18,44,13,12]},{no:31,subj:"薬理",fine:"薬理",label:"【第110回】問31",stem:`テーマ　タンドスピロンの抗不安作用に関わる作用点はセロトニン5-HT1A受容体である
+次の選択肢のうち、正解はどれか。`,choices:["ドパミンD2受容体遮断は主に抗精神病薬（ハロペリドール等）の作用点である","GABAA受容体はベンゾジアゼピン系抗不安薬の作用点である","ニコチン性アセチルコリン受容体部分刺激は禁煙補助薬バレニクリンの作用点である","タンドスピロンはセロトニン5-HT1A受容体を部分刺激することで抗不安作用を示す","ヒスタミンH1受容体遮断はヒドロキシジンの抗不安・鎮静作用に関わる"],answer:4,notType:!1,teach:`【解き方】
+1. タンドスピロンはアザピロン系（非ベンゾジアゼピン系）抗不安薬である。
+2. セロトニン5-HT1A受容体部分刺激薬であることから、選択肢4を選ぶ。
+
+【必要な知識】
+用語の解像度
+* タンドスピロンは、セロトニン5-HT1A受容体部分アゴニスト。辺縁系などのシナプス後5-HT1A受容体を刺激して抗不安作用を示す。GABAA受容体に作用しないため、筋弛緩作用・眠気・依存性が生じにくい。
+出題意図、背景
+ベンゾジアゼピン系以外の抗不安薬であるタンドスピロンの特徴的な作用点（5-HT1A受容体）を問う問題。
+出題された内容
+タンドスピロンの抗不安作用に関わる作用点はセロトニン5-HT1A受容体である。
+よく出る誤りの形
+ベンゾジアゼピン系抗不安薬（ジアゼパム等）の作用点であるGABAA受容体（選択肢2）を選んでしまう。
+取り違えやすい組を比べる
+薬物名
+	作用点
+	特徴（副作用等）
+	タンドスピロン
+	セロトニン5-HT1A受容体（部分刺激）
+	依存性・筋弛緩作用・鎮静作用が少ない
+	ジアゼパム、エチゾラム
+	GABAA受容体BZD結合部位
+	抗不安作用に加え、筋弛緩・催眠・依存性あり`,phone:"この問題で問われているのは「タンドスピロンの抗不安作用に関わる作用点」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,13,14,47,11]},{no:32,subj:"薬理",fine:"薬理",label:"【第110回】問32",stem:`テーマ　グルタミン酸NMDA受容体を遮断するアルツハイマー型認知症治療薬はメマンチンである
+次の選択肢のうち、正解はどれか。`,choices:["リバスチグミンはAChEおよびBuChEを阻害する（貼付剤）","ドネペジルは中枢のAChEを選択的に阻害する","エダラボンはフリーラジカル消去薬（脳保護薬）であり、脳梗塞急性期やALSに用いられる","メマンチンはグルタミン酸NMDA受容体を遮断するアルツハイマー型認知症治療薬である","ガランタミンはAChE阻害作用とニコチン性ACh受容体に対するAPL作用をもつ"],answer:4,notType:!1,teach:`【解き方】
+1. アルツハイマー型認知症治療薬は、コリンエステラーゼ阻害薬3剤（ドネペジル、ガランタミン、リバスチグミン）とNMDA受容体拮抗薬1剤（メマンチン）の計4剤が基本である。
+2. 「グルタミン酸NMDA受容体を遮断する」に該当する「メマンチン」の選択肢4を選ぶ。
+
+【必要な知識】
+用語の解像度
+* メマンチンは、電位依存性の非競合的グルタミン酸NMDA受容体拮抗薬。アルツハイマー型認知症における過剰なグルタミン酸による神経細胞障害とシナプスノイズを抑制する。中等度〜高度のアルツハイマー型認知症に適応がある。
+出題意図、背景
+アルツハイマー型認知症治療薬4剤の作用機序の違い（AChE阻害 vs NMDA受容体遮断）を正確に区別できるか問う問題。
+出題された内容
+グルタミン酸NMDA受容体を遮断するアルツハイマー型認知症治療薬はメマンチンである。
+よく出る誤りの形
+コリンエステラーゼ阻害薬（ドネペジル等）や、ALS・脳梗塞急性期治療薬のエダラボン（フリーラジカルスカベンジャー）と混同する。
+取り違えやすい組を比べる
+薬物名
+	作用機序
+	適応度合
+	メマンチン
+	グルタミン酸NMDA受容体遮断
+	中等度〜高度
+	ドネペジル
+	中枢性AChE選択的阻害
+	軽度〜高度
+	ガランタミン
+	AChE阻害 ＋ ニコチン受容体APL作用
+	軽度〜中等度
+	リバスチグミン
+	AChE阻害 ＋ BuChE阻害（貼付剤）
+	軽度〜中等度`,phone:"この問題で問われているのは「グルタミン酸NMDA受容体を遮断するアルツハイマー型認知症治療薬」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[12,11,14,50,13]},{no:33,subj:"薬理",fine:"薬理",label:"【第110回】問33",stem:`テーマ　セクキヌマブの標的分子はIL-17Aである
+次の選択肢のうち、正解はどれか。`,choices:["ホスホジエステラーゼ4（PDE4）を阻害するのはアプレミラストである","チロシンキナーゼ2（TYK2）を阻害するのはデュークラバシチニブである","ビタミンD受容体に結合するのは外用活性型ビタミンD3誘導体（マキサカルシトール等）である","IL-12およびIL-23（p40サブユニット）を標的とするのはウステキヌマブである","セクキヌマブはIL-17Aに対するモノクローナル抗体であり、尋常性乾癬の治療に用いられる"],answer:5,notType:!1,teach:`【解き方】
+1. 尋常性乾癬の生物学的製剤のうち、セクキヌマブ（およびイキセキズマブ、ブロダルマブ）はIL-17系を標的とする。
+2. セクキヌマブの標的分子は「IL-17A」であるため、選択肢5を選ぶ。
+
+【必要な知識】
+用語の解像度
+* セクキヌマブは、ヒト型抗ヒトIL-17Aモノクローナル抗体。乾癬の病態形成に中心的な役割を果たす炎症性サイトカインIL-17Aを中和し、表皮角化細胞の異常増殖や炎症を抑制する。
+出題意図、背景
+乾癬治療薬（生物学的製剤や低分子標的薬）の標的分子の対応を問う問題。
+出題された内容
+セクキヌマブの標的分子はIL-17Aである。
+よく出る誤りの形
+IL-12/23抗体であるウステキヌマブ（選択肢4）や、PDE4阻害薬のアプレミラスト（選択肢1）、TYK2阻害薬のデュークラバシチニブ（選択肢2）と混同する。
+取り違えやすい組を比べる
+標的分子
+	代表的な薬物名
+	投与ルート
+	IL-17A
+	セクキヌマブ、イキセキズマブ
+	注射（抗体）
+	IL-12/23 p40
+	ウステキヌマブ
+	注射（抗体）
+	PDE4
+	アプレミラスト
+	経口（低分子）
+	TYK2
+	デュークラバシチニブ
+	経口（低分子）`,phone:"この問題で問われているのは「セクキヌマブの標的分子」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[12,12,16,17,43]},{no:34,subj:"薬理",fine:"薬理",label:"【第110回】問34",stem:`テーマ　細胞内cGMP濃度上昇作用とK+チャネル開口作用を併せ持つ狭心症治療薬はニコランジルである
+次の選択肢のうち、正解はどれか。`,choices:["ニコランジルは細胞内cGMP濃度上昇作用およびK+チャネル開口作用を併せ持つ狭心症治療薬である","ベラパミルはL型Ca2+チャネル遮断薬である","ジルチアゼムはL型Ca2+チャネル遮断薬である","硝酸イソソルビドはNOを遊離してcGMPを上昇させるが、K+チャネル開口作用はもたない","アテノロールは選択的アドレナリンβ1受容体遮断薬である"],answer:1,notType:!1,teach:`【解き方】
+1. 「細胞内cGMP濃度上昇作用」「K+チャネル開口作用」「狭心症治療薬」という3つの特徴をすべて満たすのは「ニコランジル」である。
+2. 選択肢1を選ぶ。
+
+【必要な知識】
+用語の解像度
+* ニコランジルは、硝酸薬様作用（NO遊離による可溶性グアニル酸シクラーゼ活性化 → 細胞内cGMP上昇）と、ATP感受性K+チャネル開口作用（細胞膜過分極 → 電位依存性Ca2+チャネル抑制）の両方を併せ持つ冠血管拡張薬。耐性を生じにくい。
+出題意図、背景
+狭心症治療薬の中で唯一ハイブリッドな作用機序をもつニコランジルの特徴を問う定番問題。
+出題された内容
+細胞内cGMP濃度上昇作用とK+チャネル開口作用を併せ持つ狭心症治療薬はニコランジルである。
+よく出る誤りの形
+単純な硝酸薬である硝酸イソソルビド（選択肢4、K+チャネル開口作用なし）を選んでしまう。
+取り違えやすい組を比べる
+薬物名
+	主な作用機序
+	主な拡張部位・特徴
+	ニコランジル
+	NO遊離（cGMP上昇） ＋ K+チャネル開口
+	冠動脈の大血管・細血管の両方を拡張、耐性難
+	硝酸イソソルビド
+	NO遊離（cGMP上昇）
+	主に静脈系および大型冠血管拡張、耐性あり
+	ベラパミル
+	L型Ca2+チャネル遮断
+	心抑制作用優位、冠血管拡張`,phone:"この問題で問われているのは「細胞内cGMP濃度上昇作用とK+チャネル開口作用を併せ持つ狭心症治療薬」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[47,11,15,15,12]},{no:35,subj:"薬理",fine:"薬理",label:"【第110回】問35",stem:`テーマ　アンチトロンビン非依存的に第Xa因子を直接阻害する抗凝固薬はエドキサバンである
+次の選択肢のうち、正解はどれか。`,choices:["エノキサパリン（低分子ヘパリン）はアンチトロンビン依存的に主に第Xa因子を阻害する","フォンダパリヌクスはアンチトロンビン依存的に第Xa因子を選択的に阻害する","ダビガトランエテキシラートはアンチトロンビン非依存的にトロンビン（第IIa因子）を直接阻害する","ワルファリンはビタミンKエポキシド還元酵素を阻害し、ビタミンK依存性凝固因子の生合成を抑制する","エドキサバンはアンチトロンビン非依存的に血液凝固第Xa因子の活性を直接阻害する"],answer:5,notType:!1,teach:`【解き方】
+1. 「アンチトロンビン非依存的」「血液凝固第Xa因子の活性を直接阻害」という記述から、直接型第Xa因子阻害薬（〜キサバン）を特定する。
+2. 選択肢5（エドキサバン）を選ぶ。
+
+【必要な知識】
+用語の解像度
+* エドキサバン（DOAC）は、アンチトロンビンを介さずに、血液凝固第Xa因子の活性部位に直接結合して阻害する経口抗凝固薬（リバーロキサバン、アピキサバンも同様）。
+出題意図、背景
+抗凝固薬の作用機序の違い（アンチトロンビン依存的 vs 非依存的、第Xa因子阻害 vs トロンビン阻害 vs ビタミンK拮抗）を整理できているか問う問題。
+出題された内容
+アンチトロンビン非依存的に第Xa因子を直接阻害する抗凝固薬はエドキサバンである。
+よく出る誤りの形
+* アンチトロンビン依存的に第Xa因子を阻害するフォンダパリヌクス（選択肢2）やエノキサパリン（選択肢1）と混同する。
+* アンチトロンビン非依存的だが標的が「トロンビン（第IIa因子）」であるダビガトラン（選択肢3）と混同する。
+取り違えやすい組を比べる
+薬物名
+	アンチトロンビン（AT）依存性
+	阻害標的
+	エドキサバン
+	AT非依存的（直接）
+	第Xa因子
+	ダビガトラン
+	AT非依存的（直接）
+	トロンビン（第IIa因子）
+	フォンダパリヌクス
+	AT依存的
+	第Xa因子（選択的）
+	エノキサパリン
+	AT依存的
+	主に第Xa因子`,phone:"この問題で問われているのは「アンチトロンビン非依存的に第Xa因子を直接阻害する抗凝固薬」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,20,16,17,33]},{no:36,subj:"薬理",fine:"薬理",label:"【第110回】問36",stem:`テーマ　タキキニンNK1受容体を遮断して遅発性嘔吐を抑制するのはアプレピタントである
+次の選択肢のうち、正解はどれか。`,choices:["オンダンセトロンはセロトニン5-HT3受容体遮断薬である","ドンペリドンは末梢のドパミンD2受容体遮断薬（BBBを通過しにくい）である","アプレピタントはタキキニンNK1受容体を遮断して、抗悪性腫瘍薬による遅発性嘔吐を抑制する","ジメンヒドリナートはヒスタミンH1受容体遮断薬（中枢性抗コリン作用あり）であり、動揺病などに用いられる","メトクロプラミドはドパミンD2受容体遮断薬である"],answer:3,notType:!1,teach:`【解き方】
+1. 「タキキニンNK1受容体を遮断」「抗悪性腫瘍薬による遅発性嘔吐を抑制」という記述から、NK1受容体拮抗薬（〜ピタント）を特定する。
+2. 選択肢3（アプレピタント）を選ぶ。
+
+【必要な知識】
+用語の解像度
+* アプレピタントは、中枢（孤束核など）のタキキニンNK1受容体（サブスタンスPの受容体）を選択的に遮断し、シスプラチンなどの抗悪性腫瘍薬投与後24時間以降に生じる遅発性悪心・嘔吐（および急性嘔吐）を抑制する。CYP3A4の基質かつ阻害・誘導作用をもつためデキサメタゾンやワルファリンとの相互作用に注意。
+出題意図、背景
+抗がん剤誘発悪心・嘔吐（CINV）に用いられる制吐薬（5-HT3拮抗薬、NK1拮抗薬、デキサメタゾン、オランザピン）の作用点と急性・遅発性への使い分けを問う問題。
+出題された内容
+タキキニンNK1受容体を遮断して遅発性嘔吐を抑制するのはアプレピタントである。
+よく出る誤りの形
+5-HT3受容体遮断薬であるオンダンセトロン（選択肢1、主に急性嘔吐に有効）と混同する。
+取り違えやすい組を比べる
+薬物群
+	代表薬
+	主な作用点
+	適応（CINV）
+	NK1受容体拮抗薬
+	アプレピタント
+	NK1受容体（サブスタンスP受容体）
+	急性・遅発性（特に遅発性に優れる）
+	5-HT3受容体拮抗薬
+	オンダンセトロン
+	5-HT3受容体
+	主に急性（パロノセトロンは遅発性も）
+	D2受容体遮断薬
+	メトクロプラミド
+	D2受容体
+	一般的な消化管運動改善・制吐`,phone:"この問題で問われているのは「タキキニンNK1受容体を遮断して遅発性嘔吐を抑制するの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,14,45,12,15]},{no:37,subj:"薬理",fine:"薬理",label:"【第110回】問37",stem:`テーマ　トピロキソスタットが阻害する酵素はキサンチンオキシダーゼである
+次の選択肢のうち、正解はどれか。`,choices:["シクロオキシゲナーゼはNSAIDsの標的酵素である","高尿酸血症治療薬トピロキソスタットはキサンチンオキシダーゼを阻害して尿酸生成を抑制する","尿酸オキシダーゼ（ウリカーゼ）を補うのがラスブリカーゼであり、トピロキソスタットは阻害しない","尿酸トランスポーター（URAT1）を阻害するのはベンズブロマロンやドチヌラドである","有機アニオントランスポーター（OAT1/3）を阻害して尿酸排泄に影響するのはプロベネシドなどである"],answer:2,notType:!1,teach:`【解き方】
+1. トピロキソスタット（およびアロプリノール、フェブキソスタット）は尿酸生成抑制薬である。
+2. プリン代謝でヒポキサンチン→キサンチン→尿酸の酸化を触媒する「キサンチンオキシダーゼ」を阻害するため、選択肢2を選ぶ。
+
+【必要な知識】
+用語の解像度
+* トピロキソスタットは、非プリン型選択的キサンチンオキシダーゼ（キサンチン酸化還元酵素は、XOR）阻害薬。尿酸の生成を抑制する。フェブキソスタットと同様に腎機能低下例でも使いやすい。
+出題意図、背景
+高尿酸血症治療薬の分類（尿酸生成抑制薬 vs 尿酸排泄促進薬 vs 尿酸分解酵素製剤）を問う基本問題。
+出題された内容
+トピロキソスタットが阻害する酵素はキサンチンオキシダーゼである。
+よく出る誤りの形
+URAT1（尿酸トランスポーター1）を阻害する尿酸排泄促進薬（ドチヌラド、ベンズブロマロン、プロベネシド）と混同する。
+取り違えやすい組を比べる
+作用分類
+	代表的な薬物
+	作用機序
+	尿酸生成抑制薬
+	トピロキソスタット、フェブキソスタット、アロプリノール
+	キサンチンオキシダーゼ阻害
+	尿酸排泄促進薬
+	ドチヌラド、ベンズブロマロン、プロベネシド
+	尿細管のURAT1阻害（再吸収抑制）
+	尿酸分解酵素製剤
+	ラスブリカーゼ
+	尿酸をアラントインへ分解`,phone:"この問題で問われているのは「トピロキソスタットが阻害する酵素」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,41,15,15,15]},{no:38,subj:"薬理",fine:"薬理",label:"【第110回】問38",stem:`テーマ　プロゲステロン受容体を刺激して子宮内膜細胞の増殖を抑制するのはジエノゲストである
+次の選択肢のうち、正解はどれか。`,choices:["リュープロレリンはGnRH（ゴナドトロピン放出ホルモン）受容体アゴニストである","タモキシフェンは選択的エストロゲン受容体モジュレーター（SERM）である","ジエノゲストはプロゲステロン受容体を刺激して子宮内膜細胞の増殖を抑制する","エンザルタミドはアンドロゲン受容体遮断薬である","デュタステリドはテストステロン5α還元酵素阻害薬である"],answer:3,notType:!1,teach:`【解き方】
+1. 「プロゲステロン受容体を刺激」「子宮内膜細胞の増殖を抑制」という記述から、子宮内膜症・子宮腺筋症治療薬の黄体ホルモン製剤「ジエノゲスト」を特定する。
+2. 選択肢3を選ぶ。
+
+【必要な知識】
+用語の解像度
+* ジエノゲストは、第4世代プロゲスチン（選択的プロゲステロン受容体作動薬）。排卵抑制・エストラジオール産生抑制に加え、子宮内膜細胞のプロゲステロン受容体を直接刺激して増殖を抑制し、子宮内膜症の疼痛を改善する。
+出題意図、背景
+性ホルモン関連薬（GnRH誘導体、抗エストロゲン薬、プロゲスチン、抗アンドロゲン薬、5α還元酵素阻害薬）の標的受容体・酵素を正確に区別できるか問う問題。
+出題された内容
+プロゲステロン受容体を刺激して子宮内膜細胞の増殖を抑制するのはジエノゲストである。
+よく出る誤りの形
+子宮内膜症に用いるGnRHアゴニストのリュープロレリン（選択肢1）や、SERMのタモキシフェン（選択肢2）と混同する。
+取り違えやすい組を比べる
+薬物名
+	主な標的
+	作用および主な適応
+	ジエノゲスト
+	プロゲステロン受容体（刺激）
+	子宮内膜細胞増殖抑制（子宮内膜症）
+	リュープロレリン
+	GnRH受容体（持続刺激）
+	下垂体脱感作による性ホルモン低下（子宮筋腫等）
+	タモキシフェン
+	エストロゲン受容体（拮抗/部分刺激）
+	SERM（乳がん治療薬）`,phone:"この問題で問われているのは「プロゲステロン受容体を刺激して子宮内膜細胞の増殖を抑制するの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,14,45,12,15]},{no:39,subj:"薬理",fine:"薬理",label:"【第110回】問39",stem:`テーマ　D-アラニル-D-アラニンと結合して細菌の細胞壁合成を阻害するのはバンコマイシンである
+次の選択肢のうち、正解はどれか。`,choices:["アミカシンは細菌の30Sリボソームサブユニットに結合してタンパク質合成を阻害する","セファゾリンはペニシリン結合タンパク質（PBP）に結合して細胞壁合成を阻害する","バンコマイシンはペプチドグリカン前駆体のD-アラニル-D-アラニンと結合して細菌の細胞壁合成を阻害する","メロペネムはPBPに結合して細胞壁合成を阻害するカルバペネム系抗菌薬である","ミカファンギンは真菌細胞壁の1,3-β-D-グルカン合成を阻害する抗真菌薬である"],answer:3,notType:!1,teach:`【解き方】
+1. 「ペプチドグリカン前駆体のペンタペプチド末端のD-アラニル-D-アラニンと結合」「細菌の細胞壁合成を阻害」という特徴的な機序は、グリコペプチド系抗菌薬「バンコマイシン」（およびテイコプラニン）である。
+2. 選択肢3を選ぶ。
+
+【必要な知識】
+用語の解像度
+* バンコマイシンは、グリコペプチド系抗菌薬。トランスペプチダーゼ（PBP）自体ではなく、基質側のペプチドグリカン前駆体末端のD-Ala-D-Ala部位に直接結合し、立体障害により細胞壁合成（糖鎖伸長・架橋形成）を阻害する。MRSA感染症の第一選択薬の一つ。
+出題意図、背景
+同じ細胞壁合成阻害薬であっても、β-ラクタム系（PBPに結合）とグリコペプチド系（D-Ala-D-Alaに結合）の作用点の違いを正確に理解しているか問う問題。
+出題された内容
+D-アラニル-D-アラニンと結合して細菌の細胞壁合成を阻害するのはバンコマイシンである。
+よく出る誤りの形
+β-ラクタム系であるセファゾリン（選択肢2）やメロペネム（選択肢4）と混同する。
+取り違えやすい組を比べる
+系統
+	代表薬
+	結合部位・作用機序
+	グリコペプチド系
+	バンコマイシン
+	基質（D-Ala-D-Ala）に結合し細胞壁合成阻害
+	β-ラクタム系
+	セファゾリン、メロペネム
+	酵素（PBPは、トランスペプチダーゼ）に結合し架橋阻害
+	キャンディン系
+	ミカファンギン
+	真菌細胞壁の1,3-β-D-グルカン合成酵素阻害`,phone:"この問題で問われているのは「D-アラニル-D-アラニンと結合して細菌の細胞壁合成を阻害するの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,19,35,18,14]},{no:40,subj:"薬理",fine:"薬理",label:"【第110回】問40",stem:`テーマ　HER2と結合して乳がん細胞の増殖を抑制するのはトラスツズマブである
+次の選択肢のうち、正解はどれか。`,choices:["エキセメスタンはアロマターゼ阻害薬であり、エストロゲン生合成を抑制する","トラスツズマブはHER2と結合することにより、乳がん細胞の増殖を抑制する","ベバシズマブはVEGF（血管内皮増殖因子）に対する抗体である","ダウノルビシンはアントラサイクリン系抗悪性腫瘍薬であり、DNAインターカレーションとトポイソメラーゼⅡ阻害により作用する","ブスルファンはアルキル化薬である"],answer:2,notType:!1,teach:`【解き方】
+1. 「HER2と結合」「乳がん細胞の増殖を抑制」という記述から、抗HER2ヒト化モノクローナル抗体である「トラスツズマブ」を特定する。
+2. 選択肢2を選ぶ。
+
+【必要な知識】
+用語の解像度
+* トラスツズマブは、HER2陽性乳がん・胃がんに用いられる抗HER2モノクローナル抗体。HER2の細胞外ドメインに結合して増殖シグナルを遮断するとともに、抗体依存性細胞傷害（ADCC）活性を誘導する。副作用として心機能障害（心不全）に注意が必要。
+出題意図、背景
+乳がんや分子標的治療薬の標的分子を正しく対応づけられるか問う問題。
+出題された内容
+HER2と結合して乳がん細胞の増殖を抑制するのはトラスツズマブである。
+よく出る誤りの形
+抗VEGF抗体であるベバシズマブ（選択肢3）と名前が似ていて混同する。
+取り違えやすい組を比べる
+薬物名
+	標的分子
+	主な注意すべき副作用
+	トラスツズマブ
+	HER2（受容体型チロシンキナーゼ）
+	心機能障害（心不全）
+	ベバシズマブ
+	VEGF（血管内皮増殖因子）
+	高血圧、蛋白尿、出血、消化管穿孔`,phone:"この問題で問われているのは「HER2と結合して乳がん細胞の増殖を抑制するの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,51,13,11,11]},{no:41,subj:"薬剤",fine:"薬剤",label:"【第110回】問41",stem:`テーマ　細胞膜の形態変化を伴って高分子医薬品を取り込む輸送機構は膜動輸送である
+次の選択肢のうち、正解はどれか。`,choices:["単純拡散は細胞膜の脂質二重層を濃度勾配に従って透過する機構であり、膜の形態変化を伴わない","促進拡散はトランスポーターを介して濃度勾配に従って輸送される機構である","一次性能動輸送はATPの加水分解エネルギーを直接利用するポンプ（P-gp等）による輸送であり、膜の陥入は伴わない","二次性能動輸送はNa+やH+の電気化学的勾配を利用する輸送である","膜動輸送（エンドサイトーシス）は細胞膜の形態変化を伴って高分子医薬品を細胞内へ取り込む輸送機構である"],answer:5,notType:!1,teach:`【解き方】
+1. 題図と問題文「細胞膜の形態変化を伴って高分子医薬品を細胞内へ取り込む輸送機構」を確認する。
+2. 細胞膜が陥入して小胞を形成し、タンパク質などの高分子を取り込む輸送機構は「膜動輸送（エンドサイトーシス）」であることから、選択肢5を選ぶ。
+
+【必要な知識】
+用語の解像度
+* 膜動輸送（小胞輸送）は、細胞膜が陥入（エンドサイトーシスは、食作用・飲作用・受容体介在性エンドサイトーシス）または融合（エキソサイトーシス）して物質を輸送する機構。ATPエネルギーを必要とし、トランスポーターを通れない高分子医薬品（抗体医薬、インスリン、リポソームなど）の取り込みに関わる。
+出題意図、背景
+生体膜透過機構（単純拡散・担体介在輸送・膜動輸送）の分類と、対象となる物質の大きさ・エネルギー要求性を問う問題。
+出題された内容
+細胞膜の形態変化を伴って高分子医薬品を取り込む輸送機構は膜動輸送である。
+よく出る誤りの形
+ATPを用いる「一次性能動輸送」と混同する（一次性能動輸送はP糖タンパク質やNa+/K+-ATPaseなどの膜タンパク質による輸送であり、膜の形態変化＝小胞形成は伴わない）。
+取り違えやすい組を比べる
+輸送機構
+	担体の有無
+	エネルギー要求性
+	膜の形態変化
+	単純拡散
+	なし
+	不要
+	なし
+	能動輸送
+	あり（トランスポーター）
+	必要（ATP等）
+	なし
+	膜動輸送
+	なし（小胞形成）
+	必要（ATP）
+	あり（膜の陥入・小胞化）`,phone:"この問題で問われているのは「細胞膜の形態変化を伴って高分子医薬品を取り込む輸送機構」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[11,14,15,16,44]},{no:42,subj:"薬剤",fine:"薬剤",label:"【第110回】問42",stem:`テーマ　経口投与された薬物の吸収経路
+次の選択肢のうち、正解はどれか。`,choices:["リンパ管から大腸へは向かわない","リンパ管を通った物質は肝臓を経由せず胸管を経て静脈角から全身循環系に入る","門脈は小腸などからの血液を大腸ではなく肝臓へ運ぶ血管である","経口投与された薬物は、主に小腸から吸収され、門脈を経て肝臓を通過した後に全身循環系へ移行する","胆管は肝臓・胆嚢から十二指腸へ胆汁を運ぶ管であり、吸収経路ではない"],answer:4,notType:!1,teach:`【解き方】
+1. 経口投与された薬物は主に小腸から吸収され、門脈を通って肝臓に入り（ここで初回通過効果を受ける）、肝静脈を経て全身循環系（大静脈→心臓→全身）へ移行する。
+2. 「小腸 → 門脈 → 肝臓 → 全身循環系」の選択肢4を選ぶ。
+
+【必要な知識】
+用語の解像度
+経口投与時の吸収経路は、消化管（主に小腸上皮）→ 毛細血管 → 門脈 → 肝臓 → 肝静脈 → 下大静脈 → 全身循環系。
+肝初回通過効果は、門脈を経て肝臓を通過する間に、薬物の一部が肝薬物代謝酵素（CYPなど）による代謝や胆汁中排泄を受け、全身循環血中に到達する未変化体量が減少する現象。
+出題意図、背景
+経口投与薬物の解剖学的な吸収経路と、リンパ管経路・初回通過効果の関連を理解しているか問う基本問題。
+出題された内容
+経口投与された薬物の吸収経路は小腸 → 門脈 → 肝臓 → 全身循環系である。
+よく出る誤りの形
+脂溶性ビタミンや一部の超脂溶性薬物（シクロスポリン等）の吸収経路である「リンパ管」を一般的な経路と混同する（しかもリンパ管の場合は肝臓を通らず鎖骨下静脈から全身循環系に入る）。
+取り違えやすい組を比べる
+経路
+	吸収ルート
+	肝初回通過効果
+	門脈系（通常）
+	小腸 → 門脈 → 肝臓 → 全身循環系
+	受ける
+	リンパ管系（超脂溶性）
+	小腸 → リンパ管 → 胸管 → 静脈角 → 全身循環系
+	回避する`,phone:"この問題で問われているのは「経口投与された薬物の吸収経路」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,15,11,47,12]},{no:43,subj:"薬剤",fine:"薬剤",label:"【第110回】問43",stem:`テーマ　炎症性疾患時に増加し、プロプラノロールが最も強く結合する血漿タンパク質はα1-酸性糖タンパク質である
+次の選択肢のうち、正解はどれか。`,choices:["アルブミンは主に酸性薬物と結合する血漿タンパク質であり、炎症性疾患時には減少（陰性急性期タンパク質）する","α-グロブリンは一般的な総称であり、プロプラノロールの主結合タンパク質としての名称ではない（AAGは電気泳動上α1-グロブリン分画に含まれるが、本問では特異的なα1-酸性糖タンパク質を選ぶ）","フィブリノーゲンは血液凝固因子であり、薬物の主な結合タンパク質ではない","C反応性タンパク質（CRP）は炎症性マーカーとして増加するが、プロプラノロールの主結合タンパク質ではない","α1-酸性糖タンパク質は炎症性疾患時に増加し、塩基性薬物であるプロプラノロールが最も強く結合する血漿タンパク質である"],answer:5,notType:!1,teach:`【解き方】
+1. プロプラノロール（β遮断薬）は塩基性薬物である。
+2. 塩基性薬物が最も強く結合し、かつ「炎症性疾患時に血中濃度が増加する（急性期反応タンパク質）」血漿タンパク質は「α1-酸性糖タンパク質（AAG）」である。
+3. 選択肢5を選ぶ。
+
+【必要な知識】
+用語の解像度
+* α1-酸性糖タンパク質（AAG）は、主に塩基性薬物（プロプラノロール、リドカイン、イミプラミン、ジソピラミド、イマチニブなど）と結合する血漿タンパク質。炎症性疾患、悪性腫瘍、心筋梗塞などの際に肝臓での合成が亢進して血中濃度が増加し、塩基性薬物の非結合形分率（fu）が低下する。
+出題意図、背景
+血漿タンパク結合における酸性薬物・塩基性薬物の結合相手の対比と、病態時（炎症時）の濃度変動を問う問題。
+出題された内容
+炎症性疾患時に増加し、プロプラノロールが最も強く結合する血漿タンパク質はα1-酸性糖タンパク質である。
+よく出る誤りの形
+* 酸性薬物（ワルファリン、フェニトイン、サリチル酸など）の主な結合相手である「アルブミン」（炎症時や肝障害・ネフローゼで減少する）と混同する。
+* 炎症性マーカーである「C反応性タンパク質（CRP）」に引っかかる。
+取り違えやすい組を比べる
+血漿タンパク質
+	結合する主な薬物性
+	炎症時の血中濃度変動
+	アルブミン
+	酸性薬物
+	減少（陰性急性期タンパク）
+	α1-酸性糖タンパク質（AAG）
+	塩基性薬物
+	増加（陽性急性期タンパク）`,phone:"この問題で問われているのは「炎症性疾患時に増加し、プロプラノロールが最も強く結合する血漿タンパク質」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,15,14,19,37]},{no:44,subj:"薬剤",fine:"薬剤",label:"【第110回】問44",stem:`テーマ　薬物代謝の第Ⅱ相反応に関与する酵素はUDP-グルクロン酸転移酵素である
+次の選択肢のうち、正解はどれか。`,choices:["シトクロムP450（CYP）は第I相反応（主に酸化反応）に関与する","UDP-グルクロン酸転移酵素（UGT）はグルクロン酸抱合（第Ⅱ相反応）に関与する","フラビン含有モノオキシゲナーゼ（FMO）は第I相反応（N-酸化、S-酸化など）に関与する","アルコール脱水素酵素（ADH）は第I相反応（アルコールの酸化）に関与する","モノアミン酸化酵素（MAO）は第I相反応（酸化的脱アミノ化）に関与する"],answer:2,notType:!1,teach:`【解き方】
+1. 薬物代謝の第I相反応は「酸化・還元・加水分解」、第Ⅱ相反応は「抱合反応（グルクロン酸抱合・硫酸抱合・グルタチオン抱合・アセチル抱合・アミノ酸抱合・メチル抱合）」である。
+2. 抱合反応を触媒する「UDP-グルクロン酸転移酵素（UGT）」の選択肢2を選ぶ。
+
+【必要な知識】
+用語の解像度
+* 第Ⅱ相反応（抱合反応）は、第I相反応で導入・露出した官能基（−OH、−COOH、−NH2、−SH）や元の薬物の官能基に、内因性の極性分子（グルクロン酸、硫酸、グルタチオンなど）を結合させて水溶性を高め、排泄しやすくする反応。
+* UDP-グルクロン酸転移酵素（UGT）は、小胞体膜に局在し、UDP-グルクロン酸からグルクロン酸を薬物に転移する酵素。
+出題意図、背景
+第I相反応の酵素群（CYP、FMO、ADH、MAOなど）と第Ⅱ相反応の酵素群（UGT、SULT、GST、NATなど）を正確に分類できるか問う問題。
+出題された内容
+薬物代謝の第Ⅱ相反応に関与する酵素はUDP-グルクロン酸転移酵素である。
+よく出る誤りの形
+モノアミン酸化酵素（MAO）やフラビン含有モノオキシゲナーゼ（FMO）を第Ⅱ相と誤認する。
+取り違えやすい組を比べる
+反応分類
+	主な反応内容
+	代表的酵素
+	第I相反応
+	酸化、還元、加水分解
+	CYP、FMO、ADH、MAO、エステラーゼ
+	第Ⅱ相反応
+	抱合反応
+	UGT、SULT、GST、NAT`,phone:"この問題で問われているのは「薬物代謝の第Ⅱ相反応に関与する酵素」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,42,16,15,13]},{no:45,subj:"薬剤",fine:"薬剤",label:"【第110回】問45",stem:`テーマ　腎臓における薬物のろ過・再吸収・分泌の方向
+次の選択肢のうち、正解はどれか。
+
+【図の内容（言葉による定義）】
+図の矢印1〜5は次のとおり。矢印1：糸球体で、血液からボーマン嚢へ向かう。矢印2：近位尿細管で、尿細管腔から血液へ向かう。矢印3：近位尿細管で、血液から尿細管腔へ向かう。矢印4：遠位尿細管で、血液から尿細管腔へ向かう。矢印5：遠位尿細管で、尿細管腔から血液へ向かう。`,choices:["1は糸球体におけるろ過（血液→ボーマン嚢）を表している","2は近位尿細管における再吸収（尿細管腔→血液）を表している","3は近位尿細管における尿細管分泌（血液→尿細管腔）を表しており、OAT1およびOAT3を介した有機アニオンの輸送に該当する","4は遠位尿細管における分泌方向の矢印である","5は遠位尿細管における再吸収方向の矢印である"],answer:3,notType:!1,teach:`【解き方】
+1. 有機アニオントランスポーター（OAT1、OAT3）は、腎臓の「近位尿細管」の上皮細胞の血管側（側底膜）に発現し、血液中の有機アニオン（PAH、メトトレキサート、ペニシリン、フロセミド等）を尿細管細胞内へ取り込んで尿細管分泌（血液 → 尿細管腔）を担う。
+2. 題図の矢印を確認すると、1は糸球体ろ過、2は近位尿細管での再吸収（管腔→血液）、3は近位尿細管での分泌（血液→管腔）、4は遠位尿細管での分泌、5は遠位尿細管での再吸収を表している。
+3. 近位尿細管における血液から尿細管腔への向きである「3」の選択肢3を選ぶ。
+
+【必要な知識】
+用語の解像度
+OAT1 / OAT3（有機アニオントランスポーター）は、近位尿細管側底膜に局在し、α-ケトグルタル酸との交換輸送（二次性能動輸送）により血中から細胞内へ有機アニオンを取り込む（尿細管分泌の第一段階）。
+出題意図、背景
+ネフロンの模式図から糸球体ろ過・尿細管分泌・尿細管再吸収の部位と方向を読み取り、OAT1/OAT3の生理学的役割を特定できるか問う問題。
+出題された内容
+ネフロンの模式図において、OAT1・OAT3を介した薬物輸送（近位尿細管での分泌）を表すのは3である。
+よく出る誤りの形
+再吸収（管腔→血液）の矢印である「2」と分泌（血液→管腔）の「3」を取り違える。
+取り違えやすい組を比べる
+腎輸送プロセス
+	主な部位
+	輸送方向
+	代表的なトランスポーター
+	尿細管分泌
+	近位尿細管
+	血液 → 尿細管腔
+	OAT1/3、OCT2、P-gp、MATE1/2-K
+	尿細管再吸収
+	近位〜遠位尿細管
+	尿細管腔 → 血液
+	URAT1、PEPT1/2`,phone:"この問題で問われているのは「腎臓における薬物のろ過・再吸収・分泌の方向」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,16,37,15,16]},{no:46,subj:"薬剤",fine:"薬剤",label:"【第110回】問46",stem:`テーマ　線形1-コンパートメントモデル経口投与でtmaxが短縮する要因は吸収速度定数（ka）の上昇である
+次の選択肢のうち、正解はどれか。`,choices:["線形モデルでは、投与量を減少させてもCmaxやAUCは比例して減少するが、tmaxは変化しない","吸収率（F）が上昇してもCmaxとAUCは増加するが、tmaxは変化しない","分布容積（Vd）が増大するとCmaxは低下するが、ke（＝CL/Vd）が不変ならtmaxは変化しない（CL一定でVdが増えるとkeが低下するため、むしろtmaxは延長する）","吸収速度定数（ka）が上昇すると吸収が速やかに完了するため、最高血中濃度到達時間（tmax）は短縮する","消失速度定数（ke）が低下すると薬物の消失が遅くなるため、tmaxは延長する"],answer:4,notType:!1,teach:`【解き方】
+1. 線形1-コンパートメントモデル経口投与における最高血中濃度到達時間 tmax の式を想起するは、tmax ＝ { ln(ka / ke) } / (ka − ke)。
+2. tmax は吸収速度定数 ka と消失速度定数 ke のみに依存し、投与量（D）、吸収率（F）、分布容積（Vd）には依存しない。
+3. 吸収が速くなる（ka が上昇する）と早くピークに達するため tmax は短縮する。よって選択肢4を選ぶ。
+
+【必要な知識】
+用語の解像度
+* tmax（最高血中濃度到達時間）は、経口投与後、血中薬物濃度が最大（Cmax）になるまでの時間。線形モデルでは投与量やF、Vdに無関係であり、kaが大きくなるほど短縮し、keが大きくなるほど短縮する。
+出題意図、背景
+経口投与の薬物速度論パラメータ（tmax、Cmax、AUC）がどの要因に依存するか、数式と直感の両面から理解しているか問う問題。
+出題された内容
+線形1-コンパートメントモデル経口投与でtmaxが短縮する要因は吸収速度定数（ka）の上昇である。
+よく出る誤りの形
+* 消失速度定数 ke の「低下」（選択肢5）を選ぶと半減期が延びて蓄積時間が長くなるため、tmax はむしろ「延長」する点に注意。
+* 投与量やFを変えるとCmaxは変わるがtmaxは変わらない点を忘れる。
+取り違えやすい組を比べる
+パラメータ
+	依存する因子
+	依存しない因子
+	tmax
+	ka、ke
+	投与量D、バイオアベイラビリティF、Vd
+	Cmax
+	D、F、Vd、ka、ke
+	なし
+	AUC
+	D、F、CL（＝ke・Vd）
+	ka`,phone:"線形1-コンパートメントモデル経口投与における最高血中濃度到達時間 tmax の式を想起するは、tmax ＝ { ln(ka / ke) } / (ka − ke)。tmax は吸収速度定数 ka と消失速度定数 ke のみに依存し、投与量（D）、吸収率（F）、分布容積（Vd）には依存しない。",aud:[13,13,16,43,15]},{no:47,subj:"薬剤",fine:"薬剤",label:"【第110回】問47",stem:`テーマ　消失半減期2時間の薬物を静脈内定速注入すると、定常状態の75％に到達する時間は4時間である
+次の選択肢のうち、正解はどれか。`,choices:["1時間は半減期0.5回分であり、到達率は約29.3％である","2時間は半減期1回分であり、到達率は50％である","3時間は半減期1.5回分であり、到達率は約64.6％である","消失半減期が2時間のとき、定常状態の75％（＝1 − (1/2)^2）に到達するのは半減期2回分の4時間後である","5時間は半減期2.5回分であり、到達率は約82.3％である"],answer:4,notType:!1,teach:`【解き方】
+1. 静脈内定速注入において、血中濃度 C(t) ＝ Css × (1 − e^(−ke・t)) ＝ Css × {1 − (1/2)^(t / t1/2)} が成り立つ。
+2. 定常状態 Css の75％（＝ 3/4）に到達するということは、残りの割合が 1 − 0.75 ＝ 0.25 ＝ 1/4 ＝ (1/2)^2 である。
+3. したがって、半減期 t1/2 の2回分かかる。問題より t1/2 ＝ 2時間なので、2 × 2 ＝ 4時間（選択肢4）を選ぶ。
+
+【必要な知識】
+用語の解像度
+* 定常状態到達時間は、静脈内定速注入では半減期（t1/2）のみで決まり、1×t1/2で50％、2×t1/2で75％、3×t1/2で87.5％、3.32×t1/2で90％、4×t1/2で93.75％、5×t1/2で96.875％に到達する。
+出題意図、背景
+静脈内定速注入の定常状態への到達率が半減期の回数で決まる基本法則を計算できるか問う問題。
+出題された内容
+消失半減期2時間の薬物を静脈内定速注入すると、定常状態の75％に到達する時間は4時間である。
+よく出る誤りの形
+50％の1回分（2時間）や、90％付近と混同して3回分以上にしてしまう。
+取り違えやすい組を比べる
+半減期の回数（t / t1/2）
+	定常状態到達率（％）
+	本問での所要時間（t1/2＝2時間）
+	1回
+	50％
+	2時間
+	2回
+	75％
+	4時間
+	3.32回
+	90％
+	約6.64時間
+	4回
+	93.75％
+	8時間`,phone:"静脈内定速注入において、血中濃度 C(t) ＝ Css × (1 − e^(−ke・t)) ＝ Css × {1 − (1/2)^(t / t1/2)} が成り立つ。定常状態 Css の75％（＝ 3/4）に到達するということは、残りの割合が 1 − 0.75 ＝ 0.25 ＝ 1/4 ＝ (1/2)^2 である。",aud:[17,15,12,38,18]},{no:48,subj:"薬剤",fine:"薬剤",label:"【第110回】問48",stem:`テーマ　CLint が Qh に比べて十分に小さいとき、肝クリアランスは fu・CLint と近似できる
+次の選択肢のうち、正解はどれか。`,choices:["Qh となるのは fu・CLint ≫ Qh（血流律速型）のときである","CLint となるのは fu ＝ 1 かつ消失能律速型のときのみであり、一般的には fu・CLint となる","fu・Qh","well-stirred model において CLint が Qh より十分に小さい場合、CLh ≒ fu・CLint と近似できる","CLint/fu"],answer:4,notType:!1,teach:`【解き方】
+1. well-stirred model における肝クリアランス CLh の基本式は、CLh ＝ Qh × (fu・CLint) / (Qh + fu・CLint) を書く。
+2. 「CLint が Qh と比較して十分に小さい（Qh ≫ fu・CLint）」ので、分母 (Qh + fu・CLint) ≒ Qh と近似できる。
+3. CLh ≒ Qh × (fu・CLint) / Qh ＝ fu・CLint を得る。選択肢4を選ぶ。
+
+【必要な知識】
+用語の解像度
+* 肝抽出率の低い薬物（消失能律速型、CLint ≪ Qh）は、CLh ≒ fu・CLint。肝血流量 Qh の変動を受けにくく、血漿タンパク結合率（fu）や肝代謝酵素活性（CLint）の変動を受けやすい（例えばワルファリン、フェニトイン、ジアゼパム、テオフィリン）。
+* 肝抽出率の高い薬物（血流律速型、fu・CLint ≫ Qh）は、CLh ≒ Qh。肝血流量の変動を受けやすい（例えばプロプラノロール、リドカイン、ニトログリセリン、モルヒネ）。
+出題意図、背景
+well-stirred model に基づく肝クリアランスの近似式と、代謝能律速型薬物の特徴を理解しているか問う問題。
+出題された内容
+CLint が Qh に比べて十分に小さいとき、肝クリアランスは fu・CLint と近似できる。
+よく出る誤りの形
+* 非結合形分率 fu を掛け忘れて CLint（選択肢2）にしてしまう。
+* 血流律速型の場合の Qh（選択肢1）と混同する。
+取り違えやすい組を比べる
+分類
+	条件
+	肝クリアランス近似式
+	影響を受ける主要因子
+	消失能律速型（低抽出率）
+	Qh ≫ fu・CLint
+	CLh ≒ fu・CLint
+	fu（蛋白結合分率）、CLint（酵素活性）
+	血流律速型（高抽出率）
+	fu・CLint ≫ Qh
+	CLh ≒ Qh
+	Qh（肝血流量）`,phone:"この問題で問われているのは、薬剤の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,12,14,43,15]},{no:49,subj:"薬剤",fine:"薬剤",label:"【第110回】問49",stem:`テーマ　選択肢のうち陽イオン性界面活性剤はベンゼトニウム塩化物である
+次の選択肢のうち、正解はどれか。`,choices:["ステアリン酸ナトリウムは陰イオン性界面活性剤である","ポリソルベート80は非イオン性界面活性剤である","ラウリル硫酸ナトリウムは陰イオン性界面活性剤である","レシチンは両性界面活性剤である","ベンゼトニウム塩化物は陽イオン性界面活性剤（逆性石けん）である"],answer:5,notType:!1,teach:`【解き方】
+1. 界面活性剤は親水基の電荷により陰イオン性・陽イオン性・両性・非イオン性に分類される。
+2. 陽イオン性界面活性剤（逆性石けん）の代表例は第四級アンモニウム塩（ベンザルコニウム塩化物、ベンゼトニウム塩化物、セチルピリジニウム塩化物）であることから、選択肢5を選ぶ。
+
+【必要な知識】
+用語の解像度
+* 陽イオン性界面活性剤（逆性石けん）は、水中で解離して親水基が陽イオン（主に第四級アンモニウムイオン）となる界面活性剤。洗浄力は弱いが殺菌・消毒作用に優れる（ベンゼトニウム塩化物、ベンザルコニウム塩化物）。
+出題意図、背景
+代表的な医薬品添加物・消毒薬としての界面活性剤4分類の具体例を正確に区別できるか問う問題。
+出題された内容
+選択肢のうち陽イオン性界面活性剤はベンゼトニウム塩化物である。
+よく出る誤りの形
+陰イオン性界面活性剤（ステアリン酸ナトリウム、ラウリル硫酸ナトリウム）や非イオン性（ポリソルベート80）、両性（レシチン）と混同する。
+取り違えやすい組を比べる
+分類
+	代表的な化合物名
+	用途・特徴
+	陽イオン性
+	ベンゼトニウム塩化物、ベンザルコニウム塩化物
+	逆性石けん（消毒薬）
+	陰イオン性
+	ステアリン酸Na、ラウリル硫酸Na
+	洗浄剤、乳化剤
+	両性
+	レシチン
+	リポソーム基剤、乳化剤
+	非イオン性
+	ポリソルベート80、ソルビタン脂肪酸エステル
+	溶解補助剤、乳化剤`,phone:"界面活性剤は親水基の電荷により陰イオン性・陽イオン性・両性・非イオン性に分類される。",aud:[20,17,17,16,30]},{no:50,subj:"薬剤",fine:"薬剤",label:"【第110回】問50",stem:`テーマ　混合・造粒・乾燥を同一装置内で行える造粒機は流動層造粒機である
+次の選択肢のうち、正解はどれか。`,choices:["流動層造粒機は、混合、造粒、乾燥の工程を同一装置内で行うことができる","転動造粒機は球形で重質な顆粒を作るのに適しているが、通常は乾燥工程を別途行う（または複合型が必要）","押出し造粒機は混練物をスクリーンから押し出して造粒するため、混合や乾燥の工程は別装置で行う","噴霧乾燥造粒機（スプレードライヤー）は液状の試料を噴霧して乾燥粉末を得る装置である","破砕造粒機は乾式で圧縮成形した塊を破砕・整粒する装置である"],answer:1,notType:!1,teach:`【解き方】
+1. 「混合、造粒、乾燥の工程を同一装置内で行うことができる」造粒機は、下部からの熱風で粉体を流動させながら結合剤液を噴霧・造粒し、そのまま乾燥まで完結できる「流動層造粒機」である。
+2. 選択肢1を選ぶ。
+
+【必要な知識】
+用語の解像度
+* 流動層造粒機は、装置底部から熱風を送り粉体を流動化させた状態で結合剤溶液を噴霧して造粒し、噴霧停止後にそのまま流動乾燥を行う装置。混合・造粒・乾燥を単一装置で連続して行え、多孔質で溶解性の良い顆粒が得られる。
+出題意図、背景
+各種造粒機（流動層・転動・押出し・噴霧乾燥・破砕）の特徴と、得られる顆粒の物性（密度・粒度・崩壊性）を問う問題。
+出題された内容
+混合・造粒・乾燥を同一装置内で行える造粒機は流動層造粒機である。
+よく出る誤りの形
+スプレードライヤー（噴霧乾燥造粒機、選択肢4）と混同する。噴霧乾燥造粒機は溶液や懸濁液を熱風中に噴霧して瞬間的に乾燥・粉末化する装置であり、複数粉体の混合・湿式造粒とは異なる。
+取り違えやすい組を比べる
+造粒方式
+	装置
+	工程の特徴
+	顆粒の形状・密度
+	流動層造粒
+	流動層造粒機
+	混合・造粒・乾燥を同一装置で実施
+	多孔質、嵩高い（溶けやすい）
+	押出し造粒
+	押出し造粒機
+	スクリューで押し出し（乾燥は別工程）
+	柱状、密度の高い顆粒
+	転動造粒
+	転動造粒機
+	回転盤上で転がして成形（乾燥は別）
+	球状、密度の高い顆粒`,phone:"この問題で問われているのは「混合・造粒・乾燥を同一装置内で行える造粒機」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[41,15,17,14,13]},{no:51,subj:"薬剤",fine:"薬剤",label:"【第110回】問51",stem:`テーマ　チキソトロピーを示すレオグラム
+次の選択肢のうち、正解はどれか。
+
+【図の内容（言葉による定義）】
+題図のレオグラム（横軸はせん断応力、縦軸はせん断速度）では、せん断応力を上げていく上昇曲線と下げていく下降曲線が一致せず、下降時の方が、同じせん断応力に対するせん断速度が大きい。`,choices:["クリープは一定の応力を加え続けたときにひずみが時間とともに増大する現象である","題図のレオグラムは上昇曲線と下降曲線がヒステリシスループを描いており、構造粘性を有する製剤でみられるチキソトロピーを示している","応力緩和は一定のひずみを与えた状態で応力が時間とともに減少する現象である","ダイラタンシーはせん断速度の増加に伴い見かけの粘度が上昇する現象であり、ヒステリシスループを描かない","コアセルベーションは高分子溶液が濃厚相と希薄相に二相分離する現象である"],answer:2,notType:!1,teach:`【解き方】
+1. 題図のレオグラム（横軸は、せん断応力S、縦軸は、せん断速度D）を見る。
+2. せん断応力を上げていく上昇曲線（右側のルート）と、下げていく下降曲線（左側のルート）が一致せず、ヒステリシスループを描いている。上昇時より下降時の方が同じせん断応力に対するせん断速度が大きい（見かけの粘度が低下している）。
+3. 振とうや攪拌によりゲルがゾル化して粘度が低下し、静置すると再びゲルに戻る現象は「チキソトロピー」であるため、選択肢2を選ぶ。
+
+【必要な知識】
+用語の解像度
+チキソトロピーは、構造粘性を有する非ニュートン流体（懸濁剤や軟膏、クリームなど）において、せん断応力を加えてかき混ぜると粘度が低下し（ゲル→ゾル）、放置すると再び粘度が上昇して元の状態に戻る（ゾル→ゲル）可逆的な時間依存性流動現象。レオグラムでは上昇曲線と下降曲線が一致しないヒステリシスループを示す。
+出題意図、背景
+非ニュートン流動のレオグラムから、チキソトロピー（時間依存性の粘度変化）を読み取れるか問う問題。
+出題された内容
+上昇曲線と下降曲線でヒステリシスループを描くレオグラムの現象はチキソトロピーである。
+よく出る誤りの形
+ダイラタンシー（せん断応力が大きくなるほど見かけの粘度が上昇するシアシックニング現象、曲線は下に凸でヒステリシスなし）と混同する。
+クリープや応力緩和（粘弾性の時間依存現象）と混同する。
+取り違えやすい組を比べる
+流動・形質現象
+	レオグラム・物理的特徴
+	代表例
+	チキソトロピー
+	ヒステリシスループを描く（攪拌で減粘、放置で復元）
+	ベントナイトゲル、軟膏剤
+	ダイラタンシー
+	せん断応力上昇とともに粘度上昇（ヒステリシスなし）
+	高濃度デンプン懸濁液
+	応力緩和
+	ひずみ一定下で応力が経時低下
+	粘弾性物質`,phone:"上昇時より下降時の方が同じせん断応力に対するせん断速度が大きい（見かけの粘度が低下している）。",aud:[13,48,12,15,12]},{no:52,subj:"薬剤",fine:"薬剤",label:"【第110回】問52",stem:`テーマ　透析用剤に適用される日本薬局方一般試験法はエンドトキシン試験法である
+次の選択肢のうち、正解はどれか。`,choices:["アルコール数測定法はチンキ剤や酒精剤などエタノールを含む製剤に適用される","透析用剤には日本薬局方一般試験法のエンドトキシン試験法が適用される","重金属試験法は原薬や添加物中の重金属不純物の限度試験であり、透析用剤特有の製剤試験ではない","制酸力試験法は制酸作用を有する内服薬の制酸力を評価する試験法である","溶出試験法は主に経口固形製剤（錠剤、カプセル剤等）に適用される"],answer:2,notType:!1,teach:`【解き方】
+1. 透析用剤（血液透析液・腹膜透析液など）は大量の液が半透膜を介して血液と接したり腹腔内に投与されたりするため、発熱性物質（エンドトキシン）の混入を厳しく管理する必要がある。
+2. 日本薬局方製剤総則「透析用剤」において適用される一般試験法は「エンドトキシン試験法」であることから、選択肢2を選ぶ。
+
+【必要な知識】
+用語の解像度
+* エンドトキシン試験法は、カブトガニの血球抽出成分（ライセート試薬）を用いて、グラム陰性菌由来の内毒素（エンドトキシンは、リポ多糖）を検出・定量する日本薬局方一般試験法。注射剤、透析用剤、眼内灌流液などに適用される。
+出題意図、背景
+日本薬局方製剤総則における製剤ごとの必須一般試験法の対応（特に透析用剤のエンドトキシン試験法）を問う問題。
+出題された内容
+透析用剤に適用される日本薬局方一般試験法はエンドトキシン試験法である。
+よく出る誤りの形
+経口固形製剤（錠剤・カプセル剤・顆粒剤）に適用される「溶出試験法」（選択肢5）や、制酸剤等に適用される「制酸力試験法」（選択肢4）に惑わされることはないが、発熱性物質試験法との対比も押さえる必要がある。
+取り違えやすい組を比べる
+剤形区分
+	必須とされる主な一般試験法
+	透析用剤、注射剤
+	エンドトキシン試験法、無菌試験法、不溶性微粒子試験法
+	経口固形製剤
+	溶出試験法、崩壊試験法、製剤均一性試験法
+	チンキ剤、酒精剤
+	アルコール数測定法`,phone:"この問題で問われているのは「透析用剤に適用される日本薬局方一般試験法」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[11,50,12,12,15]},{no:53,subj:"薬剤",fine:"薬剤",label:"【第110回】問53",stem:`テーマ　経口徐放カプセル剤の型
+次の選択肢のうち、正解はどれか。
+
+【図の内容（言葉による定義）】
+題図は、カプセルの中に速放性顆粒と、放出速度の異なる複数種の徐放性顆粒が充填された模式図である。`,choices:["題図のように速放性顆粒と複数種の徐放性顆粒をカプセルに充填した経口徐放カプセル剤の型はスパンスル型である","ロンタブ型は徐放性の核錠の周囲を速放性の外層で覆った有核錠（二重錠）である","グラデュメット型は不活性プラスチックの多孔性マトリックスに薬物を分散させた錠剤である","スパスタブ型は速放性顆粒と徐放性顆粒を圧縮成形した錠剤である","レジネート型はイオン交換樹脂に薬物を結合させた製剤である"],answer:1,notType:!1,teach:`【解き方】
+1. 題図のカプセルの中に「速放性顆粒」と放出速度の異なる「徐放性顆粒1、2、3」が充填されている模式図を確認する。
+2. カプセル内に速放性顆粒と溶出時間の異なる複数種の徐放性顆粒（コーティングの厚さや種類を変えたもの）を充填した経口徐放性製剤は「スパンスル型」である。
+3. 選択肢1を選ぶ。
+
+【必要な知識】
+用語の解像度
+スパンスル型は、速放性顆粒と放出制御皮膜を施した数種類の徐放性顆粒を混合し、ゼラチン硬カプセルに充填したマルチプルユニット型の徐放性製剤。
+出題意図、背景
+代表的な経口徐放性製剤の5つの型（スパンスル・ロンタブ・グラデュメット・スパスタブ・レジネート）の構造と特徴を識別できるか問う問題。
+出題された内容
+速放性顆粒と徐放性顆粒を充填した経口徐放カプセル剤の型はスパンスル型である。
+よく出る誤りの形
+顆粒を圧縮成形した錠剤型である「スパスタブ型（選択肢4）」や二重錠の「ロンタブ型（選択肢2）」と混同する。
+取り違えやすい組を比べる
+徐放化タイプ
+	構造的特徴
+	剤形
+	スパンスル型
+	速放性＋各種徐放性顆粒を充填
+	カプセル剤
+	スパスタブ型
+	速放性＋各種徐放性顆粒を打錠成形
+	錠剤
+	ロンタブ型
+	外層（速放）と核錠（徐放）の有核構造
+	錠剤
+	グラデュメット型
+	プラスチックマトリックス内に薬物分散
+	錠剤`,phone:"この問題で問われているのは「経口徐放カプセル剤の型」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[43,15,12,13,17]},{no:54,subj:"薬剤",fine:"薬剤",label:"【第110回】問54",stem:`テーマ　薬物の直腸からの吸収改善に用いられる吸収促進剤はカプリン酸ナトリウムである
+次の選択肢のうち、正解はどれか。`,choices:["アルギン酸ナトリウムは増粘剤、懸濁化剤、止血剤・消化管粘膜保護剤などとして用いられる","安息香酸ナトリウムは主に保存剤（防腐剤）として用いられる","カプリン酸ナトリウムは直腸からの薬物吸収改善に用いられる吸収促進剤である","チオグリコール酸はパーマ剤（還元剤）などに用いられる","プロカイン塩酸塩は局所麻酔薬であり、吸収促進剤ではない"],answer:3,notType:!1,teach:`【解き方】
+1. 難吸収性薬物（インスリン、セフェム系抗菌薬など）の直腸吸収を改善する吸収促進剤（タイトジャンクションの開口や膜流動性の変化による）の代表例は、中鎖脂肪酸塩である「カプリン酸ナトリウム（デカン酸ナトリウム）」である。
+2. 選択肢3を選ぶ。
+
+【必要な知識】
+用語の解像度
+* カプリン酸ナトリウム（炭素数10の飽和脂肪酸ナトリウム塩）は、細胞間隙（タイトジャンクション）のカルシウムイオンをキレートまたは細胞内シグナルを介して開口させ、直腸からの親水性・高分子薬物の吸収を促進する代表的な吸収促進剤（坐剤等に配合）。
+出題意図、背景
+DDS（ドラッグデリバリーシステム）における吸収促進剤・溶解補助剤・基剤・防腐剤などの医薬品添加物の役割を区別できるか問う問題。
+出題された内容
+薬物の直腸からの吸収改善に用いられる吸収促進剤はカプリン酸ナトリウムである。
+よく出る誤りの形
+粘膜付着や増粘に用いるアルギン酸ナトリウム（選択肢1）や、防腐剤の安息香酸ナトリウム（選択肢2）と混同する。
+取り違えやすい組を比べる
+添加物名
+	主な用途・分類
+	作用機序
+	カプリン酸ナトリウム
+	粘膜（直腸等）吸収促進剤
+	タイトジャンクション開口、膜流動性変化
+	アルギン酸ナトリウム
+	増粘剤、粘膜保護剤
+	ゲル化、粘性増加
+	安息香酸ナトリウム
+	保存剤（防腐剤）
+	微生物増殖抑制`,phone:"この問題で問われているのは「薬物の直腸からの吸収改善に用いられる吸収促進剤」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,15,40,14,15]},{no:55,subj:"薬剤",fine:"薬剤",label:"【第110回】問55",stem:`テーマ　レクチンによる認識機構を介した能動的ターゲティングの修飾基は糖鎖である
+次の選択肢のうち、正解はどれか。`,choices:["レクチンは糖鎖を特異的に認識するタンパク質であり、レクチンによる認識機構を介した能動的ターゲティングの修飾基として糖鎖が用いられる","ポリペプチド（RGDペプチド等）はインテグリンなどの認識に用いられるが、レクチンの認識対象ではない","長鎖不飽和脂肪酸はレクチンの認識対象ではない","オリゴヌクレオチド（アプタマー等）は特定の標的分子に結合するが、レクチンが認識する修飾基ではない","ポリエチレングリコール（PEG）は細網内皮系（RES）からの貪食を回避して血中滞留性を高める（受動的ターゲティングの補助）ために用いられる"],answer:1,notType:!1,teach:`【解き方】
+1. 「レクチン」とは、特定の「糖鎖」を特異的に認識して結合するタンパク質の総称である。
+2. レクチンによる認識機構を介した能動的ターゲティング（アクティブターゲティング）のための修飾基は「糖鎖」であることから、選択肢1を選ぶ。
+
+【必要な知識】
+用語の解像度
+* レクチンは、抗体以外の、糖鎖と特異的に結合するタンパク質の総称。肝実質細胞膜上のアシアロ糖タンパク質受容体（ガラクトース末端糖鎖を認識）や、クッパー細胞・マクロファージ上のマンノース受容体などが代表例。
+* 能動的ターゲティング（アクティブターゲティング）は、標的細胞表面に特異的に発現する受容体や抗原を認識するリガンド（抗体、糖鎖、ペプチド、葉酸など）でキャリア（リポソーム等）表面を修飾し、選択的に送達する手法。
+出題意図、背景
+DDSにおける能動的ターゲティングの認識ペア（受容体/リガンド）の対応を理解しているか問う問題。
+出題された内容
+レクチンによる認識機構を介した能動的ターゲティングの修飾基は糖鎖である。
+よく出る誤りの形
+受動的ターゲティング（EPR効果やステルスリポソーム化）に用いる「ポリエチレングリコール（PEGは、選択肢5）」と混同する。
+取り違えやすい組を比べる
+ターゲティング分類
+	修飾基・手法
+	目的・機構
+	能動的（アクティブ）
+	糖鎖
+	レクチン受容体による特異的認識
+	能動的（アクティブ）
+	モノクローナル抗体
+	特定抗原による特異的認識
+	受動的（パッシブ）
+	PEG修飾
+	RES回避による血中滞留性向上（EPR効果）`,phone:"この問題で問われているのは「レクチンによる認識機構を介した能動的ターゲティングの修飾基」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[46,13,15,13,13]},{no:56,subj:"病態",fine:"病態",label:"【第110回】問56",stem:`テーマ　心筋細胞の壊死を直接起こして心不全を誘発するのはドキソルビシンである
+次の選択肢のうち、正解はどれか。`,choices:["アミオダロンはⅢ群抗不整脈薬であり、主な重篤副作用は間質性肺炎や甲状腺機能異常、角膜色素沈着などである","ドキソルビシンはフリーラジカル産生等により心筋細胞の壊死を直接起こし、心不全を誘発する","エナラプリルはACE阻害薬であり、慢性心不全の治療薬として用いられる","ビソプロロールは選択的β1受容体遮断薬であり、慢性心不全の予後改善薬として用いられる","ピオグリタゾンは体液貯留により心不全を悪化させるおそれがあるため心不全患者には禁忌であるが、心筋細胞の壊死を直接起こすわけではない"],answer:2,notType:!1,teach:`【解き方】
+1. 心筋細胞の壊死を直接起こすことにより、心不全を誘発する薬物を探す。
+2. 抗悪性腫瘍薬のアントラサイクリン系（ドキソルビシン、ダウノルビシン、エピルビシン等）は、心筋細胞内でフリーラジカル（活性酸素種）を産生して心筋細胞の不可逆的な壊死・アポトーシスを直接引き起こし、蓄積性・用量依存性の心筋症・心不全を誘発する。
+3. 選択肢2（ドキソルビシン）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+ドキソルビシン（アントラサイクリン系抗悪性腫瘍薬）は、トポイソメラーゼⅡ阻害およびDNAインターカレーションに加え、キノン構造の還元に伴う活性酸素種（ROS）生成により心筋障害を起こす。総投与量（累積投与量500 mg/m2超など）に依存してうっ血性心不全を生じやすい。
+2. 出題された内容
+心筋細胞の壊死を直接起こして心不全を誘発するのはドキソルビシンである。
+3. よく出る誤りの形
+心不全の悪化要因となるピオグリタゾン（選択肢5 循環血漿量増加によるうっ血性心不全悪化）や、心不全治療薬であるエナラプリル・ビソプロロールと混同する。
+4. 取り違えやすい組を比べる
+ドキソルビシンは、活性酸素等による心筋細胞の直接的壊死（蓄積性心毒性）。
+ピオグリタゾンは、腎尿細管でのNa・水再吸収促進による体液貯留・浮腫から心不全患者に禁忌。
+トラスツズマブは、可逆的な心機能障害が多い（Type II 心毒性）。`,phone:"この問題で問われているのは「心筋細胞の壊死を直接起こして心不全を誘発するの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[12,51,15,11,11]},{no:57,subj:"病態",fine:"病態",label:"【第110回】問57",stem:`テーマ　デキストラン硫酸固定化セルロースを用いたアフェレシス施行中の禁忌薬はエナラプリルマレイン酸塩である
+次の選択肢のうち、正解はどれか。`,choices:["ニフェジピン（Ca拮抗薬）はデキストラン硫酸固定化セルロースによるアフェレシス施行中に禁忌ではない","エナラプリルマレイン酸塩（ACE阻害薬）はブラジキニンの分解を抑制して重篤なショックを引き起こすおそれがあるため、デキストラン硫酸固定化セルロースを用いたアフェレシス施行中の患者には投与禁忌である","イルベサルタン（ARB）はブラジキニン分解を抑制しないため、禁忌ではない","エサキセレノン（選択的ミネラルコルチコイド受容体拮抗薬）はアフェレシス施行中の禁忌ではない","ドキサゾシンメシル酸塩（α1遮断薬）はアフェレシス施行中の禁忌ではない"],answer:2,notType:!1,teach:`【解き方】
+1. デキストラン硫酸固定化セルロースを用いた吸着器によるアフェレシス（LDLアフェレシス）施行中の患者への投与禁忌薬を特定する。
+   2. 陰性荷電をもつデキストラン硫酸に血液が接触すると血液凝固第Ⅻ因子が活性化され、カリクレイン-キニン系が亢進してブラジキニンが大量に産生される。
+   3. ブラジキニン分解酵素（キニナーゼⅡ＝ACE）を阻害するACE阻害薬を併用すると、ブラジキニンが蓄積して重篤な血圧低下・ショックを起こすため併用禁忌である。
+   4. ACE阻害薬であるエナラプリルマレイン酸塩（選択肢2）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+LDLアフェレシス（デキストラン硫酸固定化セルロース使用）は、家族性高コレステロール血症や閉塞性動脈硬化症などで行われる血液浄化療法。
+ACE阻害薬（エナラプリル等）が禁忌の理由は、陰性荷電膜によるブラジキニン産生亢進およびACE阻害によるブラジキニン分解抑制からアナフィラキシー様ショック・急激な血圧低下。同様にAN69膜を用いた血液透析でもACE阻害薬は禁忌である。
+   2. 出題意図、背景
+添付文書の重要な併用禁忌（LDLアフェレシスとACE阻害薬）について、その薬理学的メカニズム（ブラジキニン蓄積）とともに理解しているか問う問題。
+   3. 出題された内容
+デキストラン硫酸固定化セルロースを用いたアフェレシス施行中の禁忌薬はエナラプリルマレイン酸塩である。
+   4. よく出る誤りの形
+同じRA系阻害薬であるARBのイルベサルタン（選択肢3）と混同する。ARBはACEを阻害しないためブラジキニンを蓄積せず、原則禁忌ではない。
+   5. 取り違えやすい組を比べる
+ACE阻害薬（エナラプリル等）は、ブラジキニン分解抑制ありから空咳・血管性浮腫・LDLアフェレシス（デキストラン硫酸）およびAN69膜透析中禁忌。
+ARB（イルベサルタン等）は、ブラジキニン分解抑制なしからLDLアフェレシス中も禁忌ではない。`,phone:"この問題で問われているのは「デキストラン硫酸固定化セルロースを用いたアフェレシス施行中の禁忌薬」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,42,16,13,15]},{no:58,subj:"病態",fine:"病態",label:"【第110回】問58",stem:`テーマ　心房と心室を直接連絡する副伝導路により心室の早期興奮が生じるのはWPW症候群である
+次の選択肢のうち、正解はどれか。`,choices:["Adams-Stokes症候群は、不整脈（完全房室ブロック等）による心拍出量低下で脳虚血をきたし失神・けいれんを起こす症候群である","Brugada症候群は、右胸部誘導（V1〜V3）のST上昇を特徴とし、特発性心室細動により突然死を起こしうる疾患である","QT延長症候群は、心筋の再分極遅延によりQT間隔が延長し、Torsades de pointes（TdP）を起こしやすい疾患である","WPW症候群は、心房と心室を直接連絡する副伝導路（ケント束）により心室の早期興奮が生じる疾患である","洞不全症候群は、洞結節の機能低下により高度の洞性徐脈や洞停止などをきたす疾患である"],answer:4,notType:!1,teach:`【解き方】
+1. 「心房と心室を直接連絡する副伝導路（ケント束）」「心室の早期興奮」という病態定義から、WPW（Wolff-Parkinson-White）症候群を特定する。
+      2. 選択肢4を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+WPW症候群は、心房と心室の間に正常な房室結節・ヒス束以外の副伝導路（ケント束）が先天的に存在する疾患。心電図では「PR（PQ）間隔の短縮」「QRS波立ち上がりのデルタ波」「QRS幅の延長」がみられる。リエントリーによる発作性上室性頻拍（PSVT）を起こしやすい。
+      2. 出題意図、背景
+代表的な不整脈・心電図異常を伴う症候群の病態生理と心電図所見を問う問題。
+      3. 出題された内容
+心房と心室を直接連絡する副伝導路により心室の早期興奮が生じるのはWPW症候群である。
+      4. よく出る誤りの形
+心電図V1〜V3誘導のcoved型ST上昇と心室細動を特徴とするブルガダ症候群（選択肢2）や、失神発作の総称であるアダムス・ストークス症候群（選択肢1）と混同する。
+      5. 取り違えやすい組を比べる
+WPW症候群は、ケント束（副伝導路）、デルタ波、PQ短縮。偽性心室頻拍（心房細動合併）では房室結節抑制薬（ジゴキシン、ベラパミル）が副伝導路伝導を相対的に促進するため禁忌。
+ブルガダ症候群は、V1〜V3のST上昇、夜間睡眠中の心室細動・突然死。
+アダムス・ストークス症候群は、高度徐脈や頻脈による脳虚血で生じるめまい・失神・けいれん発作。`,phone:"この問題で問われているのは「心房と心室を直接連絡する副伝導路により心室の早期興奮が生じるの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[17,14,13,43,13]},{no:59,subj:"病態",fine:"病態",label:"【第110回】問59",stem:`テーマ　急性心筋梗塞の初期治療に用いられるのはアスピリンである
+次の選択肢のうち、正解はどれか。`,choices:["アスピリンは血小板のCOX-1を阻害して血栓拡大を防ぐため、急性心筋梗塞の初期治療に用いられる","イソプレナリン塩酸塩は心筋の酸素消費量を増加させて梗塞を悪化させるため、急性心筋梗塞では原則禁忌である","ダビガトランは非弁膜症性心房細動における虚血性脳卒中・全身性塞栓症の発症抑制などに用いられる抗凝固薬であり、急性心筋梗塞の初期治療薬ではない","プレドニゾロン（ステロイド）は心筋梗塞の治癒遅延や心破裂リスクの懸念から初期治療には用いない","プロプラノロール塩酸塩（非選択的β遮断薬）は心原性ショックや急性心不全を悪化させるおそれがあり、初期の画一的投与は避ける（血行動態安定後の二次予防にはβ1遮断薬等が用いられる）"],answer:1,notType:!1,teach:`【解き方】
+1. 急性心筋梗塞（AMI）は冠動脈内のプラーク破綻と血小板血栓形成により発症するため、初期治療（救急搬入直後）には速やかな抗血小板療法（MONAは、モルヒネ・酸素・ニトログリセリン・アスピリン）としてアスピリンの咀嚼・内服が不可欠である。
+         2. 選択肢1を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+急性心筋梗塞の初期対応（MONA）は、Morphine（モルヒネは、鎮痛・不安軽減・前負荷軽減）、Oxygen（酸素は、低酸素血症時）、Nitroglycerin（ニトログリセリンは、冠拡張・胸痛軽減、ただし右室梗塞や低血圧時注意）、Aspirin（アスピリンは、162〜325 mgを噛み砕いて服用させ速やかにCOX-1を阻害し血小板凝集を抑制）。
+         2. 出題意図、背景
+急性冠症候群（ACS）/急性心筋梗塞の初期治療における抗血小板薬アスピリンの位置づけを問う問題。
+         3. 出題された内容
+急性心筋梗塞の初期治療に用いられるのはアスピリンである。
+         4. よく出る誤りの形
+心房細動の脳梗塞予防に使うダビガトラン（選択肢3）や、急性期には心負荷・血圧低下リスクのあるプロプラノロール（選択肢5）を選んでしまう。
+         5. 取り違えやすい組を比べる
+アスピリン（抗血小板薬）は、急性心筋梗塞の初期治療および二次予防の必須薬。
+イソプレナリン（β刺激薬）は、心筋酸素消費量を増やすため急性心筋梗塞では禁忌（徐脈性不整脈等に用いる）。`,phone:"この問題で問われているのは「急性心筋梗塞の初期治療に用いられるの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[42,13,12,16,17]},{no:60,subj:"病態",fine:"病態",label:"【第110回】問60",stem:`テーマ　重症筋無力症で認められる症状は構音障害である
+次の選択肢のうち、正解はどれか。`,choices:["突発性発熱は重症筋無力症の主症状ではない","前向性健忘はベンゾジアゼピン系薬の副作用やウェルニッケ・コルサコフ症候群などでみられる","聴覚障害は重症筋無力症では通常みられない（アミノグリコシド系抗菌薬の第8脳神経障害等でみられる）","振戦はパーキンソン病や本態性振戦、甲状腺機能亢進症などでみられる","重症筋無力症では咽頭・喉頭・舌筋の筋力低下により構音障害や嚥下障害が認められる"],answer:5,notType:!1,teach:`【解き方】
+1. 重症筋無力症（MG）は、神経筋接合部のニコチン性アセチルコリン受容体に対する自己抗体により筋力低下・易疲労性（日内変動ありは、夕方に悪化）を生じる疾患である。
+            2. 典型症状として眼瞼下垂・複視などの眼症状のほか、球麻痺症状である「嚥下障害」「構音障害（鼻声・ろれつが回りにくい）」、四肢筋力低下、重症例では呼吸筋麻痺（クリーゼ）がみられる。
+            3. 選択肢5（構音障害）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+重症筋無力症の症状は、外眼筋障害（眼瞼下垂、複視）、球症状（構音障害、嚥下障害、咀嚼障害）、四肢・体幹筋の易疲労性（夕方増悪、休息で回復）。胸腺腫や胸腺過形成を合併しやすい。
+            2. 出題意図、背景
+重症筋無力症の臨床症状（骨格筋の脱力・球症状）を、他の神経疾患や副作用症状と区別できるか問う問題。
+            3. 出題された内容
+重症筋無力症で認められる症状は構音障害である。
+            4. よく出る誤りの形
+パーキンソン病の症状である「振戦（選択肢4）」と混同する。重症筋無力症は神経筋接合部の障害であり、不随意運動（振戦）や感覚障害・聴覚障害は生じない。
+            5. 取り違えやすい組を比べる
+重症筋無力症は、眼瞼下垂、複視、構音障害、嚥下障害、日内変動（夕方悪化）、抗AChR抗体・抗MuSK抗体陽性。
+パーキンソン病は、静止時振戦、筋強剛、無動・寡動、姿勢保持障害。`,phone:"重症筋無力症（MG）は、神経筋接合部のニコチン性アセチルコリン受容体に対する自己抗体により筋力低下・易疲労性（日内変動ありは、夕方に悪化）を生じる疾患である。",aud:[14,13,14,13,46]},{no:61,subj:"病態",fine:"病態",label:"【第110回】問61",stem:`テーマ　喀血を生じる疾患は気管支拡張症である
+次の選択肢のうち、正解はどれか。`,choices:["気管支拡張症は気管支壁の破壊・拡張に伴い豊富な気管支動脈から出血しやすいため、喀血を生じる","出血性腸炎は血便（下血）を生じる","くも膜下出血は頭蓋内出血であり、突然の激しい頭痛や意識障害を生じる","胃潰瘍は上部消化管出血により吐血やタール便（メレナ）を生じる","胃食道逆流症は胸やけや呑酸を生じる"],answer:1,notType:!1,teach:`【解き方】
+1. 喀血（かっけつ）とは、気管・気管支・肺などの下気道からの出血を咳とともに喀出する症状である（鮮紅色・泡沫状・アルカリ性）。
+               2. 選択肢の中で呼吸器（下気道）疾患である気管支拡張症（選択肢1）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+喀血は、下気道（気管・気管支・肺胞）からの出血（気管支拡張症、肺結核、肺がん、肺アスペルギルス症など）。
+吐血は、上部消化管（食道・胃・十二指腸）からの出血を嘔吐とともに吐き出すこと（胃潰瘍、食道静脈瘤破裂、マロリー・ワイス症候群など）。コーヒー残渣様・暗赤色・酸性。
+               2. 出題意図、背景
+呼吸器症状としての「喀血」と消化器症状としての「吐血」の定義と原因疾患を区別できるか問う問題。
+               3. 出題された内容
+喀血を生じる疾患は気管支拡張症である。
+               4. よく出る誤りの形
+胃潰瘍（選択肢4）などの吐血を生じる疾患と混同する。
+               5. 取り違えやすい組を比べる
+喀血（咳を伴う、鮮紅色、泡沫状、アルカリ性）は、気管支拡張症、肺結核、肺がん。
+吐血（吐き気を伴う、暗赤色〜コーヒー残渣様、食物残渣混入、酸性）は、胃潰瘍、十二指腸潰瘍、食道静脈瘤。
+下血・血便は、出血性腸炎、大腸がん。`,phone:"喀血（かっけつ）とは、気管・気管支・肺などの下気道からの出血を咳とともに喀出する症状である（鮮紅色・泡沫状・アルカリ性）。",aud:[45,15,12,14,14]},{no:62,subj:"病態",fine:"病態",label:"【第110回】問62",stem:`テーマ　痛風発作治療薬として最も適切なのはナプロキセンである
+次の選択肢のうち、正解はどれか。`,choices:["アロプリノールは尿酸生成抑制薬であり、痛風発作中に新規投与すると発作を悪化・遷延させるおそれがある","ダパグリフロジンはSGLT2阻害薬（2型糖尿病・慢性心不全・CKD治療薬）である","ナプロキセン（NSAIDs）は痛風発作時の激しい関節炎・疼痛の緩解に用いられる","ラスブリカーゼはがん化学療法に伴う高尿酸血症（腫瘍崩壊症候群）に用いられる尿酸分解酵素製剤である","クエン酸カリウム・クエン酸ナトリウムは尿路結石予防のための尿アルカリ化薬であり、痛風発作の急性期治療薬ではない"],answer:3,notType:!1,teach:`【解き方】
+1. 痛風発作治療薬（急性痛風関節炎の消炎鎮痛）として用いられるのは、NSAIDs（ナプロキセン、インドメタシン、ロキソプロフェン等）、コルヒチン（前兆期）、副腎皮質ステロイドである。
+                  2. 痛風発作中に血清尿酸値を急激に変動させる尿酸降下薬（アロプリノール等）を新規開始・増量すると発作が増悪・遷延するため避ける。
+                  3. NSAIDsであるナプロキセン（選択肢3）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+痛風発作時の薬物治療は、短期間に高用量のNSAIDs（ナプロキセン、プラノプロフェン、オキサプロジンなど）を投与して激しい関節炎を抑える。アスピリンは低用量で尿酸排泄を阻害し、尿酸値を変動させるため痛風発作には原則用いない。
+                  2. 出題された内容
+痛風発作治療薬として最も適切なのはナプロキセンである。
+                  3. よく出る誤りの形
+高尿酸血症治療薬であるアロプリノール（選択肢1）や尿アルカリ化薬のクエン酸カリウム・クエン酸ナトリウム（選択肢5）を選んでしまう。発作が完全に治まってから尿酸降下薬を開始するのが鉄則。
+                  4. 取り違えやすい組を比べる
+痛風発作極期は、NSAIDs（ナプロキセン等）、ステロイド。
+痛風発作前兆期は、コルヒチン。
+寛解期（発作消失後）は、尿酸降下薬（アロプリノール、フェブキソスタット、ベンズブロマロン等）、尿アルカリ化薬（クエン酸K・Na）。`,phone:"痛風発作中に血清尿酸値を急激に変動させる尿酸降下薬（アロプリノール等）を新規開始・増量すると発作が増悪・遷延するため避ける。",aud:[12,14,48,14,12]},{no:63,subj:"病態",fine:"病態",label:"【第110回】問63",stem:`テーマ　慢性甲状腺炎の検査所見で陽性になるのは抗ペルオキシダーゼ抗体である
+次の選択肢のうち、正解はどれか。`,choices:["抗ペルオキシダーゼ抗体（抗TPO抗体）は慢性甲状腺炎（橋本病）で陽性になる","抗甲状腺刺激ホルモン（TSH）受容体抗体はバセドウ病で陽性になる","抗グルタミン酸脱炭酸酵素（GAD）抗体は1型糖尿病で陽性になる","抗アセチルコリン受容体抗体は重症筋無力症で陽性になる","抗環状シトルリン化ペプチド（CCP）抗体は関節リウマチで陽性になる"],answer:1,notType:!1,teach:`【解き方】
+1. 慢性甲状腺炎（橋本病）は甲状腺に対する自己免疫疾患であり、甲状腺機能低下症の代表的原因である。
+                     2. 橋本病の診断マーカーとなる自己抗体は抗甲状腺ペルオキシダーゼ抗体（抗TPO抗体）および抗サイログロブリン抗体（抗Tg抗体）であることから、選択肢1を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+慢性甲状腺炎（橋本病）は、抗TPO抗体（抗甲状腺ペルオキシダーゼ抗体）や抗サイログロブリン抗体が陽性となり、びまん性甲状腺腫大と甲状腺機能低下（TSH上昇、FT3・FT4低下）をきたす。
+バセドウ病は、抗TSH受容体抗体（TRAb）が陽性となり、甲状腺を刺激して甲状腺機能亢進（TSH低下、FT3・FT4上昇）をきたす。
+                     2. 出題意図、背景
+主要な自己免疫性内分泌・膠原病・神経疾患と、それぞれに対応する疾患特異的自己抗体を正確に結びつけられるか問う問題。
+                     3. 出題された内容
+慢性甲状腺炎の検査所見で陽性になるのは抗ペルオキシダーゼ抗体である。
+                     4. よく出る誤りの形
+同じ甲状腺の自己免疫疾患であるバセドウ病の抗TSH受容体抗体（選択肢2）と混同する。
+                     5. 取り違えやすい組を比べる
+慢性甲状腺炎（橋本病）は、抗ペルオキシダーゼ（TPO）抗体、抗サイログロブリン抗体。
+バセドウ病は、抗TSH受容体抗体（TRAb）。
+1型糖尿病は、抗GAD抗体（グルタミン酸脱炭酸酵素抗体）、抗IA-2抗体。
+重症筋無力症は、抗アセチルコリン受容体抗体、抗MuSK抗体。
+関節リウマチは、抗CCP抗体、リウマトイド因子（RF）。`,phone:"慢性甲状腺炎（橋本病）は甲状腺に対する自己免疫疾患であり、甲状腺機能低下症の代表的原因である。",aud:[41,14,16,13,16]},{no:64,subj:"病態",fine:"病態",label:"【第110回】問64",stem:`テーマ　シクロスポリン点眼液が使用される眼疾患は春季カタルである
+次の選択肢のうち、正解はどれか。`,choices:["白内障は水晶体の混濁であり、ピレノキシン点眼液や手術で治療し、シクロスポリン点眼液は用いない","シクロスポリン点眼液は重症アレルギー性結膜炎である春季カタルの治療に使用される","感染性角膜炎に免疫抑制薬（シクロスポリン）点眼を行うと感染が増悪するおそれがある","加齢黄斑変性には抗VEGF薬の硝子体内投与などが用いられる","緑内障には眼圧下降点眼薬が用いられ、シクロスポリン点眼液は用いない"],answer:2,notType:!1,teach:`【解き方】
+1. シクロスポリンはカルシニューリン阻害薬（免疫抑制薬）であり、点眼液（0.1％水性点眼液）は重症のアレルギー性結膜疾患である春季カタルの治療に適応がある。
+                        2. 選択肢2を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+春季カタルは、小児〜思春期の男児に多い重症・増殖性のアレルギー性結膜炎。上眼瞼結膜の巨大乳頭や角膜障害（シールド潰瘍）を呈する。ステロイド点眼薬に加え、免疫抑制点眼薬であるシクロスポリン点眼液やタクロリムス点眼液が用いられる。
+                        2. 出題意図、背景
+免疫抑制薬の局所製剤（点眼液）の適応疾患である春季カタルを正確に認識しているか問う問題。
+                        3. 出題された内容
+シクロスポリン点眼液が使用される眼疾患は春季カタルである。
+                        4. よく出る誤りの形
+感染性角膜炎（選択肢3）に免疫抑制薬を使うと感染症が悪化するため禁忌・不適切である点を見落とさない。
+                        5. 取り違えやすい組を比べる
+春季カタル（重症アレルギー性結膜炎）は、シクロスポリン点眼液、タクロリムス点眼液、ステロイド点眼液。
+加齢黄斑変性（滲出型）は、抗VEGF薬（ラニビズマブ、アフリベルセプト等）の硝子体内注射。
+緑内障は、PG関連薬、β遮断薬、炭酸脱水酵素阻害薬などの点眼。`,phone:"この問題で問われているのは「シクロスポリン点眼液が使用される眼疾患」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,45,11,15,15]},{no:65,subj:"病態",fine:"病態",label:"【第110回】問65",stem:`テーマ　空気感染が主な伝播経路となるウイルス感染症は麻しんである
+次の選択肢のうち、正解はどれか。`,choices:["麻しんは空気感染（飛沫核感染）が主な伝播経路となるウイルス感染症である","風しんの主な伝播経路は飛沫感染（および接触感染）である","HIV感染症の主な伝播経路は血液・体液感染（性行為感染、母子感染等）である","流行性耳下腺炎（ムンプス）の主な伝播経路は飛沫感染・接触感染である","インフルエンザの主な伝播経路は飛沫感染・接触感染である"],answer:1,notType:!1,teach:`【解き方】
+1. 空気感染（飛沫核感染）を起こす代表的な3大感染症は結核、麻しん（はしか）、水痘（みずぼうそう）である。
+                           2. 選択肢の中でウイルス感染症であり空気感染が主な伝播経路となる麻しん（選択肢1）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+空気感染（飛沫核感染）は、直径5 μm以下の飛沫核が空気中を長時間浮遊し、広範囲に伝播する感染経路。サージカルマスクでは防げず、医療者はN95マスクを着用し、患者は陰圧室に隔離する。
+                           2. 出題意図、背景
+感染対策の基本である3つの空気感染疾患（結核・麻しん・水痘）と、飛沫感染・接触感染疾患を区別できるか問う問題。
+                           3. 出題された内容
+空気感染が主な伝播経路となるウイルス感染症は麻しんである。
+                           4. よく出る誤りの形
+名前が似ている風しん（選択肢2 飛沫感染）と混同する。
+                           5. 取り違えやすい組を比べる
+空気感染（飛沫核感染）は、麻しん、水痘、結核（細菌）。
+飛沫感染は、風しん、流行性耳下腺炎（ムンプス）、インフルエンザ、百日咳、マイコプラズマ。
+血液・体液・性行為感染は、HIV感染症、B型・C型肝炎。`,phone:"空気感染（飛沫核感染）を起こす代表的な3大感染症は結核、麻しん（はしか）、水痘（みずぼうそう）である。",aud:[37,15,16,16,16]},{no:66,subj:"病態",fine:"病態",label:"【第110回】問66",stem:`テーマ　DICで認められる検査所見はアンチトロンビンの減少である
+次の選択肢のうち、正解はどれか。`,choices:["DICではトロンビンが大量に産生されるため、それを中和するアンチトロンビンが消費されて減少する","DICでは二次線溶亢進によりFDPは著明に増加する","DICでは微小血栓形成に伴い血小板が消費されて減少する","DICでは線溶系活性化によりプラスミノゲンはプラスミンへ変換・消費されて減少する","DICでは凝固因子の消費によりプロトロンビン時間（PT）は延長する"],answer:1,notType:!1,teach:`【解き方】
+1. 播種性血管内凝固症候群（DIC）では、全身の微小血管内で過剰な凝固反応（血栓多発）が起こり、続いて二次線溶が亢進する。
+                              2. そのため血小板や凝固因子・抗凝固因子（アンチトロンビン、フィブリノゲン、プラスミノゲン）は消費されて減少し、凝固時間（PT・APTT）は延長し、フィブリン分解産物（FDP・D-ダイマー）は増加する。
+                              3. 正しい所見であるアンチトロンビンの減少（選択肢1）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+DICの検査所見（消費性凝固障害＋線溶亢進）
+                                 * 減少するものは、血小板数（基準値は、約15〜35万/μL）、フィブリノゲン（基準値は、約200〜400 mg/dL）、アンチトロンビン（AT活性、基準値は、約80〜120％）、プラスミノゲン。
+                                 * 増加・延長するものは、FDP（基準値は、5 μg/mL未満）、D-ダイマー（基準値は、1.0 μg/mL未満）、PT（基準値は、約10〜13秒、INR約1.0）およびAPTTの延長。
+                                 2. 出題意図、背景
+DICの病態（凝固因子の消費と線溶亢進）から、各検査値が上昇するか低下するかを論理的に導けるか問う問題。
+                                 3. 出題された内容
+DICで認められる検査所見はアンチトロンビンの減少である。
+                                 4. よく出る誤りの形
+消費されて減少する因子と、分解産物として増加するFDPの増減を取り違える。
+                                 5. 取り違えやすい組を比べる
+DICで上昇は、FDP、D-ダイマー、TAT、PIC、PT時間（秒）・APTT時間（秒）。
+DICで低下は、血小板、フィブリノゲン、アンチトロンビン（AT）、プラスミノゲン。`,phone:"播種性血管内凝固症候群（DIC）では、全身の微小血管内で過剰な凝固反応（血栓多発）が起こり、続いて二次線溶が亢進する。",aud:[38,13,18,14,17]},{no:67,subj:"病態",fine:"病態",label:"【第110回】問67",stem:`テーマ　特発性肺線維症の治療に用いられるのはピルフェニドンである
+次の選択肢のうち、正解はどれか。`,choices:["アベマシクリブはCDK4/6阻害薬（乳がん治療薬）であり、副作用として間質性肺疾患に注意が必要である","インターフェロン アルファはC型肝炎や腎がん等に用いられ、副作用として間質性肺炎を起こすことがある","ゲフィチニブはEGFRチロシンキナーゼ阻害薬（非小細胞肺がん治療薬）であり、副作用として間質性肺炎が重要である","ピルフェニドンは抗線維化作用をもち、特発性肺線維症の治療に用いられる","ブレオマイシンは抗悪性腫瘍薬であり、重大な副作用として間質性肺炎・肺線維症を引き起こす"],answer:4,notType:!1,teach:`【解き方】
+1. 特発性肺線維症（IPF）の治療に用いられる抗線維化薬はピルフェニドンおよびニンテダニブである。
+                                    2. 選択肢4（ピルフェニドン）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+ピルフェニドンは、TGF-βなどの線維化促進サイトカインの産生を抑制し、肺の線維化進行を遅らせる特発性肺線維症治療薬。主な副作用として光線過敏症・消化器症状がある。
+                                    2. 出題意図、背景
+特発性肺線維症の治療薬と、逆に薬剤性間質性肺炎・肺線維症を誘発する代表的な原因薬（ブレオマイシン、ゲフィチニブ、インターフェロン、アベマシクリブ等）を明確に区別できるか問う問題。
+                                    3. 出題された内容
+特発性肺線維症の治療に用いられるのはピルフェニドンである。
+                                    4. よく出る誤りの形
+肺線維症を起こしやすい抗がん剤（ブレオマイシンは、選択肢5）を逆の作用（治療薬）と勘違いする。
+                                    5. 取り違えやすい組を比べる
+特発性肺線維症の治療薬は、ピルフェニドン、ニンテダニブ（チロシンキナーゼ阻害薬）。
+間質性肺炎・肺線維症を誘発する代表的薬剤は、ブレオマイシン、ゲフィチニブ、メトトレキサート、アミオダロン、インターフェロン、免疫チェックポイント阻害薬。`,phone:"この問題で問われているのは「特発性肺線維症の治療に用いられるの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,16,16,39,13]},{no:68,subj:"病態",fine:"病態",label:"【第110回】問68",stem:`テーマ　胆石症の疝痛発作時の疼痛緩和に最も適切なのはブチルスコポラミン臭化物である
+次の選択肢のうち、正解はどれか。`,choices:["ウルソデオキシコール酸は胆汁酸製剤であり、コレステロール系胆石の溶解などに用いるが、疝痛発作時の即効性鎮痛薬ではない","エストラジオールは卵胞ホルモンであり、むしろ胆石症のリスクを高めることがある","ブチルスコポラミン臭化物は抗コリン作用により胆管平滑筋の攣縮を緩解するため、胆石症の疝痛発作時の疼痛緩和に適切である","ベザフィブラートは脂質異常症治療薬（フィブラート系）であり、胆汁中コレステロール排泄増加により胆石形成リスクを高める","モルヒネ塩酸塩はオッジ括約筋を収縮させて胆道内圧を上昇させるため、胆石疝痛発作への使用は避ける（重い胆道疾患等に慎重または禁忌）"],answer:3,notType:!1,teach:`【解き方】
+1. 胆石症の疝痛発作時には、胆管平滑筋の攣縮を緩める鎮痙薬（抗コリン薬）であるブチルスコポラミン臭化物などが第一選択として用いられる。
+                                       2. なお、モルヒネ（選択肢5）はオッジ括約筋を収縮させて胆道内圧を上昇させ、疼痛を悪化させるため禁忌（または避けるべき）である。
+                                       3. 選択肢3（ブチルスコポラミン臭化物）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+ブチルスコポラミン臭化物は、四級アンモニウム型の抗コリン薬（ムスカリン受容体遮断薬）。消化管・胆管・尿管の平滑筋攣縮を抑制する。中枢移行性が低く、閉塞隅角緑内障や前立腺肥大による排尿障害では禁忌。
+                                       2. 出題意図、背景
+胆石症の疼痛発作における薬物選択（抗コリン鎮痙薬の適応とモルヒネによるオッジ括約筋攣縮リスク）を理解しているか問う問題。
+                                       3. 出題された内容
+胆石症の疝痛発作時の疼痛緩和に最も適切なのはブチルスコポラミン臭化物である。
+                                       4. よく出る誤りの形
+強い鎮痛薬であるモルヒネ塩酸塩（選択肢5）を選んでしまう（オッジ括約筋収縮により胆管内圧上昇・症状悪化）。
+胆石溶解薬のウルソデオキシコール酸（選択肢1）はコレステロール胆石の溶解（慢性期）には使うが、急性の疝痛発作の鎮痛には使わない。
+                                       5. 取り違えやすい組を比べる
+胆石発作の疼痛緩和は、ブチルスコポラミン臭化物（鎮痙）、NSAIDs（ジクロフェナク等）、ペンタゾシン（モルヒネよりオッジ括約筋収縮が少ない）。
+胆石の溶解療法は、ウルソデオキシコール酸。`,phone:"この問題で問われているのは「胆石症の疝痛発作時の疼痛緩和に最も適切なの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,13,49,12,12]},{no:69,subj:"病態",fine:"病態",label:"【第110回】問69",stem:`テーマ　選択肢のうち一次資料は原著論文である
+次の選択肢のうち、正解はどれか。`,choices:["ガイドラインは多数の一次資料を評価・統合して作成された三次資料である","索引誌は一次資料を検索するための二次資料である","医薬品インタビューフォームは添付文書を補完する総合的な解説書であり、三次資料である","原著論文はオリジナルの研究成果を報告した一次資料である","医薬品添付文書は承認された情報を要約した公的文書であり、三次資料である"],answer:4,notType:!1,teach:`【解き方】
+1. 医薬品情報源の一次・二次・三次資料の分類に当てはめる。
+                                          2. 原著論文（学会発表・症例報告・臨床試験の原報など、研究者が初めて発表したオリジナル文献）は一次資料であることから、選択肢4を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+一次資料は、オリジナルの調査・研究結果や臨床試験データ（原著論文、症例報告、学位論文、特許明細書など）。
+二次資料は、一次資料を検索・整理するための抄録誌、索引誌（PubMed/MEDLINE、医中誌Web、JAPICDOCなど）。
+三次資料は、一次・二次資料を評価・要約・統合した総説、教科書、診療ガイドライン、医薬品添付文書、医薬品インタビューフォーム（IF）など。
+                                          2. 出題意図、背景
+DI（医薬品情報）業務における情報源の3分類（一次・二次・三次資料）の具体例を正確に区別できるか問う問題。
+                                          3. 出題された内容
+選択肢のうち一次資料は原著論文である。
+                                          4. よく出る誤りの形
+製薬企業が一から作成する「医薬品インタビューフォーム」や「添付文書」を一次資料と誤認する（既存試験や文献をまとめた編集物なので三次資料に分類される）。
+                                          5. 取り違えやすい組を比べる
+一次資料は、原著論文、症例報告、学会抄録（未発表研究）。
+二次資料は、索引誌、抄録誌（MEDLINE、医中誌）。
+三次資料は、教科書、診療ガイドライン、添付文書、インタビューフォーム、総説（レビュー）。`,phone:"医薬品情報源の一次・二次・三次資料の分類に当てはめる。",aud:[13,12,15,46,14]},{no:70,subj:"病態",fine:"病態",label:"【第110回】問70",stem:`テーマ　レジオネラ肺炎に最も有効性が期待できる抗菌薬はシプロフロキサシンである
+次の選択肢のうち、正解はどれか。`,choices:["シプロフロキサシン（ニューキノロン系）は組織・細胞内移行性に優れ、細胞内寄生菌であるレジオネラ菌に対して高い有効性が期待できる","タゾバクタム・ピペラシリン（β-ラクタム系）は細胞内移行性が低く、レジオネラ肺炎には無効である","メロペネム（カルバペネム系）は細胞内移行性が低く、レジオネラ肺炎には無効である","アミカシン（アミノグリコシド系）は細胞膜透過性が低く、細胞内寄生菌であるレジオネラには無効である","バンコマイシン（グリコペプチド系）はグラム陽性菌にのみ作用し、グラム陰性かつ細胞内寄生菌のレジオネラには無効である"],answer:1,notType:!1,teach:`【解き方】
+1. レジオネラ菌（Legionella pneumophila）は細胞内寄生菌（マクロファージ内で増殖）であり、かつβ-ラクタム系抗菌薬やアミノグリコシド系抗菌薬は無効（細胞内移行性が悪い）である。
+                                             2. したがって、細胞内移行性に優れたニューキノロン系（シプロフロキサシン、レボフロキサシン等）またはマクロライド系（アジスロマイシン、クラリスロマイシン等）が第一選択となる。
+                                             3. ニューキノロン系であるシプロフロキサシン（選択肢1）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+レジオネラ肺炎は、非定型肺炎の一つ。循環式浴槽水や冷却塔のエアロゾル吸入で感染し、肺胞マクロファージ内で増殖する。β-ラクタム系（ペニシリン・セフェム・カルバペネム）は無効。治療にはマクロライド系（アジスロマイシン等）やニューキノロン系（レボフロキサシン、シプロフロキサシン等）を用いる。
+                                             2. 出題意図、背景
+非定型肺炎（レジオネラ・マイコプラズマ・クラミジア）に対する抗菌薬の選択原理（細胞内移行性と標的の有無）を問う問題。
+                                             3. 出題された内容
+レジオネラ肺炎に最も有効性が期待できる抗菌薬はシプロフロキサシンである。
+                                             4. よく出る誤りの形
+広域スペクトルをもつカルバペネム系（メロペネムは、選択肢3）やタゾバクタム・ピペラシリン（選択肢2）を選んでしまう。細胞内移行性が低いためレジオネラには無効。
+                                             5. 取り違えやすい組を比べる
+レジオネラ肺炎に有効は、ニューキノロン系（シプロフロキサシン、レボフロキサシン）、マクロライド系（アジスロマイシン）、テトラサイクリン系。
+レジオネラ肺炎に無効は、β-ラクタム系（タゾバクタム・ピペラシリン、メロペネム）、アミノグリコシド系（アミカシン）、グリコペプチド系（バンコマイシン）。`,phone:"この問題で問われているのは「レジオネラ肺炎に最も有効性が期待できる抗菌薬」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[35,15,16,16,18]},{no:71,subj:"法規",fine:"法規",label:"【第110回】問71",stem:`テーマ　薬剤師が2年ごとに厚生労働大臣に届け出なければならない事項は住所である
+次の選択肢のうち、正解はどれか。`,choices:["個人番号（マイナンバー）は2年ごとの薬剤師届の届出事項ではない","住所は薬剤師法第9条に基づき2年ごとに厚生労働大臣へ届け出なければならない事項である","認定薬剤師の資格（民間の認証資格等）は法定の届出事項ではない","薬剤師国家試験合格の年は2年ごとの届出事項ではない（免許登録年月日等は対象だが毎年変わる事項ではない）","再教育研修の受講の有無は2年ごとの届出事項ではない"],answer:2,notType:!1,teach:`【解き方】
+1. 薬剤師法第9条に定める「2年ごとの届出（薬剤師届）」の届出事項を想起する（12月31日現在における氏名、住所、性別、登録番号、登録年月日、業務の種別、従事先の名称・所在地など、翌年1月15日までに厚生労働大臣へ届け出る）。
+                                                2. 住所（選択肢2）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+薬剤師法第9条（2年ごとの届出）は、すべての薬剤師（実務に従事していない者を含む）は、2年ごとの厚生労働省令で定める年（西暦偶数年）の12月31日現在における氏名、住所その他の事項を、翌年1月15日までに厚生労働大臣に届け出なければならない。
+                                                2. 出題意図、背景
+薬剤師法における定期届出義務の対象事項を正確に把握しているか問う問題。
+                                                3. 出題された内容
+薬剤師が2年ごとに厚生労働大臣に届け出なければならない事項は住所である。
+                                                4. よく出る誤りの形
+個人番号（マイナンバー）や認定薬剤師資格（民間認定であり法定の必須届出事項ではない）に迷う。
+                                                5. 取り違えやすい組を比べる
+2年ごとの届出（薬剤師法第9条）は、12月31日現在の氏名・住所・業務種別等を翌年1月15日までに届出（住所変更のみなら30日以内の名簿訂正は不要、2年ごとの届出で更新される）。
+30日以内の名簿訂正申請（薬剤師法第7条）は、本籍地都道府県名、氏名、性別（生年月日等）に変更があった場合。`,phone:"薬剤師法第9条に定める「2年ごとの届出（薬剤師届）」の届出事項を想起する（12月31日現在における氏名、住所、性別、登録番号、登録年月日、業務の種別、従事先の名称・所在地など、翌年1月15日までに厚生労働大臣へ届け出る）。",aud:[17,40,12,15,16]},{no:72,subj:"法規",fine:"法規",label:"【第110回】問72",stem:`テーマ　「薬局医薬品」とは、要指導医薬品及び一般用医薬品以外の医薬品をいう
+次の選択肢のうち、正解はどれか。`,choices:["医療用医薬品は薬局医薬品に含まれる","処方箋医薬品は医療用医薬品の一部であり、薬局医薬品に含まれる","医薬品医療機器等法において、「薬局医薬品」とは要指導医薬品及び一般用医薬品以外の医薬品をいう","体外診断用医薬品は、医薬品全体の中の別分類（体外診断用医薬品）として定義されており、薬局医薬品の定義の除外文言は「要指導医薬品及び一般用医薬品」である","薬局製造販売医薬品は薬局医薬品に含まれる"],answer:3,notType:!1,teach:`【解き方】
+1. 医薬品医療機器等法における医薬品の分類定義を確認するは、医薬品 ＝ 「薬局医薬品」＋「要指導医薬品」＋「一般用医薬品」。
+                                                   2. したがって、「薬局医薬品」とは「要指導医薬品及び一般用医薬品以外の医薬品をいう」。
+                                                   3. 一般用医薬品（選択肢3）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+薬局医薬品は、要指導医薬品および一般用医薬品以外の医薬品（＝医療用医薬品 ＋ 薬局製造販売医薬品（薬局製剤））。原則として薬剤師が対面で情報提供・指導して販売する（医療用医薬品は原則処方箋に基づく調剤）。
+                                                   2. 出題意図、背景
+医薬品医療機器等法における販売制度上の医薬品区分（薬局医薬品・要指導医薬品・一般用医薬品）の定義を問う問題。
+                                                   3. 出題された内容
+「薬局医薬品」とは、要指導医薬品及び一般用医薬品以外の医薬品をいう。
+                                                   4. よく出る誤りの形
+「薬局製造販売医薬品」や「医療用医薬品」を除外対象と誤解する（これらはむしろ薬局医薬品の中に含まれる）。
+                                                   5. 取り違えやすい組を比べる
+薬局医薬品 ＝ 医療用医薬品 ＋ 薬局製造販売医薬品。
+要指導医薬品 ＝ 医療用から転用されて間もない医薬品（スイッチ直後品目）や劇薬等で、対面販売が必須。
+一般用医薬品 ＝ 第1類・第2類・第3類医薬品。`,phone:"この問題で問われているのは、法規の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,16,40,16,14]},{no:73,subj:"法規",fine:"法規",label:"【第110回】問73",stem:`テーマ　一般毒性試験を実施する際に遵守しなければならない基準はGLPである
+次の選択肢のうち、正解はどれか。`,choices:["GCPは医薬品の臨床試験（治験）の実施の基準である","GLPは医薬品の製造販売承認申請のための非臨床安全性試験（一般毒性試験等）の実施の基準である","GMPは医薬品の製造管理及び品質管理に関する基準である","GQPは医薬品等の品質管理の基準である","GVPは医薬品等の製造販売後安全管理の基準である"],answer:2,notType:!1,teach:`【解き方】
+1. 「医薬品の製造販売承認申請のための一般毒性試験（非臨床安全性試験）」を実施する際に遵守する基準（Good Laboratory Practice）はGLPである。
+                                                      2. 選択肢2を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+GLP（Good Laboratory Practiceは、医薬品の安全性に関する非臨床試験の実施の基準）は、動物などを用いた非臨床安全性試験（一般毒性試験、生殖発生毒性試験、遺伝毒性試験など）のデータの信頼性を確保するための基準。
+                                                      2. 出題意図、背景
+医薬品ライフサイクルに関わる5大GXP基準（GLP・GCP・GMP・GQP・GVP）の適用対象を問う基本問題。
+                                                      3. 出題された内容
+一般毒性試験を実施する際に遵守しなければならない基準はGLPである。
+                                                      4. よく出る誤りの形
+治験（臨床試験）の基準であるGCP（選択肢1）と混同する。
+                                                      5. 取り違えやすい組を比べる
+GLPは、非臨床安全性試験（動物実験での毒性試験）。
+GCPは、臨床試験（治験）。
+GMPは、製造管理および品質管理（工場での製造）。
+GQPは、品質管理（製造販売業者の出荷・品質保証）。
+GVPは、製造販売後安全管理（副作用情報の収集・評価・措置）。`,phone:"この問題で問われているのは「一般毒性試験を実施する際に遵守しなければならない基準」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,37,16,17,15]},{no:74,subj:"法規",fine:"法規",label:"【第110回】問74",stem:`テーマ　劇物の容器・被包には「医薬用外」に加え、白地に赤色をもって「劇物」の文字を表示する
+次の選択肢のうち、正解はどれか。`,choices:["「劇」の文字を表示するのは医薬品医療機器等法における「劇薬」（白地に赤枠・赤字で品名と「劇」）である","劇物および劇薬のいずれも黒色表示ではない","毒物劇物営業者は、劇物の容器及び被包に「医薬用外」の文字に加え、白地に赤色をもって「劇物」の文字を表示しなければならない","赤地に白色をもって表示するのは「毒物」である","劇物の文字色は黒色ではなく赤色である"],answer:3,notType:!1,teach:`【解き方】
+1. 毒物及び劇物取締法第12条の表示規定を確認する。
+                                                         2. 毒物は、その容器及び被包に「医薬用外」の文字及び「赤地に白色をもって『毒物』の文字」を表示しなければならない。
+                                                         3. 劇物は、その容器及び被包に「医薬用外」の文字及び「白地に赤色をもって『劇物』の文字」を表示しなければならない。
+                                                         4. 白地に赤色をもって『劇物』の文字（選択肢3）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+毒物及び劇物取締法第12条は、毒物劇物営業者は、毒物・劇物の容器及び被包に「医薬用外」の文字、および毒物では赤地に白文字で「毒物」、劇物では白地に赤文字で「劇物」と表示しなければならない。
+                                                         2. 出題意図、背景
+毒物・劇物の表示の色分け（赤地に白＝毒物、白地に赤＝劇物）および「劇」ではなく「劇物」であることを正確に問う問題。
+                                                         3. 出題された内容
+劇物の容器・被包には「医薬用外」に加え、白地に赤色をもって「劇物」の文字を表示する。
+                                                         4. よく出る誤りの形
+薬機法の「劇薬（白地に赤枠、赤字をもって品名及び『劇』の文字）」と混同して「劇」の文字（選択肢1）を選んでしまう。
+毒物の「赤地に白文字」（選択肢4）と逆にする。
+                                                         5. 取り違えやすい組を比べる
+毒物（毒劇法）「医薬用外」＋ 赤地に白文字で「毒物」。
+劇物（毒劇法）「医薬用外」＋ 白地に赤文字で「劇物」。
+毒薬（薬機法）は、黒地に白枠、白字で品名及び「毒」。
+劇薬（薬機法）は、白地に赤枠、赤字で品名及び「劇」。`,phone:"毒物及び劇物取締法第12条の表示規定を確認する。",aud:[14,12,49,11,14]},{no:75,subj:"法規",fine:"法規",label:"【第110回】問75",stem:`テーマ　医薬品副作用被害救済制度における給付請求先
+次の選択肢のうち、正解はどれか。`,choices:["主治医は請求に必要な診断書等を作成する立場であり、給付請求先ではない","都道府県知事は給付請求先ではない","製造販売業者は制度の財源となる拠出金をPMDAに納付するが、給付請求先ではない","社会保険診療報酬支払基金はレセプト審査・支払を行う機関である","医薬品副作用被害救済制度において、健康被害者が給付を請求する先は独立行政法人医薬品医療機器総合機構（PMDA）である"],answer:5,notType:!1,teach:`【解き方】
+1. 医薬品副作用被害救済制度の実施主体（給付の請求先・給付を行う機関）は独立行政法人医薬品医療機器総合機構（PMDA）である。
+                                                            2. 題図のA（健康被害者が給付請求し、厚生労働大臣へ判定の申し出を行い、健康被害者へ給付する機関）として選択肢5（PMDA）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+医薬品副作用被害救済制度の流れ
+                                                            2. 健康被害者 → PMDA（給付請求）
+                                                            3. PMDA → 厚生労働大臣（医学的薬学的判定の申し出）
+                                                            4. 厚生労働大臣 → 薬事審議会（諮問）
+                                                            5. 答申
+                                                            6. 大臣からPMDAへ通知
+                                                            7. PMDAから健康被害者へ給付
+                                                            8. 出題意図、背景
+健康被害救済制度（医薬品副作用被害救済制度および生物由来製品感染等被害救済制度）の実施主体であるPMDAの役割を理解しているか問う問題。
+                                                            9. 出題された内容
+医薬品副作用被害救済制度で健康被害者が給付を請求する先はPMDAである。
+                                                            10. よく出る誤りの形
+診療報酬の審査支払機関である社会保険診療報酬支払基金（選択肢4）と混同する。
+                                                            11. 取り違えやすい組を比べる
+医薬品副作用被害救済制度・生物由来製品感染等被害救済制度は、実施主体はPMDA。
+予防接種健康被害救済制度は、請求先は市町村長（認定は厚生労働大臣）。`,phone:"この問題で問われているのは「医薬品副作用被害救済制度における給付請求先」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[13,13,15,13,46]},{no:76,subj:"法規",fine:"法規",label:"【第110回】問76",stem:`テーマ　評価療養の対象となるのは医薬品の治験に係る診療である
+次の選択肢のうち、正解はどれか。`,choices:["正常な出産に係る診療は療養の給付や評価療養の対象ではない（異常分娩時は保険適用）","医薬品の治験に係る診療は評価療養の対象となる","特別の療養環境（差額ベッド）は選定療養の対象である","予約診療は選定療養の対象である","紹介状なしでの特定機能病院の初診は選定療養の対象である"],answer:2,notType:!1,teach:`【解き方】
+1. 保険外併用療養費制度（混合診療の例外として保険診療と併用できるもの）は、「評価療養」「患者申出療養」「選定療養」の3つに分かれる。
+                                                               2. 評価療養は将来的な保険導入の評価対象となる医療（先進医療、医薬品の治験に係る診療、医療機器の治験、薬事承認後で保険収載前の使用など）である。
+                                                               3. 選択肢の中で評価療養に該当する医薬品の治験に係る診療（選択肢2）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+評価療養は、先進医療、医薬品の治験に係る診療、医療機器の治験に係る診療、承認後保険適用前の医薬品・医療機器の使用など。
+選定療養は、患者の快適性・利便性等の選択によるもの（差額ベッド、予約診療、時間外診療、紹介状なしの大病院受診、歯科の金合金等）。
+                                                               2. 出題意図、背景
+医療保険制度における「評価療養」と「選定療養」および保険外（自由診療）の区別を正確に把握しているか問う問題。
+                                                               3. 出題された内容
+評価療養の対象となるのは医薬品の治験に係る診療である。
+                                                               4. よく出る誤りの形
+差額ベッド（特別の療養環境）、予約診療、紹介状なしの特定機能病院初診（いずれも選定療養）と混同する。
+                                                               5. 取り違えやすい組を比べる
+評価療養は、将来の保険導入を評価（先進医療、治験に係る診療）。
+選定療養は、保険導入を前提としない選択（差額ベッド、予約診療、紹介状なしの大病院受診）。
+正常分娩（出産）は、原則として疾病ではないため健康保険（療養の給付）対象外（出産育児一時金が支給される）。`,phone:"この問題で問われているのは「評価療養の対象となるの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,41,13,16,16]},{no:77,subj:"法規",fine:"法規",label:"【第110回】問77",stem:`テーマ　介護保険法で第2号被保険者が要介護認定を受けられる特定疾病に該当するのは関節リウマチである
+次の選択肢のうち、正解はどれか。`,choices:["関節リウマチは介護保険法で定める16種類の特定疾病に該当し、第2号被保険者も要介護認定を受けられる","結核は特定疾病に該当しない","C型肝炎は特定疾病に該当しない","高血圧症は特定疾病に該当しない","脂質異常症は特定疾病に該当しない"],answer:1,notType:!1,teach:`【解き方】
+1. 介護保険制度において、第1号被保険者（65歳以上）は原因を問わず要介護・要支援認定を受けられるが、第2号被保険者（40歳以上65歳未満の医療保険加入者）は「加齢に伴う16種類の特定疾病」が原因である場合に限り要介護認定を受けられる。
+                                                                  2. 特定疾病16種類に含まれる関節リウマチ（選択肢1）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+介護保険の特定疾病（16疾病）は、末期がん、関節リウマチ、筋萎縮性側索硬化症（ALS）、後縦靭帯骨化症、骨折を伴う骨粗鬆症、初老期における認知症、進行性核上性麻痺・大脳皮質基底核変性症及びパーキンソン病、脊髄小脳変性症、脊柱管狭窄症、早老症、多系統萎縮症、糖尿病性神経障害・腎症・網膜症、脳血管疾患、閉塞性動脈硬化症、慢性閉塞性肺疾患（COPD）、両側の膝関節又は股関節に著しい変形を伴う変形性関節症。
+                                                                  2. 出題意図、背景
+介護保険法第2号被保険者（40〜64歳）の受給要件である特定疾病の具体例を問う問題。
+                                                                  3. 出題された内容
+介護保険法で第2号被保険者が要介護認定を受けられる特定疾病に該当するのは関節リウマチである。
+                                                                  4. よく出る誤りの形
+生活習慣病である高血圧症（選択肢4）や脂質異常症（選択肢5）を特定疾病に含めてしまう。
+                                                                  5. 取り違えやすい組を比べる
+特定疾病に含まれるは、関節リウマチ、パーキンソン病、COPD、脳血管疾患、末期がん、糖尿病性合併症（3大合併症）。
+特定疾病に含まれないは、高血圧症、脂質異常症、単純な糖尿病（合併症なし）、結核、C型肝炎。`,phone:"この問題で問われているのは「介護保険法で第2号被保険者が要介護認定を受けられる特定疾病に該当するの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[36,15,18,15,16]},{no:78,subj:"法規",fine:"法規",label:"【第110回】問78",stem:`テーマ　ジュネーブ宣言の根幹となるのは医師の遵守すべき倫理である
+次の選択肢のうち、正解はどれか。`,choices:["患者の権利に関する宣言はリスボン宣言である","生命倫理の4原則（自律尊重・無危害・善行・正義）はビーチャムとチルドレスらにより提唱された原則である","ジュネーブ宣言の根幹となるのは医師の遵守すべき倫理である","非人道的な人体実験の実施条件（被験者の自発的同意等）を示したのはニュルンベルク綱領である","人を対象とした医学研究の倫理的原則を示したのはヘルシンキ宣言である"],answer:3,notType:!1,teach:`【解き方】
+1. 「世界医師会総会にて採択された」「ヒポクラテスの誓いを現代化したものであるジュネーブ宣言」という記述から、医師の職業倫理（患者の健康を第一とする等）を謳った医師の遵守すべき倫理（選択肢3）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+ジュネーブ宣言（1948年世界医師会採択）は、ヒポクラテスの誓いを現代化した、医師が遵守すべき倫理規定。
+                                                                     2. 出題意図、背景
+医療倫理に関する主要な国際宣言（ジュネーブ宣言、ヘルシンキ宣言、ニュルンベルク綱領、リスボン宣言、ベルモントレポート）の内容を区別できるか問う問題。
+                                                                     3. 出題された内容
+ジュネーブ宣言の根幹となるのは医師の遵守すべき倫理である。
+                                                                     4. よく出る誤りの形
+人を対象とした医学研究の倫理的原則であるヘルシンキ宣言（選択肢5）や、患者の権利に関するリスボン宣言（選択肢1）と混同する。
+                                                                     5. 取り違えやすい組を比べる
+ジュネーブ宣言は、医師の遵守すべき倫理（ヒポクラテスの誓いの現代化）。
+リスボン宣言は、患者の権利。
+ヘルシンキ宣言は、人を対象とした医学研究（臨床研究）の倫理的原則。
+ニュルンベルク綱領は、非人道的な人体実験に対する反省から示された被験者保護の条件。
+ベルモントレポートは、生命倫理の3原則（人格の尊重・善行・正義）。`,phone:"この問題で問われているのは「ジュネーブ宣言の根幹となるの」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[11,13,50,12,14]},{no:79,subj:"法規",fine:"法規",label:"【第110回】問79",stem:`テーマ　汚染されたヒト乾燥硬膜の使用により感染し、生物由来製品感染等被害救済制度の創設の契機となったのはクロイツフェルト・ヤコブ
+次の選択肢のうち、正解はどれか。`,choices:["成人T細胞白血病はHTLV-1ウイルスによる感染症（主に母乳感染など）である","汚染されたヒト乾燥硬膜の使用により感染したクロイツフェルト・ヤコブ病は、生物由来製品感染等被害救済制度創設の契機となった","トキソプラズマ症は原虫感染症である","大腿四頭筋短縮症は乳幼児への解熱剤・抗菌薬等の筋肉内注射の反復により生じた薬害である","後天性免疫不全症候群（HIV感染症）は非加熱血液製剤による薬害エイズの原因疾患である"],answer:2,notType:!1,teach:`【解き方】
+1. 「汚染されたヒト乾燥硬膜（ライオデュラ等）の使用により感染」「生物由来製品感染等被害救済制度の創設の契機」という薬害の歴史から、クロイツフェルト・ヤコブ病（CJD）を特定する。
+                                                                        2. 選択肢2を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+薬害ヤコブ病は、脳外科手術などに用いられたドイツ製ヒト乾燥硬膜にプリオンが混入していたことで発症したクロイツフェルト・ヤコブ病。2002年改正薬事法による生物由来製品規制および「生物由来製品感染等被害救済制度（2004年施行）」創設の大きな契機となった（C型肝炎訴訟等も含む）。
+                                                                        2. 出題意図、背景
+代表的な薬害事件の原因製品・原因疾患・制度創設の関連を把握しているか問う問題。
+                                                                        3. 出題された内容
+汚染されたヒト乾燥硬膜の使用により感染し、生物由来製品感染等被害救済制度の創設の契機となったのはクロイツフェルト・ヤコブ病である。
+                                                                        4. よく出る誤りの形
+薬害エイズ（非加熱血液凝固因子製剤によるHIV感染は、選択肢5）や、筋肉注射による大腿四頭筋短縮症（選択肢4）と混同する。
+                                                                        5. 取り違えやすい組を比べる
+ヒト乾燥硬膜 → クロイツフェルト・ヤコブ病（生物由来製品感染等被害救済制度の契機）。
+非加熱血液凝固因子製剤 → HIV感染症（薬害エイズ）、C型肝炎（薬害肝炎）。
+キノホルム → スモン（SMON）。
+サリドマイド → アザラシ肢症（胎児奇形）。
+ソリブジン → フルオロウラシル系薬との併用による重篤な骨髄抑制。`,phone:"この問題で問われているのは、法規の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,47,14,11,13]},{no:80,subj:"法規",fine:"法規",label:"【第110回】問80",stem:`テーマ　傾聴の技能や態度として適切なのはミラーリングである
+次の選択肢のうち、正解はどれか。`,choices:["ブロッキングは相手の話を遮るなどしてコミュニケーションを阻害する要因・態度である","ミラーリングは相手の言動や姿勢などを鏡のように自然に合わせることで親近感や安心感を与える傾聴の技能である","エンコーディングは送り手が伝えたい情報を言語や記号に変換することである","パターナリズムは医療者主導の父権主義的な態度であり、傾聴とは逆の姿勢である","デコーディングは受け手が受け取った記号や言語を解釈することである"],answer:2,notType:!1,teach:`【解き方】
+1. コミュニケーションを円滑にするため取り入れる傾聴の技能や態度に該当するものを探す。
+                                                                           2. 相手の言葉や姿勢・表情・話すペースなどを鏡のように合わせて共感を示す傾聴技法はミラーリング（選択肢2）である。
+
+【必要な知識】
+1. 用語の解像度
+ミラーリング（ペーシング）は、相手の表情、姿勢、声のトーンや速さ、使った言葉などを自然に合わせることで安心感・ラポール（信頼関係）を築くコミュニケーション技法。
+                                                                           2. 出題意図、背景
+薬剤師の対人業務・患者応対における基本的なコミュニケーション用語の理解を問う問題。
+                                                                           3. 出題された内容
+傾聴の技能や態度として適切なのはミラーリングである。
+                                                                           4. よく出る誤りの形
+医師・薬剤師が患者の意思を無視して一方的に治療方針を決めるパターナリズム（選択肢4）や、通信・情報処理モデルの「エンコーディング」「デコーディング」と混同する。
+                                                                           5. 取り違えやすい組を比べる
+ミラーリングは、相手に合わせて共感を示す傾聴技法。
+リフレクティング（オウム返し・言い換え）は、相手の言葉や感情を受け止めて返す技法。
+ブロッキングは、相手の話を遮ったり心理的障壁を作ったりして対話を妨げること。
+パターナリズムは、医療者が父親のように一方的に決定する態度。`,phone:"コミュニケーションを円滑にするため取り入れる傾聴の技能や態度に該当するものを探す。",aud:[13,43,14,14,16]},{no:81,subj:"実務",fine:"実務",label:"【第110回】問81",stem:`テーマ　使用した場合に出血傾向に最も注意が必要な一般用医薬品成分はイコサペント酸エチルである
+次の選択肢のうち、正解はどれか。`,choices:["センノシドは大腸刺激性下剤成分であり、出血傾向への注意が主ではない","ロペラミド塩酸塩は止瀉薬成分であり、主な注意点は眠気やイレウス様症状・便秘である","ミノキシジルは外用発毛剤成分であり、主な注意点は頭皮のかぶれや循環器系（低血圧・むくみ等）である","フェキソフェナジン塩酸塩は第2世代抗ヒスタミン薬であり、出血傾向の原因ではない","イコサペント酸エチルは血小板凝集抑制作用をもつため、一般用医薬品として使用する場合に出血傾向に最も注意が必要である"],answer:5,notType:!1,teach:`【解き方】
+1. 一般用医薬品（OTC）であり、かつ出血傾向に最も注意が必要という条件から、抗血小板作用（血小板凝集抑制作用）をもつ成分を探す。
+                                                                              2. 中性脂肪値の改善薬（要指導・第1類医薬品「エパデールT」など）の有効成分であるイコサペント酸エチル（EPA-E）（選択肢5）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+イコサペント酸エチル（EPA-E）は、青魚由来のω-3系多価不飽和脂肪酸誘導体。血中トリグリセリド低下作用に加え、血小板凝集抑制作用をもつため、出血傾向のある患者やワルファリン・抗血小板薬服用中の患者では出血リスクに注意が必要。
+                                                                              2. 出題意図、背景
+一般用医薬品のスイッチOTC成分について、その薬理作用に基づく重大な注意事項（出血傾向）を把握しているか問う問題。
+                                                                              3. 出題された内容
+使用した場合に出血傾向に最も注意が必要な一般用医薬品成分はイコサペント酸エチルである。
+                                                                              4. よく出る誤りの形
+他のOTC成分（止瀉薬のロペラミド、発毛剤のミノキシジル等）は出血傾向と無関係である。
+                                                                              5. 取り違えやすい組を比べる
+出血傾向に注意すべきOTC成分は、イコサペント酸エチル、アスピリン・イブプロフェン・ロキソプロフェンなどのNSAIDs。`,phone:"この問題で問われているのは「使用した場合に出血傾向に最も注意が必要な一般用医薬品成分」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[15,14,11,15,45]},{no:82,subj:"実務",fine:"実務",label:"【第110回】問82",stem:`テーマ　通常、食前に服用する薬剤はエパルレスタット錠である
+次の選択肢のうち、正解はどれか。`,choices:["セレコキシブ錠（COX-2選択的阻害薬）は通常、食後に服用する","イマチニブメシル酸塩錠（BCR-ABLチロシンキナーゼ阻害薬）は消化管刺激を軽減するため、通常、食後に多めの水で服用する","メナテトレノンカプセル（ビタミンK2製剤）は脂溶性であり胆汁酸の分泌により吸収が良くなるため、通常、食後に服用する","エパルレスタット錠は食事による吸収低下を避けるため、通常、毎食前に服用する","イトラコナゾールカプセルは胃酸による溶解と吸収を高めるため、通常、食直後に服用する"],answer:4,notType:!1,teach:`【解き方】
+1. 通常、食前に服用する薬剤を探す。
+                                                                                 2. 糖尿病性末梢神経障害治療薬（アルドース還元酵素阻害薬）のエパルレスタット錠は、食事の影響（食後投与で吸収低下）を避けるため1日3回毎食前に服用する。
+                                                                                 3. 選択肢4を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+エパルレスタット錠は、アルドース還元酵素阻害薬（ソルビトール蓄積抑制）。通常、成人には1回50 mgを1日3回毎食前に経口投与する。尿が黄褐色〜赤色を帯びることがある点も服薬指導のポイント。
+                                                                                 2. 出題意図、背景
+薬剤の吸収への食事の影響から決定される特徴的な用法（食前 vs 食直前 vs 食後 vs 食直後）を問う実務の定番問題。
+                                                                                 3. 出題された内容
+通常、食前に服用する薬剤はエパルレスタット錠である。
+                                                                                 4. よく出る誤りの形
+食直後に服用することで吸収が高まるイトラコナゾールカプセル（選択肢5）やメナテトレノンカプセル（選択肢3）と混同する。
+                                                                                 5. 取り違えやすい組を比べる
+食前服用は、エパルレスタット、漢方薬、ドンペリドン・メトクロプラミド等。
+食直前服用は、α-グルコシダーゼ阻害薬（ボグリボース等）、速効型インスリン分泌促進薬（ナテグリニド等）。
+食直後服用は、イトラコナゾールカプセル、メナテトレノンカプセル、EPA-E（イコサペント酸エチル）、脂溶性薬物（胃酸・胆汁酸分泌により吸収向上）。
+食後服用は、セレコキシブ、イマチニブ（消化管刺激軽減）。`,phone:"通常、食前に服用する薬剤を探す。",aud:[13,13,17,43,14]},{no:83,subj:"実務",fine:"実務",label:"【第110回】問83",stem:`テーマ　居宅療養管理指導をしている患者のケアプラン作成において、薬剤師が情報提供しなければならない職種は介護支援専門員である
+次の選択肢のうち、正解はどれか。`,choices:["介護福祉士は介護の実務を担う専門職であり、ケアプラン作成の責任職種ではない","薬剤師は居宅療養管理指導において、ケアプランを作成する介護支援専門員（ケアマネジャー）へ情報提供しなければならない","生活相談員は介護施設等で利用者・家族の相談や入退所手続きを行う職種である","社会福祉士は福祉全般の相談援助を行う職種である","訪問介護員は居宅を訪問して身体介護や生活援助を行う職種である"],answer:2,notType:!1,teach:`【解き方】
+1. 介護保険の居宅療養管理指導において、薬剤師は薬学的管理・指導を行った結果を主治医へ情報提供するとともに、居宅サービス計画（ケアプラン）を作成する介護支援専門員（ケアマネジャー）に対して情報提供を行わなければならない。
+                                                                                    2. 選択肢2（介護支援専門員）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+居宅療養管理指導（介護保険）は、通院が困難な利用者宅を薬剤師が訪問して薬学的管理・指導を行うサービス。算定要件として、主治医への情報提供およびケアプランを作成する介護支援専門員（ケアマネジャー）への情報提供が必要。
+                                                                                    2. 出題意図、背景
+在宅医療・介護保険制度における多職種連携（特にケアプラン作成を担うケアマネジャーの正式名称）を把握しているか問う問題。
+                                                                                    3. 出題された内容
+居宅療養管理指導をしている患者のケアプラン作成において、薬剤師が情報提供しなければならない職種は介護支援専門員である。
+                                                                                    4. よく出る誤りの形
+介護現場で直接ケアを行う介護福祉士（選択肢1）や訪問介護員（選択肢5）と、ケアプランを作成する介護支援専門員（選択肢2）を混同する。
+                                                                                    5. 取り違えやすい組を比べる
+介護支援専門員（ケアマネジャー）は、ケアプランの作成・サービス担当者会議の開催。
+介護福祉士・訪問介護員（ホームヘルパー）は、身体介護や生活援助の実施。
+社会福祉士は、福祉に関する相談援助（ソーシャルワーカー）。`,phone:"この問題で問われているのは、実務の基本事項です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[14,41,14,14,17]},{no:84,subj:"実務",fine:"実務",label:"【第110回】問84",stem:`テーマ　DMATが最も優先すべき活動は広域医療搬送対象患者の選出である
+次の選択肢のうち、正解はどれか。`,choices:["DMATは災害急性期に活動し、トリアージや広域医療搬送対象患者の選出などを最優先で行う","PTSDなどの精神科的診療は主に災害派遣精神医療チーム（DPAT）や中長期支援チームが担う","長期的な医療支援はJMATや地域の医療支援チームが担う","一般用医薬品の販売はDMATの最優先活動ではない","被災地の復興支援は中長期的な活動であり、DMATの急性期任務ではない"],answer:1,notType:!1,teach:`【解き方】
+1. 災害派遣医療チーム（DMAT）は、災害発生直後の超急性期（概ね48時間以内）に被災地へ駆けつける機動性のある医療チームである。
+                                                                                       2. DMATの主な役割はトリアージ、被災地内での緊急治療、そして被災地内の病院から被災地外の医療施設へ重症患者を送り出す広域医療搬送対象患者の選出・搬送支援などである。
+                                                                                       3. 選択肢1を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+DMAT（Disaster Medical Assistance Team）は、災害急性期（発災後48時間以内）に活動できる機動性をもった専門医療チーム。広域医療搬送、病院支援、域内搬送、現場活動などを行う。
+JMAT（日本医師会災害医療チーム）などは、亜急性期〜慢性期の避難所診療や健康管理、復興支援を担う。
+                                                                                       2. 出題意図、背景
+災害医療における急性期（DMAT）と亜急性期・慢性期（JMAT等）の役割分担を理解しているか問う問題。
+                                                                                       3. 出題された内容
+DMATが最も優先すべき活動は広域医療搬送対象患者の選出である。
+                                                                                       4. よく出る誤りの形
+中長期的な医療支援（選択肢3）やPTSD診療（選択肢2）はDPATやJMATなどが主に担う亜急性期以降の役割である。
+                                                                                       5. 取り違えやすい組を比べる
+DMATは、超急性期（48時間以内）、トリアージ・広域医療搬送・病院支援。
+DPAT（災害派遣精神医療チーム）は、精神科医療・メンタルヘルスケア（PTSD等）。
+モバイルファーマシー（災害対策医薬品供給車両）は、避難所等での調剤・OTC供給。`,phone:"災害派遣医療チーム（DMAT）は、災害発生直後の超急性期（概ね48時間以内）に被災地へ駆けつける機動性のある医療チームである。",aud:[45,15,12,14,14]},{no:85,subj:"実務",fine:"実務",label:"【第110回】問85",stem:`テーマ　透析療法を受けている患者への販売を避けるべき一般用医薬品成分はスクラルファートである
+次の選択肢のうち、正解はどれか。`,choices:["ロペラミド塩酸塩は止瀉薬であり、アルミニウムを含まず透析患者に禁忌の成分ではない","テプレノンは胃粘膜保護薬であるがアルミニウムを含まない","乾燥酵母は整腸・消化補助成分であり、アルミニウムを含まない","トリメブチンマレイン酸塩は消化管運動調整薬であり、アルミニウムを含まない","スクラルファートはアルミニウムを含有するため、透析療法を受けている患者ではアルミニウム脳症やアルミニウム骨症を起こすおそれがあり、販売を避けるべきである"],answer:5,notType:!1,teach:`【解き方】
+1. 透析療法を受けている患者への販売を避けるべき一般用医薬品の成分を探す。
+                                                                                          2. 透析患者は腎臓からの排泄ができないため、アルミニウム（Al）を含む製剤やマグネシウム（Mg）を含む製剤を長期服用すると体内に蓄積し、アルミニウム脳症・アルミニウム骨症や高マグネシウム血症を起こすため禁忌である。
+                                                                                          3. ショ糖硫酸エステルアルミニウム塩であるスクラルファート（選択肢5）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+スクラルファートは、胃粘膜保護薬（胃腸薬のOTCにも配合）。構造中にアルミニウム（Al）を含有するため、透析療法を受けている患者には投与禁忌（アルミニウム脳症、アルミニウム骨症のおそれ）。
+                                                                                          2. 出題意図、背景
+OTC販売における受診勧奨・販売禁忌（特に透析患者とアルミニウム含有胃腸薬）を正確に判断できるか問う問題。
+                                                                                          3. 出題された内容
+透析療法を受けている患者への販売を避けるべき一般用医薬品成分はスクラルファートである。
+                                                                                          4. よく出る誤りの形
+同じ胃薬成分であるテプレノン（選択肢2）やトリメブチン（選択肢4）にはアルミニウムが含まれない点を見落とす。
+                                                                                          5. 取り違えやすい組を比べる
+透析患者に禁忌のアルミニウム含有成分は、スクラルファート、合成ヒドロタルサイト（Al・Mg含有）、水酸化アルミニウムゲル、アルジオキサ。
+透析患者に注意が必要なマグネシウム含有成分は、酸化マグネシウム（高Mg血症リスク）。`,phone:"この問題で問われているのは「透析療法を受けている患者への販売を避けるべき一般用医薬品成分」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,14,17,17,36]},{no:86,subj:"実務",fine:"実務",label:"【第110回】問86",stem:`テーマ　学校薬剤師の職務は薬物乱用防止のための教育である
+次の選択肢のうち、正解はどれか。`,choices:["保健室は調剤を行う薬局ではないため、学校薬剤師は保健室内での調剤を行わない","学校内で一般用医薬品の販売を行うことはできない","ワクチンの投与（注射）は医師等の業務であり、薬剤師は行わない","校内土壌の放射能汚染検査は学校薬剤師の法定の通常職務ではない","薬物乱用防止のための教育は学校薬剤師の重要な職務の一つである"],answer:5,notType:!1,teach:`【解き方】
+1. 学校保健安全法および学校薬剤師執務基準に定める学校薬剤師の職務を確認する。
+                                                                                             2. 学校薬剤師は、学校環境衛生検査（照度・空気・水質・プール等）や指導・助言に加え、児童生徒に対する薬物乱用防止教育や医薬品の適正使用に関する指導（くすり教育）などを担う。
+                                                                                             3. 調剤・医薬品販売・ワクチン投与は学校薬剤師の職務ではないため、選択肢5を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+学校薬剤師の主な職務は、学校環境衛生検査（教室の換気・CO2・照度・騒音、飲料水・プールの遊離残留塩素等）、学校保健計画への参画、学校保健委員会への出席、薬物乱用防止教育・くすり教育、給食施設等の衛生指導など（非常勤の地方公務員等として嘱託される）。
+                                                                                             2. 出題意図、背景
+薬局薬剤師・病院薬剤師とは異なる「学校薬剤師」の公衆衛生・教育上の職務範囲を問う問題。
+                                                                                             3. 出題された内容
+学校薬剤師の職務は薬物乱用防止のための教育である。
+                                                                                             4. よく出る誤りの形
+保健室内での調剤や一般用医薬品の販売を行うことができると誤解する（保健室は薬局・店舗販売業ではないため調剤・販売はできない）。
+                                                                                             5. 取り違えやすい組を比べる
+学校薬剤師が行うことは、学校環境衛生検査、薬物乱用防止教室、くすり教育、学校保健委員会への参加。
+学校薬剤師が行わないことは、保健室での調剤、医薬品の販売、ワクチン投与（医療行為）、土壌の放射能汚染検査（通常の執務対象外）。`,phone:"学校保健安全法および学校薬剤師執務基準に定める学校薬剤師の職務を確認する。学校薬剤師は、学校環境衛生検査（照度・空気・水質・プール等）や指導・助言に加え、児童生徒に対する薬物乱用防止教育や医薬品の適正使用に関する指導（くすり教育）などを担う。",aud:[13,15,12,13,47]},{no:87,subj:"実務",fine:"実務",label:"【第110回】問87",stem:`テーマ　周術期の患者において血栓症のリスクが最も高い薬剤はドロスピレノン・エチニルエストラジオール錠である
+次の選択肢のうち、正解はどれか。`,choices:["メトホルミン塩酸塩錠は周術期に乳酸アシドーシスのリスクに注意が必要だが、血栓症リスクが最も高い薬剤ではない","サクビトリルバルサルタンナトリウム水和物錠（ARNI）は血栓症リスクを特に高める薬剤ではない","ダパグリフロジンは周術期にケトアシドーシスに注意が必要だが、血栓症リスクを特に高める薬剤ではない","ドロスピレノン・エチニルエストラジオール錠はエストロゲンを含むため凝固系を亢進させ、周術期において血栓症（静脈血栓塞栓症）のリスクが最も高く、術前4週・術後2週は投与禁忌である","セマグルチド錠（経口GLP-1受容体作動薬）は血栓症リスクが最も高い薬剤ではない"],answer:4,notType:!1,teach:`【解き方】
+1. 周術期の患者において血栓症のリスクが最も高い薬剤を探す。
+                                                                                                2. エストロゲン製剤（経口避妊薬や月経困難症治療薬であるEP配合剤は、ドロスピレノン・エチニルエストラジオール錠）は、肝臓での血液凝固因子の合成を促進し静脈血栓塞栓症（VTE）のリスクを高めるため、手術前4週以内・手術後2週以内および長期安静状態の患者には投与禁忌である。
+                                                                                                3. 選択肢4を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+ドロスピレノン・エチニルエストラジオール錠（LEP製剤）は、卵胞ホルモン（エチニルエストラジオール）と黄体ホルモン（ドロスピレノン）の配合剤。重大な副作用として血栓症（深部静脈血栓症、肺塞栓症、脳梗塞等）があり、周術期（術前4週間以内、術後2週間以内）や長期臥床では投与禁忌となるため、術前休薬の確認が必須。
+                                                                                                2. 出題意図、背景
+周術期における休薬確認の重要薬剤（特に血栓症リスクにより術前4週前からの休薬が必要なエストロゲン配合剤）を問う実務問題。
+                                                                                                3. 出題された内容
+周術期の患者において血栓症のリスクが最も高い薬剤はドロスピレノン・エチニルエストラジオール錠である。
+                                                                                                4. よく出る誤りの形
+ヨード造影剤使用時に休薬が必要なメトホルミン（乳酸アシドーシス予防）や、周術期のSGLT2阻害薬（ダパグリフロジンは、正常血糖ケトアシドーシス予防）と混同する。これらも術前休薬が重要な薬だが、設問は「血栓症のリスクが最も高い薬剤」を問うている。
+                                                                                                5. 取り違えやすい組を比べる
+ドロスピレノン・エチニルエストラジオール錠は、血栓症リスク（術前4週・術後2週禁忌）。
+メトホルミンは、乳酸アシドーシスリスク（ヨード造影剤検査・手術前後で休薬）。
+ダパグリフロジン（SGLT2阻害薬）は、ケトアシドーシスリスク（手術予定時は術前3日前頃から休薬）。`,phone:"周術期の患者において血栓症のリスクが最も高い薬剤を探す。",aud:[17,14,15,39,15]},{no:88,subj:"実務",fine:"実務",label:"【第110回】問88",stem:`テーマ　CTCAEが用いられる指標は医薬品による有害事象の重症度である
+次の選択肢のうち、正解はどれか。`,choices:["医薬品自主回収時の健康危険度は回収クラス分類（クラスI〜Ⅲ）で表される","インシデント発生時の患者への影響度分類は国立大学病院医療安全管理協議会等の影響度分類レベル（レベル0〜5）で表される","医薬品・医療機器等安全性情報の緊急度は緊急安全性情報（イエローレター）や安全性速報（ブルーレター）等の区分で示される","CTCAEは医薬品による有害事象の重症度（Grade 1〜5）を評価する指標として用いられる","患者の日常生活における制限の程度はPerformance Status（PS）などで評価される"],answer:4,notType:!1,teach:`【解き方】
+1. Common Terminology Criteria for Adverse Events（CTCAEは、有害事象共通用語規準）は、がん治療などの臨床試験や日常診療において、医薬品等による有害事象の重症度（Grade 1〜5）を客観的・標準的に評価するための指標である。
+                                                                                                   2. 選択肢4を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+CTCAEは、米国NCI（国立がん研究所）が作成した有害事象評価基準。Grade 1（軽症）、Grade 2（中等症）、Grade 3（重症）、Grade 4（生命を脅かす）、Grade 5（有害事象による死亡）の5段階で評価する。
+                                                                                                   2. 出題意図、背景
+臨床現場・治験・がん薬物療法で広く使われるCTCAE（有害事象重症度評価）の意味を、他のリスク分類指標と区別できるか問う問題。
+                                                                                                   3. 出題された内容
+CTCAEが用いられる指標は医薬品による有害事象の重症度である。
+                                                                                                   4. よく出る誤りの形
+回収クラス分類（クラスI〜Ⅲは、選択肢1）やインシデント影響度レベル（レベル0〜5 選択肢2）、PS（Performance Statusは、選択肢5）と混同する。
+                                                                                                   5. 取り違えやすい組を比べる
+CTCAEは、医薬品による有害事象の重症度（Grade 1〜5）。
+ECOG Performance Status（PS）は、患者の日常生活における全身状態・制限の程度（Score 0〜4）。
+医薬品の回収クラス分類は、クラスI（重篤な健康被害・死亡）、クラスⅡ（一時的・治癒可能）、クラスⅢ（健康被害のおそれほぼなし）。`,phone:"この問題で問われているのは「CTCAEが用いられる指標」です。選択肢を一つずつ基本事項と照らして、どこで見分けるかを確かめるのが手がかりです。",aud:[16,12,13,44,15]},{no:89,subj:"実務",fine:"実務",label:"【第110回】問89",stem:`テーマ　医薬品安全性情報報告書への記載項目は副作用の発現期間である
+次の選択肢のうち、正解はどれか。`,choices:["患者の生年月日は記載せず、年齢のみを記載する","患者氏名は記載せず、イニシャルのみを記載する","副作用の発現期間（発現日および回復日・転帰など）は医薬品安全性情報報告書への記載項目である","家族の副作用歴は必須の記載項目ではない","被疑薬の製造番号（ロット番号）は通常必須の記載項目ではない（生物由来製品等では特記されることがあるが一般の記載項目としては副作用の発現期間が該当する）"],answer:3,notType:!1,teach:`【解き方】
+1. 医薬品安全性情報報告書（医薬関係者からの副作用・感染症報告制度に基づきPMDAへ提出する様式）の記載項目を確認する。
+                                                                                                      2. 個人情報保護の観点から「患者氏名」「生年月日（詳細）」などは記載せず、患者イニシャル（または性別・年齢）、体重、被疑薬、併用薬、副作用名、発現日・転帰日（副作用の発現期間）、重篤性などを記載する。
+                                                                                                      3. 選択肢の中で記載項目に該当する副作用の発現期間（選択肢3）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+医薬品安全性情報報告書（医薬関係者報告）は、医薬品医療機器等法第68条の10第2項に基づき、医師・歯科医師・薬剤師等の医薬関係者が、保健衛生上の危害の発生または拡大を防止するため必要があると認めたときにPMDA（厚生労働大臣）へ報告する書類。患者特定情報（氏名・生年月日）は記載せず、イニシャル・年齢・性別を記載する。
+                                                                                                      2. 出題意図、背景
+副作用報告制度における報告書の記載事項と個人情報保護上の配慮を問う問題。
+                                                                                                      3. 出題された内容
+医薬品安全性情報報告書への記載項目は副作用の発現期間である。
+                                                                                                      4. よく出る誤りの形
+患者氏名や生年月日を記載する必要があると誤認する。
+                                                                                                      5. 取り違えやすい組を比べる
+医薬品安全性情報報告書に記載する項目は、患者イニシャル、性別、年齢、体重、副作用等の名称・重篤性・発現期間（発現日および回復日等）・転帰、被疑薬名・投与経路・投与量・投与期間。
+記載しない項目は、患者氏名、生年月日、家族の副作用歴。`,phone:"個人情報保護の観点から「患者氏名」「生年月日（詳細）」などは記載せず、患者イニシャル（または性別・年齢）、体重、被疑薬、併用薬、副作用名、発現日・転帰日（副作用の発現期間）、重篤性などを記載する。",aud:[16,17,44,11,12]},{no:90,subj:"実務",fine:"実務",label:"【第110回】問90",stem:`テーマ　腫瘍崩壊症候群の予防に用いられる薬剤はフェブキソスタット錠である
+次の選択肢のうち、正解はどれか。`,choices:["ウルソデオキシコール酸錠は利胆薬・慢性肝疾患治療薬であり、腫瘍崩壊症候群の予防薬ではない","フェブキソスタット錠はキサンチンオキシダーゼを阻害して尿酸生成を抑えるため、がん化学療法に伴う高尿酸血症（腫瘍崩壊症候群）の予防に用いられる","メトトレキサート錠は葉酸代謝拮抗薬（抗リウマチ薬・抗悪性腫瘍薬）である","ラモセトロン塩酸塩錠は5-HT3受容体拮抗薬であり、抗悪性腫瘍薬による悪心・嘔吐などに用いられる（国内では過敏性腸症候群等でも使用）","タクロリムス錠はカルシニューリン阻害薬（免疫抑制薬）である"],answer:2,notType:!1,teach:`【解き方】
+1. 腫瘍崩壊症候群（TLS）は、がん化学療法などにより大量の腫瘍細胞が急速に崩壊し、細胞内の核酸（プリン体）・カリウム・リンが血中に放出されて、高尿酸血症・高カリウム血症・高リン血症・低カルシウム血症・急性腎障害をきたす緊急病態である。
+                                                                                                         2. 予防・治療には十分な輸液（水和）とともに、尿酸生成抑制薬であるフェブキソスタット錠（アロプリノールも可）や、尿酸分解酵素製剤のラスブリカーゼが用いられる。
+                                                                                                         3. 選択肢2（フェブキソスタット錠）を選ぶ。
+
+【必要な知識】
+1. 用語の解像度
+フェブキソスタット錠は、非プリン型選択的キサンチンオキシダーゼ阻害薬。がん化学療法に伴う高尿酸血症（腫瘍崩壊症候群の予防）にも適応を有する。
+                                                                                                         2. 出題意図、背景
+がん化学療法におけるオンコロジー・エマージェンシーである腫瘍崩壊症候群の病態（高尿酸血症による尿酸結晶の腎尿細管閉塞）と予防薬を問う問題。
+                                                                                                         3. 出題された内容
+腫瘍崩壊症候群の予防に用いられる薬剤はフェブキソスタット錠である。
+                                                                                                         4. よく出る誤りの形
+抗がん剤による悪心・嘔吐予防のラモセトロン塩酸塩錠（選択肢4）や、抗がん剤自体であるメトトレキサート錠（選択肢3）と混同する。
+                                                                                                         5. 取り違えやすい組を比べる
+腫瘍崩壊症候群の予防・治療は、フェブキソスタット、アロプリノール、ラスブリカーゼ、大量輸液。
+CINV（悪心・嘔吐）の予防は、ラモセトロン等の5-HT3受容体拮抗薬、アプレピタント、デキサメタゾン。`,phone:"腫瘍崩壊症候群（TLS）は、がん化学療法などにより大量の腫瘍細胞が急速に崩壊し、細胞内の核酸（プリン体）・カリウム・リンが血中に放出されて、高尿酸血症・高カリウム血症・高リン血症・低カルシウム血症・急性腎障害をきたす緊急病態である。",aud:[13,44,13,15,15]}]}
+);

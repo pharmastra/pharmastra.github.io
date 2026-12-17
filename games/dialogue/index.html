@@ -1,42 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-
-<script>
-(function(){
-  var PREFIX = "lg-dialogue-";
-  function get(k){ try { return localStorage.getItem(PREFIX+k); } catch(e){ return null; } }
-  function set(k,v){ try { localStorage.setItem(PREFIX+k,v); } catch(e){} }
-  function del(k){ try { localStorage.removeItem(PREFIX+k); } catch(e){} }
-  var handlers = {
-      getHistory: function(){ return {history: get("history")||""}; },
-      saveHistory: function(a){ set("history", a.value||""); return {ok:true}; },
-      getLifelineUse: function(){ return {value: get("lifelines")||""}; },
-      saveLifelineUse: function(a){ set("lifelines", a.value||""); return {ok:true}; },
-      getLearnCheck: function(){ return {value: get("learncheck")||""}; },
-      saveLearnCheck: function(a){ set("learncheck", a.value||""); return {ok:true}; },
-      getRuns: function(){ return {value: get("runs3")||""}; },
-      saveRuns: function(a){ set("runs3", a.value||""); return {ok:true}; },
-      kwChat: function(){ return {ok:false, text:null, error:"unavailable"}; }
-    };
-  var origFetch = window.fetch.bind(window);
-  window.fetch = function(input, init){
-    var url = (typeof input === "string") ? input : (input && input.url) || "";
-    if (/\/actions(\?|$)/.test(url) || url.endsWith("/actions")) {
-      var body = {};
-      try { body = JSON.parse((init && init.body) || "{}"); } catch(e){}
-      var fn = handlers[body.action];
-      var data;
-      try { data = fn ? fn(body.args || {}) : { ok: true }; }
-      catch(e){ data = { ok: false, error: String(e) }; }
-      return Promise.resolve(new Response(JSON.stringify({ data: data }),
-        { status: 200, headers: { "content-type": "application/json" } }));
-    }
-    return origFetch(input, init);
-  };
-})();
-</script>
-
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="light dark" />
@@ -45,21 +9,12 @@
     <link rel="icon" href="data:," />
     <title>必須問題の対話（ダイアログ）</title>
     
-  <link rel="stylesheet" crossorigin href="./assets/index-14jrv123.css?v=20261217b"><script>
-async function __loadParts(key,urls){window.__P=window.__P||{};window.__P[key]=[];
- for(const u of urls){await new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
- const b64=window.__P[key].join('');const bin=atob(b64);const bytes=new Uint8Array(bin.length);
- for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
- const ds=new DecompressionStream('gzip');
- const stream=new Blob([bytes]).stream().pipeThrough(ds);
- return await new Response(stream).text();}
-
-(async()=>{try{
-const code=await __loadParts("main",["./assets/part-0.js?v=20261217b", "./assets/part-1.js?v=20261217b", "./assets/part-2.js?v=20261217b", "./assets/part-3.js?v=20261217b"]);
-const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
-await import(url);
-}catch(e){document.body.insertAdjacentHTML("beforeend","<p style=color:#fff;padding:20px>読み込みに失敗しました。再読み込みしてください。</p>");console.error(e);}})();
-</script></head>
+  <link rel="stylesheet" href="./css/app.css?v=20261217f"><script src="./js/shim.js?v=20261217f"></script>
+    <script src="./assets/images-1.js?v=20261217f"></script>
+    <script src="./js/data-past-exams-1.js?v=20261217f"></script>
+    <script src="./js/data-past-exams-2.js?v=20261217f"></script>
+    <script src="./js/data-past-exams-3.js?v=20261217f"></script>
+    <script type="module" src="./js/app.js?v=20261217f"></script></head>
   <body style="background-color: #060b18">
     <div
       data-generated-space-root=""
@@ -72,114 +27,7 @@ await import(url);
          （window.__SIM_BOOTED__）を立てていなければ、読み込み中である
          ことと「開き直す」ボタンをここで出す。本体が正常に起動すれば
          フラグが立ち、この表示は一切出ない。 -->
-    <script>
-      (function () {
-        var shown = false;
-        function showBootHelp() {
-          if (shown || window.__SIM_BOOTED__) return;
-          shown = true;
-          var box = document.createElement("div");
-          box.setAttribute("role", "alert");
-          box.style.cssText =
-            "position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#060b18;color:#ffffff;font-family:sans-serif;padding:24px;text-align:center;";
-          var msg = document.createElement("p");
-          msg.style.cssText = "font-size:14px;line-height:1.7;margin:0;";
-          msg.textContent =
-            "読み込みが終わりませんでした。通信状態を確認して、開き直してみてください。";
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.textContent = "開き直す";
-          btn.style.cssText =
-            "min-height:48px;padding:0 32px;border:none;border-radius:9999px;background:#06c755;color:#ffffff;font-size:15px;font-weight:700;cursor:pointer;";
-          btn.addEventListener("click", function () {
-            window.location.reload();
-          });
-          box.appendChild(msg);
-          box.appendChild(btn);
-          document.body.appendChild(box);
-        }
-        window.setTimeout(showBootHelp, 15000);
-      })();
-    </script>
-    <script>
-    // 学習の入口カードと対話相手カードの配線（カードが押しても何も起きない問題の修正）
-    (function(){
-      var intent = null;
-      function $(id){ return document.getElementById(id); }
-      function goTalk(){
-        var b = $('btn-start-mode-practice');
-        if (b) b.click();
-        else { var m=$('mode-start-screen'); if(m) m.classList.add('hidden'); }
-      }
-      function watchSubject(){
-        var tries = 0;
-        var iv = setInterval(function(){
-          tries++;
-          var m = $('modal-subject-select');
-          if (m && !m.classList.contains('hidden') && m.querySelector('[id$="-head"]')) {
-            clearInterval(iv);
-            if (!intent) return;
-            if (intent === 'call') {
-              intent = null;
-              var all = [...m.querySelectorAll('button')].find(function(x){ return x.innerText.includes('全科目'); });
-              if (all) all.click();
-              setTimeout(function(){ var c=$('btn-call-voice'); if(c) c.click(); }, 1800);
-            } else {
-              var head = $(intent); intent = null;
-              if (head) [60,300,700].forEach(function(d){ setTimeout(function(){ m.scrollTop = head.offsetTop - 8; }, d); });
-            }
-          }
-          if (tries > 600) clearInterval(iv);
-        }, 100);
-      }
-      function wire(){
-        var screen = $('mode-start-screen');
-        if (!screen || screen.dataset.entryWired) return;
-        screen.dataset.entryWired = '1';
-        var map = [
-          ['必須問題（科目別）', 'exam-subject-head'],
-          ['過去問（回別）', 'past-exam-head'],
-          ['対話ラリー', 'rally-head'],
-          ['キーワード相談', 'keyword'],
-          ['通話で口頭確認', 'call']
-        ];
-        screen.querySelectorAll('div.rounded-2xl').forEach(function(card){
-          var t = card.innerText || '';
-          var hit = map.find(function(m){ return t.includes(m[0]); });
-          if (!hit) return;
-          card.style.cursor = 'pointer';
-          card.setAttribute('role','button');
-          card.setAttribute('tabindex','0');
-          var act = function(){
-            if (hit[1] === 'keyword') {
-              screen.classList.add('hidden');
-              if (window.openKeyword) window.openKeyword();
-            } else {
-              intent = hit[1];
-              goTalk();
-              watchSubject();
-            }
-          };
-          card.addEventListener('click', act);
-          card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
-        });
-        // 対話相手カード
-        var avatars = screen.querySelectorAll('div.w-\\[68px\\]');
-        avatars.forEach(function(card, i){
-          card.style.cursor = 'pointer';
-          card.setAttribute('role','button');
-          card.addEventListener('click', function(){
-            goTalk();
-            setTimeout(function(){
-              var btns = document.querySelectorAll('#talk-list button');
-              if (btns[i]) btns[i].click();
-            }, 150);
-          });
-        });
-      }
-      new MutationObserver(wire).observe(document.body, {childList:true, subtree:true});
-      wire();
-    })();
-    </script>
+    <script src="./js/watchdog.js?v=20261217f"></script>
+    <script src="./js/entry-wiring.js?v=20261217f"></script>
   </body>
 </html>
