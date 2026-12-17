@@ -311,19 +311,65 @@ async function mapScreen(){
 }
 
 /* ---------- 出題（会話の形） ---------- */
+/* 用語名の表記のゆれ（括弧の中・「AとB」の各部）も含めて伏せる対象にする */
+function nameVariants(t){
+  const base=t.name.replace(/（[^）]*）/g,'');
+  const parts=[t.name,base];
+  (t.name.match(/（([^）]+)）/g)||[]).forEach(p=>{
+    const inner=p.slice(1,-1);
+    if(inner.length>=2&&!/^[IVX0-9]+$/.test(inner))parts.push(inner);
+  });
+  base.split('と').forEach(p=>{if(p.length>=2)parts.push(p);});
+  return [...new Set(parts.filter(p=>p&&p.length>=2))].sort((a,b)=>b.length-a.length);
+}
+function maskName(text,t,repl){
+  let out=String(text||'');
+  for(const v of nameVariants(t))out=out.split(v).join(repl);
+  return out;
+}
+/* 選択肢の説明から「○○は、」の主語を外し、残った用語名も伏せる */
+function defChoice(x){
+  let s=String(x.def||'');
+  for(const v of nameVariants(x)){
+    if(s.startsWith(v+'は、')){s=s.slice(v.length+2);break;}
+    if(s.startsWith(v+'は')){s=s.slice(v.length+1);break;}
+  }
+  return maskName(s,x,'この用語');
+}
+function endingOf(s){const m=String(s).replace(/。$/,'');return m.slice(-3);}
+function scriptOf(s){
+  if(/[A-Za-z]/.test(s))return'latin';
+  if(/^[ァ-ヶー・]+$/.test(s.replace(/（[^）]*）/g,'')))return'kata';
+  return'kanji';
+}
 function makeQuestion(t,pool,type){
   if(!type)type=pick(t.short?['def2term','term2def','blank','short','short']:['def2term','term2def','blank'],1)[0];
-  if(type==='blank'&&!t.def.includes(t.name))type='def2term';
+  if(type==='blank'&&!nameVariants(t).some(v=>t.def.includes(v)))type='def2term';
   if(type==='short'&&!t.short)type='def2term';
   const sameSho=pool.filter(x=>x.sho===t.sho&&x.key!==t.key);
   const sameChu=pool.filter(x=>x.chu===t.chu&&x.key!==t.key);
   const candPool=sameSho.length>=2?sameSho:(sameChu.length>=2?sameChu:pool.filter(x=>x.key!==t.key));
-  const seen=new Set([t.name,t.def,t.short]);
+  /* 長さや言い回しで答えが透けないよう、似た長さ・似た終わり方の候補を優先する */
+  const correctDef=defChoice(t);
+  const score=x=>{
+    if(type==='term2def'){
+      const d=defChoice(x);
+      return Math.abs(d.length-correctDef.length)
+        +(endingOf(d)===endingOf(correctDef)?0:18)
+        +((d.includes('（')===correctDef.includes('（'))?0:6);
+    }
+    return Math.abs(x.name.length-t.name.length)*4
+      +(scriptOf(x.name)===scriptOf(t.name)?0:10)
+      +((x.name.includes('（')===t.name.includes('（'))?0:5);
+  };
+  const seen=new Set([t.name,correctDef]);
   const distract=[];
-  for(const x of shuffle(candPool)){
+  const ranked=[...candPool].sort((a,b)=>score(a)-score(b));
+  for(const x of shuffle(ranked.slice(0,10))){
     if(distract.length>=2)break;
-    if(seen.has(x.name)||seen.has(x.def))continue;
-    seen.add(x.name);seen.add(x.def);distract.push(x);
+    const d=defChoice(x);
+    if(seen.has(x.name)||seen.has(d))continue;
+    seen.add(x.name);seen.add(d);distract.push(x);
   }
   for(const x of shuffle(pool)){
     if(distract.length>=2)break;
@@ -333,16 +379,15 @@ function makeQuestion(t,pool,type){
   let body,choices;
   if(type==='term2def'){
     body=vline('qterm',{term:t.name});
-    choices=shuffle([{text:t.def,ok:true},...distract.map(x=>({text:x.def,ok:false}))]);
+    choices=shuffle([{text:correctDef,ok:true},...distract.map(x=>({text:defChoice(x),ok:false}))]);
   }else if(type==='short'){
-    body=vline('qdef',{def:t.short});
+    body=vline('qdef',{def:maskName(t.short,t,'この用語')});
     choices=shuffle([{text:t.name,ok:true},...distract.map(x=>({text:x.name,ok:false}))]);
   }else if(type==='blank'){
-    const masked=t.def.includes(t.name)?t.def.replace(t.name,'＿＿＿＿'):t.def;
-    body=vline('qblank',{masked});
+    body=vline('qblank',{masked:maskName(t.def,t,'＿＿＿＿')});
     choices=shuffle([{text:t.name,ok:true},...distract.map(x=>({text:x.name,ok:false}))]);
   }else{
-    body=vline('qdef',{def:t.def.replace(t.name,'この用語')});
+    body=vline('qdef',{def:maskName(t.def,t,'この用語')});
     choices=shuffle([{text:t.name,ok:true},...distract.map(x=>({text:x.name,ok:false}))]);
   }
   return{term:t,pool,type,body,choices};
