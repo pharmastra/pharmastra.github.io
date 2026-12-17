@@ -976,7 +976,7 @@
             </div>
             <h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">描。漫画・語。物語</h3>
             <p class="text-xs text-amber-200/85 font-mincho mt-1">「物語で、理を掴む。」</p>
-            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">①描。 要点漫画書庫の全15冊と観測者の生涯の書4巻、②語。 物語884話と解説物語を収めています。</p>
+            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">①描。 要点漫画書庫の全15冊と観測者の生涯の書4巻、②語。 物語1,725話と解説物語を収めています。</p>
           </button>
 
           <button type="button" data-nav="archive" class="canon-card text-left rounded-sm p-6 group border-amber-400/45">
@@ -1080,7 +1080,7 @@
       <div class="flex flex-wrap items-center gap-2 mb-4" id="archive-quick-chips">
         <button type="button" data-qchip="all" class="px-3 py-1 rounded-full text-xs border border-amber-400/60 bg-amber-500/20 text-[#f2d784]">全3,450問</button>
         <button type="button" data-qchip="focus" class="px-3 py-1 rounded-full text-xs border border-amber-500/25 bg-[#0c1020] text-[#aba290] hover:text-amber-200">★ 重点1,725問</button>
-        <span class="text-xs text-[#aba290] w-full text-center">必須・理論・実践のうち884問は重点884文と物語884話に対応しています。</span>
+        <span class="text-xs text-[#aba290] w-full text-center">重点1,725問すべてに物語1,725話があり、うち884問は重点884文にも対応しています。</span>
         <button type="button" data-qchip="jb1" class="px-3 py-1 rounded-full text-xs border border-amber-500/25 bg-[#0c1020] text-[#aba290] hover:text-amber-200">必須（250問）</button>
         <button type="button" data-qchip="jb2" class="px-3 py-1 rounded-full text-xs border border-amber-500/25 bg-[#0c1020] text-[#aba290] hover:text-amber-200">理論①（211問）</button>
         <button type="button" data-qchip="jb3" class="px-3 py-1 rounded-full text-xs border border-amber-500/25 bg-[#0c1020] text-[#aba290] hover:text-amber-200">理論②（88問）</button>
@@ -1183,7 +1183,7 @@
         <div>
           <p class="font-cinzel text-[11px] tracking-[0.3em] text-amber-400/85">読。 — 描。漫画・語。物語</p>
           <h2 class="font-mincho text-2xl sm:text-3xl tracking-[0.18em] text-[#f5efe2] mt-1">読。　描。漫画・語。物語　<span class="text-sm sm:text-base text-amber-300/85 font-normal tracking-[0.14em]"><span class="whitespace-nowrap">— 全15冊＋生涯の書4巻 —</span></span></h2>
-          <p class="text-xs text-[#aba290] mt-1">読。には、描。（漫画）と語。（物語）の二つを収めています。描。は科目別・疾患別の全15冊と観測者の生涯の書4巻、語。は物語884話・薬学時報・解説物語を収めています。内訳は物理、化学、生物、衛生、実務、病態・薬物治療の前後編と、がん、高血圧症、糖尿病、感染症、精神神経疾患、免疫・アレルギー疾患、心疾患、脳血管障害です。</p>
+          <p class="text-xs text-[#aba290] mt-1">読。には、描。（漫画）と語。（物語）の二つを収めています。描。は科目別・疾患別の全15冊と観測者の生涯の書4巻、語。は物語1,725話・薬学時報・解説物語を収めています。内訳は物理、化学、生物、衛生、実務、病態・薬物治療の前後編と、がん、高血圧症、糖尿病、感染症、精神神経疾患、免疫・アレルギー疾患、心疾患、脳血管障害です。</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" id="manga-prev-btn" class="btn-ghost px-3.5 py-2 rounded-sm text-xs disabled:opacity-35">← 前のページ</button>
@@ -1196,8 +1196,8 @@
       <h3 class="font-mincho text-base sm:text-lg text-[#f2d784] tracking-[0.18em] mb-3">語。　物語</h3>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
         <button type="button" data-nav="archive" class="canon-card text-left rounded-sm p-5 group">
-          <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] group-hover:text-[#f2d784] transition">語。物語884話</h3>
-          <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">重点884問を登場人物の対話で読み解く物語です。問題ごとに開けます。</p>
+          <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] group-hover:text-[#f2d784] transition">語。物語1,725話</h3>
+          <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">重点1,725問を登場人物の対話で読み解く物語です。回と問番号で探して、問題ごとに開けます。</p>
         </button>
       </div>
       <h3 class="font-mincho text-base sm:text-lg text-[#f2d784] tracking-[0.18em] mb-3">描。　要点漫画書庫</h3>
@@ -2508,7 +2508,7 @@
 
       // ---------- Load Dataset (separate file) ----------
       async function fetchGzipJson(path) {
-        const res = await fetch(path + '?v=20261217q');
+        const res = await fetch(path + '?v=20261218a');
         if (!res.ok) throw new Error(path + ' ' + res.status);
         const ds = new DecompressionStream('gzip');
         return JSON.parse(await new Response(res.body.pipeThrough(ds)).text());
@@ -3112,7 +3112,7 @@ function _bct2(it) {
       let storyPickedIdx = -1;
       let storyFeedback = null;
 
-      // ---------- 物語884問・選択肢1725問データ ----------
+      // ---------- 物語1,725話・選択肢1,725問データ ----------
       const storyMap = new Map();
       const choicesMap = new Map();
       let storyPicked = new Set();
@@ -7969,7 +7969,7 @@ function cardLink(href,title,desc,external,tag){
   kids.slice(1).forEach(function(n){
     var txt=n.textContent||"";
     if(n.tagName==="H3"&&txt.indexOf("語。")===0) move(panels.katari,n);
-    else if(n.classList&&n.classList.contains("grid")&&txt.indexOf("物語884話")>=0) move(panels.katari,n);
+    else if(n.classList&&n.classList.contains("grid")&&txt.indexOf("物語1,725話")>=0) move(panels.katari,n);
     else move(panels.e,n);
   });
   var grid=el("div","grid grid-cols-1 sm:grid-cols-2 gap-4");
