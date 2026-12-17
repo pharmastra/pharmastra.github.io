@@ -1,0 +1,863 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "id": "keisan",
+   "title": "計算",
+   "count": 37,
+   "items": [
+    {
+     "id": "keisan-01",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-02",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-03",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-04",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-05",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-06",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-07",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-08",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-09",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-10",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-11",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-12",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-13",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-14",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-15",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-16",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-17",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-18",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-19",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-20",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-21",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-22",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-23",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-24",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-25",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-26",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-27",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-28",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-29",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-30",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-31",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-32",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-33",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-34",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-35",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-36",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "keisan-37",
+     "title": "",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "koshiki",
+   "title": "公式",
+   "count": 45,
+   "items": [
+    {
+     "id": "koshiki-01",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-02",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-03",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-04",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-05",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-06",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-07",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-08",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-09",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-10",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-11",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-12",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-13",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-14",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-15",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-16",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-17",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-18",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-19",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-20",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-21",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-22",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-23",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-24",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-25",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-26",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-27",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-28",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-29",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-30",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-31",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-32",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-33",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-34",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-35",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-36",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-37",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-38",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-39",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-40",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-41",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-42",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-43",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-44",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "koshiki-45",
+     "title": "",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "suchi",
+   "title": "数値",
+   "count": 67,
+   "items": [
+    {
+     "id": "suchi-01",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-02",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-03",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-04",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-05",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-06",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-07",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-08",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-09",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-10",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-11",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-12",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-13",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-14",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-15",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-16",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-17",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-18",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-19",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-20",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-21",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-22",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-23",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-24",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-25",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-26",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-27",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-28",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-29",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-30",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-31",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-32",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-33",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-34",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-35",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-36",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-37",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-38",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-39",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-40",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-41",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-42",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-43",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-44",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-45",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-46",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-47",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-48",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-49",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-50",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-51",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-52",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-53",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-54",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-55",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-56",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-57",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-58",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-59",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-60",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-61",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-62",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-63",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-64",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-65",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-66",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "suchi-67",
+     "title": "",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "kakiwake",
+   "title": "書き分け",
+   "count": 17,
+   "items": [
+    {
+     "id": "kakiwake-01",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-02",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-03",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-04",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-05",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-06",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-07",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-08",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-09",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-10",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-11",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-12",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-13",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-14",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-15",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-16",
+     "title": "",
+     "note": ""
+    },
+    {
+     "id": "kakiwake-17",
+     "title": "",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

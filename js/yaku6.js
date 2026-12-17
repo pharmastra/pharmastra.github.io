@@ -1,0 +1,768 @@
+/* 薬。6本柱・14サブタブ（図・読・解・聴・話・遊） */
+(function(){
+"use strict";
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function load(key){try{return JSON.parse(localStorage.getItem(key)||"{}");}catch(e){return{};}}
+function save(key,v){try{localStorage.setItem(key,JSON.stringify(v));}catch(e){}}
+var K_ZU="yaku_zu_check_v1",K_DUO="yaku_duo_check_v1",K_KEI="yaku_keisan_check_v1";
+var zuCheck=load(K_ZU),duoCheck=load(K_DUO),keiCheck=load(K_KEI);
+var DATA={mind:null,duo:null,links:{items:{}},keisan:null};
+var duoByNo={},exByNo={},majorOfNo={};
+
+var style=el("style",null,[
+".zu-tree details{border:1px solid rgba(245,158,11,.18);background:rgba(11,16,34,.72);border-radius:2px}",
+".zu-tree summary{cursor:pointer;padding:.65rem .9rem;list-style:none;min-height:44px;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}",
+".zu-tree summary::-webkit-details-marker{display:none}",
+".zu-tree summary:hover{color:#f2d784}",
+".zu-major>summary{font-family:'Hiragino Mincho ProN','Yu Mincho',serif;font-size:1rem;letter-spacing:.1em;color:#f5efe2}",
+".zu-mid{margin:.4rem .6rem}.zu-small{margin:.4rem .6rem;background:rgba(7,11,24,.72)}",
+".zu-ex{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding:.5rem .8rem;border-top:1px solid rgba(245,158,11,.12);font-size:.8rem;color:#ede6d6;line-height:1.6}",
+".zu-ex .no{font-family:serif;color:#f2d784;min-width:3.2em}",
+".zu-ex .txt{flex:1 1 16rem}",
+".round-btn{min-width:44px;min-height:36px;padding:.2rem .55rem;border-radius:999px;border:1px solid rgba(245,158,11,.3);background:rgba(13,17,34,.85);color:#aba290;font-size:.72rem;cursor:pointer}",
+".round-btn.on{border-color:rgba(251,191,36,.8);background:rgba(245,158,11,.25);color:#f2d784}",
+".round-btn:active,.jump-btn:active,.tag-chip:active{transform:scale(.97)}",
+".jump-btn{min-height:36px;padding:.25rem .7rem;border-radius:2px;border:1px solid rgba(125,211,252,.4);background:rgba(8,47,73,.35);color:#bae6fd;font-size:.72rem;cursor:pointer}",
+".jump-btn:hover{border-color:rgba(125,211,252,.8)}",
+".badge-prep{font-size:.65rem;color:#fcd34d;border:1px solid rgba(245,158,11,.45);border-radius:999px;padding:.05rem .5rem;white-space:nowrap}",
+".tag-chip{min-height:40px;padding:.3rem .85rem;border-radius:999px;border:1px solid rgba(245,158,11,.28);background:rgba(13,17,34,.85);color:#aba290;font-size:.75rem;cursor:pointer}",
+".tag-chip.on{border-color:rgba(251,191,36,.8);background:rgba(245,158,11,.22);color:#f2d784}",
+".bar-wrap{height:10px;border-radius:999px;background:rgba(245,158,11,.14);overflow:hidden}",
+".bar-fill{height:100%;background:linear-gradient(90deg,#b45309,#f2d784);border-radius:999px;transition:width .5s}",
+".flash{outline:2px solid rgba(251,191,36,.9);outline-offset:2px}",
+".duo-item{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding:.55rem .8rem;border-top:1px solid rgba(245,158,11,.12)}",
+".kw-chip{display:inline-block;padding:.1rem .55rem;border-radius:999px;border:1px solid rgba(251,146,60,.5);background:rgba(124,45,18,.25);font-size:.72rem}",
+".stage-card{border:1px solid rgba(245,158,11,.25);background:rgba(11,16,34,.9);border-radius:2px;padding:1rem}",
+".cover-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}",
+"@media (prefers-reduced-motion:reduce){.bar-fill{transition:none}}"
+].join("\n"));
+document.head.appendChild(style);
+
+function goView(name){
+  if(name==="zu"){showZu();return;}
+  var b=$('.nav-link[data-nav="'+name+'"]')||$('[data-nav="'+name+'"]');
+  if(b)b.click();
+}
+function selectSub(pillar,id){if(window.YakuSubtabs)window.YakuSubtabs.select(pillar,id);}
+function flash(node){if(!node)return;node.scrollIntoView({behavior:"smooth",block:"center"});node.classList.add("flash");setTimeout(function(){node.classList.remove("flash");},2200);}
+
+/* ---------- ナビに図。を追加 ---------- */
+var mangaNav=$('.nav-link[data-nav="manga"]');
+if(mangaNav&&!$('.nav-link[data-nav="zu"]')){
+  var zuBtn=el("button",mangaNav.className,"図。");zuBtn.type="button";zuBtn.dataset.nav="zu";
+  mangaNav.parentNode.insertBefore(zuBtn,mangaNav);
+}
+var mobileMenu=document.getElementById("mobile-menu");
+if(mobileMenu&&!$('#mobile-menu [data-nav="zu"]')){
+  var topBtn=$('#mobile-menu [data-nav="top"]');
+  var mBtn=el("button","w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10","図。— ① 幹。② 像。（出題基準マインドマップ）");
+  mBtn.type="button";mBtn.dataset.nav="zu";
+  if(topBtn&&topBtn.nextSibling)mobileMenu.insertBefore(mBtn,topBtn.nextSibling);else mobileMenu.prepend(mBtn);
+}
+function showZu(){
+  $$(".view-section").forEach(function(sec){sec.classList.toggle("hidden",sec.id!=="view-zu");});
+  $$(".nav-link").forEach(function(b){b.classList.toggle("active",b.dataset.nav==="zu");});
+  var mm=document.getElementById("mobile-menu");if(mm)mm.classList.add("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest&&ev.target.closest('[data-nav="zu"]');
+  if(b){ev.preventDefault();showZu();}
+});
+
+/* ---------- 図。ビュー ---------- */
+var zuView=el("section","view-section hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12");
+zuView.id="view-zu";
+zuView.innerHTML=
+ '<div class="text-center mb-6"><p class="text-[11px] tracking-[0.34em] text-amber-400/85">薬。シリーズ　出題基準マインドマップ</p>'+
+ '<h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">図。　幹と像</h2>'+
+ '<p class="font-mincho text-sm sm:text-base text-[#f2d784] tracking-[0.14em] mt-2">全21大項目・82中項目・250小項目・962例示の幹から、各教材へ渡る。</p></div>';
+var mangaView=document.getElementById("view-manga");
+if(mangaView)mangaView.parentNode.insertBefore(zuView,mangaView);else document.querySelector("main").appendChild(zuView);
+
+var zuBar=el("div","subtab-bar");zuBar.setAttribute("role","tablist");zuBar.setAttribute("aria-label","図。");
+var zuPanels={};
+[["miki","① 幹。"],["zou","② 像。"]].forEach(function(t){
+  var b=el("button","subtab-btn",t[1]);b.type="button";b.dataset.subtab="zu-"+t[0];b.setAttribute("role","tab");
+  b.addEventListener("click",function(){selectSub("zu",t[0]);});
+  zuBar.appendChild(b);
+  var p=el("div","subtab-panel space-y-5");p.id="subpanel-zu-"+t[0];p.dataset.pillar="zu";
+  zuPanels[t[0]]=p;
+});
+zuView.appendChild(zuBar);zuView.appendChild(zuPanels.miki);zuView.appendChild(zuPanels.zou);
+if(window.YakuSubtabs){
+  window.YakuSubtabs.state.zu={tabs:[{id:"miki",label:"① 幹。"},{id:"zou",label:"② 像。"}],panels:zuPanels,bar:zuBar,current:"miki"};
+  selectSub("zu","miki");
+}
+
+/* ---------- 共通部品 ---------- */
+function roundBtns(store,key,onChange){
+  var wrap=el("span","inline-flex gap-1 items-center");
+  wrap.setAttribute("aria-label","周回チェック");
+  [1,2,3].forEach(function(r){
+    var cur=(store[key]&&store[key].round)||0;
+    var b=el("button","round-btn"+(cur>=r?" on":""),r+"周");b.type="button";
+    b.addEventListener("click",function(){
+      var now=(store[key]&&store[key].round)||0;
+      store[key]=store[key]||{};
+      store[key].round=(now===r)?r-1:r;
+      if(!store[key].round&&!store[key].fav)delete store[key];
+      $$(".round-btn",wrap).forEach(function(x,i){x.classList.toggle("on",((store[key]&&store[key].round)||0)>=i+1);});
+      if(onChange)onChange();
+    });
+    wrap.appendChild(b);
+  });
+  var fav=el("button","round-btn"+((store[key]&&store[key].fav)?" on":""),"★");fav.type="button";fav.title="お気に入り";
+  fav.addEventListener("click",function(){
+    store[key]=store[key]||{};store[key].fav=!store[key].fav;
+    fav.classList.toggle("on",!!store[key].fav);
+    if(!store[key].round&&!store[key].fav)delete store[key];
+    if(onChange)onChange();
+  });
+  wrap.appendChild(fav);
+  return wrap;
+}
+function jumpBtn(label,fn,prep){
+  var b=el("button","jump-btn",esc(label)+(prep?' <span class="badge-prep">準備中</span>':""));b.type="button";
+  b.addEventListener("click",fn);return b;
+}
+function linkOf(no){return (DATA.links.items||{})[no]||{};}
+function gotoZou(no){goView("zu");selectSub("zu","zou");showZouExample(no);}
+function gotoTan(no){
+  goView("yomi");selectSub("hanashi","tan");
+  setTimeout(function(){
+    var item=document.getElementById("duo-item-"+no);
+    if(item){var d=item.closest("details");if(d)d.open=true;flash(item);}
+  },350);
+}
+function gotoKoe(no){
+  goView("kiku");selectSub("kiku","koe");
+  setTimeout(function(){playDuoTrack(majorOfNo[no]||1,true);flash(document.getElementById("duo-audio-shelf"));},350);
+}
+function gotoSetsu(no){
+  goView("yomi");selectSub("hanashi","setsu");
+  setTimeout(function(){showSetsu(no);flash(document.getElementById("setsu-basic"));},350);
+}
+function gotoMiki(no){
+  goView("zu");selectSub("zu","miki");
+  setTimeout(function(){
+    var row=document.getElementById("zu-ex-"+no);
+    if(row){var d=row;while(d){if(d.tagName==="DETAILS")d.open=true;d=d.parentElement;}flash(row);}
+  },350);
+}
+function jumpSet(no,except){
+  var wrap=el("span","inline-flex flex-wrap gap-1.5");
+  var L=linkOf(no);
+  if(except!=="miki")wrap.appendChild(jumpBtn("幹。",function(){gotoMiki(no);}));
+  if(except!=="zou")wrap.appendChild(jumpBtn("像。",function(){gotoZou(no);},!(L.zou&&L.zou.image)));
+  if(except!=="tan")wrap.appendChild(jumpBtn("単。",function(){gotoTan(no);}));
+  if(except!=="koe")wrap.appendChild(jumpBtn("声。",function(){gotoKoe(no);}));
+  if(except!=="setsu")wrap.appendChild(jumpBtn("説。",function(){gotoSetsu(no);},!(L.setsu&&(L.setsu.sora||L.setsu.ame||L.setsu.kasa))));
+  return wrap;
+}
+
+/* ---------- 図。① 幹。 ---------- */
+var zuSubjectFilter="すべて",zuSearch="";
+function renderMiki(){
+  var host=zuPanels.miki;host.innerHTML="";
+  var head=el("div","text-center space-y-2");
+  head.innerHTML='<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">幹。　出題基準マインドマップ</h3>'+
+   '<p class="text-xs text-[#aba290] leading-relaxed">例示ごとに方法別の3周チェックと、像。単。声。説。への近道を付けています。</p>'+
+   '<p id="zu-progress" class="text-xs text-amber-200/90"></p>';
+  host.appendChild(head);
+  var subjects=["すべて"];
+  DATA.mind.majors.forEach(function(m){if(subjects.indexOf(m.subject)<0)subjects.push(m.subject);});
+  var tags=el("div","flex flex-wrap justify-center gap-2");
+  subjects.forEach(function(s){
+    var c=el("button","tag-chip"+(s===zuSubjectFilter?" on":""),esc(s));c.type="button";
+    c.addEventListener("click",function(){zuSubjectFilter=s;renderMiki();});
+    tags.appendChild(c);
+  });
+  host.appendChild(tags);
+  var tools=el("div","flex flex-wrap justify-center gap-2 items-center");
+  var search=el("input","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6] placeholder-[#aba290]/60 focus:outline-none focus:border-amber-400 min-w-[220px]");
+  search.type="search";search.placeholder="例示・小項目・番号で絞り込み";search.value=zuSearch;
+  search.addEventListener("input",function(){zuSearch=search.value.trim();renderZuTree();});
+  tools.appendChild(search);
+  [["すべて開く",true],["すべて閉じる",false]].forEach(function(t){
+    var b=el("button","tag-chip",t[0]);b.type="button";
+    b.addEventListener("click",function(){$$("#zu-tree details").forEach(function(d){d.open=t[1];});});
+    tools.appendChild(b);
+  });
+  host.appendChild(tools);
+  var tree=el("div","zu-tree space-y-3");tree.id="zu-tree";host.appendChild(tree);
+  renderZuTree();updateZuProgress();
+}
+function updateZuProgress(){
+  var done=0,started=0;
+  Object.keys(zuCheck).forEach(function(k){var r=zuCheck[k].round||0;if(r>=3)done++;if(r>=1)started++;});
+  var p=document.getElementById("zu-progress");
+  if(p)p.textContent="出題基準チェックリスト　3周完了 "+done+" ／ 962例示　着手 "+started+"例示";
+  updateSummary();
+}
+function renderZuTree(){
+  var tree=document.getElementById("zu-tree");if(!tree||!DATA.mind)return;
+  tree.innerHTML="";
+  var q=zuSearch;
+  DATA.mind.majors.forEach(function(mj){
+    if(zuSubjectFilter!=="すべて"&&mj.subject!==zuSubjectFilter)return;
+    var majorEl=el("details","zu-major");
+    var exCount=0,smallCount=0;
+    mj.middles.forEach(function(md){md.smalls.forEach(function(sm){smallCount++;exCount+=sm.examples.length;});});
+    majorEl.appendChild(el("summary",null,
+      '<span class="text-amber-300/85 text-sm">大項目'+mj.no+'</span><span>'+esc(mj.title)+'</span>'+
+      '<span class="text-[11px] text-[#aba290]">'+esc(mj.subject)+'　小項目'+smallCount+'　例示'+exCount+'</span>'));
+    var any=false;
+    mj.middles.forEach(function(md){
+      var midEl=el("details","zu-mid");
+      midEl.appendChild(el("summary","text-sm text-[#f2d784] font-mincho tracking-[0.08em]",esc(md.title)));
+      md.smalls.forEach(function(sm){
+        var rows=sm.examples.filter(function(ex){
+          if(!q)return true;
+          return ex.no.indexOf(q)>=0||ex.text.indexOf(q)>=0||sm.title.indexOf(q)>=0||md.title.indexOf(q)>=0;
+        });
+        if(!rows.length)return;
+        any=true;
+        var smEl=el("details","zu-small");
+        smEl.appendChild(el("summary","text-[13px] text-[#ede6d6]",esc(sm.title)+'<span class="text-[11px] text-[#aba290]">例示'+rows.length+'</span>'));
+        rows.forEach(function(ex){
+          var row=el("div","zu-ex");row.id="zu-ex-"+ex.no;
+          row.appendChild(el("span","no","No."+ex.no));
+          row.appendChild(el("span","txt",esc(ex.text)));
+          row.appendChild(roundBtns(zuCheck,ex.no,function(){save(K_ZU,zuCheck);updateZuProgress();}));
+          row.appendChild(jumpSet(ex.no,"miki"));
+          smEl.appendChild(row);
+        });
+        if(q)smEl.open=true;
+        midEl.appendChild(smEl);
+      });
+      if(midEl.children.length>1){if(q)midEl.open=true;majorEl.appendChild(midEl);}
+    });
+    if(any||!q){if(q)majorEl.open=true;tree.appendChild(majorEl);}
+  });
+  if(!tree.children.length)tree.appendChild(el("p","text-center text-xs text-[#aba290] py-8","該当する例示がありません。"));
+}
+
+/* ---------- 図。② 像。 ---------- */
+var zouDetail=null;
+function renderZou(){
+  var host=zuPanels.zou;host.innerHTML="";
+  host.appendChild(el("div","text-center space-y-2",
+    '<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">像。　マインドマップ図解版</h3>'+
+    '<p class="text-xs text-[#aba290]">大項目と小項目ごとの図解カードです。図解は順に収めていきます。</p>'));
+  zouDetail=el("div","stage-card hidden");zouDetail.id="zou-detail";host.appendChild(zouDetail);
+  var grid=el("div","grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4");
+  DATA.mind.majors.forEach(function(mj){
+    var smalls=0,exs=0,imgs=0;
+    mj.middles.forEach(function(md){md.smalls.forEach(function(sm){smalls++;sm.examples.forEach(function(ex){exs++;if(linkOf(ex.no).zou&&linkOf(ex.no).zou.image)imgs++;});});});
+    var card=el("button","canon-card text-left rounded-sm p-5 group");card.type="button";card.id="zou-card-"+mj.no;
+    card.innerHTML='<div class="flex items-start justify-between gap-2"><span class="text-[11px] text-amber-300/85">大項目'+mj.no+'　'+esc(mj.subject)+'</span>'+
+      (imgs?'<span class="text-[11px] text-emerald-300">図解'+imgs+'枚</span>':'<span class="badge-prep">準備中</span>')+'</div>'+
+      '<h4 class="font-mincho text-base text-[#f5efe2] tracking-[0.1em] mt-2 group-hover:text-[#f2d784] transition">'+esc(mj.title)+'</h4>'+
+      '<p class="text-[11px] text-[#aba290] mt-1.5">小項目'+smalls+'　例示'+exs+'</p>';
+    card.addEventListener("click",function(){showZouMajor(mj.no);});
+    grid.appendChild(card);
+  });
+  host.appendChild(grid);
+}
+function zouFigure(no){
+  var L=linkOf(no),ex=exByNo[no];
+  var wrap=el("div","space-y-3");
+  wrap.appendChild(el("h4","font-mincho text-base text-[#f2d784] tracking-[0.1em]","No."+no+"　"+esc(ex?ex.small:"")));
+  if(ex)wrap.appendChild(el("p","text-xs sm:text-sm text-[#ede6d6] leading-relaxed",esc(ex.text)));
+  if(L.zou&&L.zou.image){
+    var img=el("img","w-full rounded-sm border border-amber-500/30 cursor-zoom-in");
+    img.src=L.zou.image;img.alt="No."+no+"の図解";img.loading="lazy";
+    img.addEventListener("click",function(){openLightbox(L.zou.image,img.alt);});
+    wrap.appendChild(img);
+    if(L.zou.caption)wrap.appendChild(el("p","text-[11px] text-[#aba290]",esc(L.zou.caption)));
+  }else{
+    wrap.appendChild(el("p","text-xs text-[#aba290]",'この例示の図解は <span class="badge-prep">準備中</span> です。幹。の例示文と単。の例文から先に進められます。'));
+  }
+  wrap.appendChild(jumpSet(no,"zou"));
+  return wrap;
+}
+function showZouExample(no){
+  if(!zouDetail)return;
+  zouDetail.classList.remove("hidden");zouDetail.innerHTML="";
+  zouDetail.appendChild(zouFigure(no));flash(zouDetail);
+}
+function showZouMajor(no){
+  var mj=DATA.mind.majors.filter(function(m){return m.no===no;})[0];if(!mj||!zouDetail)return;
+  zouDetail.classList.remove("hidden");zouDetail.innerHTML="";
+  zouDetail.appendChild(el("h4","font-mincho text-lg text-[#f5efe2] tracking-[0.12em]","大項目"+mj.no+"　"+esc(mj.title)));
+  mj.middles.forEach(function(md){
+    zouDetail.appendChild(el("h5","font-mincho text-sm text-[#f2d784] mt-4 mb-2",esc(md.title)));
+    var grid=el("div","grid grid-cols-1 sm:grid-cols-2 gap-3");
+    md.smalls.forEach(function(sm){
+      var first=sm.examples[0];
+      var imgs=sm.examples.filter(function(ex){return linkOf(ex.no).zou&&linkOf(ex.no).zou.image;}).length;
+      var card=el("div","rounded-sm border border-amber-500/20 bg-[#070b18]/80 p-3.5 space-y-2");
+      card.innerHTML='<div class="flex items-center justify-between gap-2"><span class="font-mincho text-sm text-[#ede6d6]">'+esc(sm.title)+'</span>'+
+        (imgs?'<span class="text-[11px] text-emerald-300">図解'+imgs+'枚</span>':'<span class="badge-prep">準備中</span>')+'</div>'+
+        '<p class="text-[11px] text-[#aba290]">例示'+sm.examples.length+'件　No.'+first.no+'〜</p>';
+      var btns=el("div","flex flex-wrap gap-1.5");
+      btns.appendChild(jumpBtn("図解を見る",function(){showZouExample(first.no);},!imgs));
+      btns.appendChild(jumpBtn("幹。で開く",function(){gotoMiki(first.no);}));
+      card.appendChild(btns);grid.appendChild(card);
+    });
+    zouDetail.appendChild(grid);
+  });
+  flash(zouDetail);
+}
+function openLightbox(src,alt){
+  var box=el("div","fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4 cursor-zoom-out");
+  var img=el("img","max-w-full max-h-full rounded-sm");img.src=src;img.alt=alt||"";
+  box.appendChild(img);
+  box.addEventListener("click",function(){box.remove();});
+  document.body.appendChild(box);
+}
+
+/* ---------- 話。① 単。962文 ---------- */
+function renderTan(){
+  var panel=document.getElementById("subpanel-hanashi-tan");if(!panel||!DATA.duo)return;
+  var frame=null;
+  $$(".orb-frame",panel).forEach(function(f){if(f.textContent.indexOf("Duo形式の単語帳")>=0)frame=f;});
+  if(!frame)return;
+  var h=frame.querySelector("h3");
+  if(h)h.textContent="単。― D（Duo）の意志 ―";
+  $$("span",frame).forEach(function(s){if(/^大項目\d+$/.test(s.textContent.trim()))s.remove();});
+  var old=document.getElementById("duo962-wrap");if(old)old.remove();
+  var wrap=el("div","space-y-3 text-left");wrap.id="duo962-wrap";
+  wrap.appendChild(el("p","text-xs text-[#aba290] leading-relaxed text-center",
+    "出題基準マインドマップDUO例文集の全962文です。オレンジの重要語を赤シートで伏せ、声に出して覚えます。例文は読みがな表記です。"));
+  var tools=el("div","flex flex-wrap justify-center gap-2 items-center");
+  var sel=el("select","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6] min-h-[44px]");
+  sel.innerHTML='<option value="0">すべての大項目</option>'+DATA.mind.majors.map(function(m){
+    return '<option value="'+m.no+'">大項目'+m.no+'　'+esc(m.title)+'</option>';}).join("");
+  var search=el("input","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6] placeholder-[#aba290]/60 min-w-[200px] min-h-[44px]");
+  search.type="search";search.placeholder="重要語・小項目・番号で絞り込み";
+  var prog=el("span","text-xs text-amber-200/90");prog.id="duo-progress";
+  tools.appendChild(sel);tools.appendChild(search);tools.appendChild(prog);
+  wrap.appendChild(tools);
+  var list=el("div","zu-tree space-y-3");list.id="duo962-list";wrap.appendChild(list);
+  frame.appendChild(wrap);
+  function draw(){
+    list.innerHTML="";
+    var q=search.value.trim(),major=+sel.value;
+    DATA.mind.majors.forEach(function(mj){
+      if(major&&mj.no!==major)return;
+      var items=DATA.duo.items.filter(function(it){
+        if(it.major!==mj.no)return false;
+        if(!q)return true;
+        return it.no.indexOf(q)>=0||it.small.indexOf(q)>=0||it.kana.indexOf(q)>=0||
+          it.keywords.join(" ").indexOf(q)>=0||it.related.join(" ").indexOf(q)>=0;
+      });
+      if(!items.length)return;
+      var d=el("details","zu-major");
+      d.appendChild(el("summary",null,'<span class="text-amber-300/85 text-sm">大項目'+mj.no+'</span><span>'+esc(mj.title)+'</span><span class="text-[11px] text-[#aba290]">'+items.length+'文</span>'));
+      var audioBtn=jumpBtn("声。でこの大項目を聴く",function(){gotoKoe(items[0].no);});
+      var head=el("div","px-3 pt-2");head.appendChild(audioBtn);d.appendChild(head);
+      items.forEach(function(it){
+        var row=el("div","duo-item");row.id="duo-item-"+it.no;
+        row.appendChild(el("span","text-amber-300/90 text-xs min-w-[3.4em]","No."+it.no));
+        var body=el("div","flex-1 min-w-[15rem] space-y-1.5");
+        body.appendChild(el("p","text-[13px] sm:text-sm text-[#ede6d6] leading-relaxed",esc(it.kana)));
+        var kws=el("div","flex flex-wrap gap-1.5 items-center");
+        kws.appendChild(el("span","text-[10px] text-[#aba290]","重要語"));
+        it.keywords.forEach(function(k){kws.appendChild(el("span","kw-chip duo-orange",esc(k)));});
+        if(it.related.length)kws.appendChild(el("span","text-[11px] text-[#aba290]","関連　"+esc(it.related.join("・"))));
+        kws.appendChild(el("span","text-[11px] text-[#aba290]","　"+esc(it.small)));
+        body.appendChild(kws);
+        row.appendChild(body);
+        row.appendChild(roundBtns(duoCheck,it.no,function(){save(K_DUO,duoCheck);updateDuoProgress();}));
+        row.appendChild(jumpSet(it.no,"tan"));
+        d.appendChild(row);
+      });
+      if(q||major)d.open=true;
+      list.appendChild(d);
+    });
+    if(!list.children.length)list.appendChild(el("p","text-center text-xs text-[#aba290] py-8","該当する例文がありません。"));
+  }
+  sel.addEventListener("change",draw);
+  search.addEventListener("input",draw);
+  draw();updateDuoProgress();
+}
+function updateDuoProgress(){
+  var done=0;Object.keys(duoCheck).forEach(function(k){if((duoCheck[k].round||0)>=3)done++;});
+  var p=document.getElementById("duo-progress");
+  if(p)p.textContent="3周完了 "+done+" ／ 962文";
+  updateSummary();
+}
+
+/* ---------- 聴。① 声。DUO音声棚 ---------- */
+var duoVoice="ryusei",duoTrack=1;
+function duoAudioEl(){return document.getElementById("duo-audio");}
+function playDuoTrack(major,autoplay){
+  duoTrack=Math.max(1,Math.min(21,major||1));
+  var a=duoAudioEl();if(!a)return;
+  var src="audio/duo/"+duoVoice+"/"+String(duoTrack).padStart(2,"0")+".mp3";
+  if(a.getAttribute("src")!==src)a.src=src;
+  var rate=document.getElementById("duo-rate");a.playbackRate=rate?+rate.value:1;
+  $$("#duo-track-list .tag-chip").forEach(function(c,i){c.classList.toggle("on",i+1===duoTrack);});
+  var now=document.getElementById("duo-now");
+  var mj=DATA.mind&&DATA.mind.majors[duoTrack-1];
+  if(now)now.textContent="大項目"+duoTrack+(mj?"　"+mj.title:"")+"　"+(duoVoice==="ryusei"?"青山龍星":"四国めたん");
+  if(autoplay)a.play().catch(function(){});
+}
+function renderKoeShelf(){
+  var panel=document.getElementById("subpanel-kiku-koe");if(!panel||!DATA.mind)return;
+  var shelf=null;
+  $$(".orb-frame",panel).forEach(function(f){if(f.textContent.indexOf("DUO例文の音声")>=0)shelf=f;});
+  if(!shelf){shelf=el("div","orb-frame p-5 space-y-3");panel.appendChild(shelf);}
+  shelf.id="duo-audio-shelf";shelf.innerHTML="";
+  shelf.appendChild(el("h3","font-mincho text-base text-[#f2d784]","DUO例文集962文の音声"));
+  shelf.appendChild(el("p","text-[11px] text-[#aba290] leading-relaxed","話。① 単。の962文を大項目ごとに収めた音声です。話者と倍速を選んで、連続再生できます。"));
+  var tools=el("div","flex flex-wrap gap-2 items-center");
+  [["ryusei","青山龍星"],["metan","四国めたん"]].forEach(function(v){
+    var b=el("button","tag-chip"+(duoVoice===v[0]?" on":""),v[1]);b.type="button";b.dataset.voice=v[0];
+    b.addEventListener("click",function(){
+      duoVoice=v[0];
+      $$("#duo-audio-shelf [data-voice]").forEach(function(x){x.classList.toggle("on",x.dataset.voice===duoVoice);});
+      var wasPlaying=duoAudioEl()&&!duoAudioEl().paused;
+      playDuoTrack(duoTrack,wasPlaying);
+    });
+    tools.appendChild(b);
+  });
+  var rate=el("select","bg-[#070b18] border border-amber-500/30 rounded-sm px-2 py-2 text-xs text-[#ede6d6] min-h-[44px]");
+  rate.id="duo-rate";rate.setAttribute("aria-label","再生速度");
+  rate.innerHTML=[0.75,1,1.25,1.5,1.75,2].map(function(r){return '<option value="'+r+'"'+(r===1?" selected":"")+">"+r+"倍速</option>";}).join("");
+  rate.addEventListener("change",function(){var a=duoAudioEl();if(a)a.playbackRate=+rate.value;});
+  tools.appendChild(rate);
+  var contLabel=el("label","inline-flex items-center gap-2 text-xs text-[#aba290] cursor-pointer min-h-[44px]");
+  var cont=el("input");cont.type="checkbox";cont.id="duo-continuous";cont.checked=true;
+  contLabel.appendChild(cont);contLabel.appendChild(document.createTextNode("連続再生"));
+  tools.appendChild(contLabel);
+  var toTan=jumpBtn("話。① 単。で例文を読む",function(){goView("yomi");selectSub("hanashi","tan");});
+  tools.appendChild(toTan);
+  shelf.appendChild(tools);
+  shelf.appendChild(el("p","text-xs text-amber-200/90"));shelf.lastChild.id="duo-now";
+  var audio=el("audio","w-full");audio.id="duo-audio";audio.controls=true;audio.preload="none";
+  audio.addEventListener("ended",function(){
+    var c=document.getElementById("duo-continuous");
+    if(c&&c.checked&&duoTrack<21)playDuoTrack(duoTrack+1,true);
+  });
+  shelf.appendChild(audio);
+  var list=el("div","flex flex-wrap gap-1.5");list.id="duo-track-list";
+  DATA.mind.majors.forEach(function(mj){
+    var b=el("button","tag-chip","大項目"+mj.no+"　"+esc(mj.title));b.type="button";
+    b.addEventListener("click",function(){playDuoTrack(mj.no,true);});
+    list.appendChild(b);
+  });
+  shelf.appendChild(list);
+  playDuoTrack(1,false);
+}
+
+/* ---------- 話。② 説。基本書962 ---------- */
+var setsuNo="001",setsuStage=0;
+function renderSetsuBasic(){
+  var panel=document.getElementById("subpanel-hanashi-setsu");if(!panel)return;
+  if(document.getElementById("setsu-basic"))return;
+  var box=el("div","orb-frame p-5 sm:p-6 space-y-4");box.id="setsu-basic";
+  box.innerHTML='<div class="text-center space-y-1.5"><h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">基本書の空・雨・傘　全962例示</h3>'+
+   '<p class="text-xs text-[#aba290] leading-relaxed">出題基準の例示ごとに、事実の空、解釈の雨、行動の傘の順で自分の言葉で説明します。</p></div>';
+  var tools=el("div","flex flex-wrap justify-center gap-2 items-center");
+  var input=el("input","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-sm text-[#ede6d6] w-28 min-h-[44px]");
+  input.id="setsu-no-input";input.type="number";input.min="1";input.max="962";input.value="1";input.setAttribute("aria-label","例示番号");
+  var show=el("button","tag-chip on","表示する");show.type="button";
+  show.addEventListener("click",function(){
+    var n=Math.max(1,Math.min(962,parseInt(input.value,10)||1));
+    showSetsu(String(n).padStart(3,"0"));
+  });
+  var prev=el("button","tag-chip","前の例示");prev.type="button";
+  prev.addEventListener("click",function(){showSetsu(String(Math.max(1,parseInt(setsuNo,10)-1)).padStart(3,"0"));});
+  var next=el("button","tag-chip","次の例示");next.type="button";
+  next.addEventListener("click",function(){showSetsu(String(Math.min(962,parseInt(setsuNo,10)+1)).padStart(3,"0"));});
+  tools.appendChild(input);tools.appendChild(show);tools.appendChild(prev);tools.appendChild(next);
+  box.appendChild(tools);
+  var body=el("div","space-y-3");body.id="setsu-basic-body";box.appendChild(body);
+  panel.prepend(box);
+  showSetsu("001");
+}
+function showSetsu(no){
+  setsuNo=no;setsuStage=0;
+  var input=document.getElementById("setsu-no-input");if(input)input.value=parseInt(no,10);
+  var body=document.getElementById("setsu-basic-body");if(!body)return;
+  var ex=exByNo[no],L=linkOf(no),duo=duoByNo[no];
+  body.innerHTML="";
+  body.appendChild(el("h4","font-mincho text-base text-[#f2d784]","No."+no+(ex?"　大項目"+ex.major+"　"+esc(ex.small):"")));
+  if(ex)body.appendChild(el("p","text-sm text-[#ede6d6] leading-relaxed",esc(ex.text)));
+  if(duo)body.appendChild(el("p","text-xs text-[#aba290] leading-relaxed","重要語　"+esc(duo.keywords.join("・"))));
+  var stages=[["空","事実として確かめられること",L.setsu&&L.setsu.sora],
+              ["雨","事実から読み取れる解釈",L.setsu&&L.setsu.ame],
+              ["傘","解釈をもとにした行動と判断",L.setsu&&L.setsu.kasa]];
+  var stageWrap=el("div","grid grid-cols-1 md:grid-cols-3 gap-3");
+  stages.forEach(function(st,i){
+    var card=el("div","stage-card space-y-2"+(i>0?" opacity-60":""));
+    card.innerHTML='<p class="font-mincho text-lg text-[#f2d784]">'+st[0]+'</p><p class="text-[11px] text-[#aba290]">'+st[1]+'</p>'+
+      (st[2]?'<p class="text-xs sm:text-sm text-[#ede6d6] leading-relaxed stage-text hidden">'+esc(st[2])+"</p>"
+           :'<p class="text-xs text-[#aba290]">この例示の'+st[0]+'は <span class="badge-prep">準備中</span> です。まず自分の言葉で話してみてください。</p>');
+    stageWrap.appendChild(card);
+  });
+  body.appendChild(stageWrap);
+  var tools=el("div","flex flex-wrap gap-2");
+  var reveal=el("button","tag-chip","空から順に開く");reveal.type="button";
+  reveal.addEventListener("click",function(){
+    var cards=$$(".stage-card",stageWrap);
+    if(setsuStage<3){
+      var card=cards[setsuStage];card.classList.remove("opacity-60");
+      var t=card.querySelector(".stage-text");if(t)t.classList.remove("hidden");
+      setsuStage++;
+      reveal.textContent=setsuStage>=3?"すべて開きました":"次を開く";
+    }
+  });
+  tools.appendChild(reveal);
+  var copy=el("button","tag-chip","Gemini Liveで説明する練習プロンプトをコピー");copy.type="button";
+  copy.addEventListener("click",function(){
+    var prompt="薬剤師国家試験の出題基準の例示を題材に、空・雨・傘の枠組みで説明する練習をしたいです。例示は「"+(ex?ex.text:"")+"」です。まず私に、事実である空、解釈である雨、行動である傘の順で説明させてください。私の説明が終わったら、抜けている論点と誤りを指摘し、最後に模範となる説明を短く示してください。";
+    function done(){copy.textContent="コピーしました";setTimeout(function(){copy.textContent="Gemini Liveで説明する練習プロンプトをコピー";},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(prompt).then(done,function(){});
+  });
+  tools.appendChild(copy);
+  tools.appendChild(jumpSet(no,"setsu"));
+  body.appendChild(tools);
+}
+
+/* ---------- 解。③ 書。計算メモ ---------- */
+function renderKeisan(){
+  var panel=document.getElementById("subpanel-kai-sho");if(!panel||!DATA.keisan)return;
+  if(document.getElementById("keisan-box"))return;
+  var box=el("div","space-y-4");box.id="keisan-box";
+  box.appendChild(el("div","text-center space-y-1.5",
+    '<h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">手書き演習・計算メモ</h3>'+
+    '<p class="text-xs text-[#aba290]">計算37型・公式45・数値67・書き分け17を、手で書いて3周します。</p>'));
+  DATA.keisan.categories.forEach(function(cat){
+    var d=el("details","zu-major");
+    var done=cat.items.filter(function(it){return (keiCheck[it.id]&&keiCheck[it.id].round||0)>=3;}).length;
+    d.appendChild(el("summary",null,'<span>'+esc(cat.title)+'</span><span class="text-[11px] text-[#aba290]">全'+cat.count+'件　3周完了 '+done+'件</span>'));
+    cat.items.forEach(function(it,i){
+      var row=el("div","zu-ex");
+      row.appendChild(el("span","no",cat.title+" "+(i+1)));
+      row.appendChild(el("span","txt",it.title?esc(it.title):'<span class="badge-prep">準備中</span>'));
+      if(it.note)row.appendChild(el("span","text-[11px] text-[#aba290]",esc(it.note)));
+      row.appendChild(roundBtns(keiCheck,it.id,function(){save(K_KEI,keiCheck);}));
+      d.appendChild(row);
+    });
+    box.appendChild(d);
+  });
+  panel.appendChild(box);
+}
+
+/* ---------- 読。① 描。生涯の書の表紙棚 ---------- */
+function renderLifeCovers(){
+  var panel=document.getElementById("subpanel-yomu-e");if(!panel)return;
+  if(document.getElementById("life-covers"))return;
+  var books=[
+    ["astrea","第1巻","楽譜を聴く者","アストレア"],
+    ["leonhardt","第2巻","受容体の向こう側","レオンハルト"],
+    ["clara","第3巻","明日を守る設計図","クララ"],
+    ["johannes","第4巻","薬の正典","ヨハネス"]];
+  var box=el("div","space-y-4");box.id="life-covers";
+  box.appendChild(el("h3","font-mincho text-xl tracking-[0.16em] text-[#f5efe2] text-center","観測者の生涯の書"));
+  var grid=el("div","grid grid-cols-2 lg:grid-cols-4 gap-4");
+  books.forEach(function(b){
+    var card=el("button","cover-card canon-card text-left rounded-sm overflow-hidden group");card.type="button";
+    card.innerHTML='<img src="l/'+b[0]+'-c.webp" alt="観測者の生涯の書 '+b[1]+' '+esc(b[2])+'" loading="lazy">'+
+      '<div class="p-3"><p class="text-[11px] text-amber-300/85">'+b[1]+'</p>'+
+      '<p class="font-mincho text-sm text-[#f5efe2] group-hover:text-[#f2d784] transition">'+esc(b[2])+'</p>'+
+      '<p class="text-[11px] text-[#aba290] mt-0.5">'+esc(b[3])+'</p></div>';
+    card.addEventListener("click",function(){
+      goView("top");
+      setTimeout(function(){
+        var cards=$$(".life-card");
+        var idx=books.indexOf(b);
+        if(cards[idx])cards[idx].click();
+      },450);
+    });
+    grid.appendChild(card);
+  });
+  box.appendChild(grid);
+  panel.appendChild(box);
+}
+
+/* ---------- 遊。③ 型。へ五千語の迷宮を移す ---------- */
+function arrangeAsobi(){
+  var shi=document.getElementById("subpanel-asobi-shi");
+  var kata=document.getElementById("subpanel-asobi-kata");
+  if(!shi||!kata)return;
+  var link=$('a[href*="gosen"]',shi);
+  if(link){
+    var grid=$(".grid",kata);
+    if(!grid){grid=el("div","grid grid-cols-1 sm:grid-cols-2 gap-4");kata.appendChild(grid);}
+    grid.appendChild(link);
+  }
+}
+
+/* ---------- トップ進捗サマリーと六つの柱 ---------- */
+var summaryEls=null;
+function barRow(label){
+  var row=el("div","space-y-1.5");
+  row.innerHTML='<div class="flex items-baseline justify-between gap-3"><span class="font-mincho text-sm text-[#ede6d6] tracking-[0.08em]">'+esc(label)+'</span><span class="text-xs text-amber-200/90 bar-num"></span></div>'+
+    '<div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><p class="text-[11px] text-[#aba290] bar-sub"></p>';
+  return row;
+}
+function setBar(row,done,total,sub){
+  if(!row)return;
+  row.querySelector(".bar-num").textContent=done.toLocaleString()+" ／ "+total.toLocaleString()+"　"+(total?Math.round(done/total*1000)/10:0)+"%";
+  row.querySelector(".bar-fill").style.width=(total?done/total*100:0)+"%";
+  row.querySelector(".bar-sub").textContent=sub||"";
+}
+function updateSummary(){
+  if(!summaryEls)return;
+  var zuDone=Object.keys(zuCheck).filter(function(k){return (zuCheck[k].round||0)>=3;}).length;
+  var duoDone=Object.keys(duoCheck).filter(function(k){return (duoCheck[k].round||0)>=3;}).length;
+  var prog=load("sou_orb_progress_v1");
+  var mastered=0,once=0,review=0;
+  Object.keys(prog).forEach(function(k){
+    if(prog[k]==="mastered")mastered++;else if(prog[k]==="once")once++;else if(prog[k]==="review")review++;
+  });
+  setBar(summaryEls.zu,zuDone,962,"出題基準チェックリストの3周完了");
+  setBar(summaryEls.q,mastered,3450,"過去問の習得済み　1回正解 "+once.toLocaleString()+"問　要復習 "+review.toLocaleString()+"問　重点は1,725問");
+  setBar(summaryEls.duo,duoDone,962,"DUO例文962文の3周完了");
+}
+function renderTopSummary(){
+  var top=document.getElementById("view-top");if(!top)return;
+  if(document.getElementById("top-summary"))return;
+  var pillarH=null;
+  $$("h2",top).forEach(function(h){if(h.textContent.indexOf("六つの柱")>=0||h.textContent.indexOf("五つの柱")>=0)pillarH=h;});
+  var box=el("div","max-w-5xl mx-auto px-4 sm:px-6 pt-10");
+  box.id="top-summary";
+  var panel=el("div","orb-frame p-5 sm:p-7 space-y-5");
+  panel.appendChild(el("div","text-center space-y-1",
+    '<p class="text-[11px] tracking-[0.34em] text-amber-400/85">全体進捗</p>'+
+    '<h2 class="font-mincho text-xl sm:text-2xl tracking-[0.2em] text-[#f5efe2]">今いる場所</h2>'));
+  summaryEls={zu:barRow("図。幹。　出題基準962例示"),q:barRow("解。問。　過去問3,450問"),duo:barRow("話。単。　DUO例文962文")};
+  panel.appendChild(summaryEls.zu);panel.appendChild(summaryEls.q);panel.appendChild(summaryEls.duo);
+  var shortcuts=el("div","grid grid-cols-3 sm:grid-cols-6 gap-2");
+  [["zu","図。"],["manga","読。"],["archive","解。"],["kiku","聴。"],["yomi","話。"],["trial","遊。"]].forEach(function(s){
+    var b=el("button","tag-chip font-mincho text-base",s[1]);b.type="button";b.dataset.nav=s[0];
+    shortcuts.appendChild(b);
+  });
+  panel.appendChild(shortcuts);
+  box.appendChild(panel);
+  if(pillarH){
+    var anchor=pillarH;
+    while(anchor.parentElement&&anchor.parentElement!==top&&!anchor.classList.contains("max-w-5xl"))anchor=anchor.parentElement;
+    anchor.parentNode.insertBefore(box,anchor);
+  }else top.appendChild(box);
+  updateSummary();
+}
+function addZuPillarCard(){
+  var grid=document.getElementById("six-canons-grid");if(!grid)return;
+  if($('[data-nav="zu"]',grid))return;
+  var card=el("button","canon-card text-left rounded-sm p-6 group border-amber-400/45");card.type="button";card.dataset.nav="zu";
+  card.innerHTML='<div class="flex items-start justify-between gap-3">'+
+    '<div class="canon-emblem w-12 h-12 rounded-full flex items-center justify-center font-mincho text-xl font-bold text-[#f2d784] shrink-0">図。</div>'+
+    '<span class="text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">21大項目・962例示</span></div>'+
+    '<h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">幹。出題基準・像。図解</h3>'+
+    '<p class="text-xs text-amber-200/85 font-mincho mt-1">「幹から、すべての教材へ。」</p>'+
+    '<p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">① 幹。出題基準マインドマップとチェックリスト、② 像。図解カード。例示番号で単。声。説。へ渡れます。</p>';
+  grid.insertBefore(card,grid.firstChild);
+}
+
+/* ---------- 設定と全体バックアップ ---------- */
+function backupKeys(){
+  var keys=[];
+  for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i);
+    if(k&&(k.indexOf("sou_")===0||k.indexOf("sou-")===0||k.indexOf("yaku_")===0))keys.push(k);
+  }
+  return keys.sort();
+}
+function openSettings(){
+  var old=document.getElementById("yaku-settings-modal");if(old)old.remove();
+  var box=el("div","fixed inset-0 z-[80] bg-black/85 flex items-center justify-center p-4");
+  box.id="yaku-settings-modal";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
+  var panel=el("div","w-full max-w-lg rounded-sm border border-amber-400/50 bg-[#090d1b] p-6 space-y-4 max-h-[90vh] overflow-y-auto");
+  panel.innerHTML='<div class="flex items-center justify-between gap-3"><h3 class="font-mincho text-lg tracking-[0.16em] text-[#f5efe2]">設定</h3>'+
+    '<button type="button" class="tag-chip" id="yaku-settings-close">閉じる</button></div>'+
+    '<p class="text-xs text-[#aba290] leading-relaxed">学習記録はこの端末のブラウザに保存されます。周回記録、チェック状態、お気に入り、聴了、設定をまとめてJSONで書き出し、別の端末で読み込めます。</p>'+
+    '<p class="text-[11px] text-[#aba290]">保存されている記録　'+backupKeys().length+'件</p>';
+  var row=el("div","flex flex-wrap gap-2");
+  var exp=el("button","tag-chip on","JSON書き出し");exp.type="button";
+  exp.addEventListener("click",function(){
+    var data={app:"薬。",version:1,exportedAt:new Date().toISOString(),records:{}};
+    backupKeys().forEach(function(k){data.records[k]=localStorage.getItem(k);});
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="yaku-backup.json";document.body.appendChild(a);a.click();a.remove();
+    try{localStorage.setItem("yaku_last_backup_ts_v1",String(Date.now()));}catch(e){}
+  });
+  var label=el("label","tag-chip cursor-pointer inline-flex items-center","JSON読み込み");
+  var input=el("input","hidden");input.type="file";input.accept=".json,application/json";
+  input.addEventListener("change",function(){
+    var f=input.files&&input.files[0];if(!f)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var data=JSON.parse(reader.result);
+        var records=data.records||data;
+        var n=0;
+        Object.keys(records).forEach(function(k){
+          if(k.indexOf("sou_")===0||k.indexOf("sou-")===0||k.indexOf("yaku_")===0){
+            localStorage.setItem(k,typeof records[k]==="string"?records[k]:JSON.stringify(records[k]));n++;
+          }
+        });
+        alert("記録を"+n+"件読み込みました。画面を更新します。");
+        location.reload();
+      }catch(e){alert("JSONの形式が正しくありません。");}
+    };
+    reader.readAsText(f);
+  });
+  label.appendChild(input);
+  row.appendChild(exp);row.appendChild(label);
+  panel.appendChild(row);
+  box.appendChild(panel);
+  box.addEventListener("click",function(ev){if(ev.target===box)box.remove();});
+  panel.querySelector("#yaku-settings-close").addEventListener("click",function(){box.remove();});
+  document.body.appendChild(box);
+}
+function addSettingsButtons(){
+  var footer=document.querySelector("footer");
+  if(footer&&!document.getElementById("footer-settings-btn")){
+    var b=el("button","tag-chip mt-2","設定と記録のバックアップ");b.type="button";b.id="footer-settings-btn";
+    b.addEventListener("click",openSettings);
+    footer.appendChild(b);
+  }
+  var mm=document.getElementById("mobile-menu");
+  if(mm&&!document.getElementById("mobile-settings-btn")){
+    var m=el("button","w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10","設定と記録のバックアップ");
+    m.type="button";m.id="mobile-settings-btn";
+    m.addEventListener("click",function(){mm.classList.add("hidden");openSettings();});
+    mm.appendChild(m);
+  }
+}
+
+/* ---------- 初期化 ---------- */
+function init(){
+  renderTopSummary();addZuPillarCard();addSettingsButtons();arrangeAsobi();renderLifeCovers();
+  Promise.all([
+    fetch("data/mindmap.json").then(function(r){return r.json();}),
+    fetch("data/duo962.json").then(function(r){return r.json();}),
+    fetch("data/zu-links.json").then(function(r){return r.json();}).catch(function(){return{items:{}};}),
+    fetch("data/keisan.json").then(function(r){return r.json();}).catch(function(){return null;})
+  ]).then(function(res){
+    DATA.mind=res[0];DATA.duo=res[1];DATA.links=res[2]||{items:{}};DATA.keisan=res[3];
+    DATA.mind.majors.forEach(function(mj){
+      mj.middles.forEach(function(md){md.smalls.forEach(function(sm){
+        sm.examples.forEach(function(ex){
+          exByNo[ex.no]={no:ex.no,text:ex.text,major:mj.no,small:sm.title,subject:mj.subject};
+          majorOfNo[ex.no]=mj.no;
+        });
+      });});
+    });
+    DATA.duo.items.forEach(function(it){duoByNo[it.no]=it;});
+    renderMiki();renderZou();renderTan();renderKoeShelf();renderSetsuBasic();renderKeisan();
+    updateSummary();
+  }).catch(function(){
+    zuPanels.miki.appendChild(el("p","text-center text-xs text-[#aba290] py-8","出題基準データを読み込めませんでした。通信状態を確認して再読み込みしてください。"));
+  });
+  document.addEventListener("click",function(ev){
+    if(ev.target.closest&&ev.target.closest('[data-nav="top"]'))setTimeout(updateSummary,300);
+  });
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
