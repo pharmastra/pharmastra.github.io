@@ -155,7 +155,7 @@ async function getSubject(slug){
   d.flat=flat;d.slug=slug;cache[slug]=d;return d;
 }
 function setNav(name){document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===name));}
-document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const n=b.dataset.nav;if(n==='home')home();else if(n==='map')mapScreen();else if(n==='browse')browse();else if(n==='spot')spotScreen();else weakScreen();});
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const n=b.dataset.nav;if(n==='home')home();else if(n==='map')mapScreen();else if(n==='browse')browse();else if(n==='spot')spotScreen();else if(n==='fukushu')fukushuScreen();else weakScreen();});
 $('#brandBtn').onclick=home;
 
 /* ---------- 7つの観点の解説 ---------- */
@@ -233,22 +233,18 @@ async function home(){
     +step(5,'卒業試験','全部レベル4以上で、抜き打ち復習に通ると受けられます')
     +step(6,'弱点一覧','最後に、残った弱点が分かります')
     +'</ol></div></section>';
-  app.innerHTML='<h1>対話の解像度 ― Socratic Tutor ―</h1>'
-    +flow
-    +'<div class="panel"><div class="chat">'+msgPartner(vline('greet'))+'</div>'
-    +'<div class="btnrow"><button class="btn" id="partnerBtn">対話相手を変える</button></div></div>'
-    +'<div class="panel stats"><div><b>'+learned.toLocaleString()+'</b><span>学習した用語</span></div><div><b>'+grad.toLocaleString()+'</b><span>レベル4以上</span></div><div><b>'+(rate===null?'―':rate+'%')+'</b><span>正答率</span></div><div><b>'+due.toLocaleString()+'</b><span>復習の時期</span></div></div>'
-    +'<div class="panel center"><p>'+(due?'復習の時期が来た用語が <b>'+due+'</b> 語あります。':'復習版の要点で、やまかけ・アプローチ収載の用語から復習できます。')+'</p><div class="btnrow center"><button class="btn primary" id="reviewBtn">復習版で復習する</button>'+(weak?'<button class="btn" id="weakReviewBtn">弱点だけ復習（'+weak+'語）</button>':'')+'</div></div>'
-    +'<div class="grid">'+idx.map(s=>{
+  app.innerHTML='<section class="hero"><div class="chat">'+msgPartner(vline('greet'))+'</div>'
+    +'<div class="hero-actions"><span class="hero-label">科目を選んで始める</span><button class="btn ghost hero-partner" id="partnerBtn">対話相手を変える</button></div>'
+    +'<div class="grid subjgrid">'+idx.map(s=>{
         const done=Object.keys(state.terms).filter(k=>k.startsWith(s.slug+':')&&state.terms[k].lv>=4).length;
         return '<button class="card" data-slug="'+s.slug+'"><span class="subj">'+s.subject+'</span><span class="meta">用語 '+s.count.toLocaleString()+' 語</span><span class="lv">'+(done?'レベル4以上 '+done+' 語':'診断から始める')+'</span></button>';
-      }).join('')+'</div>'
+      }).join('')+'</div></section>'
+    +'<div class="stats-strip" aria-label="進捗"><span><b>'+learned.toLocaleString()+'</b> 学習した用語</span><span><b>'+grad.toLocaleString()+'</b> レベル4以上</span><span><b>'+(rate===null?'―':rate+'%')+'</b> 正答率</span><span><b>'+due.toLocaleString()+'</b> 復習の時期</span></div>'
+    +flow
     +'<div class="btnrow"><button class="btn ghost" id="weakBtn">弱点一覧'+(weak?'（'+weak+'語）':'')+'</button><button class="btn ghost" id="exportBtn">進捗を書き出す</button><button class="btn ghost" id="importBtn">進捗を読み込む</button></div>'
     +'<input type="file" id="importFile" accept=".json,application/json" hidden>';
   app.querySelectorAll('[data-slug]').forEach(b=>b.onclick=()=>subjectHome(b.dataset.slug));
   $('#partnerBtn').onclick=()=>partnerScreen();
-  const rb=$('#reviewBtn');if(rb)rb.onclick=()=>reviewSession();
-  const wrb=$('#weakReviewBtn');if(wrb)wrb.onclick=()=>weakReviewSession();
   $('#weakBtn').onclick=weakScreen;
   $('#exportBtn').onclick=()=>{
     const blob=new Blob([JSON.stringify(state)],{type:'application/json'});
@@ -593,8 +589,23 @@ async function finalSession(slug){
     resultScreen(score>=8?'卒業試験　合格':'卒業試験　あと少し',score,results.length,results,slug,session);
   }});
 }
-async function reviewSession(){
-  const idx=await getIndex();const now=Date.now();let pool=[],due=[];
+async function fukushuScreen(){
+  setNav('fukushu');
+  const idx=await getIndex();const now=Date.now();
+  const due=Object.values(state.terms).filter(x=>x.due&&x.due<=now&&(x.ok+x.ng)>0).length;
+  const weak=Object.values(state.terms).filter(x=>x.ng>x.ok).length;
+  app.innerHTML='<h1>復習版</h1><p class="lead">『用語の解像度 復習版』の要点から、用語を問い直します。</p>'
+    +'<div class="stats-strip" aria-label="復習の状況"><span><b>'+due.toLocaleString()+'</b> 復習の時期</span><span><b>'+weak.toLocaleString()+'</b> 弱点</span></div>'
+    +'<div class="btnrow"><button class="btn primary" id="reviewBtn">復習版で復習する</button>'
+    +(weak?'<button class="btn" id="weakReviewBtn">弱点だけ復習（'+weak+'語）</button>':'')+'</div>'
+    +'<h2>科目から復習する</h2><div class="grid">'+idx.map(s=>'<button class="card" data-fukushu="'+s.slug+'"><span class="subj">'+esc(s.subject)+'</span><span class="meta">用語 '+s.count.toLocaleString()+' 語</span><span class="lv">復習版の要点で問い直す</span></button>').join('')+'</div>';
+  $('#reviewBtn').onclick=()=>reviewSession();
+  const wrb=$('#weakReviewBtn');if(wrb)wrb.onclick=()=>weakReviewSession();
+  app.querySelectorAll('[data-fukushu]').forEach(b=>b.onclick=()=>reviewSession(b.dataset.fukushu));
+  window.scrollTo(0,0);
+}
+async function reviewSession(onlySlug){
+  const idx=(await getIndex()).filter(s=>!onlySlug||s.slug===onlySlug);const now=Date.now();let pool=[],due=[];
   for(const s of idx){
     const d=await getSubject(s.slug);pool=pool.concat(d.flat);
     due=due.concat(d.flat.filter(t=>{const st=state.terms[t.key];return st&&st.due&&st.due<=now&&(st.ok+st.ng)>0;}));

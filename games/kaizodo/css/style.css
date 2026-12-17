@@ -339,3 +339,21 @@ input[type=search]:focus{border-color:rgba(232,200,119,.65);box-shadow:0 0 0 4px
 }
 .spotcard:active{transform:none}
 .spotcard .btn{margin-top:10px}
+
+/* ---------- ホーム（問いかけを一番上に） ---------- */
+.hero{margin-top:2px}
+.hero .chat{margin:0 0 6px}
+.hero-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 2px 12px}
+.hero-label{font-family:var(--serif);font-size:17px;letter-spacing:.02em;color:var(--gold2)}
+.hero-partner{min-height:44px;padding:8px 18px;flex:none;background:rgba(10,15,32,.72);color:var(--gold2);border-color:rgba(232,200,119,.45)}
+.subjgrid .card{min-height:96px}
+.stats-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:20px 0 4px;
+  color:var(--muted);font-size:13.5px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.stats-strip b{color:var(--gold2);font-size:17px;font-variant-numeric:tabular-nums}
+@media(max-width:720px){
+  .topnav{gap:2px;padding:3px}.topnav button{padding:6px 5px;font-size:12px}
+  .hero-actions{margin-top:10px}
+  .hero-label{font-size:15.5px}
+  .hero-partner{padding:8px 13px;font-size:13.5px}
+  .stats-strip{gap:4px 16px;font-size:12.5px}
+}
