@@ -531,9 +531,9 @@ function renderKoeShelf(){
   var shelf=null;
   $$(".orb-frame",panel).forEach(function(f){if(f.textContent.indexOf("DUO例文の音声")>=0)shelf=f;});
   if(!shelf){shelf=el("div","orb-frame p-5 space-y-3");panel.appendChild(shelf);}
-  shelf.id="duo-audio-shelf";shelf.innerHTML="";
-  shelf.appendChild(el("h3","font-mincho text-base text-[#f2d784]","DUO例文集962文の音声"));
-  shelf.appendChild(el("p","text-[11px] text-[#aba290] leading-relaxed","話。① 単。の962文を大項目ごとに収めた音声です。話者と再生速度を選んで、連続再生できます。"));
+  shelf.id="duo-audio-shelf";shelf.innerHTML="";panel.prepend(shelf);
+  shelf.appendChild(el("p","font-cinzel text-[10px] tracking-[0.3em] text-amber-400/85","DUO 962 — READ ALOUD"));shelf.appendChild(el("h3","font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]","★ D（Duo）の意志　962文の読み上げ"));
+  shelf.appendChild(el("p","text-[11px] text-[#aba290] leading-relaxed","話。① 単。の962文を大項目1〜21に分けて読み上げた音声です。青山龍星・四国めたん各21トラック。話者と再生速度を選んで、連続再生できます。"));
   var tools=el("div","flex flex-wrap gap-2 items-center");
   [["ryusei","青山龍星"],["metan","四国めたん"]].forEach(function(v){
     var b=el("button","tag-chip"+(duoVoice===v[0]?" on":""),v[1]);b.type="button";b.dataset.voice=v[0];

@@ -990,7 +990,7 @@
               <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">音声・歌</span>
             </div>
             <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-3 group-hover:text-[#f2d784] transition">音声教材・音楽</h3>
-            <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">① 声。重点6冊、空・雨・傘40話、DUO例文962文の音声と、② 詩。関連テーマの音楽は準備中です。</p>
+            <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">① 声。D（Duo）の意志962文の読み上げ音声を中心に、重点6冊と空・雨・傘40話の音声も収めています。② 詩。関連テーマの音楽は準備中です。</p>
           </button>
 
           <button type="button" data-nav="yomi" class="canon-card text-left rounded-sm p-6 group border-amber-400/45">
@@ -1684,15 +1684,15 @@
       <div class="text-center mb-8">
         <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">聴。 — 音声教材・音楽</p>
         <h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">聴。　天球音響書庫</h2>
-        <p class="font-mincho text-sm sm:text-base text-[#f2d784] tracking-[0.18em] mt-2">青山龍星・四国めたん　重点884文と空・雨・傘40話の音声</p>
+        <p class="font-mincho text-sm sm:text-base text-[#f2d784] tracking-[0.18em] mt-2">青山龍星・四国めたん　D（Duo）の意志962文の読み上げ</p>
       </div>
 
       <!-- 重点6冊の棚（青山龍星） -->
       <div id="kiku-jyuten-shelf" class="mb-10 pb-8 border-b border-amber-500/25 space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-cinzel text-[10px] tracking-[0.3em] text-amber-400/85">FOCUS 884 — SIX VOLUMES AUDIO</p>
-            <h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] mt-1">★ 重点6冊の棚</h3>
+            <p class="font-cinzel text-[10px] tracking-[0.3em] text-amber-400/85">FOCUS 884 — AUDIO</p>
+            <h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] mt-1">重点6冊の音声</h3>
             <p class="text-xs text-[#aba290] mt-1">話者は青山龍星です。重点884問を6冊に分けて収録し、各冊の要点を1問につき1文で読み上げます。</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-[11px]">
@@ -8166,7 +8166,7 @@ function renderSei(){
     if(i===arr.length-1) move(panels.uta,n); else move(panels.koe,n);
   });
   var shelf=el("div","orb-frame p-5 space-y-2");
-  shelf.innerHTML='<h3 class="font-mincho text-base text-[#f2d784]">DUO例文の音声</h3><p class="text-[11px] text-[#aba290] leading-relaxed">話。① 単。のDuo形式例文に対応する音声の棚です。例文は話。で読めます。</p>';
+  shelf.innerHTML='<h3 class="font-mincho text-base text-[#f2d784]">★ D（Duo）の意志　962文の読み上げ</h3><p class="text-[11px] text-[#aba290] leading-relaxed">話。① 単。のDuo形式例文に対応する音声の棚です。例文は話。で読めます。</p>';
   var btn=el("button","btn-ghost px-4 py-2 rounded-sm text-xs","話。① 単。で例文を読む"); btn.type="button";
   btn.addEventListener("click",function(){goView("yomi");select("hanashi","tan");});
   shelf.appendChild(btn);
@@ -8243,7 +8243,7 @@ function decorateKoe(){
     if(chip&&panels.tan.classList.contains("duo-hide")) chip.classList.toggle("revealed");
   });
   var toKiku=el("button","px-3.5 py-1.5 rounded-sm border border-sky-400/45 bg-sky-950/35 text-xs text-sky-200 hover:bg-sky-900/40 transition","聴。① 声。で音声を聴く →"); toKiku.type="button";
-  toKiku.addEventListener("click",function(){goView("kiku");select("kiku","koe");});
+  toKiku.addEventListener("click",function(){goView("kiku");select("kiku","koe");setTimeout(function(){var sh=document.getElementById("duo-audio-shelf");if(sh)sh.scrollIntoView({behavior:"smooth",block:"start"});},80);});
   tools.appendChild(toKiku);
   duo.appendChild(tools);
   panels.tan.prepend(duo);
@@ -8332,6 +8332,6 @@ document.addEventListener("click",function(ev){
 })();
 })();
 </script>
-<script src="js/yaku6.js?v=20261217l"></script>
+<script src="js/yaku6.js?v=20261217m"></script>
 </body>
 </html>
