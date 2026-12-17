@@ -357,3 +357,28 @@ input[type=search]:focus{border-color:rgba(232,200,119,.65);box-shadow:0 0 0 4px
   .hero-partner{padding:8px 13px;font-size:13.5px}
   .stats-strip{gap:4px 16px;font-size:12.5px}
 }
+
+/* ---------- 診断の小項目・技能地図の小項目 ---------- */
+.shorow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 6px;min-height:56px;
+  border-bottom:1px solid rgba(255,255,255,.07);border-radius:8px}
+.shorow:last-of-type{border-bottom:none}
+@media(hover:hover){.shorow:hover{background:rgba(255,255,255,.04)}}
+.shorow-main{flex:0 1 46%;min-width:0;display:grid;gap:1px}
+.shorow-name{font-size:16px;color:var(--gold2);overflow-wrap:anywhere}
+.shorow .score{flex:none;font-size:13px;color:var(--muted);min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+.mapchu{border-bottom:1px solid rgba(255,255,255,.07)}
+.mapchu:last-of-type{border-bottom:none}
+.mapchu summary{cursor:pointer;list-style:none;min-height:44px}
+.mapchu summary::-webkit-details-marker{display:none}
+.mapchu summary .maprow{border-bottom:none}
+.mapchu summary .name::before{content:"▸ ";color:var(--gold)}
+.mapchu[open] summary .name::before{content:"▾ "}
+.maprow-sho{margin-left:22px;padding:7px 2px}
+.maprow-sho .name{font-size:13.5px;color:var(--muted)}
+.msg{scroll-margin-top:130px}
+@media(max-width:560px){
+  .shorow{gap:10px}.shorow-main{flex-basis:42%}
+  .maprow-sho{margin-left:12px}
+}
+.maprow .name .small{display:block;margin-top:1px}
+@media(max-width:560px){.maprow .barwrap{min-width:44px}}

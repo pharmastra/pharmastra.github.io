@@ -102,14 +102,30 @@ function msgPartnerHtml(html,expr){
 function msgUser(text){
   return '<div class="msg user-msg"><div class="bubble user-bubble"><p>'+esc(text)+'</p></div></div>';
 }
+let chatScrollBatch=null;
 function appendChat(html){
   const chat=$('#chat');if(!chat)return;
   const before=chat.children.length;
   chat.insertAdjacentHTML('beforeend',html);
   const added=[...chat.children].slice(before);
   added.forEach((el,i)=>{el.classList.add('enter');el.style.animationDelay=(i*90)+'ms';});
-  const last=chat.lastElementChild;
-  if(last)last.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(!added.length||before===0)return;
+  /* 同じ操作で続けて出た吹き出しはまとめて扱い、最後の吹き出しの下端が
+     画面に入る分だけ、少しだけ滑らかに送る。下部へ一気に飛ばさない。 */
+  if(chatScrollBatch){chatScrollBatch.last=added[added.length-1];return;}
+  chatScrollBatch={last:added[added.length-1]};
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const el=chatScrollBatch&&chatScrollBatch.last;chatScrollBatch=null;
+    if(!el||!el.isConnected)return;
+    const bar=document.querySelector('.topbar');
+    const viewTop=(bar?bar.offsetHeight:0)+10;
+    const r=el.getBoundingClientRect();
+    if(r.bottom<=window.innerHeight-14)return;
+    let delta=r.bottom-(window.innerHeight-14);
+    if(r.height>window.innerHeight-viewTop-24)delta=r.top-viewTop;
+    delta=Math.min(delta,window.innerHeight*0.45);
+    if(delta>4)window.scrollBy({top:delta,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }));
 }
 
 /* ---------- 対話相手（作品タグ→人物） ---------- */
@@ -149,7 +165,7 @@ async function getSubject(slug){
   const flat=[];let idx=0;
   d.chu.forEach(c=>c.sho.forEach(s=>s.t.forEach(t=>{
     const f=fmap[normName(t[0])]||null;
-    flat.push({key:slug+':'+(idx++),slug,subject:d.subject,chu:c.name,sho:s.name,haikei:s.h,name:t[0],star:!!t[1],def:t[2],kaizo:t[3],
+    flat.push({key:slug+':'+(idx++),slug,subject:d.subject,chu:c.name,sho:s.name.split(' ― ')[0],shoFull:s.name,haikei:s.h,name:t[0],star:!!t[1],def:t[2],kaizo:t[3],
       fuku:f,marks:f?f.m:'',short:f?f.s:'',fpage:f?f.p:''});
   })));
   d.flat=flat;d.slug=slug;cache[slug]=d;return d;
@@ -177,7 +193,7 @@ function etymology(t){
   if(!parts.length)parts.push('名前そのものが意味を圧縮している。「'+base+'」を一字ずつほどいて、定義のどの言葉に対応するか確かめる。');
   return parts.join('');
 }
-function siblings(t,pool){return pool.filter(x=>x.sho===t.sho&&x.key!==t.key);}
+function siblings(t,pool){return pool.filter(x=>(x.shoFull||x.sho)===(t.shoFull||t.sho)&&x.key!==t.key);}
 function marksLabel(t){
   if(!t.marks)return'';
   const m=[];
@@ -251,23 +267,39 @@ async function subjectHome(slug){
   setNav('home');
   const d=await getSubject(slug);
   const diag=state.diag[slug];
-  app.innerHTML='<h1>'+esc(d.subject)+'</h1><p class="lead">用語 '+d.count.toLocaleString()+' 語。'+(diag?'診断は済んでいます。続きから鍛えられます。':'まず診断で5問だけ確かめます。技能地図は上のタブからいつでも見られます。')+'</p>'
+  const diagDone=Object.keys(state.diag).filter(k=>k.startsWith(slug+'|')).length;
+  app.innerHTML='<h1>'+esc(d.subject)+'</h1><p class="lead">用語 '+d.count.toLocaleString()+' 語。診断は小項目ごとに5問です。'+(diagDone?'診断済みの小項目は '+diagDone+' 件です。':'')+'</p>'
     +'<div class="panel"><div class="btnrow">'
-    +(diag?'<button class="btn primary" id="trainBtn">問いかけで鍛える</button><button class="btn" id="diagBtn">診断をやり直す</button>'
-          :'<button class="btn primary" id="diagBtn">診断を始める（5問）</button>')
+    +'<button class="btn primary" id="diagBtn">小項目を選んで診断する</button>'
+    +(diag||diagDone?'<button class="btn" id="trainBtn">問いかけで鍛える</button>':'')
     +(()=>{const g=gradReady(d);return g.ready?'<button class="btn" id="finalBtn">卒業試験（10問）</button>'
       :'<button class="btn" id="finalBtn" disabled title="全部の中項目がレベル4以上で、抜き打ち復習に通ると開きます">卒業試験（'+[g.rest.length?'あと'+g.rest.length+'項目がレベル4未満':'',g.spot?'':'抜き打ち復習が未合格'].filter(Boolean).join('・')+'）</button>';})()
     +'<button class="btn" id="spotBtn">抜き打ち復習'+(state.spot&&state.spot[slug]&&state.spot[slug].passedAt?'（合格済み）':'')+'</button></div></div>'
     +mapHtml(d)
     +'<div class="btnrow"><button class="btn ghost" id="backBtn">科目へ戻る</button></div>';
   const tb=$('#trainBtn');if(tb)tb.onclick=()=>trainSession(slug);
-  $('#diagBtn').onclick=()=>diagSession(slug);
+  $('#diagBtn').onclick=()=>diagPicker(slug);
   $('#finalBtn').onclick=()=>finalSession(slug);
   $('#spotBtn').onclick=()=>spotScreen(slug);
   $('#backBtn').onclick=home;
   window.scrollTo(0,0);
 }
 
+function shoGroups(d){
+  const groups=[];const seen={};
+  for(const t of d.flat){
+    if(t.chu==='やまかけのみ')continue;
+    const id=t.chu+'|'+t.sho;
+    if(!seen[id]){seen[id]={chu:t.chu,sho:t.sho,terms:[]};groups.push(seen[id]);}
+    seen[id].terms.push(t);
+  }
+  return groups;
+}
+function termStats(ts){
+  const att=ts.filter(t=>{const st=state.terms[t.key];return st&&(st.ok+st.ng)>0;});
+  const avg=att.length?att.reduce((a,t)=>a+(state.terms[t.key].lv||0),0)/att.length:0;
+  return{n:ts.length,att:att.length,lv:Math.round(avg*10)/10};
+}
 function chuStats(d,chuName){
   const ts=d.flat.filter(t=>t.chu===chuName);
   const att=ts.filter(t=>{const st=state.terms[t.key];return st&&(st.ok+st.ng)>0;});
@@ -284,17 +316,23 @@ function gradReady(d){
   const spot=spotPassed(d.slug);
   return{ready:rest.length===0&&spot,rest,parts,spot};
 }
-function mapHtml(d){
+function mapHtml(d,openChu){
+  const groups=shoGroups(d);
+  const row=(name,cs,cls)=>'<div class="maprow '+(cls||'')+'"><span class="name">'+esc(name)+'<span class="small">　'+cs.n+'語中 '+cs.att+'語確認</span></span><span class="barwrap"><span class="bar" style="display:block;width:'+(cs.lv/5*100)+'%"></span></span><span class="score">'+cs.lv.toFixed(1)+' / 5</span></div>';
   return '<h2>技能地図　'+esc(d.subject)+'</h2><div class="panel">'
-    +d.chu.map(c=>{const lv=chuLevel(d,c.name);const n=d.flat.filter(t=>t.chu===c.name).length;
+    +d.chu.filter(c=>c.name!=='やまかけのみ').map(c=>{
       const cs=chuStats(d,c.name);
-      return '<div class="maprow"><span class="name">'+esc(c.name)+'<span class="small">　'+n+'語中 '+cs.att+'語確認</span></span><span class="barwrap"><span class="bar" style="display:block;width:'+(lv/5*100)+'%"></span></span><span class="score">'+lv.toFixed(1)+' / 5</span></div>';}).join('')
-    +'<p class="small">レベル4は一人でできる、5は人に教えられる目安です。レベルは、別の日の思い出しを含む独立した確認を2回通って初めて上がります。復習で外せば下がります。</p></div>';
+      const shos=groups.filter(g=>g.chu===c.name);
+      return '<details class="mapchu"'+(openChu===c.name?' open':'')+'><summary>'+row(c.name.replace(/^中項目\S+\s/,''),cs,'maprow-chu')+'</summary>'
+        +shos.map(g=>row(g.sho,termStats(g.terms),'maprow-sho')).join('')
+        +'</details>';
+    }).join('')
+    +'<p class="small">中項目を押すと、小項目ごとのレベルが見えます。レベル4は一人でできる、5は人に教えられる目安です。レベルは、別の日の思い出しを含む独立した確認を2回通って初めて上がります。復習で外せば下がります。</p></div>';
 }
 async function mapScreen(){
   setNav('map');
   const idx=await getIndex();
-  app.innerHTML='<h1>技能地図</h1><p class="lead">科目を選ぶと、中項目ごとのレベルが見えます。</p><div class="grid">'
+  app.innerHTML='<h1>技能地図</h1><p class="lead">科目を選ぶと、中項目と小項目ごとのレベルが見えます。</p><div class="grid">'
     +idx.map(s=>'<button class="card" data-slug="'+s.slug+'"><span class="subj">'+s.subject+'</span><span class="meta">用語 '+s.count.toLocaleString()+' 語</span></button>').join('')+'</div><div id="mapBox"></div>';
   app.querySelectorAll('[data-slug]').forEach(b=>b.onclick=async()=>{const d=await getSubject(b.dataset.slug);$('#mapBox').innerHTML=mapHtml(d);});
   window.scrollTo(0,0);
@@ -336,7 +374,7 @@ function makeQuestion(t,pool,type){
   if(!type)type=pick(t.short?['def2term','term2def','blank','short','short']:['def2term','term2def','blank'],1)[0];
   if(type==='blank'&&!nameVariants(t).some(v=>t.def.includes(v)))type='def2term';
   if(type==='short'&&!t.short)type='def2term';
-  const sameSho=pool.filter(x=>x.sho===t.sho&&x.key!==t.key);
+  const sameSho=pool.filter(x=>(x.shoFull||x.sho)===(t.shoFull||t.sho)&&x.key!==t.key);
   const sameChu=pool.filter(x=>x.chu===t.chu&&x.key!==t.key);
   const candPool=sameSho.length>=2?sameSho:(sameChu.length>=2?sameChu:pool.filter(x=>x.key!==t.key));
   /* 長さや言い回しで答えが透けないよう、似た長さ・似た終わり方の候補を優先する */
@@ -407,7 +445,7 @@ async function runSession(opts){
     const t=item.term;
     app.innerHTML='<div class="qmeta"><span class="tag">'+label+'</span><span>'+(pos+1)+' / '+queue.length+' 問</span>'
       +(extraTag?'<span class="tag star">'+extraTag+'</span>':'')
-      +'<span>'+esc(t.subject)+'</span>'+(t.marks?'<span class="tag star">'+esc(t.marks)+'</span>':(t.star?'<span class="tag star">★重要</span>':''))+'</div>'
+      +'<span>'+esc(t.subject)+'</span>'+(t.sho?'<span>'+esc(t.sho)+'</span>':'')+(t.marks?'<span class="tag star">'+esc(t.marks)+'</span>':(t.star?'<span class="tag star">★重要</span>':''))+'</div>'
       +'<div class="progressline"><div style="width:'+(pos/queue.length*100)+'%"></div></div>'
       +'<div class="panel"><div class="chat" id="chat"></div><div id="choiceBox"></div><div id="fb"></div>'
       +'<div class="btnrow"><button class="btn ghost" id="tellBtn">問いを絞って</button><button class="btn ghost" id="quitBtn">ここで終わる</button></div></div>';
@@ -441,7 +479,6 @@ async function runSession(opts){
       +'<div class="btnrow"><button class="btn primary" id="nextBtn">'+(pos+1>=queue.length?'結果を見る':'次の問いへ')+'</button></div>';
     const tb=$('#tellBtn');if(tb)tb.disabled=true;
     $('#nextBtn').onclick=()=>{pos++;next();};
-    $('#nextBtn').scrollIntoView({behavior:'smooth',block:'nearest'});
   }
   function ask(item){
     const t=item.term;
@@ -454,7 +491,7 @@ async function runSession(opts){
       if(finished)return;finished=true;
       score+=ok&&clean?1:0;
       results.push({term:t,ok:!!(ok&&clean)});
-      if(mode!=='diag')record(t,!!(ok&&clean),{clean:!!clean,drop:!!drop});
+      record(t,!!(ok&&clean),{clean:mode!=='diag'&&!!clean,drop:!!drop});
       reveal(t,pool,ok,ok?partner().ok:partner().ng);
     }
     /* 2〜3回つまずいて初めて短い説明。その直後に別の角度から再テストする */
@@ -578,34 +615,61 @@ async function resultScreen(title,score,total,results,slug,session){
   window.scrollTo(0,0);
 }
 
-async function diagSession(slug){
+async function diagPicker(slug){
+  setNav('home');
   const d=await getSubject(slug);
-  /* 診断は易しい順に3〜5問。印のある短い用語から、印のない長い用語へ */
+  const groups=shoGroups(d);
+  let lastChu='',rows='';
+  groups.forEach((g,i)=>{
+    if(g.chu!==lastChu){rows+='<h3 class="termgroup">'+esc(g.chu.replace(/^中項目\S+\s/,''))+'</h3>';lastChu=g.chu;}
+    const cs=termStats(g.terms);
+    const done=state.diag[slug+'|'+g.chu+'|'+g.sho];
+    rows+='<button class="shorow" data-diag="'+i+'"><span class="shorow-main"><span class="shorow-name">'+esc(g.sho)+'</span>'
+      +'<span class="small">'+g.terms.length+'語中 '+cs.att+'語確認'+(done?'　診断 '+done.score+' / '+done.total+' 問':'')+'</span></span>'
+      +'<span class="barwrap"><span class="bar" style="display:block;width:'+(cs.lv/5*100)+'%"></span></span>'
+      +'<span class="score">'+cs.lv.toFixed(1)+' / 5</span></button>';
+  });
+  app.innerHTML='<h1>'+esc(d.subject)+'の診断</h1><p class="lead">中項目の中から小項目を選んでください。選んだ小項目から、易しい順に5問出します。</p>'
+    +'<div class="panel">'+rows+'</div>'
+    +'<div class="btnrow"><button class="btn ghost" id="backBtn">科目の画面へ戻る</button></div>';
+  app.querySelectorAll('[data-diag]').forEach(b=>b.onclick=()=>diagSession(slug,groups[+b.dataset.diag]));
+  $('#backBtn').onclick=()=>subjectHome(slug);
+  window.scrollTo(0,0);
+}
+async function diagSession(slug,group){
+  const d=await getSubject(slug);
+  if(!group){diagPicker(slug);return;}
+  /* 診断は選んだ小項目から、易しい順に3〜5問。印のある短い用語から、印のない長い用語へ */
   const diff=t=>(t.star||t.marks?0:2)+(t.def.length>60?1:0)+(t.name.length>8?1:0);
-  const sorted=[...d.flat].sort((a,b)=>diff(a)-diff(b));
-  const band=(lo,hi,n)=>pick(sorted.slice(Math.floor(sorted.length*lo),Math.floor(sorted.length*hi)),n);
-  const chosen=[...band(0,0.3,2),...band(0.3,0.7,2),...band(0.7,1,1)]
-    .filter((t,i,a)=>a.indexOf(t)===i).sort((a,b)=>diff(a)-diff(b));
-  const queue=chosen.map(t=>makeQuestion(t,d.flat));
+  const sorted=[...group.terms].sort((a,b)=>diff(a)-diff(b));
+  const n=Math.min(5,sorted.length);
+  const chosen=[];
+  for(let i=0;i<n;i++)chosen.push(sorted[Math.floor(i*sorted.length/n)]);
+  const queue=[...new Set(chosen)].map(t=>makeQuestion(t,d.flat));
   runSession({title:'診断',queue,pool:d.flat,mode:'diag',slug,onDone:async(score,results,session)=>{
+    state.diag[slug+'|'+group.chu+'|'+group.sho]={score,total:queue.length,at:Date.now()};
     state.diag[slug]={score,at:Date.now()};save();
     await getMei();
     app.innerHTML='<h1>診断の結果</h1><div class="panel"><div class="chat">'
       +msgPartner(vline('result',{score,total:queue.length})+' '+vline('close'),'smile')+'</div>'
+      +'<p class="center small">'+esc(d.subject)+'　'+esc(group.chu.replace(/^中項目\S+\s/,''))+'　'+esc(group.sho)+'</p>'
       +'</div>'
-      +mapHtml(d)
-      +'<div class="btnrow"><button class="btn primary" id="trainBtn">問いかけで鍛える</button><button class="btn ghost" id="homeBtn">科目へ戻る</button></div>';
-    $('#trainBtn').onclick=()=>trainSession(slug);
+      +mapHtml(d,group.chu)
+      +'<div class="btnrow"><button class="btn primary" id="trainBtn">この小項目で鍛える</button><button class="btn" id="pickerBtn">別の小項目を診断する</button><button class="btn ghost" id="homeBtn">科目へ戻る</button></div>';
+    $('#trainBtn').onclick=()=>trainSession(slug,group);
+    $('#pickerBtn').onclick=()=>diagPicker(slug);
     $('#homeBtn').onclick=home;
+    window.scrollTo(0,0);
   }});
 }
-async function trainSession(slug){
+async function trainSession(slug,group){
   const d=await getSubject(slug);
+  const base=group?group.terms:d.flat;
   const now=Date.now();
-  const due=d.flat.filter(t=>{const s=state.terms[t.key];return s&&s.due&&s.due<=now&&(s.ok+s.ng)>0;});
-  const weak=d.flat.filter(t=>{const s=state.terms[t.key];return s&&s.ng>s.ok;});
-  const fresh=d.flat.filter(t=>!state.terms[t.key]||(state.terms[t.key].ok+state.terms[t.key].ng)===0);
-  const rest=d.flat.filter(t=>!due.includes(t)&&!weak.includes(t)&&!fresh.includes(t));
+  const due=base.filter(t=>{const s=state.terms[t.key];return s&&s.due&&s.due<=now&&(s.ok+s.ng)>0;});
+  const weak=base.filter(t=>{const s=state.terms[t.key];return s&&s.ng>s.ok;});
+  const fresh=base.filter(t=>!state.terms[t.key]||(state.terms[t.key].ok+state.terms[t.key].ng)===0);
+  const rest=base.filter(t=>!due.includes(t)&&!weak.includes(t)&&!fresh.includes(t));
   const freshMarked=fresh.filter(t=>t.marks.includes('や')||t.marks.includes('ア'));
   const chosen=[...pick(due,3),...pick(weak,3),...pick(freshMarked,2),...pick(fresh,3),...pick(rest,10)]
     .filter((t,i,a)=>a.indexOf(t)===i).slice(0,10);
