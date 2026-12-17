@@ -623,7 +623,7 @@
       <button type="button" data-nav="archive" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">解。 — ① 問。 ② 正。 ③ 書。</button>
       <div class="pt-1 pb-0.5 px-3 text-[10px] font-cinzel tracking-[0.26em] text-amber-400/75">聴話</div>
       <button type="button" data-nav="kiku" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">聴。 — ① 声。 ② 詩。</button>
-      <button type="button" data-nav="yomi" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">話。 — ① 単。 ② 説。</button>
+      <button type="button" data-nav="yomi" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">話。 — ① 例。 ② 説。</button>
       <button type="button" data-nav="trial" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10">遊。 — ① 試。 ② 域。 ③ 型。</button>
       <div class="pt-1 pb-0.5 px-3 text-[10px] font-cinzel tracking-[0.26em] text-amber-400/75">CHRONICLE</div>
       <button type="button" data-nav="chronicle" class="w-full text-left px-3 py-2 rounded text-sm tracking-[0.14em] text-[#ede6d6] hover:bg-amber-500/10">CHRONICLE — 星図・科目別正答率</button>
@@ -962,7 +962,7 @@
           <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">SIX PILLARS</p>
           <h2 class="font-mincho text-2xl sm:text-3xl tracking-[0.22em] text-[#f5efe2] mt-2">六つの柱<span class="block mt-1">基・読・解・聴・話・遊</span></h2>
           <p class="text-xs sm:text-sm text-[#aba290] mt-3 max-w-2xl mx-auto leading-relaxed">
-            基。は① 幹。② 型。、読。は① 描。② 語。、解。は① 問。② 正。③ 書。、聴。は① 声。② 詩。、話。は① 単。② 説。、遊。は① 試。② 域。③ 型。です。六つの柱と14の棚を、ひとつの天球書庫に束ねました。
+            基。は① 幹。② 型。、読。は① 描。② 語。、解。は① 問。② 正。③ 書。、聴。は① 声。② 詩。、話。は① 例。② 説。、遊。は① 試。② 域。③ 型。です。六つの柱と14の棚を、ひとつの天球書庫に束ねました。
           </p>
           <div class="w-24 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent mx-auto mt-4"></div>
         </div>
@@ -1008,7 +1008,7 @@
             </div>
             <h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">音読例文・空・雨・傘</h3>
             <p class="text-xs text-amber-200/85 font-mincho mt-1">「話して、芯を掴む。」</p>
-            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">① 単。― D（Duo）の意志 ― の全962文と重点884文、② 説。空・雨・傘40話で説明の練習ができます。基本書962例示は準備中です。</p>
+            <p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">① 例。― D（Duo）の意志 ― の全962文と重点884文、② 説。空・雨・傘40話で説明の練習ができます。基本書962例示は準備中です。</p>
           </button>
         <p class="text-[11px] font-cinzel tracking-[0.26em] text-amber-300/85 mt-6 mb-3">遊。 — ゲームで定着</p>
         <div class="grid grid-cols-1 gap-4">
@@ -1826,7 +1826,7 @@
     <!-- Footer -->
     <footer class="relative z-10 border-t border-amber-500/15 py-10 px-4 text-center text-[11px] text-[#aba290]/80 space-y-2 pb-20 sm:pb-10">
       <p class="font-mincho text-sm tracking-[0.3em] text-[#f2d784]">薬。— 知の軌道について —</p>
-      <p>基。（① 幹。② 型。）　読。（① 描。② 語。）　解。（① 問。② 正。③ 書。）　聴。（① 声。② 詩。）　話。（① 単。② 説。）　遊。（① 試。② 域。③ 型。）</p>
+      <p>基。（① 幹。② 型。）　読。（① 描。② 語。）　解。（① 問。② 正。③ 書。）　聴。（① 声。② 詩。）　話。（① 例。② 説。）　遊。（① 試。② 域。③ 型。）</p>
     </footer>
   </main>
 
@@ -5060,7 +5060,7 @@ function _bct2(it) {
           { nav: 'manga', kanji: '読。', label: '① 描。② 語。', val: `読了 ${yomiDone}件` },
           { nav: 'archive', kanji: '解。', label: '習得済み', val: `${souDone} / 3,450問` },
           { nav: 'kiku', kanji: '聴。', label: '空・雨・傘の聴了', val: `${kikuDone} / 40話` },
-          { nav: 'yomi', kanji: '話。', label: '単。3周完了', val: `${duoDone} / 962文` },
+          { nav: 'yomi', kanji: '話。', label: '例。3周完了', val: `${duoDone} / 962文` },
           { nav: 'trial', kanji: '遊。', label: '学習ゲーム', val: '① 試。② 域。③ 型。' }
         ];
         grid.innerHTML = cards.map((c) => `
@@ -7520,9 +7520,9 @@ function _bct2(it) {
 
       // Location Switch（推薦文の案内ごとに、遷移先名入りのボタンを出す）
       const LOC_INFO = {
-        home: { text: '自宅・車向け　移動中は聴。① 声。の音声、朝夜は話。① 単。の音読例文が合います。', actions: [
+        home: { text: '自宅・車向け　移動中は聴。① 声。の音声、朝夜は話。① 例。の音読例文が合います。', actions: [
           { label: '聴。① 声。を開く →', view: 'kiku', pillar: 'kiku', sub: 'koe' },
-          { label: '話。① 単。を開く →', view: 'yomi', pillar: 'hanashi', sub: 'tan' }
+          { label: '話。① 例。を開く →', view: 'yomi', pillar: 'hanashi', sub: 'tan' }
         ] },
         cafe: { text: 'カフェ向け　解。① 問。で赤ペン・青ペン精読、苦手な章は読。① 描。で整理できます。', actions: [
           { label: '解。① 問。を開く →', view: 'archive', pillar: 'kai', sub: 'toi' },
@@ -8023,14 +8023,14 @@ function renderSei(){
     if(i===arr.length-1) move(panels.uta,n); else move(panels.koe,n);
   });
   var shelf=el("div","orb-frame p-5 space-y-2");
-  shelf.innerHTML='<h3 class="font-mincho text-base text-[#f2d784]">★ D（Duo）の意志　962文の読み上げ</h3><p class="text-[11px] text-[#aba290] leading-relaxed">話。① 単。のDuo形式例文に対応する音声の棚です。例文は話。で読めます。</p>';
-  var btn=el("button","btn-ghost px-4 py-2 rounded-sm text-xs","話。① 単。で例文を読む"); btn.type="button";
+  shelf.innerHTML='<h3 class="font-mincho text-base text-[#f2d784]">★ D（Duo）の意志　962文の読み上げ</h3><p class="text-[11px] text-[#aba290] leading-relaxed">話。① 例。のDuo形式例文に対応する音声の棚です。例文は話。で読めます。</p>';
+  var btn=el("button","btn-ghost px-4 py-2 rounded-sm text-xs","話。① 例。で例文を読む"); btn.type="button";
   btn.addEventListener("click",function(){goView("yomi");select("hanashi","tan");});
   shelf.appendChild(btn);
   panels.koe.appendChild(shelf);
 })();
 
-/* ---------- 話。 単。／説。 ---------- */
+/* ---------- 話。 例。／説。 ---------- */
 function decorateKoe(){
   var list=document.getElementById("koe-list"); if(!list)return;
   Array.prototype.forEach.call(list.children,function(card){
@@ -8058,7 +8058,7 @@ function decorateKoe(){
   var kids=Array.prototype.slice.call(view.children);
   var header=null;
   kids.forEach(function(n){ if(!header&&n.classList&&n.classList.contains("text-center")) header=n; });
-  var panels=makeTabs("view-yomi","hanashi",[{id:"tan",label:"① 単。"},{id:"setsu",label:"② 説。"}],header);
+  var panels=makeTabs("view-yomi","hanashi",[{id:"tan",label:"① 例。"},{id:"setsu",label:"② 説。"}],header);
   kids.forEach(function(n){
     if(n===header)return;
     if(n.classList&&(n.classList.contains("kai-tabbar"))) {n.classList.add("hidden");return;}
@@ -8078,9 +8078,9 @@ function decorateKoe(){
     if(n.id==="yomi-panel-ronten") return; /* 解。正。へ移動済み */
     move(panels.tan,n);
   });
-  /* 単。Duo枠 */
+  /* 例。Duo枠 */
   var duo=el("div","orb-frame p-5 sm:p-6 space-y-4");
-  duo.innerHTML='<div class="text-center"><p class="text-[11px] tracking-[0.3em] text-amber-400/85">D（Duo）の意志</p><h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] mt-1">単。　Duo形式の単語帳</h3><p class="text-xs text-[#aba290] mt-1.5">大項目1〜21・全962文。オレンジの文字を赤シートで伏せて、声に出して覚えます。</p></div>';
+  duo.innerHTML='<div class="text-center"><p class="text-[11px] tracking-[0.3em] text-amber-400/85">D（Duo）の意志</p><h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] mt-1">例。　Duo形式の例文集</h3><p class="text-xs text-[#aba290] mt-1.5">大項目1〜21・全962文。オレンジの文字を赤シートで伏せて、声に出して覚えます。</p></div>';
   var chips=el("div","flex flex-wrap justify-center gap-1.5");
   for(var i=1;i<=21;i++){
     var c=el("span","px-2.5 py-1 rounded-full border border-amber-500/30 bg-[#0b1022]/90 text-[11px] text-amber-200","大項目"+i);
@@ -8199,6 +8199,6 @@ document.addEventListener("click",function(ev){
 })();
 })();
 </script>
-<script src="js/yaku6.js?v=20261217r"></script>
+<script src="js/yaku6.js?v=20261217s"></script>
 </body>
 </html>

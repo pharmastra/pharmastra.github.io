@@ -178,7 +178,7 @@ function jumpSet(no,except){
   var L=linkOf(no);
   if(except!=="miki")wrap.appendChild(jumpBtn("幹。",function(){gotoMiki(no);}));
   if(except!=="zou")wrap.appendChild(jumpBtn("図解",function(){gotoZou(no);},!zouImages(no).length));
-  if(except!=="tan")wrap.appendChild(jumpBtn("単。",function(){gotoTan(no);}));
+  if(except!=="tan")wrap.appendChild(jumpBtn("例。",function(){gotoTan(no);}));
   if(except!=="koe")wrap.appendChild(jumpBtn("声。",function(){gotoKoe(no);}));
   if(except!=="setsu")wrap.appendChild(jumpBtn("説。",function(){gotoSetsu(no);}));
   return wrap;
@@ -190,7 +190,7 @@ function renderMiki(){
   var host=zuPanels.miki;host.innerHTML="";
   var head=el("div","text-center space-y-2");
   head.innerHTML='<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">幹。　出題基準マインドマップ</h3>'+
-   '<p class="text-xs text-[#aba290] leading-relaxed">例示ごとに3周チェックを付け、図解・単。声。説。へ直接移動できます。図解版はこの幹。の下部に収めています。</p>'+
+   '<p class="text-xs text-[#aba290] leading-relaxed">例示ごとに3周チェックを付け、図解・例。声。説。へ直接移動できます。図解版はこの幹。の下部に収めています。</p>'+
    '<p id="zu-progress" class="text-xs text-amber-200/90"></p>';
   host.appendChild(head);
   var book=el("a","block max-w-2xl mx-auto text-center rounded-sm border border-amber-400/50 bg-amber-500/10 px-5 py-4 hover:border-amber-300 transition");
@@ -318,7 +318,7 @@ function zouFigure(no){
     });
     if(L.zou.caption)wrap.appendChild(el("p","text-[11px] text-[#aba290]",esc(L.zou.caption)));
   }else{
-    wrap.appendChild(el("p","text-xs text-[#aba290]",'この例示の図解は <span class="badge-prep">準備中</span> です。幹。の例示文と単。の例文から先に進められます。'));
+    wrap.appendChild(el("p","text-xs text-[#aba290]",'この例示の図解は <span class="badge-prep">準備中</span> です。幹。の例示文と例。の例文から先に進められます。'));
   }
   wrap.appendChild(jumpSet(no,"zou"));
   return wrap;
@@ -419,7 +419,7 @@ function renderChika(){
   });
 }
 
-/* ---------- 話。① 単。962文 ---------- */
+/* ---------- 話。① 例。962文 ---------- */
 function duoSentenceHtml(it){
   var text=it.text||it.kana||"";
   var kws=(it.keywords||[]).slice().sort(function(a,b){return b.length-a.length;});
@@ -443,10 +443,10 @@ function duoSentenceHtml(it){
 function renderTan(){
   var panel=document.getElementById("subpanel-hanashi-tan");if(!panel||!DATA.duo)return;
   var frame=null;
-  $$(".orb-frame",panel).forEach(function(f){if(f.textContent.indexOf("Duo形式の単語帳")>=0)frame=f;});
+  $$(".orb-frame",panel).forEach(function(f){if(f.textContent.indexOf("Duo形式の例文集")>=0)frame=f;});
   if(!frame)return;
   var h=frame.querySelector("h3");
-  if(h)h.textContent="単。― D（Duo）の意志 ―";
+  if(h)h.textContent="例。― D（Duo）の意志 ―";
   $$("span",frame).forEach(function(s){if(/^大項目\d+$/.test(s.textContent.trim()))s.remove();});
   var old=document.getElementById("duo962-wrap");if(old)old.remove();
   var wrap=el("div","space-y-3 text-left");wrap.id="duo962-wrap";
@@ -539,7 +539,7 @@ function renderKoeShelf(){
   if(!shelf){shelf=el("div","orb-frame p-5 space-y-3");panel.appendChild(shelf);}
   shelf.id="duo-audio-shelf";shelf.innerHTML="";panel.prepend(shelf);
   shelf.appendChild(el("p","font-cinzel text-[10px] tracking-[0.3em] text-amber-400/85","DUO 962 — READ ALOUD"));shelf.appendChild(el("h3","font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]","★ D（Duo）の意志　962文の読み上げ"));
-  shelf.appendChild(el("p","text-[11px] text-[#aba290] leading-relaxed","話。① 単。の962文を大項目1〜21に分けて読み上げた音声です。青山龍星・四国めたん各21トラック。話者と再生速度を選んで、連続再生できます。"));
+  shelf.appendChild(el("p","text-[11px] text-[#aba290] leading-relaxed","話。① 例。の962文を大項目1〜21に分けて読み上げた音声です。青山龍星・四国めたん各21トラック。話者と再生速度を選んで、連続再生できます。"));
   var tools=el("div","flex flex-wrap gap-2 items-center");
   [["ryusei","青山龍星"],["metan","四国めたん"]].forEach(function(v){
     var b=el("button","tag-chip"+(duoVoice===v[0]?" on":""),v[1]);b.type="button";b.dataset.voice=v[0];
@@ -560,7 +560,7 @@ function renderKoeShelf(){
   var cont=el("input");cont.type="checkbox";cont.id="duo-continuous";cont.checked=true;
   contLabel.appendChild(cont);contLabel.appendChild(document.createTextNode("連続再生"));
   tools.appendChild(contLabel);
-  var toTan=jumpBtn("話。① 単。で例文を読む",function(){goView("yomi");selectSub("hanashi","tan");});
+  var toTan=jumpBtn("話。① 例。で例文を読む",function(){goView("yomi");selectSub("hanashi","tan");});
   tools.appendChild(toTan);
   shelf.appendChild(tools);
   shelf.appendChild(el("p","text-xs text-amber-200/90"));shelf.lastChild.id="duo-now";
@@ -758,7 +758,7 @@ function renderTopSummary(){
   panel.appendChild(el("div","text-center space-y-1",
     '<p class="text-[11px] tracking-[0.34em] text-amber-400/85">全体進捗</p>'+
     '<h2 class="font-mincho text-xl sm:text-2xl tracking-[0.2em] text-[#f5efe2]">今いる場所</h2>'));
-  summaryEls={zu:barRow("基。幹。　出題基準962例示"),q:barRow("解。問。　過去問3,450問"),duo:barRow("話。単。　DUO例文962文")};
+  summaryEls={zu:barRow("基。幹。　出題基準962例示"),q:barRow("解。問。　過去問3,450問"),duo:barRow("話。例。　DUO例文962文")};
   panel.appendChild(summaryEls.zu);panel.appendChild(summaryEls.q);panel.appendChild(summaryEls.duo);
   var shortcuts=el("div","grid grid-cols-3 sm:grid-cols-6 gap-2");
   [["zu","基。"],["manga","読。"],["archive","解。"],["kiku","聴。"],["yomi","話。"],["trial","遊。"]].forEach(function(s){
@@ -783,7 +783,7 @@ function addZuPillarCard(){
     '<span class="text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">21大項目・962例示</span></div>'+
     '<h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">幹。出題基準と図解・型。アプローチ</h3>'+
     '<p class="text-xs text-amber-200/85 font-mincho mt-1">「幹から、すべての教材へ。」</p>'+
-    '<p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">① 幹。出題基準マインドマップと図解版、② 型。アプローチシリーズ。例示番号で単。声。説。へ渡れます。</p>';
+    '<p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">① 幹。出題基準マインドマップと図解版、② 型。アプローチシリーズ。例示番号で例。声。説。へ渡れます。</p>';
   grid.insertBefore(card,grid.firstChild);
 }
 
