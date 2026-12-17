@@ -12,6 +12,28 @@ function save(){localStorage.setItem('kaizodo_v1',JSON.stringify(state));}
 function tstate(key){return state.terms[key]||(state.terms[key]={lv:0,ok:0,ng:0,due:0,last:0});}
 function partner(){return CHARS.find(c=>c.work+'/'+c.id===state.partner)||CHARS[0];}
 function voice(){return VOICES[partner().voice]||VOICES.polite_m;}
+/* ---------- 舞台の背景（作品ごとに20枚、相手ごとに固定） ---------- */
+let sceneFront=0,sceneUrl='';
+function sceneIndex(seed){let h=0;for(const ch of String(seed))h=(h*31+ch.codePointAt(0))>>>0;return h%20+1;}
+function applyScene(work){
+  const p=partner();
+  const w=work||p.work;
+  const n=work?sceneIndex(w):sceneIndex(p.work+'/'+p.id);
+  const url='assets/bg/'+w+'_'+String(n).padStart(2,'0')+'.webp?v=20261217f';
+  if(url===sceneUrl)return;
+  sceneUrl=url;
+  const img=new Image();
+  img.onload=()=>{
+    if(sceneUrl!==url)return;
+    const layers=[$('#sceneA'),$('#sceneB')];
+    const next=layers[1-sceneFront],cur=layers[sceneFront];
+    next.style.backgroundImage='url("'+url+'")';
+    next.classList.add('on');cur.classList.remove('on');
+    sceneFront=1-sceneFront;
+  };
+  img.src=url;
+}
+
 let lineSeed=0;
 function vline(stage,extra){
   const p=partner(),v=voice();
@@ -102,6 +124,7 @@ function partnerScreen(tab){
   setNav('');
   const cur=partner();
   const work=tab||cur.work;
+  applyScene(work);
   app.innerHTML='<h1>対話相手を選ぶ</h1><p class="lead">まず作品を選び、次に相手を選んでください。選んだ相手と話しながら問いかけに答えます。</p>'
     +'<div class="worktabs" role="tablist">'+Object.keys(WORKS).map(w=>{
         const n=CHARS.filter(c=>c.work===w).length;
@@ -169,6 +192,7 @@ function viewsHtml(t,pool){
 /* ---------- ホーム ---------- */
 async function home(){
   setNav('home');
+  applyScene();
   const idx=await getIndex();
   await getMei();
   const now=Date.now();
@@ -498,4 +522,5 @@ async function browse(){
   });
   window.scrollTo(0,0);
 }
+applyScene();
 home();
