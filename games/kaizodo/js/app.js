@@ -89,7 +89,10 @@ function msgUser(text){
 }
 function appendChat(html){
   const chat=$('#chat');if(!chat)return;
+  const before=chat.children.length;
   chat.insertAdjacentHTML('beforeend',html);
+  const added=[...chat.children].slice(before);
+  added.forEach((el,i)=>{el.classList.add('enter');el.style.animationDelay=(i*90)+'ms';});
   const last=chat.lastElementChild;
   if(last)last.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -105,7 +108,7 @@ function partnerScreen(tab){
         return '<button class="worktab'+(w===work?' on':'')+'" data-work="'+w+'" role="tab" aria-selected="'+(w===work)+'">'+esc(WORKS[w])+'<span class="small">　'+n+'名</span></button>';
       }).join('')+'</div>'
     +'<div class="chargrid">'
-    +CHARS.filter(c=>c.work===work).map(c=>'<button class="charcard'+(c===cur?' on':'')+'" data-p="'+c.work+'/'+c.id+'"><img src="'+c.img('normal')+'" alt="" loading="lazy"><span>'+esc(c.name)+'</span><span class="small">'+esc(c.trait)+'</span></button>').join('')
+    +CHARS.filter(c=>c.work===work).map((c,i)=>'<button class="charcard'+(c===cur?' on':'')+'" style="animation-delay:'+Math.min(i,18)*28+'ms" data-p="'+c.work+'/'+c.id+'"><img src="'+c.img('normal')+'" alt="" loading="lazy"><span>'+esc(c.name)+'</span><span class="small">'+esc(c.trait)+'</span></button>').join('')
     +'</div>'
     +'<div class="btnrow"><button class="btn ghost" id="backBtn">戻る</button></div>';
   app.querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>partnerScreen(b.dataset.work));
