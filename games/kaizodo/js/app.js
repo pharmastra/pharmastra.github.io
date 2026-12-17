@@ -221,7 +221,7 @@ async function home(){
   const totNg=Object.values(state.terms).reduce((a,x)=>a+x.ng,0);
   const rate=(totOk+totNg)?Math.round(totOk/(totOk+totNg)*100):null;
   const p=partner();
-  app.innerHTML='<h1>対話の解像度 ― Socratic Method ―</h1><p class="lead">答えを先に読むのではなく、相手と話しながら問いかけに答えて、用語の解像度を上げます。間違えたら答えは言わず、問いを狭めます。正解したら反対側から突きます。</p>'
+  app.innerHTML='<h1>対話の解像度 ― Socratic Method ―</h1><p class="lead">先生は答えを言いません。質問は1回に1つ。間違えたら問いが狭くなり、正解しても反対側から揺さぶられます。レベルは別の日の思い出しを含む確認を2回通って初めて上がり、抜き打ちの復習で外せば下がります。</p>'
     +'<div class="panel"><div class="chat">'+msgPartner(vline('greet'))+'</div>'
     +'<div class="btnrow"><button class="btn" id="partnerBtn">対話相手を変える</button></div></div>'
     +'<div class="panel stats"><div><b>'+learned.toLocaleString()+'</b><span>学習した用語</span></div><div><b>'+grad.toLocaleString()+'</b><span>レベル4以上</span></div><div><b>'+(rate===null?'―':rate+'%')+'</b><span>正答率</span></div><div><b>'+due.toLocaleString()+'</b><span>復習の時期</span></div></div>'
@@ -257,7 +257,8 @@ async function subjectHome(slug){
     +'<div class="panel"><div class="btnrow">'
     +(diag?'<button class="btn primary" id="trainBtn">問いかけで鍛える</button><button class="btn" id="diagBtn">診断をやり直す</button>'
           :'<button class="btn primary" id="diagBtn">診断を始める（5問）</button>')
-    +'<button class="btn" id="finalBtn">最終試験（10問）</button></div></div>'
+    +(()=>{const g=gradReady(d);return g.ready?'<button class="btn" id="finalBtn">卒業試験（10問）</button>'
+      :'<button class="btn" id="finalBtn" disabled title="全部の中項目がレベル4以上になると開きます">卒業試験（あと'+g.rest.length+'項目がレベル4未満）</button>';})()+'</div></div>'
     +mapHtml(d)
     +'<div class="btnrow"><button class="btn ghost" id="backBtn">科目へ戻る</button></div>';
   const tb=$('#trainBtn');if(tb)tb.onclick=()=>trainSession(slug);
@@ -267,17 +268,25 @@ async function subjectHome(slug){
   window.scrollTo(0,0);
 }
 
-function chuLevel(d,chuName){
+function chuStats(d,chuName){
   const ts=d.flat.filter(t=>t.chu===chuName);
-  if(!ts.length)return 0;
-  const avg=ts.reduce((a,t)=>a+(state.terms[t.key]?.lv||0),0)/ts.length;
-  return Math.round(avg*10)/10;
+  const att=ts.filter(t=>{const st=state.terms[t.key];return st&&(st.ok+st.ng)>0;});
+  const avg=att.length?att.reduce((a,t)=>a+(state.terms[t.key].lv||0),0)/att.length:0;
+  return{n:ts.length,att:att.length,lv:Math.round(avg*10)/10};
+}
+function chuLevel(d,chuName){return chuStats(d,chuName).lv;}
+/* 卒業試験は、全部の中項目がレベル4以上になってから */
+function gradReady(d){
+  const parts=d.chu.map(c=>({name:c.name,...chuStats(d,c.name)})).filter(x=>x.n>=5);
+  const rest=parts.filter(x=>x.att<3||x.lv<4);
+  return{ready:rest.length===0,rest,parts};
 }
 function mapHtml(d){
   return '<h2>技能地図　'+esc(d.subject)+'</h2><div class="panel">'
     +d.chu.map(c=>{const lv=chuLevel(d,c.name);const n=d.flat.filter(t=>t.chu===c.name).length;
-      return '<div class="maprow"><span class="name">'+esc(c.name)+'<span class="small">　'+n+'語</span></span><span class="barwrap"><span class="bar" style="display:block;width:'+(lv/5*100)+'%"></span></span><span class="score">'+lv.toFixed(1)+' / 5</span></div>';}).join('')
-    +'<p class="small">レベル4は一人で解ける、5は対比や境界まで説明できる目安です。間隔復習で落ちたら下がります。</p></div>';
+      const cs=chuStats(d,c.name);
+      return '<div class="maprow"><span class="name">'+esc(c.name)+'<span class="small">　'+n+'語中 '+cs.att+'語確認</span></span><span class="barwrap"><span class="bar" style="display:block;width:'+(lv/5*100)+'%"></span></span><span class="score">'+lv.toFixed(1)+' / 5</span></div>';}).join('')
+    +'<p class="small">レベル4は一人でできる、5は人に教えられる目安です。レベルは、別の日の思い出しを含む独立した確認を2回通って初めて上がります。抜き打ちの復習で外せば下がります。</p></div>';
 }
 async function mapScreen(){
   setNav('map');
@@ -325,12 +334,13 @@ function makeQuestion(t,pool,type){
   }
   return{term:t,pool,type,body,choices};
 }
+/* 答えは出さず、矛盾に気づくための狭い問いだけを返す */
 function hintsFor(t,pool){
-  const h=splitHaikei(t.haikei);const sib=siblings(t,pool);
+  const sib=siblings(t,pool);
   return[
-    ['文脈',(t.chu||'')+'。'+(t.sho||'')+(t.marks?'（復習版の印 '+t.marks+'）':'')],
-    ['背景と因果',(h.cause||'')+(h.bg?' '+h.bg:'')],
-    ['対比',t.kaizo?t.kaizo.replace(/［[^］]+］/g,''):(sib.length?'近い用語「'+sib[0].name+'」ではない。そちらは、'+sib[0].def:'定義の主語と条件だけを読み直す。')]
+    ['文脈','この問いは「'+(t.chu||'')+'」の「'+(t.sho||'')+'」の話だよ。その中で、主語と条件に合うのはどれだろう。'],
+    ['背景と因果','なぜそうなるのか、原因と結果の向きで考えてみて。逆向きになっていないかな。'],
+    ['対比',sib.length?'近い用語「'+sib[0].name+'」と取り違えていないかな。そちらとの違いは、どこにあると思う。':'定義の主語と条件だけを読み直して、合わない選択肢を消してみて。']
   ];
 }
 
@@ -340,7 +350,7 @@ async function runSession(opts){
   await getMei();
   const session={quotes:0};
   let pos=0,score=0;const results=[];
-  const label=mode==='diag'?'診断':mode==='final'?'最終試験':mode==='review'?'間隔復習':'問いかけ';
+  const label=mode==='diag'?'診断':mode==='final'?'卒業試験':mode==='review'?'間隔復習':'問いかけ';
   function next(){
     if(pos>=queue.length){onDone(score,results,session);return;}
     ask(queue[pos]);
@@ -352,13 +362,28 @@ async function runSession(opts){
       +'<span>'+esc(t.subject)+'</span>'+(t.marks?'<span class="tag star">'+esc(t.marks)+'</span>':(t.star?'<span class="tag star">★重要</span>':''))+'</div>'
       +'<div class="progressline"><div style="width:'+(pos/queue.length*100)+'%"></div></div>'
       +'<div class="panel"><div class="chat" id="chat"></div><div id="choiceBox"></div><div id="fb"></div>'
-      +'<div class="btnrow"><button class="btn ghost" id="tellBtn">答えを言って</button><button class="btn ghost" id="quitBtn">ここで終わる</button></div></div>';
+      +'<div class="btnrow"><button class="btn ghost" id="tellBtn">問いを絞って</button><button class="btn ghost" id="quitBtn">ここで終わる</button></div></div>';
     window.scrollTo(0,0);
   }
-  function record(t,correct,wrongOnce){
+  /* レベルは独立した確認2回で上がる。うち1回は別の日の思い出しでなければならない。
+     同じ日に何回正解しても確認は1回分。あいまいな正解（途中で間違えた・逆向きで外した）は数えない。 */
+  function record(t,correct,opts){
+    opts=opts||{};
     const st=tstate(t.key);st.last=Date.now();
-    if(correct){st.ok++;st.lv=Math.min(5,st.lv+(wrongOnce?0:1));st.due=Date.now()+[1,3,7,7,14][Math.min(4,st.lv)]*DAY;}
-    else{st.ng++;st.lv=Math.max(0,st.lv-1);st.due=Date.now()+DAY;}
+    st.conf=st.conf||0;
+    if(correct){
+      st.ok++;
+      const today=new Date().toDateString();
+      if(opts.clean&&st.confDay!==today){
+        st.conf++;st.confDay=today;
+        if(st.conf>=2&&st.lv<5){st.lv++;st.conf=0;}
+      }
+      st.due=Date.now()+[1,3,7,7,14][Math.min(4,st.lv)]*DAY;
+    }else{
+      st.ng++;st.conf=0;st.confDay='';
+      if(opts.drop)st.lv=Math.max(0,st.lv-1);
+      st.due=Date.now()+DAY;
+    }
     save();
   }
   function reveal(t,pool,correct,reaction){
@@ -373,14 +398,46 @@ async function runSession(opts){
   function ask(item){
     const t=item.term;
     const hints=hintsFor(t,pool);
-    let hintStage=0,wrongOnce=false;
+    let hintStage=0,wrongOnce=false,finished=false;
     shell(item,'');
-    if(pos===0){
-      appendChat(msgPartner(partner().ask+'\n'+item.body));
-    }else{
-      appendChat(msgPartner(vline('next')+'\n'+item.body));
-    }
+    appendChat(msgPartner((pos===0?partner().ask:vline('next'))+'\n'+item.body));
     renderChoices(item);
+    function finish(ok,clean,drop){
+      if(finished)return;finished=true;
+      score+=ok&&clean?1:0;
+      results.push({term:t,ok:!!(ok&&clean)});
+      if(mode!=='diag')record(t,!!(ok&&clean),{clean:!!clean,drop:!!drop});
+      reveal(t,pool,ok,ok?partner().ok:partner().ng);
+    }
+    /* 2〜3回つまずいて初めて短い説明。その直後に別の角度から再テストする */
+    function explainThenRetest(){
+      appendChat(msgPartnerHtml('<p>'+esc(partner().ng)+'</p><div class="hint"><span class="hlabel">短い説明</span><p style="margin:4px 0 0">'
+        +esc('「'+t.name+'」は、'+(t.short||t.def))+'</p></div>','tense'));
+      const rev=makeQuestion(t,pool,item.type==='term2def'?'def2term':'term2def');
+      appendChat(msgPartner(vline('push')+'\n'+rev.body));
+      renderRetest(rev);
+    }
+    function renderRetest(rev){
+      let wrong=false;
+      $('#choiceBox').innerHTML='<div class="choices">'
+        +rev.choices.map((c,i)=>'<button class="choice" data-i="'+i+'">'+esc(c.text)+'</button>').join('')+'</div>';
+      $('#choiceBox').querySelectorAll('.choice').forEach(btn=>{
+        btn.onclick=()=>{
+          const c=rev.choices[+btn.dataset.i];
+          appendChat(msgUser(rev.type==='term2def'?c.text:'「'+c.text+'」だと思います。'));
+          if(c.ok){
+            btn.classList.add('right');
+            $('#choiceBox').querySelectorAll('.choice').forEach(b=>b.disabled=true);
+            finish(true,false,false);
+          }else{
+            btn.classList.add('wrong');btn.disabled=true;
+            if(wrong){finish(false,false,!!item.surprise||mode==='final');return;}
+            wrong=true;
+            appendChat(msgPartnerHtml('<p>'+esc(partner().ng+' '+vline('hint'))+'</p><div class="hint"><span class="hlabel">対比</span><p style="margin:4px 0 0">'+esc(hints[2][1])+'</p></div>','tense'));
+          }
+        };
+      });
+    }
     function renderChoices(it){
       $('#choiceBox').innerHTML='<div class="choices">'
         +it.choices.map((c,i)=>'<button class="choice" data-i="'+i+'">'+esc(c.text)+'</button>').join('')+'</div>';
@@ -391,28 +448,24 @@ async function runSession(opts){
           if(c.ok){
             btn.classList.add('right');
             $('#choiceBox').querySelectorAll('.choice').forEach(b=>b.disabled=true);
-            if(!wrongOnce&&mode!=='final'&&mode!=='diag'){
+            /* 正解しても揺さぶる。逆向きの問いを通って初めて確認になる */
+            if(mode!=='final'&&mode!=='diag'){
               const rev=makeQuestion(t,pool,it.type==='term2def'?'def2term':'term2def');
-              appendChat(msgPartner(partner().ok+' '+vline('push')+'\n'+rev.body,'smile'));
+              appendChat(msgPartner(partner().ok+' 本当に？ '+vline('push')+'\n'+rev.body,'smile'));
               renderPush(rev);
               return;
             }
-            score+=wrongOnce?0:1;results.push({term:t,ok:!wrongOnce});
-            if(mode!=='diag')record(t,!wrongOnce,wrongOnce);
-            reveal(t,pool,true,partner().ok);
+            finish(true,!wrongOnce,false);
           }else{
             btn.classList.add('wrong');btn.disabled=true;wrongOnce=true;
             if(mode==='final'||mode==='diag'){
-              results.push({term:t,ok:false});
-              if(mode==='final')record(t,false,true);
-              reveal(t,pool,false,partner().ng);return;
+              finish(false,false,mode==='final');return;
             }
             if(hintStage<hints.length){
               const h=hints[hintStage++];
               appendChat(msgPartnerHtml('<p>'+esc(partner().ng+' '+vline('hint'))+'</p><div class="hint"><span class="hlabel">'+esc(h[0])+'</span><p style="margin:4px 0 0">'+esc(h[1])+'</p></div>','tense'));
             }else{
-              results.push({term:t,ok:false});record(t,false,true);
-              reveal(t,pool,false,partner().ng);
+              explainThenRetest();
             }
           }
         };
@@ -429,26 +482,32 @@ async function runSession(opts){
           if(c.ok){
             btn.classList.add('right');
             $('#choiceBox').querySelectorAll('.choice').forEach(b=>b.disabled=true);
-            score+=wrong?0:1;results.push({term:t,ok:!wrong});record(t,!wrong,wrong);
-            reveal(t,pool,true,partner().ok);
+            finish(true,!wrong&&!wrongOnce,false);
           }else{
-            btn.classList.add('wrong');btn.disabled=true;wrong=true;
+            btn.classList.add('wrong');btn.disabled=true;
+            if(wrong){finish(false,false,!!item.surprise);return;}
+            wrong=true;
             appendChat(msgPartnerHtml('<p>'+esc(partner().ng+' '+vline('hint'))+'</p><div class="hint"><span class="hlabel">対比</span><p style="margin:4px 0 0">'+esc(hints[2][1])+'</p></div>','tense'));
           }
         };
       });
     }
+    /* 「答えを言って」でも、まず問いを狭める。説明は3回目から */
+    let tellCount=0;
     $('#tellBtn').onclick=()=>{
+      if(finished)return;
+      if(mode==='final'||mode==='diag'){finish(false,false,mode==='final');return;}
+      tellCount++;wrongOnce=true;
+      if(tellCount<=2&&hintStage<hints.length){
+        const h=hints[hintStage++];
+        appendChat(msgUser('絞ってください。'));
+        appendChat(msgPartnerHtml('<p>'+esc(vline('hint'))+'</p><div class="hint"><span class="hlabel">'+esc(h[0])+'</span><p style="margin:4px 0 0">'+esc(h[1])+'</p></div>','tense'));
+        if(tellCount===2)$('#tellBtn').textContent='答えを言って';
+        return;
+      }
       appendChat(msgUser('答えを言ってください。'));
-      results.push({term:t,ok:false});
-      if(mode!=='diag')record(t,false,true);
-      $('#choiceBox').querySelectorAll('.choice').forEach(b=>b.disabled=true);
-      appendChat(msgPartner(vline('tell',{term:t.name}),'tense'));
-      $('#fb').innerHTML=viewsHtml(t,pool)
-        +'<div class="btnrow"><button class="btn primary" id="nextBtn">'+(pos+1>=queue.length?'結果を見る':'次の問いへ')+'</button></div>';
-      const tb=$('#tellBtn');if(tb)tb.disabled=true;
-      $('#nextBtn').onclick=()=>{pos++;next();};
-      $('#nextBtn').scrollIntoView({behavior:'smooth',block:'nearest'});
+      $('#tellBtn').disabled=true;
+      explainThenRetest();
     };
     $('#quitBtn').onclick=()=>onDone(score,results,session,true);
   }
@@ -473,13 +532,18 @@ async function resultScreen(title,score,total,results,slug,session){
 
 async function diagSession(slug){
   const d=await getSubject(slug);
-  const star=d.flat.filter(t=>t.star);
-  const queue=pick(star.length>=5?star:d.flat,5).map(t=>makeQuestion(t,d.flat));
+  /* 診断は易しい順に3〜5問。印のある短い用語から、印のない長い用語へ */
+  const diff=t=>(t.star||t.marks?0:2)+(t.def.length>60?1:0)+(t.name.length>8?1:0);
+  const sorted=[...d.flat].sort((a,b)=>diff(a)-diff(b));
+  const band=(lo,hi,n)=>pick(sorted.slice(Math.floor(sorted.length*lo),Math.floor(sorted.length*hi)),n);
+  const chosen=[...band(0,0.3,2),...band(0.3,0.7,2),...band(0.7,1,1)]
+    .filter((t,i,a)=>a.indexOf(t)===i).sort((a,b)=>diff(a)-diff(b));
+  const queue=chosen.map(t=>makeQuestion(t,d.flat));
   runSession({title:'診断',queue,pool:d.flat,mode:'diag',slug,onDone:async(score,results,session)=>{
     state.diag[slug]={score,at:Date.now()};save();
     await getMei();
     app.innerHTML='<h1>診断の結果</h1><div class="panel"><div class="chat">'
-      +msgPartner(vline('result',{score,total:5})+' '+vline('close'),'smile')+'</div>'
+      +msgPartner(vline('result',{score,total:queue.length})+' '+vline('close'),'smile')+'</div>'
       +'</div>'
       +mapHtml(d)
       +'<div class="btnrow"><button class="btn primary" id="trainBtn">問いかけで鍛える</button><button class="btn ghost" id="homeBtn">科目へ戻る</button></div>';
@@ -495,18 +559,24 @@ async function trainSession(slug){
   const fresh=d.flat.filter(t=>!state.terms[t.key]||(state.terms[t.key].ok+state.terms[t.key].ng)===0);
   const rest=d.flat.filter(t=>!due.includes(t)&&!weak.includes(t)&&!fresh.includes(t));
   const freshMarked=fresh.filter(t=>t.marks.includes('や')||t.marks.includes('ア'));
-  const chosen=[...pick(due,4),...pick(weak,3),...pick(freshMarked,2),...pick(fresh,3),...pick(rest,10)].slice(0,10);
-  const queue=chosen.map(t=>makeQuestion(t,d.flat));
+  /* 抜き打ちの復習。前に終えた用語を予告なく混ぜ、外せばレベルが下がる */
+  const mastered=d.flat.filter(t=>{const st=state.terms[t.key];return st&&st.lv>=3&&!due.includes(t);});
+  const surprise=pick(mastered,2);
+  const chosen=[...pick(due,3),...pick(weak,3),...pick(freshMarked,2),...pick(fresh,3),...pick(rest,10)]
+    .filter(t=>!surprise.includes(t)).slice(0,10-surprise.length);
+  const queue=shuffle([...chosen.map(t=>makeQuestion(t,d.flat)),
+    ...surprise.map(t=>{const q=makeQuestion(t,d.flat);q.surprise=true;return q;})]);
   runSession({title:'問いかけ',queue,pool:d.flat,mode:'train',slug,onDone:(score,results,session)=>resultScreen('今回の結果',score,results.length,results,slug,session)});
 }
 async function finalSession(slug){
   const d=await getSubject(slug);
+  if(!gradReady(d).ready){subjectHome(slug);return;}
   const marked=d.flat.filter(t=>t.marks.includes('や')||t.marks.includes('ア'));
   const starred=d.flat.filter(t=>t.star||t.marks.includes('★'));
   const chosen=[...pick(marked,4),...pick(starred,6),...pick(d.flat,10)].filter((t,i,a)=>a.indexOf(t)===i).slice(0,10);
   const queue=chosen.map(t=>makeQuestion(t,d.flat));
-  runSession({title:'最終試験',queue,pool:d.flat,mode:'final',slug,onDone:(score,results,session)=>{
-    resultScreen(score>=8?'最終試験　合格':'最終試験　あと少し',score,results.length,results,slug,session);
+  runSession({title:'卒業試験',queue,pool:d.flat,mode:'final',slug,onDone:(score,results,session)=>{
+    resultScreen(score>=8?'卒業試験　合格':'卒業試験　あと少し',score,results.length,results,slug,session);
   }});
 }
 async function reviewSession(){
