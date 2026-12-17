@@ -221,12 +221,19 @@ async function home(){
   const totNg=Object.values(state.terms).reduce((a,x)=>a+x.ng,0);
   const rate=(totOk+totNg)?Math.round(totOk/(totOk+totNg)*100):null;
   const p=partner();
+  const step=(n,t,d)=>'<li class="flow-step"><span class="flow-num">'+n+'</span><span class="flow-txt"><b>'+t+'</b><span>'+d+'</span></span></li>';
   const flow='<section class="panel flow" aria-label="このアプリの進み方">'
-    +'<picture class="flow-pic">'
-    +'<source media="(max-width:720px)" srcset="assets/howto_portrait.webp">'
-    +'<source media="(orientation:portrait) and (max-width:900px)" srcset="assets/howto_portrait.webp">'
-    +'<img src="assets/howto_landscape.webp" alt="このアプリの進み方。1 診断、まず3から5問、易しい順に答えます。2 技能地図、今の力がレベル0から5で見えます。3 問いかけ、相手と話しながら1問ずつ答えます。4 間違えたら、答えは言わず問いを狭めます。5 正解したら、反対側から突いて確かめます。6 抜き打ち復習、忘れたころに予告なく聞き直します。7 卒業試験、全部レベル4以上で受けられます。8 弱点一覧、最後に残った弱点が分かります。" decoding="async">'
-    +'</picture>'
+    +'<h2 class="flow-title">このアプリの進み方</h2>'
+    +'<div class="flow-layout"><ol class="flow-list">'
+    +step(1,'診断','まず3〜5問。易しい順に答えます')
+    +step(2,'問いかけ','相手と話しながら、1問ずつ答えます')
+    +'<li class="flow-branch"><span class="flow-branch-box"><b>間違えたら</b><span>答えは言わず、問いを狭めます</span></span><span class="flow-branch-box"><b>正解したら</b><span>反対側から突いて、確かめます</span></span></li>'
+    +step(3,'間隔復習','時期が来た用語を、復習版の要点で問い直します')
+    +step(4,'卒業試験','全部レベル4以上で受けられます')
+    +step(5,'弱点一覧','最後に、残った弱点が分かります')
+    +'</ol>'
+    +'<aside class="flow-map"><span class="flow-map-label">いつでも見られる現在地</span><b>技能地図</b><span>今の力がレベル0〜5で見えます。上の「技能地図」からいつでも開けます。</span></aside>'
+    +'</div>'
     +'<p class="flow-note">レベルは、別の日に思い出して答える確認を含め、2回通って初めて上がります。</p></section>';
   app.innerHTML='<h1>対話の解像度 ― Socratic Tutor ―</h1>'
     +flow
@@ -261,7 +268,7 @@ async function subjectHome(slug){
   setNav('home');
   const d=await getSubject(slug);
   const diag=state.diag[slug];
-  app.innerHTML='<h1>'+esc(d.subject)+'</h1><p class="lead">用語 '+d.count.toLocaleString()+' 語。'+(diag?'診断は済んでいます。続きから鍛えられます。':'まず診断で5問だけ確かめ、技能地図を作ります。')+'</p>'
+  app.innerHTML='<h1>'+esc(d.subject)+'</h1><p class="lead">用語 '+d.count.toLocaleString()+' 語。'+(diag?'診断は済んでいます。続きから鍛えられます。':'まず診断で5問だけ確かめます。技能地図は上のタブからいつでも見られます。')+'</p>'
     +'<div class="panel"><div class="btnrow">'
     +(diag?'<button class="btn primary" id="trainBtn">問いかけで鍛える</button><button class="btn" id="diagBtn">診断をやり直す</button>'
           :'<button class="btn primary" id="diagBtn">診断を始める（5問）</button>')
@@ -294,7 +301,7 @@ function mapHtml(d){
     +d.chu.map(c=>{const lv=chuLevel(d,c.name);const n=d.flat.filter(t=>t.chu===c.name).length;
       const cs=chuStats(d,c.name);
       return '<div class="maprow"><span class="name">'+esc(c.name)+'<span class="small">　'+n+'語中 '+cs.att+'語確認</span></span><span class="barwrap"><span class="bar" style="display:block;width:'+(lv/5*100)+'%"></span></span><span class="score">'+lv.toFixed(1)+' / 5</span></div>';}).join('')
-    +'<p class="small">レベル4は一人でできる、5は人に教えられる目安です。レベルは、別の日の思い出しを含む独立した確認を2回通って初めて上がります。抜き打ちの復習で外せば下がります。</p></div>';
+    +'<p class="small">レベル4は一人でできる、5は人に教えられる目安です。レベルは、別の日の思い出しを含む独立した確認を2回通って初めて上がります。復習で外せば下がります。</p></div>';
 }
 async function mapScreen(){
   setNav('map');
@@ -439,7 +446,7 @@ async function runSession(opts){
             finish(true,false,false);
           }else{
             btn.classList.add('wrong');btn.disabled=true;
-            if(wrong){finish(false,false,!!item.surprise||mode==='final');return;}
+            if(wrong){finish(false,false,mode==='final');return;}
             wrong=true;
             appendChat(msgPartnerHtml('<p>'+esc(partner().ng+' '+vline('hint'))+'</p><div class="hint"><span class="hlabel">対比</span><p style="margin:4px 0 0">'+esc(hints[2][1])+'</p></div>','tense'));
           }
@@ -493,7 +500,7 @@ async function runSession(opts){
             finish(true,!wrong&&!wrongOnce,false);
           }else{
             btn.classList.add('wrong');btn.disabled=true;
-            if(wrong){finish(false,false,!!item.surprise);return;}
+            if(wrong){finish(false,false,false);return;}
             wrong=true;
             appendChat(msgPartnerHtml('<p>'+esc(partner().ng+' '+vline('hint'))+'</p><div class="hint"><span class="hlabel">対比</span><p style="margin:4px 0 0">'+esc(hints[2][1])+'</p></div>','tense'));
           }
@@ -567,13 +574,9 @@ async function trainSession(slug){
   const fresh=d.flat.filter(t=>!state.terms[t.key]||(state.terms[t.key].ok+state.terms[t.key].ng)===0);
   const rest=d.flat.filter(t=>!due.includes(t)&&!weak.includes(t)&&!fresh.includes(t));
   const freshMarked=fresh.filter(t=>t.marks.includes('や')||t.marks.includes('ア'));
-  /* 抜き打ちの復習。前に終えた用語を予告なく混ぜ、外せばレベルが下がる */
-  const mastered=d.flat.filter(t=>{const st=state.terms[t.key];return st&&st.lv>=3&&!due.includes(t);});
-  const surprise=pick(mastered,2);
   const chosen=[...pick(due,3),...pick(weak,3),...pick(freshMarked,2),...pick(fresh,3),...pick(rest,10)]
-    .filter(t=>!surprise.includes(t)).slice(0,10-surprise.length);
-  const queue=shuffle([...chosen.map(t=>makeQuestion(t,d.flat)),
-    ...surprise.map(t=>{const q=makeQuestion(t,d.flat);q.surprise=true;return q;})]);
+    .filter((t,i,a)=>a.indexOf(t)===i).slice(0,10);
+  const queue=shuffle(chosen.map(t=>makeQuestion(t,d.flat)));
   runSession({title:'問いかけ',queue,pool:d.flat,mode:'train',slug,onDone:(score,results,session)=>resultScreen('今回の結果',score,results.length,results,slug,session)});
 }
 async function finalSession(slug){
