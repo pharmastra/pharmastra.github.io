@@ -5,7 +5,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const pick=(a,n)=>shuffle(a).slice(0,n);
 const DAY=86400000;
-let INDEX=null,MEI=null; const cache={};
+let INDEX=null,MEI=null,FUKU=null; const cache={};
 let state=load();
 function load(){try{return JSON.parse(localStorage.getItem('kaizodo_v1'))||{terms:{},diag:{}}}catch(e){return{terms:{},diag:{}}}}
 function save(){localStorage.setItem('kaizodo_v1',JSON.stringify(state));}
@@ -34,27 +34,17 @@ function applyScene(work){
   img.src=url;
 }
 
-let lineSeed=0;
+let lineSeed=Math.floor(Math.random()*997);
 function vline(stage,extra){
   const p=partner(),v=voice();
   const arr=v[stage]||[''];
   let s=arr[(lineSeed++)%arr.length];
-  s=s.replaceAll('{name}',p.name).replaceAll('{trait}',p.trait).replaceAll('{call}',v.call||'');
+  s=s.replaceAll('{name}',p.name).replaceAll('{call}',v.call||'');
   if(extra)for(const k in extra)s=s.replaceAll('{'+k+'}',extra[k]);
   return s;
 }
 
 
-function answerLine(term){
-  const v=partner().voice;
-  const end={'polite_m':'です','polite_f':'です','polite_kid':'です','formal_f':'です','gentle_m':'だよ','gentle_f':'だよ','kid':'だよ','cheerful_m':'だよ','cheerful_f':'だよ','ojou_f':'よ','cool_f':'よ','rough_f':'だよ','kansai_f':'や','kansai_m':'や','elder_m':'じゃ','empress':'じゃ','onigiri':'しゃけ'}[v]||'だ';
-  return end==='しゃけ'?'しゃけ。正解は「'+term+'」。':'正解は「'+term+'」'+end+'。';
-}
-function scoreLine(score,total){
-  const v=partner().voice;
-  const end={'polite_m':'でした','polite_f':'でした','polite_kid':'でした','formal_f':'でした','gentle_m':'だったね','gentle_f':'だったね','kid':'だったね','cheerful_m':'だったね','cheerful_f':'だったね','ojou_f':'だったわね','cool_f':'だったわね','rough_f':'だったね','kansai_f':'やったな','kansai_m':'やったな','elder_m':'じゃったのう','empress':'じゃったのう','onigiri':'しゃけ'}[v]||'だった';
-  return score+' / '+total+' 問'+end+'。';
-}
 
 /* ---------- 名セリフ ---------- */
 async function getMei(){
@@ -141,12 +131,23 @@ function partnerScreen(tab){
 }
 
 async function getIndex(){if(!INDEX)INDEX=await(await fetch('data/index.json?v=20261217a')).json();return INDEX;}
+const normName=n=>String(n).replace(/（[^）]*）/g,'').replace(/[\s　]/g,'').toLowerCase();
+async function getFuku(){
+  if(!FUKU){try{FUKU=await(await fetch('data/fukushu.json?v=20261217g')).json();}catch(e){FUKU={};}}
+  return FUKU;
+}
 async function getSubject(slug){
   if(cache[slug])return cache[slug];
-  const d=await(await fetch('data/'+slug+'.json?v=20261217a')).json();
+  const [d,fuku]=await Promise.all([
+    fetch('data/'+slug+'.json?v=20261217a').then(r=>r.json()),
+    getFuku()
+  ]);
+  const fmap=(fuku&&fuku[slug])||{};
   const flat=[];let idx=0;
   d.chu.forEach(c=>c.sho.forEach(s=>s.t.forEach(t=>{
-    flat.push({key:slug+':'+(idx++),slug,subject:d.subject,chu:c.name,sho:s.name,haikei:s.h,name:t[0],star:!!t[1],def:t[2],kaizo:t[3]});
+    const f=fmap[normName(t[0])]||null;
+    flat.push({key:slug+':'+(idx++),slug,subject:d.subject,chu:c.name,sho:s.name,haikei:s.h,name:t[0],star:!!t[1],def:t[2],kaizo:t[3],
+      fuku:f,marks:f?f.m:'',short:f?f.s:'',fpage:f?f.p:''});
   })));
   d.flat=flat;cache[slug]=d;return d;
 }
@@ -174,6 +175,19 @@ function etymology(t){
   return parts.join('');
 }
 function siblings(t,pool){return pool.filter(x=>x.sho===t.sho&&x.key!==t.key);}
+function marksLabel(t){
+  if(!t.marks)return'';
+  const m=[];
+  if(t.marks.includes('★'))m.push('★ 集中講義の重要印');
+  if(t.marks.includes('や'))m.push('や やまかけ収載');
+  if(t.marks.includes('ア'))m.push('ア アプローチ収載');
+  return m.join('　');
+}
+function fukuHtml(t){
+  if(!t.short)return'';
+  return '<div class="view fuku"><h3>復習版の要点</h3><p class="fuku-short">'+esc(t.short)+'</p>'
+    +'<p class="small">'+esc(marksLabel(t))+(t.fpage?'　原本 '+esc(t.fpage)+' ページ':'')+'</p></div>';
+}
 function viewsHtml(t,pool){
   const h=splitHaikei(t.haikei);
   const sib=siblings(t,pool||[]);
@@ -186,7 +200,7 @@ function viewsHtml(t,pool){
     ['対比',t.kaizo?t.kaizo.replace(/［[^］]+］/g,''):(sib.length?'近い用語「'+sib[0].name+'」は、'+sib[0].def+' ここと取り違えない。':'近い用語と取り違えないよう、定義の主語と条件を確かめる。')],
     ['因果',h.cause||'定義の条件が変わると結論がどう変わるか、主語と条件から追う。']
   ];
-  return '<div class="views">'+v.map(x=>'<div class="view"><h3>'+x[0]+'</h3><p>'+esc(x[1])+'</p></div>').join('')+'</div>';
+  return '<div class="views">'+fukuHtml(t)+v.map(x=>'<div class="view"><h3>'+x[0]+'</h3><p>'+esc(x[1])+'</p></div>').join('')+'</div>';
 }
 
 /* ---------- ホーム ---------- */
@@ -198,13 +212,17 @@ async function home(){
   const now=Date.now();
   const due=Object.values(state.terms).filter(x=>x.due&&x.due<=now&&(x.ok+x.ng)>0).length;
   const weak=Object.values(state.terms).filter(x=>x.ng>x.ok).length;
+  const learned=Object.values(state.terms).filter(x=>(x.ok+x.ng)>0).length;
+  const grad=Object.values(state.terms).filter(x=>x.lv>=4).length;
+  const totOk=Object.values(state.terms).reduce((a,x)=>a+x.ok,0);
+  const totNg=Object.values(state.terms).reduce((a,x)=>a+x.ng,0);
+  const rate=(totOk+totNg)?Math.round(totOk/(totOk+totNg)*100):null;
   const p=partner();
-  const cand=meiQuotes(p);
-  const dayQuote=cand.length?cand[Math.floor(now/DAY)%cand.length].q:null;
   app.innerHTML='<h1>対話の解像度 ― Socratic Method ―</h1><p class="lead">答えを先に読むのではなく、相手と話しながら問いかけに答えて、用語の解像度を上げます。間違えたら答えは言わず、問いを狭めます。正解したら反対側から突きます。</p>'
-    +'<div class="panel"><div class="chat">'+msgPartner(vline('greet'))+quoteHtml(dayQuote)+'</div>'
+    +'<div class="panel"><div class="chat">'+msgPartner(vline('greet'))+'</div>'
     +'<div class="btnrow"><button class="btn" id="partnerBtn">対話相手を変える</button></div></div>'
-    +(due?'<div class="panel center"><p>復習の時期が来た用語が <b>'+due+'</b> 語あります。</p><button class="btn primary" id="reviewBtn">間隔復習を始める</button></div>':'')
+    +'<div class="panel stats"><div><b>'+learned.toLocaleString()+'</b><span>学習した用語</span></div><div><b>'+grad.toLocaleString()+'</b><span>レベル4以上</span></div><div><b>'+(rate===null?'―':rate+'%')+'</b><span>正答率</span></div><div><b>'+due.toLocaleString()+'</b><span>復習の時期</span></div></div>'
+    +'<div class="panel center"><p>'+(due?'復習の時期が来た用語が <b>'+due+'</b> 語あります。':'復習版の要点で、やまかけ・アプローチ収載の用語から復習できます。')+'</p><div class="btnrow center"><button class="btn primary" id="reviewBtn">復習版で復習する</button>'+(weak?'<button class="btn" id="weakReviewBtn">弱点だけ復習（'+weak+'語）</button>':'')+'</div></div>'
     +'<div class="grid">'+idx.map(s=>{
         const done=Object.keys(state.terms).filter(k=>k.startsWith(s.slug+':')&&state.terms[k].lv>=4).length;
         return '<button class="card" data-slug="'+s.slug+'"><span class="subj">'+s.subject+'</span><span class="meta">用語 '+s.count.toLocaleString()+' 語</span><span class="lv">'+(done?'レベル4以上 '+done+' 語':'診断から始める')+'</span></button>';
@@ -214,6 +232,7 @@ async function home(){
   app.querySelectorAll('[data-slug]').forEach(b=>b.onclick=()=>subjectHome(b.dataset.slug));
   $('#partnerBtn').onclick=()=>partnerScreen();
   const rb=$('#reviewBtn');if(rb)rb.onclick=()=>reviewSession();
+  const wrb=$('#weakReviewBtn');if(wrb)wrb.onclick=()=>weakReviewSession();
   $('#weakBtn').onclick=weakScreen;
   $('#exportBtn').onclick=()=>{
     const blob=new Blob([JSON.stringify(state)],{type:'application/json'});
@@ -232,7 +251,7 @@ async function subjectHome(slug){
   const d=await getSubject(slug);
   const diag=state.diag[slug];
   app.innerHTML='<h1>'+esc(d.subject)+'</h1><p class="lead">用語 '+d.count.toLocaleString()+' 語。'+(diag?'診断は済んでいます。続きから鍛えられます。':'まず診断で5問だけ確かめ、技能地図を作ります。')+'</p>'
-    +'<div class="panel"><div class="chat">'+msgPartner(partner().ask)+'</div><div class="btnrow">'
+    +'<div class="panel"><div class="chat">'+msgPartner(vline('subject',{subject:d.subject}))+'</div><div class="btnrow">'
     +(diag?'<button class="btn primary" id="trainBtn">問いかけで鍛える</button><button class="btn" id="diagBtn">診断をやり直す</button>'
           :'<button class="btn primary" id="diagBtn">診断を始める（5問）</button>')
     +'<button class="btn" id="finalBtn">最終試験（10問）</button></div></div>'
@@ -268,19 +287,37 @@ async function mapScreen(){
 
 /* ---------- 出題（会話の形） ---------- */
 function makeQuestion(t,pool,type){
-  type=type||pick(['def2term','term2def','blank'],1)[0];
+  if(!type)type=pick(t.short?['def2term','term2def','blank','short','short']:['def2term','term2def','blank'],1)[0];
+  if(type==='blank'&&!t.def.includes(t.name))type='def2term';
+  if(type==='short'&&!t.short)type='def2term';
+  const sameSho=pool.filter(x=>x.sho===t.sho&&x.key!==t.key);
   const sameChu=pool.filter(x=>x.chu===t.chu&&x.key!==t.key);
-  const distract=pick(sameChu.length>=2?sameChu:pool.filter(x=>x.key!==t.key),2);
+  const candPool=sameSho.length>=2?sameSho:(sameChu.length>=2?sameChu:pool.filter(x=>x.key!==t.key));
+  const seen=new Set([t.name,t.def,t.short]);
+  const distract=[];
+  for(const x of shuffle(candPool)){
+    if(distract.length>=2)break;
+    if(seen.has(x.name)||seen.has(x.def))continue;
+    seen.add(x.name);seen.add(x.def);distract.push(x);
+  }
+  for(const x of shuffle(pool)){
+    if(distract.length>=2)break;
+    if(x.key===t.key||seen.has(x.name))continue;
+    seen.add(x.name);distract.push(x);
+  }
   let body,choices;
   if(type==='term2def'){
-    body='「'+t.name+'」って、どういう意味だったか覚えてる？';
+    body=vline('qterm',{term:t.name});
     choices=shuffle([{text:t.def,ok:true},...distract.map(x=>({text:x.def,ok:false}))]);
+  }else if(type==='short'){
+    body=vline('qdef',{def:t.short});
+    choices=shuffle([{text:t.name,ok:true},...distract.map(x=>({text:x.name,ok:false}))]);
   }else if(type==='blank'){
     const masked=t.def.includes(t.name)?t.def.replace(t.name,'＿＿＿＿'):t.def;
-    body='この文の空欄には、何が入ると思う？\n'+masked;
+    body=vline('qblank',{masked});
     choices=shuffle([{text:t.name,ok:true},...distract.map(x=>({text:x.name,ok:false}))]);
   }else{
-    body='「'+t.def.replace(t.name,'この用語')+'」\n'+vline('qtail');
+    body=vline('qdef',{def:t.def.replace(t.name,'この用語')});
     choices=shuffle([{text:t.name,ok:true},...distract.map(x=>({text:x.name,ok:false}))]);
   }
   return{term:t,pool,type,body,choices};
@@ -288,9 +325,9 @@ function makeQuestion(t,pool,type){
 function hintsFor(t,pool){
   const h=splitHaikei(t.haikei);const sib=siblings(t,pool);
   return[
-    ['文脈で狭める',(t.chu||'')+'。'+(t.sho||'')],
-    ['背景と因果で狭める',(h.cause||'')+(h.bg?' '+h.bg:'')],
-    ['対比で狭める',t.kaizo?t.kaizo.replace(/［[^］]+］/g,''):(sib.length?'近い用語「'+sib[0].name+'」ではない。そちらは、'+sib[0].def:'定義の主語と条件だけを読み直す。')]
+    ['文脈',(t.chu||'')+'。'+(t.sho||'')+(t.marks?'（復習版の印 '+t.marks+'）':'')],
+    ['背景と因果',(h.cause||'')+(h.bg?' '+h.bg:'')],
+    ['対比',t.kaizo?t.kaizo.replace(/［[^］]+］/g,''):(sib.length?'近い用語「'+sib[0].name+'」ではない。そちらは、'+sib[0].def:'定義の主語と条件だけを読み直す。')]
   ];
 }
 
@@ -309,7 +346,7 @@ async function runSession(opts){
     const t=item.term;
     app.innerHTML='<div class="qmeta"><span class="tag">'+label+'</span><span>'+(pos+1)+' / '+queue.length+' 問</span>'
       +(extraTag?'<span class="tag star">'+extraTag+'</span>':'')
-      +'<span>'+esc(t.subject)+'</span>'+(t.star?'<span class="tag star">★重要</span>':'')+'</div>'
+      +'<span>'+esc(t.subject)+'</span>'+(t.marks?'<span class="tag star">'+esc(t.marks)+'</span>':(t.star?'<span class="tag star">★重要</span>':''))+'</div>'
       +'<div class="progressline"><div style="width:'+(pos/queue.length*100)+'%"></div></div>'
       +'<div class="panel"><div class="chat" id="chat"></div><div id="choiceBox"></div><div id="fb"></div>'
       +'<div class="btnrow"><button class="btn ghost" id="tellBtn">答えを言って</button><button class="btn ghost" id="quitBtn">ここで終わる</button></div></div>';
@@ -321,8 +358,9 @@ async function runSession(opts){
     else{st.ng++;st.lv=Math.max(0,st.lv-1);st.due=Date.now()+DAY;}
     save();
   }
-  function reveal(t,pool,correct){
-    appendChat(msgPartner(vline('explain')+answerLine(t.name),correct?'smile':'tense'));
+  function reveal(t,pool,correct,reaction){
+    document.querySelectorAll('#choiceBox .choice').forEach(b=>b.disabled=true);
+    appendChat(msgPartner((reaction?reaction+' ':'')+vline(correct?'revealOk':'revealNg',{term:t.name}),correct?'smile':'tense'));
     $('#fb').innerHTML=viewsHtml(t,pool)
       +'<div class="btnrow"><button class="btn primary" id="nextBtn">'+(pos+1>=queue.length?'結果を見る':'次の問いへ')+'</button></div>';
     const tb=$('#tellBtn');if(tb)tb.disabled=true;
@@ -335,11 +373,10 @@ async function runSession(opts){
     let hintStage=0,wrongOnce=false;
     shell(item,'');
     if(pos===0){
-      appendChat(msgPartner(vline('greet')));
-      appendChat(quoteHtml(takeQuote(session)));
+      appendChat(msgPartner(partner().ask+'\n'+item.body));
+    }else{
+      appendChat(msgPartner(vline('next')+'\n'+item.body));
     }
-    appendChat(msgPartner(partner().ask));
-    appendChat(msgPartner(item.body));
     renderChoices(item);
     function renderChoices(it){
       $('#choiceBox').innerHTML='<div class="choices">'
@@ -347,37 +384,32 @@ async function runSession(opts){
       $('#choiceBox').querySelectorAll('.choice').forEach(btn=>{
         btn.onclick=()=>{
           const c=it.choices[+btn.dataset.i];
-          appendChat(msgUser(c.text));
+          appendChat(msgUser(it.type==='term2def'?c.text:'「'+c.text+'」だと思います。'));
           if(c.ok){
             btn.classList.add('right');
             $('#choiceBox').querySelectorAll('.choice').forEach(b=>b.disabled=true);
             if(!wrongOnce&&mode!=='final'&&mode!=='diag'){
-              appendChat(msgPartner(partner().ok+' '+vline('push'),'smile'));
               const rev=makeQuestion(t,pool,it.type==='term2def'?'def2term':'term2def');
-              appendChat(msgPartner(rev.body));
+              appendChat(msgPartner(partner().ok+' '+vline('push')+'\n'+rev.body,'smile'));
               renderPush(rev);
               return;
             }
             score+=wrongOnce?0:1;results.push({term:t,ok:!wrongOnce});
             if(mode!=='diag')record(t,!wrongOnce,wrongOnce);
-            appendChat(msgPartner(partner().ok,'smile'));
-            reveal(t,pool,true);
+            reveal(t,pool,true,partner().ok);
           }else{
             btn.classList.add('wrong');btn.disabled=true;wrongOnce=true;
             if(mode==='final'||mode==='diag'){
               results.push({term:t,ok:false});
               if(mode==='final')record(t,false,true);
-              appendChat(msgPartner(partner().ng,'tense'));
-              reveal(t,pool,false);return;
+              reveal(t,pool,false,partner().ng);return;
             }
             if(hintStage<hints.length){
               const h=hints[hintStage++];
-              appendChat(msgPartner(partner().ng,'tense'));
-              appendChat(msgPartnerHtml('<p>'+esc(vline('hint'))+'</p><div class="hint"><span class="hlabel">'+esc(h[0])+'</span><p style="margin:4px 0 0">'+esc(h[1])+'</p></div>','tense'));
+              appendChat(msgPartnerHtml('<p>'+esc(partner().ng+' '+vline('hint'))+'</p><div class="hint"><span class="hlabel">'+esc(h[0])+'</span><p style="margin:4px 0 0">'+esc(h[1])+'</p></div>','tense'));
             }else{
               results.push({term:t,ok:false});record(t,false,true);
-              appendChat(msgPartner(partner().ng,'tense'));
-              reveal(t,pool,false);
+              reveal(t,pool,false,partner().ng);
             }
           }
         };
@@ -390,28 +422,30 @@ async function runSession(opts){
       $('#choiceBox').querySelectorAll('.choice').forEach(btn=>{
         btn.onclick=()=>{
           const c=rev.choices[+btn.dataset.i];
-          appendChat(msgUser(c.text));
+          appendChat(msgUser(rev.type==='term2def'?c.text:'「'+c.text+'」だと思います。'));
           if(c.ok){
             btn.classList.add('right');
             $('#choiceBox').querySelectorAll('.choice').forEach(b=>b.disabled=true);
             score+=wrong?0:1;results.push({term:t,ok:!wrong});record(t,!wrong,wrong);
-            appendChat(msgPartner(partner().ok,'smile'));
-            reveal(t,pool,true);
+            reveal(t,pool,true,partner().ok);
           }else{
             btn.classList.add('wrong');btn.disabled=true;wrong=true;
-            appendChat(msgPartner(partner().ng,'tense'));
-            appendChat(msgPartnerHtml('<p>'+esc(vline('hint'))+'</p><div class="hint"><span class="hlabel">対比で狭める</span><p style="margin:4px 0 0">'+esc(hints[2][1])+'</p></div>','tense'));
+            appendChat(msgPartnerHtml('<p>'+esc(partner().ng+' '+vline('hint'))+'</p><div class="hint"><span class="hlabel">対比</span><p style="margin:4px 0 0">'+esc(hints[2][1])+'</p></div>','tense'));
           }
         };
       });
     }
     $('#tellBtn').onclick=()=>{
-      appendChat(msgUser('答えを言って'));
-      appendChat(msgPartner(vline('tell'),'tense'));
+      appendChat(msgUser('答えを言ってください。'));
       results.push({term:t,ok:false});
       if(mode!=='diag')record(t,false,true);
       $('#choiceBox').querySelectorAll('.choice').forEach(b=>b.disabled=true);
-      reveal(t,pool,false);
+      appendChat(msgPartner(vline('tell',{term:t.name}),'tense'));
+      $('#fb').innerHTML=viewsHtml(t,pool)
+        +'<div class="btnrow"><button class="btn primary" id="nextBtn">'+(pos+1>=queue.length?'結果を見る':'次の問いへ')+'</button></div>';
+      const tb=$('#tellBtn');if(tb)tb.disabled=true;
+      $('#nextBtn').onclick=()=>{pos++;next();};
+      $('#nextBtn').scrollIntoView({behavior:'smooth',block:'nearest'});
     };
     $('#quitBtn').onclick=()=>onDone(score,results,session,true);
   }
@@ -422,8 +456,8 @@ async function resultScreen(title,score,total,results,slug,session){
   await getMei();
   const weak=results.filter(r=>!r.ok);
   app.innerHTML='<h1>'+esc(title)+'</h1><div class="panel">'
-    +'<div class="chat">'+msgPartner(vline('close')+' '+scoreLine(score,total),'smile')
-    +quoteHtml(takeQuote(session||{quotes:0}))+'</div>'
+    +'<div class="chat">'+msgPartner(vline('result',{score,total})+' '+vline('close'),'smile')
+    +(total&&score/total>=0.7?quoteHtml(takeQuote(session||{quotes:0})):'')+'</div>'
     +(weak.length?'<h2>弱点</h2>'+weak.map(r=>'<p><b>'+esc(r.term.name)+'</b><span class="small">　'+esc(r.term.subject)+'　'+esc(r.term.chu||'')+'</span><br><span class="small">'+esc(r.term.def)+'</span></p>').join('')
                  :'<p class="center">弱点はありませんでした。</p>')
     +'<div class="btnrow">'+(slug?'<button class="btn primary" id="againBtn">続けて鍛える</button><button class="btn" id="subjBtn">科目の画面へ</button>':'')
@@ -442,8 +476,8 @@ async function diagSession(slug){
     state.diag[slug]={score,at:Date.now()};save();
     await getMei();
     app.innerHTML='<h1>診断の結果</h1><div class="panel"><div class="chat">'
-      +msgPartner(vline('close')+' '+scoreLine(score,5),'smile')+quoteHtml(takeQuote(session))+'</div>'
-      +'<p class="small center">ここを出発点に、技能地図を育てます。</p></div>'
+      +msgPartner(vline('result',{score,total:5})+' '+vline('close'),'smile')+'</div>'
+      +'</div>'
       +mapHtml(d)
       +'<div class="btnrow"><button class="btn primary" id="trainBtn">問いかけで鍛える</button><button class="btn ghost" id="homeBtn">科目へ戻る</button></div>';
     $('#trainBtn').onclick=()=>trainSession(slug);
@@ -457,13 +491,17 @@ async function trainSession(slug){
   const weak=d.flat.filter(t=>{const s=state.terms[t.key];return s&&s.ng>s.ok;});
   const fresh=d.flat.filter(t=>!state.terms[t.key]||(state.terms[t.key].ok+state.terms[t.key].ng)===0);
   const rest=d.flat.filter(t=>!due.includes(t)&&!weak.includes(t)&&!fresh.includes(t));
-  const chosen=[...pick(due,4),...pick(weak,3),...pick(fresh,3),...pick(rest,10)].slice(0,10);
+  const freshMarked=fresh.filter(t=>t.marks.includes('や')||t.marks.includes('ア'));
+  const chosen=[...pick(due,4),...pick(weak,3),...pick(freshMarked,2),...pick(fresh,3),...pick(rest,10)].slice(0,10);
   const queue=chosen.map(t=>makeQuestion(t,d.flat));
   runSession({title:'問いかけ',queue,pool:d.flat,mode:'train',slug,onDone:(score,results,session)=>resultScreen('今回の結果',score,results.length,results,slug,session)});
 }
 async function finalSession(slug){
   const d=await getSubject(slug);
-  const queue=pick(d.flat,10).map(t=>makeQuestion(t,d.flat));
+  const marked=d.flat.filter(t=>t.marks.includes('や')||t.marks.includes('ア'));
+  const starred=d.flat.filter(t=>t.star||t.marks.includes('★'));
+  const chosen=[...pick(marked,4),...pick(starred,6),...pick(d.flat,10)].filter((t,i,a)=>a.indexOf(t)===i).slice(0,10);
+  const queue=chosen.map(t=>makeQuestion(t,d.flat));
   runSession({title:'最終試験',queue,pool:d.flat,mode:'final',slug,onDone:(score,results,session)=>{
     resultScreen(score>=8?'最終試験　合格':'最終試験　あと少し',score,results.length,results,slug,session);
   }});
@@ -474,9 +512,25 @@ async function reviewSession(){
     const d=await getSubject(s.slug);pool=pool.concat(d.flat);
     due=due.concat(d.flat.filter(t=>{const st=state.terms[t.key];return st&&st.due&&st.due<=now&&(st.ok+st.ng)>0;}));
   }
-  if(!due.length){home();return;}
-  const queue=pick(due,Math.min(10,due.length)).map(t=>makeQuestion(t,pool.filter(x=>x.slug===t.slug)));
-  runSession({title:'間隔復習',queue,pool,mode:'review',onDone:(score,results,session)=>resultScreen('間隔復習の結果',score,results.length,results,null,session)});
+  let targets=due;
+  if(!targets.length){
+    const marked=pool.filter(t=>t.short&&(t.marks.includes('や')||t.marks.includes('ア')));
+    const starred=pool.filter(t=>t.short&&t.marks.includes('★'));
+    targets=[...pick(marked,6),...pick(starred,6)].filter((t,i,a)=>a.indexOf(t)===i);
+  }
+  const queue=pick(targets,Math.min(10,targets.length)).map(t=>makeQuestion(t,pool.filter(x=>x.slug===t.slug),'short'));
+  runSession({title:'間隔復習',queue,pool,mode:'review',onDone:(score,results,session)=>resultScreen('復習版で復習した結果',score,results.length,results,null,session)});
+}
+
+async function weakReviewSession(){
+  const idx=await getIndex();let pool=[],weak=[];
+  for(const s of idx){
+    const d=await getSubject(s.slug);pool=pool.concat(d.flat);
+    weak=weak.concat(d.flat.filter(t=>{const st=state.terms[t.key];return st&&st.ng>st.ok;}));
+  }
+  if(!weak.length){weakScreen();return;}
+  const queue=pick(weak,Math.min(10,weak.length)).map(t=>makeQuestion(t,pool.filter(x=>x.slug===t.slug),t.short?'short':undefined));
+  runSession({title:'弱点復習',queue,pool,mode:'review',onDone:(score,results,session)=>resultScreen('弱点復習の結果',score,results.length,results,null,session)});
 }
 
 /* ---------- 弱点・検索 ---------- */
@@ -488,8 +542,9 @@ async function weakScreen(){
     weak=weak.concat(d.flat.filter(t=>{const st=state.terms[t.key];return st&&st.ng>st.ok;}).map(t=>({t,st:state.terms[t.key],pool:d.flat})));
   }
   app.innerHTML='<h1>弱点一覧</h1>'+(weak.length
-    ?'<div class="panel">'+weak.map((w,i)=>'<button class="result" data-i="'+i+'"><span class="rname">'+esc(w.t.name)+'</span><span class="rmeta">'+esc(w.t.subject)+'　誤り '+w.st.ng+' 回　レベル '+w.st.lv+'</span></button>').join('')+'</div><div id="detail"></div>'
+    ?'<div class="panel center"><p>弱点が <b>'+weak.length+'</b> 語あります。復習版の要点で問い直します。</p><button class="btn primary" id="weakReviewBtn">弱点だけ復習する</button></div><div class="panel">'+weak.map((w,i)=>'<button class="result" data-i="'+i+'"><span class="rname">'+esc(w.t.name)+(w.t.marks?' <span class="tag star">'+esc(w.t.marks)+'</span>':'')+'</span><span class="rmeta">'+esc(w.t.subject)+'　誤り '+w.st.ng+' 回　レベル '+w.st.lv+(w.t.fpage?'　原本 '+esc(w.t.fpage)+' ページ':'')+'</span></button>').join('')+'</div><div id="detail"></div>'
     :'<div class="panel center"><p>弱点はまだありません。問いかけで鍛えると、ここに集まります。</p></div>');
+  const wrb2=$('#weakReviewBtn');if(wrb2)wrb2.onclick=()=>weakReviewSession();
   app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
     const w=weak[+b.dataset.i];
     $('#detail').innerHTML='<div class="panel"><h2 style="margin-top:0">'+esc(w.t.name)+'</h2>'+viewsHtml(w.t,w.pool)+'</div>';
@@ -515,7 +570,7 @@ async function browse(){
         :(v?'<p class="small">見つかりませんでした。</p>':'');
       $('#hits').querySelectorAll('[data-k]').forEach(btn=>btn.onclick=()=>{
         const t=d.flat.find(x=>x.key===btn.dataset.k);
-        $('#detail').innerHTML='<div class="panel"><h2 style="margin-top:0">'+esc(t.name)+(t.star?' <span class="tag star">★重要</span>':'')+'</h2>'+viewsHtml(t,d.flat)+'</div>';
+        $('#detail').innerHTML='<div class="panel"><h2 style="margin-top:0">'+esc(t.name)+(t.marks?' <span class="tag star">'+esc(t.marks)+'</span>':'')+'</h2>'+viewsHtml(t,d.flat)+'</div>';
         $('#detail').scrollIntoView({behavior:'smooth'});
       });
     };
