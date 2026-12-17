@@ -156,7 +156,7 @@ function applyLayout(){
 window.addEventListener("resize", applyLayout);
 /* ======== navigation ======== */
 let stack = [{scr:"title"}];
-let curTitle = "出題基準の探究者（シーカー）";
+let curTitle = "出題基準の探究者";
 function setHeader(){
   $("#hdrTitle").textContent = curTitle;
   $("#btnBack").style.opacity = stack.length>1 ? "1" : ".55";
@@ -256,7 +256,7 @@ function viewTitle(){
     '<div class="thero">'+
     '<div class="tbox">'+
       '<div class="ruby">GRAND LINE</div>'+
-      '<div class="logo">出題基準の探究者<span class="logoSub">（シーカー）</span></div>'+
+      '<div class="logo">出題基準の探究者</div>'+
       '<div class="trule"></div>'+
       '<div class="tsub">出題基準の21の島々を巡る、航海とミッションの学習ゲーム</div>'+
       '<div class="tstats">'+
