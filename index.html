@@ -528,9 +528,7 @@
 
       <p class="font-cinzel text-[10px] tracking-[0.38em] text-amber-300/75 uppercase">On The Movements Of Pharmacy</p>
       <h2 class="font-mincho text-xl sm:text-2xl tracking-[0.26em] text-[#f5efe2] mt-3">星を見る覚悟はあるか。</h2>
-      <p id="gate-status" class="text-xs text-[#aba290] tracking-[0.12em] mt-2.5 leading-relaxed">
-        全3,450問の天球書庫を展開しています…
-      </p>
+      <p id="gate-status" class="text-xs text-[#aba290] tracking-[0.12em] mt-2.5 leading-relaxed"></p>
 
 
       <label class="mt-4 inline-flex items-center gap-2 text-[11px] text-[#aba290] cursor-pointer select-none">
@@ -4872,7 +4870,7 @@ function _bct2(it) {
           // Reveal entrance gate buttons once dataset is ready
           const gs = document.getElementById('gate-status');
           const ga = document.getElementById('gate-actions');
-          if (gs) gs.textContent = '六つの柱（基・読・解・聴・話・遊）の天球書庫が整いました。';
+          if (gs) gs.textContent = '';
           if (ga) {
             ga.classList.remove('opacity-0', 'pointer-events-none');
             ga.classList.add('opacity-100');
@@ -6538,6 +6536,7 @@ function _bct2(it) {
     #entrance-gate > div > div:first-child > span { font-size: clamp(1.9rem, 6vh, 3.6rem); }
     #entrance-gate .font-cinzel.uppercase { font-size: clamp(11px, 1.5vh, 16px) !important; }
     #entrance-gate h2 { font-size: clamp(1.3rem, min(5vh, 6.4vw), 3.2rem) !important; letter-spacing: .2em; margin-top: clamp(.6rem, 1.6vh, 1.2rem); }
+    #entrance-gate #gate-status:empty { display: none; }
     #entrance-gate #gate-status { font-size: clamp(.8rem, min(2.1vh, 3.5vw), 1.3rem); margin-top: clamp(.6rem, 1.6vh, 1.2rem); }
     #entrance-gate .gate-constellation { width: clamp(260px, 52vh, 560px); margin-top: clamp(.4rem, 1.4vh, 1rem); }
     #entrance-gate #gate-layout-tabs { font-size: clamp(12px, 1.9vh, 17px); }
