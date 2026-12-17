@@ -65,7 +65,7 @@ if(mangaNav&&!$('.nav-link[data-nav="zu"]')){
 var mobileMenu=document.getElementById("mobile-menu");
 if(mobileMenu&&!$('#mobile-menu [data-nav="zu"]')){
   var topBtn=$('#mobile-menu [data-nav="top"]');
-  var mBtn=el("button","w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10","基。— ① 幹。② 近。（出題基準とアプローチ）");
+  var mBtn=el("button","w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10","基。— ① 幹。② 近。");
   mBtn.type="button";mBtn.dataset.nav="zu";
   if(topBtn&&topBtn.nextSibling)mobileMenu.insertBefore(mBtn,topBtn.nextSibling);else mobileMenu.prepend(mBtn);
 }
