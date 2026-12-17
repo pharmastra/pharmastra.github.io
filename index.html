@@ -8027,7 +8027,7 @@ function renderSei(){
   var btn=el("button","btn-ghost px-4 py-2 rounded-sm text-xs","話。① 例。で例文を読む"); btn.type="button";
   btn.addEventListener("click",function(){goView("yomi");select("hanashi","tan");});
   shelf.appendChild(btn);
-  panels.koe.appendChild(shelf);
+  panels.koe.prepend(shelf);
 })();
 
 /* ---------- 話。 例。／説。 ---------- */
@@ -8199,6 +8199,6 @@ document.addEventListener("click",function(ev){
 })();
 })();
 </script>
-<script src="js/yaku6.js?v=20261217s"></script>
+<script src="js/yaku6.js?v=20261217t"></script>
 </body>
 </html>

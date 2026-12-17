@@ -535,7 +535,7 @@ function playDuoTrack(major,autoplay){
 function renderKoeShelf(){
   var panel=document.getElementById("subpanel-kiku-koe");if(!panel||!DATA.mind)return;
   var shelf=null;
-  $$(".orb-frame",panel).forEach(function(f){if(f.textContent.indexOf("DUO例文の音声")>=0)shelf=f;});
+  $$(".orb-frame",panel).forEach(function(f){if(f.textContent.indexOf("962文の読み上げ")>=0)shelf=f;});
   if(!shelf){shelf=el("div","orb-frame p-5 space-y-3");panel.appendChild(shelf);}
   shelf.id="duo-audio-shelf";shelf.innerHTML="";panel.prepend(shelf);
   shelf.appendChild(el("p","font-cinzel text-[10px] tracking-[0.3em] text-amber-400/85","DUO 962 — READ ALOUD"));shelf.appendChild(el("h3","font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]","★ D（Duo）の意志　962文の読み上げ"));
