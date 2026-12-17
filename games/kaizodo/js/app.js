@@ -178,8 +178,31 @@ $('#brandBtn').onclick=home;
 /* ---------- 5つの観点の解説 ---------- */
 function splitHaikei(h){
   if(!h)return{cause:'',bg:''};
-  const m=h.split('／背景として、');
-  return{cause:(m[0]||'').replace(/^必然性として、/,''),bg:m[1]||''};
+  /* 「必然性として、…／背景として、…」の区切りごとに分け、見出しの言葉は残さない */
+  const parts=String(h).split('／').map(x=>x.trim()).filter(Boolean);
+  const cause=[],bg=[];
+  for(const part of parts){
+    const m=part.match(/^(必然性|背景|由来|ステム|趣旨)として、([\s\S]*)$/);
+    if(m&&m[1]==='背景')bg.push(m[2]);
+    else cause.push(m?m[2]:part);
+  }
+  return{cause:cause.join(''),bg:bg.join('')};
+}
+/* 定義文を1文として読める形に整える。名詞で終わる定義には「です」を付ける */
+function sentenceOf(text){
+  const core=String(text||'').trim().replace(/（p\.[^）]*）$/,'').trim().replace(/。$/,'');
+  if(!core)return'';
+  return /(る|ない|たい|しい|だ|ます|です)$/.test(core)?core+'。':core+'です。';
+}
+/* 近い用語の対比文。定義の主語と重ねず、文末まで言い切る */
+function contrastOf(sib){
+  if(!sib)return'';
+  const def=String(sib.def||'').trim();
+  const stripped=def.startsWith(sib.name+'は、')?def.slice(sib.name.length+2)
+    :def.startsWith(sib.name+'は')?def.slice(sib.name.length+1):null;
+  if(stripped!==null)return '近い用語「'+sib.name+'」は、'+sentenceOf(stripped)+'取り違えないようにしましょう。';
+  if(/^[^、。]{1,25}は/.test(def))return '近い用語に「'+sib.name+'」があります。'+sentenceOf(def)+'取り違えないようにしましょう。';
+  return '近い用語「'+sib.name+'」は、'+sentenceOf(def)+'取り違えないようにしましょう。';
 }
 function etymology(t){
   const parts=[];
@@ -215,7 +238,7 @@ function viewsHtml(t,pool){
     ['語源・名前の手がかり',etymology(t)],
     ['背景',h.bg],
     ['類比',sib.length?'同じ小項目の用語には '+sib.slice(0,6).map(x=>x.name).join('、')+(sib.length>6?'など':'')+'がある。並べて、共通する点と違う点を確かめる。':''],
-    ['対比',t.kaizo?t.kaizo.replace(/［[^］]+］/g,''):(sib.length?'同じ小項目の「'+sib[0].name+'」は、'+defChoice(sib[0])+' この用語と取り違えない。':'')],
+    ['対比',t.kaizo?t.kaizo.replace(/［[^］]+］/g,'').replace(/。\s+/g,'。').trim():(sib.length?contrastOf(sib[0]):'')],
     ['因果',h.cause]
   ].filter(x=>x[1]);
   return '<div class="views">'+fukuHtml(t)+v.map(x=>'<div class="view"><h3>'+x[0]+'</h3><p>'+esc(x[1])+'</p></div>').join('')+'</div>';
@@ -496,7 +519,7 @@ async function runSession(opts){
     /* 2〜3回つまずいて初めて短い説明。その直後に別の角度から再テストする */
     function explainThenRetest(){
       appendChat(msgPartnerHtml('<p>'+esc(partner().ng)+'</p><div class="hint"><span class="hlabel">短い説明</span><p style="margin:4px 0 0">'
-        +esc('「'+t.name+'」は、'+(t.short||defChoice(t)).replace(/。$/,'')+'。')+'</p></div>','tense'));
+        +esc('「'+t.name+'」は、'+sentenceOf(t.short||defChoice(t)))+'</p></div>','tense'));
       const rev=makeQuestion(t,pool,item.type==='term2def'?'def2term':'term2def');
       appendChat(msgPartner(vline('push')+'\n'+rev.body));
       renderRetest(rev);
