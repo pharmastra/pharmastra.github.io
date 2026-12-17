@@ -133,7 +133,7 @@ function partnerScreen(tab){
   window.scrollTo(0,0);
 }
 
-async function getIndex(){if(!INDEX)INDEX=await(await fetch('data/index.json?v=20261217a')).json();return INDEX;}
+async function getIndex(){if(!INDEX)INDEX=await(await fetch('data/index.json?v=20261217w')).json();return INDEX;}
 const normName=n=>String(n).replace(/（[^）]*）/g,'').replace(/[\s　]/g,'').toLowerCase();
 async function getFuku(){
   if(!FUKU){try{FUKU=await(await fetch('data/fukushu.json?v=20261217g')).json();}catch(e){FUKU={};}}
@@ -142,7 +142,7 @@ async function getFuku(){
 async function getSubject(slug){
   if(cache[slug])return cache[slug];
   const [d,fuku]=await Promise.all([
-    fetch('data/'+slug+'.json?v=20261217a').then(r=>r.json()),
+    fetch('data/'+slug+'.json?v=20261217w').then(r=>r.json()),
     getFuku()
   ]);
   const fmap=(fuku&&fuku[slug])||{};
