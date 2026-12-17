@@ -657,7 +657,7 @@ async function browse(){
   const idx=await getIndex();
   const total=idx.reduce((a,s)=>a+s.count,0);
   app.innerHTML='<h1>用語を引く</h1><p class="lead">科目を押すとキーワード一覧が出ます。検索は科目を問わず、全'+total.toLocaleString()+'語から探せます。既習のチェックはこの端末に残ります。</p>'
-    +'<input type="search" id="q" placeholder="全科目のキーワードで探す" aria-label="全科目のキーワードで探す" autocomplete="off">'
+    +'<input type="search" id="q" placeholder="キーワードで探す" aria-label="キーワードで探す" autocomplete="off">'
     +'<div class="filtertabs" role="tablist" aria-label="既習の絞り込み">'
     +[['all','すべて'],['todo','未習'],['done','既習']].map(([v,l])=>'<button class="filtertab'+(v==='all'?' on':'')+'" data-filter="'+v+'" role="tab" aria-selected="'+(v==='all')+'">'+l+'</button>').join('')
     +'</div>'
