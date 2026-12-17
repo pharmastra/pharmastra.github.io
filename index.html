@@ -1660,7 +1660,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-[11px] text-[#aba290] mr-1">暗唱マスク</span>
             <button type="button" data-j884-mask="none" class="j884-mask-btn px-3 py-1.5 rounded-full text-xs border transition">全文表示</button>
-            <button type="button" data-j884-mask="hide" class="j884-mask-btn px-3 py-1.5 rounded-full text-xs border transition">例文を伏せる</button>
+            <button type="button" data-j884-mask="hide" class="j884-mask-btn px-3 py-1.5 rounded-full text-xs border transition">重要語を伏せる</button>
           </div>
           <button type="button" id="j884-to-kiku" data-nav="kiku" class="px-3.5 py-1.5 rounded-sm border border-sky-400/45 bg-sky-950/35 text-[11px] text-sky-200 hover:bg-sky-900/40 transition">聴。でこの冊の音声を聴く →</button>
         </div>
@@ -7479,6 +7479,55 @@ function _bct2(it) {
     })();
   </script>
 
+
+  <style>
+    .kw-mask{color:#f7df94;font-weight:700;border-bottom:1px dashed rgba(242,215,132,.45);padding:0 2px;border-radius:2px}
+    .kw-hide .kw-mask:not(.revealed){background:rgba(153,27,27,.92);color:transparent;border-bottom-color:rgba(248,113,113,.6);cursor:pointer;user-select:none}
+    .kw-hide .kw-mask.revealed{background:rgba(212,175,55,.18);color:#fde68a;cursor:pointer}
+    .sei-open-all{display:none}
+    .sei-hide .sei-open-all{display:inline-block}
+  </style>
+  <script>
+    // ===== 赤シート 重要語だけを伏せる共通処理 =====
+    window.__kwMaskHtml = function (text, esc) {
+      var pats = [
+        [1, /「[^」]{2,24}」|『[^』]{2,24}』/g],
+        [1, /[0-9]+(?:[.,][0-9]+)?(?:\s*×\s*10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹\-]+)?(?:\s*(?:mol\/L|mg\/dL|mmol\/L|μmol\/L|μg\/mL|ng\/mL|mg|μg|kg|g|mL|L|%|℃|atm|kPa|mmHg|μm|nm|mm|cm|時間|週間|か月|倍|滴|類|歳|日|年))?/g],
+        [2, /[A-Za-z][A-Za-z0-9]*(?:[/\-][A-Za-z0-9]+)*/g],
+        [2, /[ァ-ヶ][ァ-ヶー・]{3,}/g],
+        [3, /[一-龥]{3,}/g]
+      ];
+      return String(text || '').split('\n').map(function (line) {
+        var cands = [];
+        pats.forEach(function (pp) {
+          var m; pp[1].lastIndex = 0;
+          while ((m = pp[1].exec(line)) !== null) {
+            var a = m.index, b = a + m[0].length;
+            if (a === 0 && /^[0-9]+\./.test(line)) continue;
+            if (pp[0] === 2 && /^[A-Za-z]/.test(m[0]) && m[0].length < 2) continue;
+            cands.push([pp[0], -(b - a), a, b]);
+          }
+        });
+        cands.sort(function (x, y) { return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
+        var chosen = [], masked = 0;
+        cands.forEach(function (c) {
+          if (chosen.length >= 5) return;
+          var a = c[2], b = c[3];
+          if (chosen.some(function (ch) { return a < ch[1] && b > ch[0]; })) return;
+          if (masked + (b - a) > Math.max(6, line.length * 0.38)) return;
+          chosen.push([a, b]); masked += b - a;
+        });
+        chosen.sort(function (x, y) { return x[0] - y[0]; });
+        var out = '', last = 0;
+        chosen.forEach(function (ch) {
+          out += esc(line.slice(last, ch[0])) + '<span class="kw-mask" title="タップして開く">' + esc(line.slice(ch[0], ch[1])) + '</span>';
+          last = ch[1];
+        });
+        return out + esc(line.slice(last));
+      }).join('\n');
+    };
+  </script>
+
   <script>
     // ===== 重点884文（話。） =====
     (function () {
@@ -7502,23 +7551,25 @@ function _bct2(it) {
         listEl.innerHTML = BOOKS[book].items.map((it) => {
           if (it.h) return '<div class="font-mincho text-sm text-[#f2d784] tracking-[0.14em] mt-4 mb-1">' + esc(it.h) + '</div>';
           const key = book + '-' + it.n;
-          const hidden = mask === 'hide' && !opened.has(key);
-          return '<article class="rounded-sm border border-amber-500/25 bg-[#0b1022]/90 px-4 py-3 flex items-start gap-3' + (hidden ? ' cursor-pointer' : '') + '"' +
-            (hidden ? ' data-j884-open="' + key + '" title="タップして開く"' : '') + '>' +
+          const hiding = mask === 'hide';
+          const allOpen = opened.has(key);
+          return '<article class="rounded-sm border border-amber-500/25 bg-[#0b1022]/90 px-4 py-3 flex items-start gap-3' + (hiding && !allOpen ? ' kw-hide' : '') + '">' +
             '<span class="text-[11px] text-[#aba290] shrink-0 pt-0.5 w-8 text-right">' + it.n + '</span>' +
-            '<div class="space-y-1"><span class="text-[11px] text-amber-300/85">' + esc(it.ref) + '</span>' +
-            (hidden
-              ? '<p class="text-xs text-[#aba290]">（伏せています。タップすると開きます）</p>'
-              : '<p class="text-xs sm:text-[13px] text-[#ede6d6] leading-relaxed">' + esc(it.text) + '</p>') +
+            '<div class="space-y-1 flex-1"><span class="text-[11px] text-amber-300/85">' + esc(it.ref) + '</span>' +
+            '<p class="text-xs sm:text-[13px] text-[#ede6d6] leading-relaxed">' + window.__kwMaskHtml(it.text, esc) + '</p>' +
+            (hiding ? '<button type="button" data-j884-open="' + key + '" class="text-[11px] text-red-200 border border-red-400/40 rounded-full px-2.5 py-0.5">' + (allOpen ? '伏せ直す' : '全部開く') + '</button>' : '') +
             '</div></article>';
         }).join('');
       }
       document.querySelectorAll('.j884-book-btn').forEach((b) => b.addEventListener('click', () => { book = +b.dataset.j884Book; render(); }));
       document.querySelectorAll('.j884-mask-btn').forEach((b) => b.addEventListener('click', () => { mask = b.dataset.j884Mask; opened.clear(); render(); }));
       listEl.addEventListener('click', (e) => {
+        const kw = e.target.closest('.kw-mask');
+        if (kw && kw.closest('.kw-hide')) { kw.classList.toggle('revealed'); return; }
         const el = e.target.closest('[data-j884-open]');
         if (!el) return;
-        opened.add(el.dataset.j884Open);
+        if (opened.has(el.dataset.j884Open)) opened.delete(el.dataset.j884Open);
+        else opened.add(el.dataset.j884Open);
         render();
       });
       const toKiku = document.getElementById('j884-to-kiku');
@@ -8278,8 +8329,10 @@ function _bct2(it) {
 .subtab-btn.on{border-color:rgba(251,191,36,.75);background:rgba(245,158,11,.2);color:#f2d784}
 .subtab-btn:active{transform:scale(.97)}
 .duo-orange{color:#fb923c;font-weight:600}
-.duo-hide .duo-orange{background:#7c2d12;color:transparent;border-radius:2px;user-select:none}
-.sei-hide .sei-sentence{background:#7c2d12;color:transparent;border-radius:2px;user-select:none}
+.duo-hide .kw-chip.duo-orange:not(.revealed){background:rgba(153,27,27,.92);color:transparent;border-radius:2px;user-select:none;cursor:pointer}
+.duo-hide .kw-chip.duo-orange.revealed{background:rgba(212,175,55,.18);cursor:pointer}
+.sei-hide .kw-mask:not(.revealed){background:rgba(153,27,27,.92);color:transparent;border-bottom-color:rgba(248,113,113,.6);cursor:pointer;user-select:none}
+.sei-hide .kw-mask.revealed{background:rgba(212,175,55,.18);color:#fde68a;cursor:pointer}
 .pen-red{border-left:3px solid #f87171;background:rgba(127,29,29,.18);padding:.6rem .8rem;border-radius:2px}
 .pen-blue{border-left:3px solid #60a5fa;background:rgba(30,58,138,.2);padding:.6rem .8rem;border-radius:2px}
 .conan-card{border:1px solid rgba(251,191,36,.45);background:rgba(12,16,32,.9);padding:.8rem;border-radius:2px}
@@ -8366,7 +8419,7 @@ function renderSei(){
     var frag=document.createDocumentFragment();
     list.slice(shown,shown+100).forEach(function(it){
       var d=el("div","rounded-sm border border-amber-500/20 bg-[#0b1022]/90 p-3.5");
-      d.innerHTML='<div class="text-[10px] text-amber-300/85 mb-1">第'+esc(it.exam)+'回 問'+esc(it.qnum)+'　'+esc(it.area)+'／'+esc(it.subject)+'</div><p class="sei-sentence text-xs sm:text-sm text-[#ede6d6] leading-relaxed whitespace-pre-line">'+esc(it.sei)+'</p>';
+      d.innerHTML='<div class="flex items-center justify-between gap-2 mb-1"><span class="text-[10px] text-amber-300/85">第'+esc(it.exam)+'回 問'+esc(it.qnum)+'　'+esc(it.area)+'／'+esc(it.subject)+'</span><button type="button" class="sei-open-all text-[11px] text-red-200 border border-red-400/40 rounded-full px-2.5 py-0.5">全部開く</button></div><p class="sei-sentence text-xs sm:text-sm text-[#ede6d6] leading-relaxed whitespace-pre-line">'+window.__kwMaskHtml(it.sei,esc)+'</p>';
       frag.appendChild(d);
     });
     host.appendChild(frag); shown+=100;
@@ -8377,6 +8430,18 @@ function renderSei(){
   }
   var more=document.getElementById("sei-more");
   if(more) more.addEventListener("click",chunk);
+  host.addEventListener("click",function(ev){
+    var kw=ev.target.closest(".kw-mask");
+    if(kw&&host.closest(".sei-hide")){kw.classList.toggle("revealed");return;}
+    var btn=ev.target.closest(".sei-open-all");
+    if(btn){
+      var card=btn.closest("div.rounded-sm");
+      var kws=card?card.querySelectorAll(".kw-mask"):[];
+      var anyHidden=Array.prototype.some.call(kws,function(k){return !k.classList.contains("revealed");});
+      Array.prototype.forEach.call(kws,function(k){k.classList.toggle("revealed",anyHidden);});
+      btn.textContent=anyHidden?"伏せ直す":"全部開く";
+    }
+  });
   chunk();
 }
 (function(){
@@ -8389,11 +8454,12 @@ function renderSei(){
   });
   /* 正。 */
   panels.sei.appendChild(heading("正。　選択肢正文集・1問1文"));
-  panels.sei.appendChild(note("選択肢を正しい文に直した正文集を、赤シートで伏せながら高速に周回します。論点赤シートもこの棚に収めています。"));
+  panels.sei.appendChild(note("選択肢を正しい文に直した正文集です。赤シートでは重要語だけが伏せられ、タップで1つずつ開けます。論点赤シートもこの棚に収めています。"));
   var tools=el("div","flex flex-wrap items-center justify-center gap-2");
   var toggle=el("button","px-3.5 py-1.5 rounded-full border border-red-400/50 bg-red-950/40 text-xs text-red-200","赤シート暗記 OFF"); toggle.type="button";
   toggle.addEventListener("click",function(){
     var on=panels.sei.classList.toggle("sei-hide");
+    if(on) panels.sei.querySelectorAll(".kw-mask.revealed").forEach(function(k){k.classList.remove("revealed");});
     toggle.textContent="赤シート暗記 "+(on?"ON":"OFF");
   });
   tools.appendChild(toggle);
@@ -8494,9 +8560,14 @@ function decorateKoe(){
   var toggle=el("button","px-3.5 py-1.5 rounded-full border border-red-400/50 bg-red-950/40 text-xs text-red-200","赤シートでオレンジ文字を隠す OFF"); toggle.type="button";
   toggle.addEventListener("click",function(){
     var on=panels.tan.classList.toggle("duo-hide");
+    if(on) panels.tan.querySelectorAll(".kw-chip.revealed").forEach(function(k){k.classList.remove("revealed");});
     toggle.textContent="赤シートでオレンジ文字を隠す "+(on?"ON":"OFF");
   });
   tools.appendChild(toggle);
+  panels.tan.addEventListener("click",function(ev){
+    var chip=ev.target.closest(".kw-chip.duo-orange");
+    if(chip&&panels.tan.classList.contains("duo-hide")) chip.classList.toggle("revealed");
+  });
   var toKiku=el("button","px-3.5 py-1.5 rounded-sm border border-sky-400/45 bg-sky-950/35 text-xs text-sky-200 hover:bg-sky-900/40 transition","聴。① 声。で音声を聴く →"); toKiku.type="button";
   toKiku.addEventListener("click",function(){goView("kiku");select("kiku","koe");});
   tools.appendChild(toKiku);
@@ -8587,6 +8658,6 @@ document.addEventListener("click",function(ev){
 })();
 })();
 </script>
-<script src="js/yaku6.js?v=20261217c"></script>
+<script src="js/yaku6.js?v=20261217d"></script>
 </body>
 </html>
