@@ -132,7 +132,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.01em;
 .feedback{margin-top:16px;font-size:16px}
 .feedback.ok{color:var(--accent)} .feedback.ng{color:var(--bad)}
 
-/* ---------- 7 views ---------- */
+/* ---------- 5 views ---------- */
 .views{display:grid;gap:10px;margin-top:16px}
 @media(min-width:700px){.views{grid-template-columns:1fr 1fr}}
 .view{border:1px solid var(--line-soft);border-top-color:rgba(255,255,255,.12);border-radius:14px;
@@ -140,7 +140,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.01em;
 .view:nth-child(1){animation-delay:.02s}.view:nth-child(2){animation-delay:.06s}
 .view:nth-child(3){animation-delay:.1s}.view:nth-child(4){animation-delay:.14s}
 .view:nth-child(5){animation-delay:.18s}.view:nth-child(6){animation-delay:.22s}
-.view:nth-child(7){animation-delay:.26s;grid-column:1/-1}
+.view:last-child{grid-column:1/-1}
 .view h3{margin:0 0 5px;font-size:12.5px;letter-spacing:.2em;color:var(--gold2);font-weight:700}
 .view p{margin:0;font-size:14.5px;line-height:1.78;color:#e9e2d0;overflow-wrap:anywhere}
 

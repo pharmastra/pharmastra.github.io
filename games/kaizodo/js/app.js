@@ -174,7 +174,7 @@ function setNav(name){document.querySelectorAll('[data-nav]').forEach(b=>b.class
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const n=b.dataset.nav;if(n==='home')home();else if(n==='map')mapScreen();else if(n==='browse')browse();else if(n==='spot')spotScreen();else if(n==='fukushu')fukushuScreen();else weakScreen();});
 $('#brandBtn').onclick=home;
 
-/* ---------- 7つの観点の解説 ---------- */
+/* ---------- 5つの観点の解説 ---------- */
 function splitHaikei(h){
   if(!h)return{cause:'',bg:''};
   const m=h.split('／背景として、');
@@ -212,8 +212,6 @@ function viewsHtml(t,pool){
   const sib=siblings(t,pool||[]);
   const v=[
     ['語源・名前の手がかり',etymology(t)],
-    ['文脈',(t.chu?t.chu+'。':'')+(t.sho||'')],
-    ['例文',t.def],
     ['背景',h.bg||'この用語が置かれた小項目の流れの中で押さえる。'],
     ['類比',sib.length?'同じ小項目の仲間は '+sib.slice(0,6).map(x=>x.name).join('、')+'。並べて見ると、共通する骨格と違う点が見える。':'同じ小項目の仲間と並べて、共通する骨格を確かめる。'],
     ['対比',t.kaizo?t.kaizo.replace(/［[^］]+］/g,''):(sib.length?'近い用語「'+sib[0].name+'」は、'+sib[0].def+' ここと取り違えない。':'近い用語と取り違えないよう、定義の主語と条件を確かめる。')],
@@ -424,7 +422,6 @@ function makeQuestion(t,pool,type){
 function hintsFor(t,pool){
   const sib=siblings(t,pool);
   return[
-    ['文脈','この問いは「'+(t.chu||'')+'」の「'+(t.sho||'')+'」の話だよ。その中で、主語と条件に合うのはどれだろう。'],
     ['背景と因果','なぜそうなるのか、原因と結果の向きで考えてみて。逆向きになっていないかな。'],
     ['対比',sib.length?'近い用語「'+sib[0].name+'」と取り違えていないかな。そちらとの違いは、どこにあると思う。':'定義の主語と条件だけを読み直して、合わない選択肢を消してみて。']
   ];
@@ -518,7 +515,7 @@ async function runSession(opts){
             btn.classList.add('wrong');btn.disabled=true;
             if(wrong){finish(false,false,mode==='final');return;}
             wrong=true;
-            appendChat(msgPartnerHtml('<p>'+esc(partner().ng+' '+vline('hint'))+'</p><div class="hint"><span class="hlabel">対比</span><p style="margin:4px 0 0">'+esc(hints[2][1])+'</p></div>','tense'));
+            appendChat(msgPartnerHtml('<p>'+esc(partner().ng+' '+vline('hint'))+'</p><div class="hint"><span class="hlabel">対比</span><p style="margin:4px 0 0">'+esc(hints[1][1])+'</p></div>','tense'));
           }
         };
       });
@@ -572,7 +569,7 @@ async function runSession(opts){
             btn.classList.add('wrong');btn.disabled=true;
             if(wrong){finish(false,false,false);return;}
             wrong=true;
-            appendChat(msgPartnerHtml('<p>'+esc(partner().ng+' '+vline('hint'))+'</p><div class="hint"><span class="hlabel">対比</span><p style="margin:4px 0 0">'+esc(hints[2][1])+'</p></div>','tense'));
+            appendChat(msgPartnerHtml('<p>'+esc(partner().ng+' '+vline('hint'))+'</p><div class="hint"><span class="hlabel">対比</span><p style="margin:4px 0 0">'+esc(hints[1][1])+'</p></div>','tense'));
           }
         };
       });
@@ -883,7 +880,7 @@ async function browse(){
       rows+=termRow(t,false);
     }
     box.innerHTML='<div class="panel"><div class="listhead"><h2>'+esc(current.subject)+'のキーワード</h2><span class="small" id="listLearnCount"></span></div>'
-      +'<p class="small">'+list.length.toLocaleString()+' 語'+(filter==='todo'?'（未習）':filter==='done'?'（既習）':'')+'　チェックで既習にできます。用語を押すと7つの観点の解説が出ます。</p>'
+      +'<p class="small">'+list.length.toLocaleString()+' 語'+(filter==='todo'?'（未習）':filter==='done'?'（既習）':'')+'　チェックで既習にできます。用語を押すと5つの観点の解説が出ます。</p>'
       +(rows||'<p class="center">該当する用語はありません。</p>')
       +(list.length>shown?'<div class="btnrow center"><button class="btn" id="moreBtn">さらに表示する（残り '+(list.length-shown).toLocaleString()+' 語）</button></div>':'')
       +'</div><div id="detail"></div>';
