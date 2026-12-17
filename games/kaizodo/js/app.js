@@ -221,7 +221,7 @@ async function home(){
   const totNg=Object.values(state.terms).reduce((a,x)=>a+x.ng,0);
   const rate=(totOk+totNg)?Math.round(totOk/(totOk+totNg)*100):null;
   const p=partner();
-  app.innerHTML='<h1>対話の解像度 ― Socratic Method ―</h1><p class="lead">先生は答えを言いません。質問は1回に1つ。間違えたら問いが狭くなり、正解しても反対側から揺さぶられます。レベルは別の日の思い出しを含む確認を2回通って初めて上がり、抜き打ちの復習で外せば下がります。</p>'
+  app.innerHTML='<h1>対話の解像度 ― Socratic Tutor ―</h1><p class="lead">先生は答えを言いません。質問は1回に1つ。間違えたら問いが狭くなり、正解しても反対側から揺さぶられます。レベルは別の日の思い出しを含む確認を2回通って初めて上がり、抜き打ちの復習で外せば下がります。</p>'
     +'<div class="panel"><div class="chat">'+msgPartner(vline('greet'))+'</div>'
     +'<div class="btnrow"><button class="btn" id="partnerBtn">対話相手を変える</button></div></div>'
     +'<div class="panel stats"><div><b>'+learned.toLocaleString()+'</b><span>学習した用語</span></div><div><b>'+grad.toLocaleString()+'</b><span>レベル4以上</span></div><div><b>'+(rate===null?'―':rate+'%')+'</b><span>正答率</span></div><div><b>'+due.toLocaleString()+'</b><span>復習の時期</span></div></div>'
