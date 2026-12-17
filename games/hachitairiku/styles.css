@@ -909,3 +909,116 @@ button:active:not(:disabled), [role="button"]:active,
   }
 }
 @keyframes apple-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- 2026-12-17 品質点検: 配置の圧縮と見切れ・空きの解消 ----
+   スマホで選択肢や図鑑が画面外へ押し出されていた問題を直す。
+   学習内容・世界観は変えず、密度と階層だけを整える。 */
+.screen { padding: calc(60px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom)); }
+.screen-content { gap: 12px; }
+.title-scrim {
+  background: linear-gradient(180deg, rgba(8,13,30,0.28) 0%, rgba(8,13,30,0.62) 55%, rgba(8,13,30,0.94) 100%);
+}
+.title-hero { padding: 10px 8px 2px; }
+.status-bar { padding: 10px 12px; }
+.mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.dq-btn-mode { min-height: 104px; padding: 13px; }
+.utility-row .dq-btn { flex: 1 1 auto; }
+button:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* 章選択: 背景の絵で章を見分けられるようにし、2〜4列で密度を上げる */
+.chapters-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.chapter-card { padding: 10px; gap: 8px; }
+.chapter-thumb {
+  display: block; width: 100%; aspect-ratio: 2.6 / 1;
+  object-fit: cover; border-radius: 6px; border: 1px solid var(--gold-deep);
+  background: #0d1633;
+}
+.chapter-name { font-size: 1.02rem; }
+@media (min-width: 1024px) {
+  .chapters-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .encyclopedia-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .chapters-grid, .encyclopedia-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 学習・バトル: 立ち絵と病魔を横に並べ、会話・選択肢を画面内へ */
+.stage-area, .battle-arena {
+  flex-direction: row; align-items: flex-end; min-height: 0; gap: 12px;
+}
+.char-portrait { max-height: min(36vh, 280px); }
+.stage-area:has(.monster-stage:not(.hidden)) .char-portrait { max-height: min(30vh, 230px); }
+.monster-sprite { max-height: min(30vh, 220px); }
+.monster-hud { padding: 8px 12px; }
+.keyword-row:empty { display: none; }
+.story-topbar, .battle-hud { padding: 10px 14px; font-size: 0.92rem; }
+.story-progress {
+  flex: 1 1 90px; height: 6px; min-width: 70px;
+  background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden;
+}
+.story-progress-fill {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright));
+  transition: width 260ms cubic-bezier(0.22, 0.9, 0.24, 1);
+}
+.dialogue-box { cursor: pointer; }
+.dialogue-box button { cursor: pointer; }
+.battle-ally-box { flex-direction: column; align-items: center; gap: 4px; }
+.ally-name { font-size: 0.8rem; font-weight: 700; color: var(--gold-bright); white-space: nowrap; }
+.choice-btn.eliminated { opacity: 0.38; text-decoration: line-through; }
+.result-label { display: block; margin-bottom: 4px; font-size: 1.02rem; }
+.result-label.ok { color: var(--accent-green); }
+.result-label.ng { color: var(--accent-red); }
+.expr-switch .dq-btn { flex: 1 1 0; padding: 6px 2px; }
+.expr-switch .dq-btn.active, .tab-switch .dq-btn.active {
+  background: linear-gradient(180deg, #c99d33, #8c6415); color: #080d1e;
+}
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); z-index: 120;
+  max-width: calc(100vw - 32px); padding: 12px 18px; text-align: center;
+  background: linear-gradient(180deg, rgba(16,27,58,0.97), rgba(8,13,30,0.97));
+  border: 2px solid var(--gold-bright); border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.65); font-weight: 700;
+  animation: apple-line-in 220ms cubic-bezier(0.22, 0.9, 0.24, 1) both;
+}
+
+@media (max-width: 640px) {
+  .title-sub { font-size: 0.78rem; letter-spacing: 0.08em; }
+  .title-logo { font-size: 2rem; }
+  .status-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px; }
+  .status-val { font-size: 0.86rem; }
+  .status-equip .status-val { font-size: 0.76rem; }
+  .dq-btn-mode { min-height: 118px; padding: 11px; gap: 5px; }
+  .mode-name { font-size: 1.06rem; }
+  .mode-desc { font-size: 0.76rem; line-height: 1.5; }
+  .mode-badge { font-size: 0.68rem; }
+  .utility-row { gap: 8px; }
+  .utility-row .dq-btn { padding: 10px 6px; font-size: 0.88rem; }
+  .section-heading { font-size: 1.2rem; }
+  .chapters-grid, .encyclopedia-grid { gap: 10px; }
+  .chapter-card, .book-card { padding: 9px; }
+  .chapter-name { font-size: 0.94rem; }
+  .chapter-domain { font-size: 0.76rem; }
+  .clear-badge { font-size: 0.68rem; padding: 2px 6px; }
+  .char-portrait { max-height: 190px; }
+  .stage-area:has(.monster-stage:not(.hidden)) .char-portrait { max-height: 150px; }
+  .monster-sprite { max-height: 140px; }
+  .monster-name { font-size: 0.88rem; }
+  .hp-bar-track { width: 86px; }
+  .story-hp-wrap .hp-label { font-size: 0.8rem; white-space: nowrap; }
+  .dialogue-box, .battle-question-box { padding: 13px; }
+  .dialogue-text, .question-text { font-size: 0.98rem; }
+  .lifeline-bar { display: grid; grid-template-columns: 1fr 1fr; }
+  .lifeline-title { grid-column: 1 / -1; }
+  .dq-btn-lifeline { width: 100%; }
+  .battle-hud-left, .battle-hud-right { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .ally-mini-portrait { width: 48px; height: 48px; }
+  .expr-switch .dq-btn { font-size: 0.78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-progress-fill, .toast { transition: none; animation: apple-fade 120ms ease both; }
+}

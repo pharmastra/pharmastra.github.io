@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>八大陸の薬師伝 ファーマ・クロニクル</title>
-  <link rel="stylesheet" href="./styles.css?v=20261216d">
-  <link rel="icon" href="./assets/kv_main.webp?v=20261216d">
+  <link rel="stylesheet" href="./styles.css?v=20261217a">
+  <link rel="icon" href="./assets/kv_main.webp?v=20261217a">
   <meta name="description" content="八大陸と四聖域を巡る、薬剤師国家試験対策の冒険譚。学習モード・演習モード・良問集・一問一答ドリルで知識を定着させる。">
 </head>
 <body>
@@ -17,14 +17,14 @@
         <span class="hud-title">八大陸の薬師伝</span>
       </div>
       <div class="hud-actions">
-        <button id="btn-sound-toggle" class="dq-btn dq-btn-sm" type="button" aria-label="音声切り替え">音 OFF</button>
+        <button id="btn-sound-toggle" class="dq-btn dq-btn-sm" type="button" aria-label="音声切り替え" aria-pressed="false">音声 OFF</button>
       </div>
     </header>
 
     <!-- 1. タイトル画面 -->
     <section id="screen-title" class="screen active" aria-label="タイトル画面">
       <div class="bg-layer">
-        <img id="kv-main-img" class="bg-img" src="./assets/kv_main.webp?v=20261216d" alt="八大陸の薬師伝 キービジュアル">
+        <img id="kv-main-img" class="bg-img" src="./assets/kv_main.webp?v=20261217a" alt="八大陸の薬師伝 キービジュアル">
         <div class="bg-scrim title-scrim"></div>
       </div>
 
@@ -59,22 +59,22 @@
           <button class="dq-btn dq-btn-mode" data-mode="study" type="button">
             <span class="mode-badge">第1章〜第12章</span>
             <span class="mode-name">学習モード</span>
-            <span class="mode-desc">4幕構成の物語と3択バトルで基礎を固める</span>
+            <span class="mode-desc">3話の物語と3択バトルで基礎を固める</span>
           </button>
           <button class="dq-btn dq-btn-mode" data-mode="practice" type="button">
             <span class="mode-badge">国試5択演習</span>
             <span class="mode-name">演習モード</span>
-            <span class="mode-desc">出典付き5択問題で実戦力を鍛える</span>
+            <span class="mode-desc">出典付き5択問題・各章8問で実戦力を鍛える</span>
           </button>
           <button class="dq-btn dq-btn-mode" data-mode="weak" type="button">
             <span class="mode-badge">弱点克服</span>
             <span class="mode-name">良問集</span>
-            <span class="mode-desc">直近誤答や重要問題を連続ボス戦で攻略</span>
+            <span class="mode-desc">間違えた問題を集めて連続で解き直す</span>
           </button>
           <button class="dq-btn dq-btn-mode" data-mode="drill" type="button">
             <span class="mode-badge">○×スピード</span>
             <span class="mode-name">一問一答ドリル</span>
-            <span class="mode-desc">連続コンボで正誤判断の瞬発力を磨く</span>
+            <span class="mode-desc">各章10問・連続コンボで正誤判断を磨く</span>
           </button>
         </div>
 
@@ -85,19 +85,13 @@
           <button id="btn-reset-save" class="dq-btn dq-btn-danger" type="button">セーブ初期化</button>
         </div>
 
-        <!-- 共通ナビゲーション -->
-        <nav class="screen-nav" aria-label="画面ナビゲーション">
-          <button class="dq-btn dq-btn-nav nav-back" type="button">戻る</button>
-          <button class="dq-btn dq-btn-nav nav-chapters" type="button">章一覧</button>
-          <button class="dq-btn dq-btn-nav nav-title" type="button">タイトルへ</button>
-        </nav>
       </div>
     </section>
 
     <!-- 2. 章選択画面 -->
     <section id="screen-chapters" class="screen" aria-label="章選択画面">
       <div class="bg-layer">
-        <img class="bg-img" src="./assets/bg_01.webp?v=20261216d" alt="大陸地図背景">
+        <img class="bg-img" src="./assets/bg_01.webp?v=20261217a" alt="大陸地図背景">
         <div class="bg-scrim"></div>
       </div>
 
@@ -114,7 +108,6 @@
 
         <nav class="screen-nav" aria-label="画面ナビゲーション">
           <button class="dq-btn dq-btn-nav nav-back" type="button">戻る</button>
-          <button class="dq-btn dq-btn-nav nav-chapters" type="button">章一覧</button>
           <button class="dq-btn dq-btn-nav nav-title" type="button">タイトルへ</button>
         </nav>
       </div>
@@ -123,7 +116,7 @@
     <!-- 3. 学習モード（4幕ノベル＋RPGバトル） -->
     <section id="screen-story" class="screen" aria-label="学習モード画面">
       <div class="bg-layer">
-        <img id="story-bg-img" class="bg-img" src="./assets/bg_01.webp?v=20261216d" alt="章背景">
+        <img id="story-bg-img" class="bg-img" src="./assets/bg_01.webp?v=20261217a" alt="章背景">
         <div class="bg-scrim story-scrim"></div>
       </div>
 
@@ -131,7 +124,8 @@
         <!-- 上部ステータス -->
         <div class="story-topbar dq-window">
           <span id="story-chapter-title" class="story-ch-name">第1章</span>
-          <span id="story-act-badge" class="story-act-badge">第1幕</span>
+          <span id="story-act-badge" class="story-act-badge">第1話</span>
+          <div class="story-progress" aria-hidden="true"><div id="story-progress-fill" class="story-progress-fill"></div></div>
           <div class="story-hp-wrap">
             <span class="hp-label">味方HP</span>
             <div class="hp-bar-track"><div id="story-player-hp-bar" class="hp-bar-fill player"></div></div>
@@ -142,7 +136,7 @@
         <!-- 立ち絵・モンスターステージ -->
         <div class="stage-area">
           <div id="story-char-stage" class="char-stage">
-            <img id="story-char-img" class="char-portrait" src="./assets/char_01_normal.webp?v=20261216d" alt="登場人物">
+            <img id="story-char-img" class="char-portrait" src="./assets/char_01_normal.webp?v=20261217a" alt="登場人物">
           </div>
           <div id="story-monster-stage" class="monster-stage hidden">
             <div class="monster-hud dq-window">
@@ -150,7 +144,7 @@
               <div class="hp-bar-track"><div id="story-monster-hp-bar" class="hp-bar-fill monster"></div></div>
               <span id="story-monster-hp-text" class="hp-num">100 / 100</span>
             </div>
-            <img id="story-monster-img" class="monster-sprite" src="./assets/mon_01.webp?v=20261216d" alt="病魔の姿">
+            <img id="story-monster-img" class="monster-sprite" src="./assets/mon_01.webp?v=20261217a" alt="病魔の姿">
           </div>
         </div>
 
@@ -184,7 +178,7 @@
           <div id="story-explanation" class="explanation-box hidden"></div>
 
           <div class="dialogue-footer">
-            <button id="btn-story-next" class="dq-btn dq-btn-primary" type="button">次へ進む</button>
+            <button id="btn-story-next" class="dq-btn dq-btn-primary" type="button">次へ進む ▼</button>
           </div>
         </div>
 
@@ -199,7 +193,7 @@
     <!-- 4. バトル画面（演習・良問集・一問一答ドリル） -->
     <section id="screen-battle" class="screen" aria-label="バトル画面">
       <div class="bg-layer">
-        <img id="battle-bg-img" class="bg-img" src="./assets/bg_17.webp?v=20261216d" alt="決戦背景">
+        <img id="battle-bg-img" class="bg-img" src="./assets/bg_17.webp?v=20261217a" alt="決戦背景">
         <div class="bg-scrim battle-scrim"></div>
       </div>
 
@@ -221,10 +215,11 @@
               <span id="battle-monster-name" class="monster-name">試練の魔物</span>
               <div class="hp-bar-track"><div id="battle-monster-hp-bar" class="hp-bar-fill monster"></div></div>
             </div>
-            <img id="battle-monster-img" class="monster-sprite" src="./assets/mon_01.webp?v=20261216d" alt="魔物">
+            <img id="battle-monster-img" class="monster-sprite" src="./assets/mon_01.webp?v=20261217a" alt="魔物">
           </div>
           <div class="battle-ally-box">
-            <img id="battle-ally-img" class="ally-mini-portrait" src="./assets/char_01_normal.webp?v=20261216d" alt="味方薬師">
+            <img id="battle-ally-img" class="ally-mini-portrait" src="./assets/char_01_normal.webp?v=20261217a" alt="味方薬師">
+            <span id="battle-ally-name" class="ally-name">柴崎 悠真</span>
             <div class="hp-bar-track"><div id="battle-player-hp-bar" class="hp-bar-fill player"></div></div>
             <span id="battle-player-hp-text" class="hp-num">HP 100</span>
           </div>
@@ -261,7 +256,7 @@
     <!-- 5. 図鑑画面（登場人物図鑑・病魔図鑑） -->
     <section id="screen-encyclopedia" class="screen" aria-label="図鑑画面">
       <div class="bg-layer">
-        <img class="bg-img" src="./assets/bg_18.webp?v=20261216d" alt="図鑑背景">
+        <img class="bg-img" src="./assets/bg_18.webp?v=20261217a" alt="図鑑背景">
         <div class="bg-scrim"></div>
       </div>
 
@@ -281,7 +276,6 @@
 
         <nav class="screen-nav" aria-label="画面ナビゲーション">
           <button class="dq-btn dq-btn-nav nav-back" type="button">戻る</button>
-          <button class="dq-btn dq-btn-nav nav-chapters" type="button">章一覧</button>
           <button class="dq-btn dq-btn-nav nav-title" type="button">タイトルへ</button>
         </nav>
       </div>
@@ -293,7 +287,7 @@
       <div class="special-magic-circle"></div>
       <div class="special-flash"></div>
       <div class="special-content">
-        <img id="special-char-img" class="special-portrait" src="./assets/char_01_serious.webp?v=20261216d" alt="奥義発動">
+        <img id="special-char-img" class="special-portrait" src="./assets/char_01_serious.webp?v=20261217a" alt="奥義発動">
         <div class="special-text-wrap">
           <p class="special-kicker">秘伝調剤奥義 発動</p>
           <h3 id="special-move-name" class="special-move-name">奥義名</h3>
@@ -314,8 +308,9 @@
       </div>
     </div>
   </div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=20261216d"></script>
+  <script src="./app.js?v=20261217a"></script>
 </body>
 </html>
 

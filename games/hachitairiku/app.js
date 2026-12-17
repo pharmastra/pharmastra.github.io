@@ -1,7 +1,7 @@
 'use strict';
 
 const SAVE_KEY = 'pharma_chronicle_save_v1';
-const ASSET_VERSION = '20261216d';
+const ASSET_VERSION = '20261217a';
 
 const EQUIPMENTS = [
   { lv: 1, name: '見習いの乳鉢' },
@@ -405,6 +405,23 @@ function normalizeQuestion(q, meta, idx) {
   const sp = ll.special || {};
   const specialCharId = (typeof sp === 'object' && sp.charId) || meta.charId;
   const charMeta = CHARACTERS.find(c => c.id === specialCharId) || CHARACTERS[0];
+  /* 正答位置の偏り（学習108問中64問が1番）を消すため、問題IDを種に
+     選択肢の並びだけを決定的に入れ替える。文・正答・割合は対応を保つ。 */
+  const rawChoices = q.choices || [];
+  const rawRates = Array.isArray(ll.audience) ? ll.audience : null;
+  let seed = 2166136261;
+  for (const ch of String(q.id || '')) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619);
+  const rand = () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const order = rawChoices.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
   return {
     id: q.id,
     source: q.source || q.topic || `第${meta.num}章`,
@@ -413,11 +430,11 @@ function normalizeQuestion(q, meta, idx) {
     charId: specialCharId,
     bg: meta.bg,
     question: q.stem || q.question || '',
-    choices: q.choices || [],
-    answer: q.answer,
+    choices: order.map(i => rawChoices[i]),
+    answer: order.indexOf(q.answer),
     explanation: q.explanation || '',
     hint: phone || '選択肢のキーワードを丁寧に見比べよう。',
-    rates: Array.isArray(ll.audience) ? ll.audience : null,
+    rates: rawRates ? order.map(i => rawRates[i]) : null,
     specialName: (typeof sp === 'object' && (sp.moveName || sp.name)) || charMeta.special,
     specialLine: (typeof sp === 'string' ? sp : (sp.text || sp.hint)) || charMeta.line
   };
@@ -434,6 +451,8 @@ function normalizeChapterData(raw, meta) {
       epTitle: ep.title || '',
       bg: ep.bg ? `./assets/${ep.bg}` : meta.bg,
       charId: CHARACTERS.some(c => c.id === sid) ? sid : meta.charId,
+      kind: sid === 'narrator' ? 'narrator' : (MONSTERS.some(m => m.id === sid) ? 'monster' : 'char'),
+      monsterId: MONSTERS.some(m => m.id === sid) ? sid : null,
       speaker: speakerNameOf(line.speaker || sid),
       expr: exprOf(line.expr || line.emotion),
       text: line.text || '',
@@ -484,21 +503,21 @@ function normalizeChapterData(raw, meta) {
     const kw = () => { const k = firstStep ? [...epKeywords, ...teachKw].slice(0, 4) : []; firstStep = false; return k; };
     if (Array.isArray(ep.scenes)) {
       ep.scenes.forEach(scene => {
-        const label = `第${epIdx + 1}話 第${scene.act || 1}幕`;
+        const label = `第${epIdx + 1}話${ep.title ? ` ${ep.title.replace(/^第\d+話\s*/, '')}` : ''}`;
         if (scene.type === 'battle') pushBattle(ep, epIdx, scene.questionId, scene.monsterId, label);
         else if (scene.type === 'choice') { steps.push(branchOf(ep, epIdx, scene, label)); }
         else pushLine(ep, epIdx, scene, label, kw());
       });
     } else if (Array.isArray(ep.acts) && ep.acts.length && ep.acts[0].dialogues) {
       ep.acts.forEach(act => {
-        const label = `第${epIdx + 1}話 第${act.act || 1}幕`;
+        const label = `第${epIdx + 1}話${ep.title ? ` ${ep.title.replace(/^第\d+話\s*/, '')}` : ''}`;
         (act.dialogues || []).forEach(line => pushLine(ep, epIdx, line, label, kw()));
         if (act.choiceBranch) steps.push(branchOf(ep, epIdx, act.choiceBranch, label));
         if (act.battle) (act.battle.questionIds || []).forEach(qid => pushBattle(ep, epIdx, qid, act.battle.monsterId, label));
       });
     } else if (Array.isArray(ep.acts)) {
       ep.acts.forEach(seg => {
-        const label = `第${epIdx + 1}話`;
+        const label = `第${epIdx + 1}話${ep.title ? ` ${ep.title.replace(/^第\d+話\s*/, '')}` : ''}`;
         if (seg.type === 'dialogue') (seg.lines || []).forEach(line => pushLine(ep, epIdx, line, label, line.keywords || kw()));
         else if (seg.type === 'choice') steps.push(branchOf(ep, epIdx, seg, label));
         else if (seg.type === 'battle') pushBattle(ep, epIdx, seg.questionId, ep.monsterId, label);
@@ -554,7 +573,8 @@ class PharmaChronicleApp {
     const btnSound = document.getElementById('btn-sound-toggle');
     btnSound.addEventListener('click', () => {
       const on = this.sound.toggle();
-      btnSound.textContent = on ? '音 ON' : '音 OFF';
+      btnSound.textContent = on ? '音声 ON' : '音声 OFF';
+      btnSound.setAttribute('aria-pressed', String(on));
     });
 
     // モード選択ボタン
@@ -563,7 +583,14 @@ class PharmaChronicleApp {
         this.sound.playTap();
         const mode = btn.dataset.mode;
         if (mode === 'weak') {
-          this.startWeakBossRush();
+          btn.disabled = true;
+          const nameEl = btn.querySelector('.mode-name');
+          const orig = nameEl ? nameEl.textContent : '';
+          if (nameEl) nameEl.textContent = '問題を集めています…';
+          this.startWeakBossRush().finally(() => {
+            btn.disabled = false;
+            if (nameEl) nameEl.textContent = orig;
+          });
         } else {
           this.pendingMode = mode;
           this.openChapterSelect();
@@ -617,12 +644,14 @@ class PharmaChronicleApp {
     document.querySelectorAll('.nav-chapters').forEach(btn => {
       btn.addEventListener('click', () => {
         this.sound.playTap();
+        this.historyStack = ['screen-title', 'screen-chapters'];
         this.openChapterSelect();
       });
     });
     document.querySelectorAll('.nav-title').forEach(btn => {
       btn.addEventListener('click', () => {
         this.sound.playTap();
+        this.historyStack = ['screen-title'];
         this.navigateTo('screen-title');
         this.sound.startBgm('title');
       });
@@ -638,6 +667,32 @@ class PharmaChronicleApp {
     document.getElementById('btn-battle-next').addEventListener('click', () => {
       this.sound.playTap();
       this.advanceBattle();
+    });
+
+    // 会話ボックスのタップ／Space・Enterでも送れる（選択肢表示中は無効）
+    const dialogueBox = document.querySelector('#screen-story .dialogue-box');
+    dialogueBox.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      const next = document.getElementById('btn-story-next');
+      if (!next.classList.contains('hidden')) { this.sound.playTap(); this.advanceStory(); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !this.modal.classList.contains('hidden')) {
+        const cancel = document.getElementById('modal-cancel');
+        (cancel.classList.contains('hidden') ? this.modalConfirm : cancel).click();
+        return;
+      }
+      if ((e.key === ' ' || e.key === 'Enter') && this.currentScreen === 'screen-story'
+          && this.modal.classList.contains('hidden')
+          && !e.target.closest('button, input, select, textarea')) {
+        const next = document.getElementById('btn-story-next');
+        if (!next.classList.contains('hidden')) { e.preventDefault(); this.advanceStory(); }
+      }
+    });
+    this.modal.addEventListener('click', (e) => {
+      if (e.target !== this.modal) return;
+      const cancel = document.getElementById('modal-cancel');
+      (cancel.classList.contains('hidden') ? this.modalConfirm : cancel).click();
     });
 
     // けんじゃのしょ（学習・バトル共通）
@@ -656,6 +711,7 @@ class PharmaChronicleApp {
       this.modalCancel.classList.add('hidden');
       this.modalConfirm.textContent = '閉じる';
       this.modal.classList.remove('hidden');
+      this.modalConfirm.focus();
       const cleanup = () => {
         this.modal.classList.add('hidden');
         this.modalConfirm.removeEventListener('click', onConfirm);
@@ -673,6 +729,7 @@ class PharmaChronicleApp {
       this.modalCancel.classList.remove('hidden');
       this.modalConfirm.textContent = 'はい';
       this.modal.classList.remove('hidden');
+      this.modalCancel.focus();
       const cleanup = (val) => {
         this.modal.classList.add('hidden');
         this.modalConfirm.removeEventListener('click', onYes);
@@ -717,11 +774,21 @@ class PharmaChronicleApp {
     const newLv = Math.floor(this.save.exp / 100) + 1;
     if (newLv > this.save.lv) {
       this.save.lv = newLv;
+      this.showToast(`レベルアップ！ Lv${newLv}・装備「${getEquipmentName(newLv)}」`);
       this.save.maxHp = 100 + (newLv - 1) * 15;
       this.save.hp = this.save.maxHp;
     }
     writeSave(this.save);
     this.renderStatusBar();
+  }
+
+  showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
   }
 
   recordAttempt(qId, isCorrect) {
@@ -765,20 +832,26 @@ class PharmaChronicleApp {
       card.type = 'button';
       card.className = 'dq-btn chapter-card';
       card.innerHTML = `
+        <img class="chapter-thumb" alt="" loading="lazy" decoding="async">
         <div>
           <span class="chapter-num">第${ch.num}章</span>
           <h3 class="chapter-name">${ch.title}</h3>
           <p class="chapter-domain">${ch.domain}</p>
         </div>
         <div class="chapter-badges">
-          <span class="clear-badge ${clr.study ? 'done' : ''}">学習</span>
-          <span class="clear-badge ${clr.practice ? 'done' : ''}">演習</span>
-          <span class="clear-badge ${clr.drill ? 'done' : ''}">ドリル</span>
+          <span class="clear-badge ${clr.study ? 'done' : ''}">${clr.study ? '✓ ' : ''}学習</span>
+          <span class="clear-badge ${clr.practice ? 'done' : ''}">${clr.practice ? '✓ ' : ''}演習</span>
+          <span class="clear-badge ${clr.drill ? 'done' : ''}">${clr.drill ? '✓ ' : ''}ドリル</span>
         </div>
       `;
-      card.addEventListener('click', () => {
+      attachImageFallback(card.querySelector('.chapter-thumb'), ch.bg, ch.title, 'bg');
+      card.addEventListener('click', async () => {
         this.sound.playTap();
-        this.launchChapter(ch.id);
+        if (card.disabled) return;
+        card.disabled = true;
+        card.setAttribute('aria-busy', 'true');
+        try { await this.launchChapter(ch.id); }
+        finally { card.disabled = false; card.removeAttribute('aria-busy'); }
       });
       grid.appendChild(card);
     });
@@ -803,7 +876,8 @@ class PharmaChronicleApp {
   startStoryMode(meta, data) {
     this.storyState = {
       meta,
-      data,
+      /* 分岐の返答を差し込むため、キャッシュ本体を汚さないよう複製する */
+      data: Object.assign({}, data, { acts: (data.acts || []).slice() }),
       actIndex: 0,
       playerHp: this.save.maxHp,
       maxHp: this.save.maxHp,
@@ -830,10 +904,21 @@ class PharmaChronicleApp {
       'char'
     );
 
-    document.getElementById('story-chapter-title').textContent = `第${st.meta.num}章 ${st.meta.title}${act.epTitle ? ` ${act.epTitle}` : ''}`;
-    document.getElementById('story-act-badge').textContent = act.actLabel || `第${act.act}幕`;
+    document.getElementById('story-chapter-title').textContent = `第${st.meta.num}章 ${st.meta.title}`;
+    document.getElementById('story-act-badge').textContent = act.actLabel || `第${act.act}話`;
     document.getElementById('story-step-indicator').textContent = `${st.actIndex + 1} / ${st.data.acts.length}`;
-    document.getElementById('story-speaker').textContent = act.speaker || charMeta.name;
+    document.getElementById('story-progress-fill').style.width =
+      `${Math.round(((st.actIndex + 1) / Math.max(1, st.data.acts.length)) * 100)}%`;
+    const speakerEl = document.getElementById('story-speaker');
+    if (act.kind === 'narrator') {
+      /* 地の文には名前の札を付けない */
+      speakerEl.textContent = '';
+      speakerEl.classList.add('hidden');
+    } else {
+      speakerEl.textContent = act.speaker || charMeta.name;
+      speakerEl.classList.remove('hidden');
+    }
+    document.getElementById('story-char-stage').classList.toggle('hidden', act.kind === 'narrator' || act.kind === 'monster');
     const storyTextEl = document.getElementById('story-text');
     storyTextEl.textContent = act.text;
     restartLineIn(storyTextEl);
@@ -864,7 +949,14 @@ class PharmaChronicleApp {
     lifePanel.classList.add('hidden');
     st.answeredCurrent = false;
 
-    if (act.branch) {
+    if (act.kind === 'monster' && act.monsterId) {
+      const monMeta = MONSTERS.find(m => m.id === act.monsterId) || MONSTERS[0];
+      monsterStage.classList.remove('hidden');
+      document.getElementById('story-monster-name').textContent = monMeta.name;
+      document.getElementById('story-monster-hp-text').textContent = '';
+      attachImageFallback(document.getElementById('story-monster-img'), `./assets/${monMeta.id}.webp`, monMeta.name, 'mon');
+      nextBtn.classList.remove('hidden');
+    } else if (act.branch) {
       branchArea.classList.remove('hidden');
       nextBtn.classList.add('hidden');
       act.branch.options.forEach(opt => {
@@ -951,14 +1043,14 @@ class PharmaChronicleApp {
     } else if (type === 'dispel') {
       const btns = Array.from(document.querySelectorAll('#story-choices .choice-btn'));
       const wrongBtns = btns.filter(b => Number(b.dataset.index) !== act.battle.answer);
-      if (wrongBtns.length > 0) wrongBtns[0].disabled = true;
+      if (wrongBtns.length > 0) { wrongBtns[0].disabled = true; wrongBtns[0].classList.add('eliminated'); }
       panel.textContent = 'まやかし払い 誤答の選択肢を1つ消し去った！';
       panel.classList.remove('hidden');
     } else if (type === 'record') {
       const rates = act.battle.rates || [75, 15, 10];
       panel.innerHTML = rates.map((r, i) => `
         <div class="record-bar-row">
-          <span>択${i + 1}</span>
+          <span>${i + 1}番</span>
           <div class="record-bar-track"><div class="record-bar-fill" style="width:${r}%"></div></div>
           <span>${r}%</span>
         </div>
@@ -984,8 +1076,8 @@ class PharmaChronicleApp {
     btns.forEach(b => {
       const idx = Number(b.dataset.index);
       b.disabled = true;
-      if (idx === battle.answer) b.classList.add('correct');
-      else if (idx === chosenIdx) b.classList.add('wrong');
+      if (idx === battle.answer) { b.classList.add('correct'); b.textContent = `○ ${b.textContent}`; }
+      else if (idx === chosenIdx) { b.classList.add('wrong'); b.textContent = `× ${b.textContent}`; }
     });
 
     if (correct) {
@@ -1003,8 +1095,10 @@ class PharmaChronicleApp {
     this.updateStoryHpBars();
 
     const expBox = document.getElementById('story-explanation');
-    expBox.textContent = battle.explanation;
+    expBox.innerHTML = `<strong class="result-label ${correct ? 'ok' : 'ng'}">${correct ? '○ 正解！' : '× 不正解'}</strong><span></span>`;
+    expBox.querySelector('span').textContent = battle.explanation;
     expBox.classList.remove('hidden');
+    expBox.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
     document.getElementById('btn-story-next').classList.remove('hidden');
   }
 
@@ -1105,6 +1199,7 @@ class PharmaChronicleApp {
     attachImageFallback(document.getElementById('battle-monster-img'), `./assets/${monMeta.id}.webp`, monMeta.name, 'mon');
     attachImageFallback(document.getElementById('battle-ally-img'), `./assets/${charMeta.id}_normal.webp`, charMeta.name, 'char');
 
+    document.getElementById('battle-ally-name').textContent = charMeta.name;
     document.getElementById('battle-mode-label').textContent = bs.label;
     document.getElementById('battle-source-badge').textContent = item.source || '確認試験対策';
     document.getElementById('battle-progress-text').textContent = `${bs.index + 1} / ${bs.items.length}`;
@@ -1168,14 +1263,14 @@ class PharmaChronicleApp {
       const btns = Array.from(document.querySelectorAll('#battle-options .choice-btn'));
       const wrongBtns = btns.filter(b => Number(b.dataset.index) !== item.answer);
       const cutCount = Math.max(1, Math.floor(wrongBtns.length / 2));
-      wrongBtns.slice(0, cutCount).forEach(b => { b.disabled = true; });
+      wrongBtns.slice(0, cutCount).forEach(b => { b.disabled = true; b.classList.add('eliminated'); });
       panel.textContent = `まやかし払い 誤答の選択肢を ${cutCount} つ消し去った！`;
       panel.classList.remove('hidden');
     } else if (type === 'record') {
       const rates = item.rates || item.choices.map((_, i) => (i === item.answer ? 72 : 7));
       panel.innerHTML = rates.map((r, i) => `
         <div class="record-bar-row">
-          <span>択${i + 1}</span>
+          <span>${i + 1}番</span>
           <div class="record-bar-track"><div class="record-bar-fill" style="width:${r}%"></div></div>
           <span>${r}%</span>
         </div>
@@ -1200,8 +1295,8 @@ class PharmaChronicleApp {
     document.querySelectorAll('#battle-options .choice-btn').forEach(b => {
       const idx = Number(b.dataset.index);
       b.disabled = true;
-      if (idx === item.answer) b.classList.add('correct');
-      else if (idx === chosenIdx) b.classList.add('wrong');
+      if (idx === item.answer) { b.classList.add('correct'); b.textContent = `○ ${b.textContent}`; }
+      else if (idx === chosenIdx) { b.classList.add('wrong'); b.textContent = `× ${b.textContent}`; }
     });
 
     if (correct) {
@@ -1228,8 +1323,10 @@ class PharmaChronicleApp {
     document.getElementById('battle-player-hp-text').textContent = `HP ${bs.playerHp}`;
 
     const expEl = document.getElementById('battle-explanation');
-    expEl.textContent = item.explanation;
+    expEl.innerHTML = `<strong class="result-label ${correct ? 'ok' : 'ng'}">${correct ? '○ 正解！' : '× 不正解'}</strong><span></span>`;
+    expEl.querySelector('span').textContent = item.explanation;
     expEl.classList.remove('hidden');
+    expEl.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
     document.getElementById('btn-battle-next').classList.remove('hidden');
   }
 
@@ -1246,6 +1343,7 @@ class PharmaChronicleApp {
       }
       await this.alertModal('決戦終了', `${bs.label} 完了！\n正答数 ${bs.correctCount} / ${bs.items.length}`);
       if (bs.kind === 'weak') {
+        this.historyStack = ['screen-title'];
         this.navigateTo('screen-title');
         this.sound.startBgm('title');
       } else {
@@ -1312,14 +1410,14 @@ class PharmaChronicleApp {
         const card = document.createElement('div');
         card.className = 'dq-window book-card';
         card.innerHTML = `
-          <img class="book-img book-img-char" alt="${c.name}">
+          <img class="book-img book-img-char" alt="${c.name}" loading="lazy" decoding="async">
           <div>
             <span class="chapter-num">${c.chapter} ${c.age}歳</span>
             <h3 class="chapter-name">${c.name}</h3>
             <p class="chapter-domain">${c.role}／奥義 ${c.special}</p>
           </div>
           <div class="expr-switch">
-            <button class="dq-btn dq-btn-sm" data-expr="normal" type="button">通常</button>
+            <button class="dq-btn dq-btn-sm active" data-expr="normal" type="button" aria-pressed="true">通常</button>
             <button class="dq-btn dq-btn-sm" data-expr="happy" type="button">笑顔</button>
             <button class="dq-btn dq-btn-sm" data-expr="serious" type="button">真剣</button>
           </div>
@@ -1329,6 +1427,10 @@ class PharmaChronicleApp {
         card.querySelectorAll('.expr-switch button').forEach(btn => {
           btn.addEventListener('click', () => {
             this.sound.playTap();
+            card.querySelectorAll('.expr-switch button').forEach(b => {
+              b.classList.toggle('active', b === btn);
+              b.setAttribute('aria-pressed', String(b === btn));
+            });
             attachImageFallback(img, `./assets/${c.id}_${btn.dataset.expr}.webp`, c.name, 'char');
           });
         });
@@ -1339,7 +1441,7 @@ class PharmaChronicleApp {
         const card = document.createElement('div');
         card.className = 'dq-window book-card';
         card.innerHTML = `
-          <img class="book-img book-img-mon" alt="${m.name}">
+          <img class="book-img book-img-mon" alt="${m.name}" loading="lazy" decoding="async">
           <div>
             <span class="chapter-num">第${m.ch}章</span>
             <h3 class="chapter-name">${m.name}</h3>
