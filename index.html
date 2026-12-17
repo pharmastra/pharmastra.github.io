@@ -8274,8 +8274,18 @@ function decorateKoe(){
         move(panels.iki,frame);
         var grid=frame.querySelector(".grid");
         if(grid) grid.appendChild(cardLink("https://masakazu-hub.github.io/learning-games/hachitairiku/","八大陸の薬師伝","疾患12章を巡る学習RPG　病魔との3択バトルと演習",true,"代表的な疾患"));
+        if(grid){
+          grid.appendChild(cardLink("https://masakazu-hub.github.io/learning-games/cytokine-proposal/","サイトカインの求愛（プロポーズ）","全8章の物語とボス戦、一問一答ドリルでサイトカインを覚える",true,"サイトカイン"));
+          grid.appendChild(cardLink("https://masakazu-hub.github.io/learning-games/dialogue/","必須問題の対話（ダイアログ）","必須問題を対話形式で解き、定義と数値を確かめる",true,"必須問題"));
+        }
       }
-      else if(txt.indexOf("アプローチシリーズ")>=0) move(panels.kata,frame);
+      else if(txt.indexOf("アプローチシリーズ")>=0){
+        move(panels.kata,frame);
+        var kgrid=el("div","grid grid-cols-1 sm:grid-cols-2 gap-3.5");
+        kgrid.appendChild(cardLink("https://masakazu-hub.github.io/learning-games/approach/","合格への接近（アプローチ）","問題の読み方と選択肢の切り方で、正解へ近づく型を身につける",true,"アプローチ"));
+        kgrid.appendChild(cardLink("https://masakazu-hub.github.io/learning-games/highway/","知識の高速道路（ハイウェイ）","知識を高速で巡り、解き方の型を定着させる",true,"アプローチ"));
+        frame.appendChild(kgrid);
+      }
       else move(panels.shi,frame);
     });
     games.remove();
