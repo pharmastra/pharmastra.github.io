@@ -589,6 +589,16 @@ body {
   margin-top: 12px;
 }
 
+/* 会話画面は左下に「前に戻る」、右下に「次へ進む」 */
+#screen-story .dialogue-footer {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#btn-story-prev {
+  min-height: 44px;
+}
+
 /* 図鑑 */
 .encyclopedia-grid {
   display: grid;

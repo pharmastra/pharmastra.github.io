@@ -663,6 +663,12 @@ class PharmaChronicleApp {
       this.advanceStory();
     });
 
+    // 学習モード前へ
+    document.getElementById('btn-story-prev').addEventListener('click', () => {
+      this.sound.playTap();
+      this.retreatStory();
+    });
+
     // バトルモード次へ
     document.getElementById('btn-battle-next').addEventListener('click', () => {
       this.sound.playTap();
@@ -687,6 +693,12 @@ class PharmaChronicleApp {
           && !e.target.closest('button, input, select, textarea')) {
         const next = document.getElementById('btn-story-next');
         if (!next.classList.contains('hidden')) { e.preventDefault(); this.advanceStory(); }
+      }
+      if (e.key === 'ArrowLeft' && this.currentScreen === 'screen-story'
+          && this.modal.classList.contains('hidden')
+          && !e.target.closest('button, input, select, textarea')) {
+        const prev = document.getElementById('btn-story-prev');
+        if (!prev.disabled) { e.preventDefault(); this.retreatStory(); }
       }
     });
     this.modal.addEventListener('click', (e) => {
@@ -939,7 +951,11 @@ class PharmaChronicleApp {
     const monsterStage = document.getElementById('story-monster-stage');
     const expBox = document.getElementById('story-explanation');
     const nextBtn = document.getElementById('btn-story-next');
+    const prevBtn = document.getElementById('btn-story-prev');
     const lifePanel = document.getElementById('story-lifeline-panel');
+
+    /* 最初のセリフでは前に戻れない */
+    prevBtn.disabled = st.actIndex <= 0;
 
     branchArea.innerHTML = '';
     branchArea.classList.add('hidden');
@@ -956,7 +972,7 @@ class PharmaChronicleApp {
       document.getElementById('story-monster-hp-text').textContent = '';
       attachImageFallback(document.getElementById('story-monster-img'), `./assets/${monMeta.id}.webp`, monMeta.name, 'mon');
       nextBtn.classList.remove('hidden');
-    } else if (act.branch) {
+    } else if (act.branch && !act._branchTaken) {
       branchArea.classList.remove('hidden');
       nextBtn.classList.add('hidden');
       act.branch.options.forEach(opt => {
@@ -966,6 +982,9 @@ class PharmaChronicleApp {
         b.textContent = opt.label;
         b.addEventListener('click', () => {
           this.sound.playTap();
+          /* 前に戻って選び直しても、返答を二重に差し込まない */
+          if (act._branchTaken) { this.advanceStory(); return; }
+          act._branchTaken = true;
           const replySteps = opt.replySteps || (opt.reply ? [{
             act: act.act, actLabel: act.actLabel, epTitle: act.epTitle, bg: act.bg,
             charId: act.charId, speaker: act.speaker, expr: 'happy', text: opt.reply, keywords: []
@@ -980,7 +999,10 @@ class PharmaChronicleApp {
       monsterStage.classList.remove('hidden');
       battleArea.classList.remove('hidden');
       nextBtn.classList.add('hidden');
-      st.monsterHp = 100;
+      /* 前に戻ってきた解答済みバトルは、結果を復元して二重に解かせない */
+      const resolvedChoice = act._resolvedChoice;
+      st.answeredCurrent = resolvedChoice !== undefined && resolvedChoice !== null;
+      st.monsterHp = st.answeredCurrent && resolvedChoice === act.battle.answer ? 0 : 100;
       this.updateStoryHpBars();
 
       const monMeta = MONSTERS.find(m => m.id === act.battle.monsterId) || MONSTERS[0];
@@ -1007,6 +1029,19 @@ class PharmaChronicleApp {
         btn.addEventListener('click', () => this.resolveStoryBattle(idx));
         choicesEl.appendChild(btn);
       });
+      if (st.answeredCurrent) {
+        const correct = resolvedChoice === act.battle.answer;
+        choicesEl.querySelectorAll('.choice-btn').forEach(b => {
+          const idx = Number(b.dataset.index);
+          b.disabled = true;
+          if (idx === act.battle.answer) { b.classList.add('correct'); b.textContent = `○ ${b.textContent}`; }
+          else if (idx === resolvedChoice) { b.classList.add('wrong'); b.textContent = `× ${b.textContent}`; }
+        });
+        expBox.innerHTML = `<strong class="result-label ${correct ? 'ok' : 'ng'}">${correct ? '○ 正解！' : '× 不正解'}</strong><span></span>`;
+        expBox.querySelector('span').textContent = act.battle.explanation;
+        expBox.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+      }
     } else {
       nextBtn.classList.remove('hidden');
     }
@@ -1067,6 +1102,7 @@ class PharmaChronicleApp {
     const st = this.storyState;
     if (st.answeredCurrent) return;
     st.answeredCurrent = true;
+    st.data.acts[st.actIndex]._resolvedChoice = chosenIdx;
     const battle = st.data.acts[st.actIndex].battle;
     const correct = chosenIdx === battle.answer;
     this.recordAttempt(battle.id, correct);
@@ -1100,6 +1136,13 @@ class PharmaChronicleApp {
     expBox.classList.remove('hidden');
     expBox.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
     document.getElementById('btn-story-next').classList.remove('hidden');
+  }
+
+  retreatStory() {
+    const st = this.storyState;
+    if (!st || st.actIndex <= 0) return;
+    st.actIndex -= 1;
+    this.renderStoryAct();
   }
 
   async advanceStory() {
