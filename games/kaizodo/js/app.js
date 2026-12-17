@@ -221,23 +221,12 @@ async function home(){
   const totNg=Object.values(state.terms).reduce((a,x)=>a+x.ng,0);
   const rate=(totOk+totNg)?Math.round(totOk/(totOk+totNg)*100):null;
   const p=partner();
-  const flow='<section class="panel flow" aria-label="このアプリですること"><h2 class="flow-title">このアプリですること</h2>'
-    +'<ol class="flow-steps">'
-    +'<li class="flow-step"><span class="flow-num">1</span><b>診断</b><span>まず5問で、今どこまで分かっているかを測ります。</span></li>'
-    +'<li class="flow-arrow" aria-hidden="true">→</li>'
-    +'<li class="flow-step"><span class="flow-num">2</span><b>技能地図</b><span>分野ごとにレベル0〜5で示します。4で一人で使え、5で人に教えられます。</span></li>'
-    +'<li class="flow-arrow" aria-hidden="true">→</li>'
-    +'<li class="flow-step"><span class="flow-num">3</span><b>問いかけ</b><span>相手が1回に1つだけ質問します。答えは先に読めません。</span></li>'
-    +'</ol>'
-    +'<div class="flow-branch">'
-    +'<div class="flow-card ng"><b>間違えたら</b><span>答えは言わず、問いを少しずつ狭めます。自分で気づくまで考えます。</span></div>'
-    +'<div class="flow-card ok"><b>正解したら</b><span>反対側からもう一度問われます。本当に分かっているかを確かめます。</span></div>'
-    +'</div>'
-    +'<ol class="flow-steps flow-steps2">'
-    +'<li class="flow-step"><span class="flow-num">4</span><b>間隔復習</b><span>日を空けて抜き打ちで聞き直します。外せばレベルは下がります。</span></li>'
-    +'<li class="flow-arrow" aria-hidden="true">→</li>'
-    +'<li class="flow-step"><span class="flow-num">5</span><b>卒業試験と弱点一覧</b><span>すべてレベル4以上になると卒業試験へ。終わると弱点の一覧が残ります。</span></li>'
-    +'</ol>'
+  const flow='<section class="panel flow" aria-label="このアプリの進み方">'
+    +'<picture class="flow-pic">'
+    +'<source media="(max-width:720px)" srcset="assets/howto_portrait.webp">'
+    +'<source media="(orientation:portrait) and (max-width:900px)" srcset="assets/howto_portrait.webp">'
+    +'<img src="assets/howto_landscape.webp" alt="このアプリの進み方。1 診断、まず3から5問、易しい順に答えます。2 技能地図、今の力がレベル0から5で見えます。3 問いかけ、相手と話しながら1問ずつ答えます。4 間違えたら、答えは言わず問いを狭めます。5 正解したら、反対側から突いて確かめます。6 抜き打ち復習、忘れたころに予告なく聞き直します。7 卒業試験、全部レベル4以上で受けられます。8 弱点一覧、最後に残った弱点が分かります。" decoding="async">'
+    +'</picture>'
     +'<p class="flow-note">レベルは、別の日に思い出して答える確認を含め、2回通って初めて上がります。</p></section>';
   app.innerHTML='<h1>対話の解像度 ― Socratic Tutor ―</h1><p class="lead">答えは先に読めません。相手の問いかけに答えながら、用語の意味を自分の言葉でつかんでいきます。間違えても答えは出ず、問いが少しずつ狭くなります。正解したときは、反対側からもう一度問われます。</p>'
     +flow
