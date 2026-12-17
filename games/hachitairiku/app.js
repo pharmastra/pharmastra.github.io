@@ -1,7 +1,7 @@
 'use strict';
 
 const SAVE_KEY = 'pharma_chronicle_save_v1';
-const ASSET_VERSION = '20261217a';
+const ASSET_VERSION = '20261217b';
 
 const EQUIPMENTS = [
   { lv: 1, name: '見習いの乳鉢' },
