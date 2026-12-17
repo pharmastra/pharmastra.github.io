@@ -174,7 +174,7 @@ async function home(){
   const p=partner();
   const cand=meiQuotes(p);
   const dayQuote=cand.length?cand[Math.floor(now/DAY)%cand.length].q:null;
-  app.innerHTML='<h1>問いかけで鍛える</h1><p class="lead">答えを先に読むのではなく、相手と話しながら問いかけに答えて、用語の解像度を上げます。間違えたら答えは言わず、問いを狭めます。正解したら反対側から突きます。</p>'
+  app.innerHTML='<h1>対話の解像度 ― Socratic Method ―</h1><p class="lead">答えを先に読むのではなく、相手と話しながら問いかけに答えて、用語の解像度を上げます。間違えたら答えは言わず、問いを狭めます。正解したら反対側から突きます。</p>'
     +'<div class="panel"><div class="chat">'+msgPartner(vline('greet'))+quoteHtml(dayQuote)+'</div>'
     +'<div class="btnrow"><button class="btn" id="partnerBtn">対話相手を変える</button></div></div>'
     +(due?'<div class="panel center"><p>復習の時期が来た用語が <b>'+due+'</b> 語あります。</p><button class="btn primary" id="reviewBtn">間隔復習を始める</button></div>':'')
@@ -190,7 +190,7 @@ async function home(){
   $('#weakBtn').onclick=weakScreen;
   $('#exportBtn').onclick=()=>{
     const blob=new Blob([JSON.stringify(state)],{type:'application/json'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='用語の解像度_進捗.json';a.click();URL.revokeObjectURL(a.href);
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='対話の解像度_進捗.json';a.click();URL.revokeObjectURL(a.href);
   };
   $('#importBtn').onclick=()=>$('#importFile').click();
   $('#importFile').onchange=e=>{
