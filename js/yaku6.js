@@ -63,11 +63,17 @@ if(mangaNav&&!$('.nav-link[data-nav="zu"]')){
   mangaNav.parentNode.insertBefore(zuBtn,mangaNav);
 }
 var mobileMenu=document.getElementById("mobile-menu");
-if(mobileMenu&&!$('#mobile-menu [data-nav="zu"]')){
-  var topBtn=$('#mobile-menu [data-nav="top"]');
-  var mBtn=el("button","w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10","基。— ① 幹。② 型。");
-  mBtn.type="button";mBtn.dataset.nav="zu";
-  if(topBtn&&topBtn.nextSibling)mobileMenu.insertBefore(mBtn,topBtn.nextSibling);else mobileMenu.prepend(mBtn);
+if(mobileMenu){
+  var mBtn=$('#mobile-menu [data-nav="zu"]');
+  if(!mBtn){
+    var topBtn=$('#mobile-menu [data-nav="top"]');
+    mBtn=el("button","w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10");
+    mBtn.type="button";mBtn.dataset.nav="zu";
+    if(topBtn&&topBtn.nextSibling)mobileMenu.insertBefore(mBtn,topBtn.nextSibling);else mobileMenu.prepend(mBtn);
+  }
+  mBtn.textContent="基。 — ① 幹。 ② 型。";
+  var kaiBtn=$('#mobile-menu [data-nav="archive"]');
+  if(kaiBtn)kaiBtn.textContent="解。 — ① 問。 ② 正。 ③ 書。";
 }
 function showZu(){
   $$(".view-section").forEach(function(sec){sec.classList.toggle("hidden",sec.id!=="view-zu");});
