@@ -60,7 +60,10 @@ function flash(node){if(!node)return;node.scrollIntoView({behavior:"smooth",bloc
 var mangaNav=$('.nav-link[data-nav="manga"]');
 if(mangaNav&&!$('.nav-link[data-nav="zu"]')){
   var zuBtn=el("button",mangaNav.className,"基。");zuBtn.type="button";zuBtn.dataset.nav="zu";
-  mangaNav.parentNode.insertBefore(zuBtn,mangaNav);
+  var group=mangaNav.closest('[role="group"]')||mangaNav;
+  group.parentNode.insertBefore(zuBtn,group);
+  var sep=el("span","text-amber-500/40","|");sep.setAttribute("aria-hidden","true");
+  group.parentNode.insertBefore(sep,group);
 }
 var mobileMenu=document.getElementById("mobile-menu");
 if(mobileMenu){
@@ -92,7 +95,7 @@ zuView.id="view-zu";
 zuView.innerHTML=
  '<div class="text-center mb-6"><p class="text-[11px] tracking-[0.34em] text-amber-400/85">薬。シリーズ　出題基準とアプローチ</p>'+
  '<h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">基。　幹と型</h2>'+
- '<p class="font-mincho text-sm sm:text-base text-[#f2d784] tracking-[0.14em] mt-2">全21大項目・82中項目・250小項目・962例示の幹と、アプローチシリーズから、各教材へ渡る。</p></div>';
+ '<p class="font-mincho text-sm sm:text-base text-[#f2d784] tracking-[0.14em] mt-2">全21大項目・82中項目・250小項目・962例示の幹とアプローチシリーズから、各教材へ渡れます。</p></div>';
 var mangaView=document.getElementById("view-manga");
 if(mangaView)mangaView.parentNode.insertBefore(zuView,mangaView);else document.querySelector("main").appendChild(zuView);
 
@@ -179,7 +182,7 @@ function jumpSet(no,except){
   if(except!=="miki")wrap.appendChild(jumpBtn("幹。",function(){gotoMiki(no);}));
   if(except!=="zou")wrap.appendChild(jumpBtn("図解",function(){gotoZou(no);},!zouImages(no).length));
   if(except!=="tan")wrap.appendChild(jumpBtn("例。",function(){gotoTan(no);}));
-  if(except!=="koe")wrap.appendChild(jumpBtn("声。",function(){gotoKoe(no);}));
+  if(except!=="koe")wrap.appendChild(jumpBtn("声。（大項目の音声）",function(){gotoKoe(no);}));
   if(except!=="setsu")wrap.appendChild(jumpBtn("説。",function(){gotoSetsu(no);}));
   return wrap;
 }
@@ -190,7 +193,7 @@ function renderMiki(){
   var host=zuPanels.miki;host.innerHTML="";
   var head=el("div","text-center space-y-2");
   head.innerHTML='<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">幹。　出題基準マインドマップ</h3>'+
-   '<p class="text-xs text-[#aba290] leading-relaxed">例示ごとに3周チェックを付け、図解・例。声。説。へ直接移動できます。図解版はこの幹。の下部に収めています。</p>'+
+   '<p class="text-xs text-[#aba290] leading-relaxed">例示ごとに3周チェックを付け、図解・例。・声。・説。へ直接移動できます。図解版はこの画面の下部に収めています。</p>'+
    '<p id="zu-progress" class="text-xs text-amber-200/90"></p>';
   host.appendChild(head);
   var book=el("a","block max-w-2xl mx-auto text-center rounded-sm border border-amber-400/50 bg-amber-500/10 px-5 py-4 hover:border-amber-300 transition");
@@ -280,7 +283,7 @@ function renderZou(host){
   var section=el("div","space-y-5 pt-6 mt-6 border-t border-amber-500/25");section.id="zou-section";host.appendChild(section);host=section;
   host.appendChild(el("div","text-center space-y-2",
     '<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">幹。　マインドマップ図解版</h3>'+
-    '<p class="text-xs text-[#aba290]">出題基準マインドマップ図解版の全962例示を収録しています。大項目を選ぶと、小項目ごとに図解の全体を開けます。</p>'));
+    '<p class="text-xs text-[#aba290]">出題基準マインドマップ図解版の全962例示を収録しています。大項目を選ぶと、小項目ごとに図解をまとめて開けます。</p>'));
   zouDetail=el("div","stage-card hidden");zouDetail.id="zou-detail";host.appendChild(zouDetail);
   var grid=el("div","grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4");
   DATA.mind.majors.forEach(function(mj){
@@ -318,7 +321,7 @@ function zouFigure(no){
     });
     if(L.zou.caption)wrap.appendChild(el("p","text-[11px] text-[#aba290]",esc(L.zou.caption)));
   }else{
-    wrap.appendChild(el("p","text-xs text-[#aba290]",'この例示の図解は <span class="badge-prep">準備中</span> です。幹。の例示文と例。の例文から先に進められます。'));
+    wrap.appendChild(el("p","text-xs text-[#aba290]",'この例示の図解は準備中です。幹。の例示文と例。の例文から先に進められます。'));
   }
   wrap.appendChild(jumpSet(no,"zou"));
   return wrap;
@@ -451,11 +454,11 @@ function renderTan(){
   var old=document.getElementById("duo962-wrap");if(old)old.remove();
   var wrap=el("div","space-y-3 text-left");wrap.id="duo962-wrap";
   wrap.appendChild(el("p","text-xs text-[#aba290] leading-relaxed text-center",
-    "出題基準マインドマップDUO例文集の全962文です。答えになる重要語を赤シートで伏せ、声に出して覚えます。"));
+    "出題基準の962例示に対応する例文です。答えになる重要語を赤シートで伏せ、声に出して覚えます。"));
   var book=el("a","block max-w-2xl mx-auto text-center rounded-sm border border-amber-400/50 bg-amber-500/10 px-5 py-4 hover:border-amber-300 transition");
   book.href="zu/単_Dの意志_DUO例文集.pdf";book.target="_blank";book.rel="noopener";
   book.innerHTML='<span class="font-mincho text-base sm:text-lg text-[#f2d784] tracking-[0.12em]">D（Duo）の意志　本体を開く</span>'+
-    '<span class="block text-xs text-[#aba290] mt-1">出題基準マインドマップDUO例文集　全48ページ　全21大項目・全962文を収録しています。</span>';
+    '<span class="block text-xs text-[#aba290] mt-1">Duo形式の例文集　全48ページ　全21大項目・全962文を収録しています。</span>';
   wrap.appendChild(book);
   var tools=el("div","flex flex-wrap justify-center gap-2 items-center");
   var sel=el("select","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6] min-h-[44px]");
@@ -482,7 +485,7 @@ function renderTan(){
       if(!items.length)return;
       var d=el("details","zu-major");
       d.appendChild(el("summary",null,'<span class="text-amber-300/85 text-sm">大項目'+mj.no+'</span><span>'+esc(mj.title)+'</span><span class="text-[11px] text-[#aba290]">'+items.length+'文</span>'));
-      var audioBtn=jumpBtn("声。でこの大項目を聴く",function(){gotoKoe(items[0].no);});
+      var audioBtn=jumpBtn("声。でこの大項目の音声を聴く",function(){gotoKoe(items[0].no);});
       var head=el("div","px-3 pt-2");head.appendChild(audioBtn);d.appendChild(head);
       items.forEach(function(it){
         var row=el("div","duo-item");row.id="duo-item-"+it.no;
@@ -587,7 +590,7 @@ function renderSetsuBasic(){
   if(document.getElementById("setsu-basic"))return;
   var box=el("div","orb-frame p-5 sm:p-6 space-y-4");box.id="setsu-basic";
   box.innerHTML='<div class="text-center space-y-1.5"><h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">基本書の空・雨・傘　全962例示</h3>'+
-   '<p class="text-xs text-[#aba290] leading-relaxed">出題基準の例示ごとに、事実である空、解釈である雨、行動である傘の順に、自分の言葉で説明します。本文は全962例示とも準備中です。</p></div>';
+   '<p class="text-xs text-[#aba290] leading-relaxed">出題基準の例示ごとに、事実である空、解釈である雨、行動である傘の順に、自分の言葉で説明します。本文は準備中です。</p></div>';
   var tools=el("div","flex flex-wrap justify-center gap-2 items-center");
   var input=el("input","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-sm text-[#ede6d6] w-28 min-h-[44px]");
   input.id="setsu-no-input";input.type="number";input.min="1";input.max="962";input.value="1";input.setAttribute("aria-label","例示番号");
@@ -603,7 +606,7 @@ function renderSetsuBasic(){
   tools.appendChild(input);tools.appendChild(show);tools.appendChild(prev);tools.appendChild(next);
   box.appendChild(tools);
   var body=el("div","space-y-3");body.id="setsu-basic-body";box.appendChild(body);
-  panel.prepend(box);
+  panel.appendChild(box);
   showSetsu("001");
 }
 function showSetsu(no){
@@ -623,7 +626,7 @@ function showSetsu(no){
     var card=el("div","stage-card space-y-2"+(i>0?" opacity-60":""));
     card.innerHTML='<p class="font-mincho text-lg text-[#f2d784]">'+st[0]+'</p><p class="text-[11px] text-[#aba290]">'+st[1]+'</p>'+
       (st[2]?'<p class="text-xs sm:text-sm text-[#ede6d6] leading-relaxed stage-text hidden">'+esc(st[2])+"</p>"
-           :'<p class="text-xs text-[#aba290]">この例示の'+st[0]+'は <span class="badge-prep">準備中</span> です。まず自分の言葉で話してみてください。</p>');
+           :'<p class="text-xs text-[#aba290]">この例示の'+st[0]+'は準備中です。まず自分の言葉で話してみてください。</p>');
     stageWrap.appendChild(card);
   });
   body.appendChild(stageWrap);
@@ -638,12 +641,13 @@ function showSetsu(no){
       reveal.textContent=setsuStage>=3?"すべて開きました":"次を開く";
     }
   });
-  tools.appendChild(reveal);
+  if(stages.some(function(st){return !!st[2];}))tools.appendChild(reveal);
   var copy=el("button","tag-chip","Gemini Liveで説明する練習プロンプトをコピー");copy.type="button";
   copy.addEventListener("click",function(){
     var prompt="薬剤師国家試験の出題基準の例示を題材に、空・雨・傘の枠組みで説明する練習をしたいです。例示は「"+(ex?ex.text:"")+"」です。まず私に、事実である空、解釈である雨、行動である傘の順で説明させてください。私の説明が終わったら、抜けている論点と誤りを指摘し、最後に模範となる説明を短く示してください。";
     function done(){copy.textContent="コピーしました";setTimeout(function(){copy.textContent="Gemini Liveで説明する練習プロンプトをコピー";},2000);}
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(prompt).then(done,function(){});
+    function fallback(){var ta=document.createElement("textarea");ta.value=prompt;document.body.appendChild(ta);ta.select();try{if(document.execCommand("copy"))done();else copy.textContent="コピーできませんでした";}catch(e){copy.textContent="コピーできませんでした";}ta.remove();}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(prompt).then(done,fallback);else fallback();
   });
   tools.appendChild(copy);
   tools.appendChild(jumpSet(no,"setsu"));
@@ -657,7 +661,7 @@ function renderKeisan(){
   var box=el("div","space-y-4");box.id="keisan-box";
   box.appendChild(el("div","text-center space-y-1.5",
     '<h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">手書き演習・計算メモ</h3>'+
-    '<p class="text-xs text-[#aba290]">計算37型、公式45、数値67、書き分け17の全166件を、手で書いて3周します。本文は準備中です。</p>'));
+    '<p class="text-xs text-[#aba290]">計算37型、公式45、数値67、書き分け17の全166件を、手で書いて3周します。本文は準備中です。件名が入るまでは、分類と番号だけを表示します。</p>'));
   DATA.keisan.categories.forEach(function(cat){
     var d=el("details","zu-major");
     var done=cat.items.filter(function(it){return (keiCheck[it.id]&&keiCheck[it.id].round||0)>=3;}).length;
@@ -665,7 +669,7 @@ function renderKeisan(){
     cat.items.forEach(function(it,i){
       var row=el("div","zu-ex");
       row.appendChild(el("span","no",cat.title+" "+(i+1)));
-      row.appendChild(el("span","txt",it.title?esc(it.title):esc(cat.title+' '+(i+1)+'　本文準備中')));
+      row.appendChild(el("span","txt",it.title?esc(it.title):esc(cat.title+' '+(i+1))));
       if(it.note)row.appendChild(el("span","text-[11px] text-[#aba290]",esc(it.note)));
       row.appendChild(roundBtns(keiCheck,it.id,function(){save(K_KEI,keiCheck);}));
       d.appendChild(row);
@@ -694,12 +698,7 @@ function renderLifeCovers(){
       '<p class="font-mincho text-sm text-[#f5efe2] group-hover:text-[#f2d784] transition">'+esc(b[2])+'</p>'+
       '<p class="text-[11px] text-[#aba290] mt-0.5">'+esc(b[3])+'</p></div>';
     card.addEventListener("click",function(){
-      goView("top");
-      setTimeout(function(){
-        var cards=$$(".life-card");
-        var idx=books.indexOf(b);
-        if(cards[idx])cards[idx].click();
-      },450);
+      if(window.SouLife&&window.SouLife.open)window.SouLife.open(b[0]);
     });
     grid.appendChild(card);
   });
@@ -744,8 +743,8 @@ function updateSummary(){
     if(prog[k]==="mastered")mastered++;else if(prog[k]==="once")once++;else if(prog[k]==="review")review++;
   });
   setBar(summaryEls.zu,zuDone,962,"出題基準チェックリストの3周完了");
-  setBar(summaryEls.q,mastered,3450,"過去問の習得済み　1回正解 "+once.toLocaleString()+"問　要復習 "+review.toLocaleString()+"問　重点は1,725問");
-  setBar(summaryEls.duo,duoDone,962,"DUO例文962文の3周完了");
+  setBar(summaryEls.q,mastered,3450,"過去問の卒業　1回正解 "+once.toLocaleString()+"問　要復習 "+review.toLocaleString()+"問　重点は1,725問");
+  setBar(summaryEls.duo,duoDone,962,"例文962文の3周完了");
 }
 function renderTopSummary(){
   var top=document.getElementById("view-top");if(!top)return;
@@ -757,8 +756,8 @@ function renderTopSummary(){
   var panel=el("div","orb-frame p-5 sm:p-7 space-y-5");
   panel.appendChild(el("div","text-center space-y-1",
     '<p class="text-[11px] tracking-[0.34em] text-amber-400/85">全体進捗</p>'+
-    '<h2 class="font-mincho text-xl sm:text-2xl tracking-[0.2em] text-[#f5efe2]">今いる場所</h2>'));
-  summaryEls={zu:barRow("基。幹。　出題基準962例示"),q:barRow("解。問。　過去問3,450問"),duo:barRow("話。例。　DUO例文962文")};
+    '<h2 class="font-mincho text-xl sm:text-2xl tracking-[0.2em] text-[#f5efe2]">学習の進み具合</h2>'));
+  summaryEls={zu:barRow("基。幹。　出題基準962例示"),q:barRow("解。問。　過去問3,450問"),duo:barRow("話。例。　例文962文")};
   panel.appendChild(summaryEls.zu);panel.appendChild(summaryEls.q);panel.appendChild(summaryEls.duo);
   var shortcuts=el("div","grid grid-cols-3 sm:grid-cols-6 gap-2");
   [["zu","基。"],["manga","読。"],["archive","解。"],["kiku","聴。"],["yomi","話。"],["trial","遊。"]].forEach(function(s){
@@ -781,13 +780,13 @@ function addZuPillarCard(){
   card.innerHTML='<div class="flex items-start justify-between gap-3">'+
     '<div class="canon-emblem w-12 h-12 rounded-full flex items-center justify-center font-mincho text-xl font-bold text-[#f2d784] shrink-0">基。</div>'+
     '<span class="text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">21大項目・962例示</span></div>'+
-    '<h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">幹。出題基準と図解・型。アプローチ</h3>'+
+    '<h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">幹。の出題基準と図解・型。のアプローチ</h3>'+
     '<p class="text-xs text-amber-200/85 font-mincho mt-1">「幹から、すべての教材へ。」</p>'+
-    '<p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">① 幹。出題基準マインドマップと図解版、② 型。アプローチシリーズ。例示番号で例。声。説。へ渡れます。</p>';
+    '<p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">①幹。 出題基準マインドマップと図解版、②型。 アプローチシリーズ。例示番号から例。・声。・説。へ渡れます。</p>';
   grid.insertBefore(card,grid.firstChild);
 }
 
-/* ---------- 設定と全体バックアップ ---------- */
+/* ---------- 設定と記録の控え ---------- */
 function backupKeys(){
   var keys=[];
   for(var i=0;i<localStorage.length;i++){
@@ -801,12 +800,12 @@ function openSettings(){
   var box=el("div","fixed inset-0 z-[80] bg-black/85 flex items-center justify-center p-4");
   box.id="yaku-settings-modal";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
   var panel=el("div","w-full max-w-lg rounded-sm border border-amber-400/50 bg-[#090d1b] p-6 space-y-4 max-h-[90vh] overflow-y-auto");
-  panel.innerHTML='<div class="flex items-center justify-between gap-3"><h3 class="font-mincho text-lg tracking-[0.16em] text-[#f5efe2]">設定</h3>'+
+  panel.innerHTML='<div class="flex items-center justify-between gap-3"><h3 class="font-mincho text-lg tracking-[0.16em] text-[#f5efe2]">記録の控え</h3>'+
     '<button type="button" class="tag-chip" id="yaku-settings-close">閉じる</button></div>'+
-    '<p class="text-xs text-[#aba290] leading-relaxed">学習記録はこの端末のブラウザに保存されます。周回記録、チェック状態、お気に入り、聴了、設定をまとめてJSONで書き出し、別の端末で読み込めます。</p>'+
-    '<p class="text-[11px] text-[#aba290]">保存されている記録　'+backupKeys().length+'件</p>';
+    '<p class="text-xs text-[#aba290] leading-relaxed">学習記録はこの端末に保存されます。周回記録、チェック状態、お気に入り、聴了をまとめて書き出し、別の端末で読み込めます。</p>'+
+    '<p class="text-[11px] text-[#aba290]">保存されている項目　'+backupKeys().length+'件</p>';
   var row=el("div","flex flex-wrap gap-2");
-  var exp=el("button","tag-chip on","JSON書き出し");exp.type="button";
+  var exp=el("button","tag-chip on","記録を書き出す");exp.type="button";
   exp.addEventListener("click",function(){
     var data={app:"薬。",version:1,exportedAt:new Date().toISOString(),records:{}};
     backupKeys().forEach(function(k){data.records[k]=localStorage.getItem(k);});
@@ -815,7 +814,7 @@ function openSettings(){
     a.download="yaku-backup.json";document.body.appendChild(a);a.click();a.remove();
     try{localStorage.setItem("yaku_last_backup_ts_v1",String(Date.now()));}catch(e){}
   });
-  var label=el("label","tag-chip cursor-pointer inline-flex items-center","JSON読み込み");
+  var label=el("label","tag-chip cursor-pointer inline-flex items-center","記録を読み込む");
   var input=el("input","hidden");input.type="file";input.accept=".json,application/json";
   input.addEventListener("change",function(){
     var f=input.files&&input.files[0];if(!f)return;
@@ -836,7 +835,7 @@ function openSettings(){
         });
         alert("記録を"+n+"件読み込みました。画面を更新します。");
         location.reload();
-      }catch(e){alert("JSONの形式が正しくありません。");}
+      }catch(e){alert("記録の形式が正しくありません。");}
     };
     reader.readAsText(f);
   });
@@ -851,13 +850,13 @@ function openSettings(){
 function addSettingsButtons(){
   var footer=document.querySelector("footer");
   if(footer&&!document.getElementById("footer-settings-btn")){
-    var b=el("button","tag-chip mt-2","設定と記録のバックアップ");b.type="button";b.id="footer-settings-btn";
+    var b=el("button","tag-chip mt-2","設定と記録の控え");b.type="button";b.id="footer-settings-btn";
     b.addEventListener("click",openSettings);
     footer.appendChild(b);
   }
   var mm=document.getElementById("mobile-menu");
   if(mm&&!document.getElementById("mobile-settings-btn")){
-    var m=el("button","w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10","設定と記録のバックアップ");
+    var m=el("button","w-full text-left px-3 py-2 rounded text-sm tracking-[0.12em] text-[#ede6d6] hover:bg-amber-500/10","設定と記録の控え");
     m.type="button";m.id="mobile-settings-btn";
     m.addEventListener("click",function(){mm.classList.add("hidden");openSettings();});
     mm.appendChild(m);
