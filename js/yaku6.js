@@ -771,46 +771,11 @@ function init(){
     ".nav-link[data-nav='zu']{color:#f2d784}",
     "header nav{overflow-x:auto;scrollbar-width:none}",
     "header nav::-webkit-scrollbar{display:none}",
-    ".loc-btn{min-height:44px}",
-    "#backup-nudge-badge{min-height:44px;display:inline-flex;align-items:center}",
+    ".loc-btn{min-height:44px;touch-action:manipulation}",
     "#backup-nudge-badge.hidden{display:none!important}"
   ].join("\n"));
   document.head.appendChild(fixStyle);
-  var LOC={
-    home:{text:"自宅・車向け　移動中は聴。の音声、朝夜は話。の音読例文が合います。",view:"yomi",pillar:"hanashi",sub:"tan"},
-    cafe:{text:"カフェ向け　解。で赤ペン・青ペン精読、苦手な章は読。の描。で整理できます。",view:"archive",pillar:"kai",sub:"toi"},
-    library:{text:"図書館・自習室向け　解。の書。と計算メモ、遊。の通し演習が合います。",view:"archive",pillar:"kai",sub:"sho"},
-    gap:{text:"スキマ数分向け　遊。の60秒正誤スプリントで選択肢を高速に回せます。",view:"trial",pillar:"asobi",sub:"shi"}
-  };
-  document.addEventListener("click",function(ev){
-    var loc=ev.target.closest&&ev.target.closest(".loc-btn");
-    if(loc){
-      ev.preventDefault();ev.stopPropagation();
-      $$(".loc-btn").forEach(function(x){x.classList.remove("border-amber-400","bg-amber-500/20","text-[#f2d784]");x.setAttribute("aria-pressed","false");});
-      loc.classList.add("border-amber-400","bg-amber-500/20","text-[#f2d784]");
-      loc.setAttribute("aria-pressed","true");
-      var info=LOC[loc.dataset.loc];
-      var box=document.getElementById("loc-recommend-box");
-      if(box&&info){
-        box.innerHTML="";
-        box.appendChild(document.createTextNode(info.text+" "));
-        var open=el("button","underline ml-2 font-bold min-h-[44px] px-2","今すぐ開く →");
-        open.type="button";open.id="loc-open-btn";
-        open.addEventListener("click",function(){
-          goView(info.view);
-          setTimeout(function(){selectSub(info.pillar,info.sub);window.scrollTo({top:0,behavior:"smooth"});},250);
-        });
-        box.appendChild(open);
-      }
-      return;
-    }
-    var badge=ev.target.closest&&ev.target.closest("#backup-nudge-badge");
-    if(badge){
-      ev.preventDefault();ev.stopPropagation();
-      openSettings();
-    }
-  },true);
+  window.YakuSettings={open:openSettings};
 })();
-
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

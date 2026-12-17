@@ -779,7 +779,7 @@
 
           <div class="text-[11px] text-[#aba290] flex flex-wrap items-center justify-between gap-2">
             <span>※ 第107回〜第111回（1,725問）を3周して卒業させます。第102回〜第106回（1,725問）は周回対象外（『解。』の赤シート流し・参照用）です。</span>
-            <span id="backup-nudge-badge" class="hidden text-amber-300 cursor-pointer underline" data-nav="chronicle">記録の書き出し（週1回目安）</span>
+            <button type="button" id="backup-nudge-badge" class="hidden text-amber-300 cursor-pointer underline bg-transparent border-0">記録の書き出し（週1回目安）</button>
           </div>
         </div>
       </div>
@@ -7785,22 +7785,61 @@ function _bct2(it) {
 
       // Location Switch
       const LOC_INFO = {
-        home: { text: '自宅・車向け　移動中は「聴。」、朝夜は「話。」の音読例文が最適です。', nav: 'yomi' },
-        cafe: { text: 'カフェ向け　「解。」で赤ペン・青ペン精読、苦手章は「読。」の描。（漫画）で整理。', nav: 'archive' },
-        library: { text: '図書館・自習室向け　「解。」の書いて覚える冊子と「遊。」の通し演習が最適です。', nav: 'kai-kaku' },
-        gap: { text: 'スキマ数分向け　「遊。」の60秒・正誤スプリントで選択肢を高速回転。', nav: 'trial' }
+        home: { text: '自宅・車向け　移動中は聴。の音声、朝夜は話。の音読例文が合います。', view: 'yomi', pillar: 'hanashi', sub: 'tan' },
+        cafe: { text: 'カフェ向け　解。で赤ペン・青ペン精読、苦手な章は読。の描。で整理できます。', view: 'archive', pillar: 'kai', sub: 'toi' },
+        library: { text: '図書館・自習室向け　解。の書。と計算メモ、遊。の通し演習が合います。', view: 'archive', pillar: 'kai', sub: 'sho' },
+        gap: { text: 'スキマ数分向け　遊。の60秒正誤スプリントで選択肢を高速に回せます。', view: 'trial', pillar: 'asobi', sub: 'shi' }
       };
       document.querySelectorAll('.loc-btn').forEach((b) => {
+        b.style.minHeight = '44px';
+        b.style.touchAction = 'manipulation';
         b.addEventListener('click', () => {
-          document.querySelectorAll('.loc-btn').forEach((x) => x.classList.remove('border-amber-400', 'bg-amber-500/20', 'text-[#f2d784]'));
+          document.querySelectorAll('.loc-btn').forEach((x) => {
+            x.classList.remove('border-amber-400', 'bg-amber-500/20', 'text-[#f2d784]');
+            x.setAttribute('aria-pressed', 'false');
+          });
           b.classList.add('border-amber-400', 'bg-amber-500/20', 'text-[#f2d784]');
+          b.setAttribute('aria-pressed', 'true');
           const info = LOC_INFO[b.dataset.loc];
           const box = document.getElementById('loc-recommend-box');
           if (box && info) {
-            box.innerHTML = `${info.text} <button type="button" class="underline ml-2 font-bold" onclick="${info.nav.startsWith('kai-') ? `document.querySelector('[data-kai-tab=\'${info.nav.slice(4)}\']')?.click()` : `document.querySelector('[data-nav=\'${info.nav}\']')?.click()`}">今すぐ開く →</button>`;
+            box.innerHTML = '';
+            const msg = document.createElement('span');
+            msg.textContent = info.text;
+            box.appendChild(msg);
+            const open = document.createElement('button');
+            open.type = 'button';
+            open.id = 'loc-open-btn';
+            open.textContent = '今すぐ開く →';
+            open.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:150px;margin:8px 0 2px 10px;padding:10px 22px;border-radius:999px;border:1px solid rgba(251,191,36,.85);background:rgba(245,158,11,.22);color:#f2d784;font-weight:700;font-size:14px;cursor:pointer;touch-action:manipulation;position:relative;z-index:5;-webkit-tap-highlight-color:transparent;';
+            open.addEventListener('click', (ev) => {
+              ev.preventDefault();
+              ev.stopPropagation();
+              const navBtn = document.querySelector('.nav-link[data-nav="' + info.view + '"]') || document.querySelector('[data-nav="' + info.view + '"]');
+              if (navBtn) navBtn.click();
+              setTimeout(() => {
+                if (window.YakuSubtabs) window.YakuSubtabs.select(info.pillar, info.sub);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }, 80);
+            });
+            box.appendChild(open);
           }
         });
       });
+      // 記録の書き出しはボタンとして確実に開く
+      const backupBadge = document.getElementById('backup-nudge-badge');
+      if (backupBadge) {
+        backupBadge.setAttribute('role', 'button');
+        backupBadge.setAttribute('tabindex', '0');
+        backupBadge.style.cssText += ';display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;touch-action:manipulation;position:relative;z-index:5;';
+        const openBackup = (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          if (window.YakuSettings && window.YakuSettings.open) window.YakuSettings.open();
+          else { const nb = document.querySelector('.nav-link[data-nav="chronicle"]') || document.querySelector('[data-nav="chronicle"]'); if (nb) nb.click(); }
+        };
+        backupBadge.addEventListener('click', openBackup);
+      }
 
       // Today's Orbit action buttons
       const tNew = document.getElementById('today-start-new-btn');
@@ -8548,6 +8587,6 @@ document.addEventListener("click",function(ev){
 })();
 })();
 </script>
-<script src="js/yaku6.js?v=20261217b"></script>
+<script src="js/yaku6.js?v=20261217c"></script>
 </body>
 </html>
