@@ -8324,10 +8324,10 @@ window.YakuSubtabs={select:select,state:state};
 function move(panel,node){ if(panel&&node) panel.appendChild(node); }
 function heading(text){return el("h3","font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] text-center",esc(text));}
 function note(text){return el("p","text-xs text-[#aba290] text-center leading-relaxed",esc(text));}
-function cardLink(href,title,desc,external){
+function cardLink(href,title,desc,external,tag){
   var a=el("a","block p-4 rounded-sm border border-amber-500/25 bg-[#0b1022]/90 hover:border-amber-400 transition");
   a.href=href; if(external){a.target="_blank";a.rel="noopener";}
-  a.innerHTML='<div class="flex items-center justify-between gap-2"><span class="font-mincho text-sm text-[#f2d784]">'+esc(title)+'</span><span class="text-[10px] text-amber-300/80 border border-amber-500/30 px-2 py-0.5 rounded-full">開く ↗</span></div><p class="text-[11px] text-[#aba290] mt-1.5">'+esc(desc)+'</p>';
+  a.innerHTML='<div class="flex items-center justify-between gap-2"><span class="font-mincho text-sm text-[#f2d784]">'+esc(title)+'</span><span class="text-[10px] text-amber-300/80 border border-amber-500/30 px-2 py-0.5 rounded-full">開く ↗</span></div><p class="text-[11px] text-[#aba290] mt-1.5">'+esc(desc)+'</p>'+(tag?'<span class="inline-block mt-2 text-[10px] text-[#aba290] border border-white/15 px-2 py-0.5 rounded-full">'+esc(tag)+'</span>':'');
   return a;
 }
 
@@ -8528,7 +8528,7 @@ function decorateKoe(){
       if(txt.indexOf("分野別対策")>=0){
         move(panels.iki,frame);
         var grid=frame.querySelector(".grid");
-        if(grid) grid.appendChild(cardLink("https://masakazu-hub.github.io/learning-games/hachitairiku/","八大陸の薬師伝","疾患12章を巡る学習RPG 病魔との3択バトルと演習",true));
+        if(grid) grid.appendChild(cardLink("https://masakazu-hub.github.io/learning-games/hachitairiku/","八大陸の薬師伝","疾患12章を巡る学習RPG 病魔との3択バトルと演習",true,"代表的な疾患"));
       }
       else if(txt.indexOf("アプローチシリーズ")>=0) move(panels.kata,frame);
       else move(panels.shi,frame);
