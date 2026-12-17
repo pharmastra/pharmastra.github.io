@@ -1099,3 +1099,180 @@ button:focus-visible, [role="button"]:focus-visible {
   .lifeline-bar { display: flex; grid-template-columns: none; }
   .lifeline-menu { grid-template-columns: 1fr 1fr; }
 }
+
+/* ===== 商用レベル演出（fx.js連動） ===== */
+#fx-canvas { position: fixed; inset: 0; z-index: 120; pointer-events: none; }
+.fx-flash { position: fixed; inset: 0; z-index: 118; pointer-events: none; opacity: 1; }
+
+/* 背景：ゆっくり寄るカメラ＋呼吸する光 */
+.bg-img { animation: bgKenBurns 26s ease-in-out infinite alternate; will-change: transform; }
+@keyframes bgKenBurns {
+  from { transform: scale(1.02) translate(0, 0); }
+  to { transform: scale(1.13) translate(-1.6%, -2.2%); }
+}
+
+/* タイトルロゴの金の光沢 */
+.game-title, .title-logo {
+  background: linear-gradient(100deg, #f3d27a 20%, #fff6d8 42%, #d9a93c 58%, #f3d27a 80%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: titleShine 4.6s ease-in-out infinite;
+}
+@keyframes titleShine { 0%,100% { background-position: 110% 0; } 50% { background-position: -10% 0; } }
+
+/* キャラ・病魔：登場スプリング＋待機の呼吸 */
+.char-portrait, .monster-sprite, .ally-mini-portrait {
+  animation: charIn 620ms cubic-bezier(0.18, 1.45, 0.32, 1) both, idleBob 3.6s ease-in-out 700ms infinite;
+  will-change: transform;
+}
+.monster-sprite { animation-duration: 720ms, 3s; }
+@keyframes charIn {
+  from { opacity: 0; transform: translateY(46px) scale(0.92); filter: brightness(1.6) saturate(0.6); }
+  60% { opacity: 1; filter: brightness(1.08); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: none; }
+}
+@keyframes idleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* 会話枠：下からせり上がり、話者名は金に光る */
+.dialogue-box, .question-box { animation: boxRise 460ms cubic-bezier(0.2, 1.25, 0.3, 1) both; }
+@keyframes boxRise { from { opacity: 0; transform: translateY(30px) scale(0.985); } to { opacity: 1; transform: none; } }
+.speaker-name { text-shadow: 0 0 14px rgba(229,193,88,0.55); }
+
+/* 選択肢：順に弾んで現れ、押した瞬間に沈む */
+.choice-list > * { animation: choiceIn 520ms cubic-bezier(0.18, 1.5, 0.32, 1) both; }
+.choice-list > *:nth-child(1) { animation-delay: 40ms; }
+.choice-list > *:nth-child(2) { animation-delay: 120ms; }
+.choice-list > *:nth-child(3) { animation-delay: 200ms; }
+.choice-list > *:nth-child(4) { animation-delay: 280ms; }
+.choice-list > *:nth-child(5) { animation-delay: 360ms; }
+@keyframes choiceIn {
+  from { opacity: 0; transform: translateX(-34px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.dq-btn, .choice-btn { transition: transform 110ms ease, filter 140ms ease, box-shadow 180ms ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.dq-btn:active, .choice-btn:active { transform: scale(0.965); filter: brightness(1.18); }
+@media (hover: hover) {
+  .dq-btn:hover, .choice-btn:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 8px 22px rgba(0,0,0,0.42), 0 0 0 1px rgba(229,193,88,0.35); }
+}
+
+/* 正解・不正解 */
+.choice-btn.correct, button.correct { animation: correctPulse 900ms cubic-bezier(0.2, 1.4, 0.3, 1) both; }
+@keyframes correctPulse {
+  0% { transform: scale(1); }
+  32% { transform: scale(1.045); box-shadow: 0 0 34px rgba(74,222,128,0.75); }
+  100% { transform: scale(1); box-shadow: 0 0 16px rgba(74,222,128,0.4); }
+}
+.choice-btn.wrong, button.wrong { animation: wrongShake 460ms ease both; }
+@keyframes wrongShake {
+  0%,100% { transform: translateX(0); }
+  18% { transform: translateX(-9px); } 38% { transform: translateX(8px); }
+  58% { transform: translateX(-6px); } 78% { transform: translateX(4px); }
+}
+.result-label.ok { animation: resultStamp 560ms cubic-bezier(0.16, 1.7, 0.3, 1) both; display: inline-block; }
+.result-label.ng { animation: wrongShake 460ms ease both; display: inline-block; }
+@keyframes resultStamp {
+  from { opacity: 0; transform: scale(2.1) rotate(-7deg); }
+  60% { opacity: 1; transform: scale(0.94) rotate(1.5deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+.explanation-box { animation: boxRise 480ms cubic-bezier(0.2, 1.25, 0.3, 1) both; }
+
+/* HPバー：なめらかに減り、被弾で光る */
+.hp-bar-fill { transition: width 720ms cubic-bezier(0.22, 1, 0.3, 1); position: relative; overflow: hidden; }
+.hp-bar-fill::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.55) 50%, transparent 70%);
+  background-size: 220% 100%; animation: barSheen 2.4s linear infinite;
+}
+@keyframes barSheen { from { background-position: 130% 0; } to { background-position: -90% 0; } }
+.story-progress-fill { transition: width 640ms cubic-bezier(0.22, 1, 0.3, 1); }
+
+/* 章・図鑑カード：順に現れて浮く */
+.chapters-grid > *, .encyclopedia-grid > * { animation: cardIn 560ms cubic-bezier(0.18, 1.4, 0.32, 1) both; }
+.chapters-grid > *:nth-child(3n+2), .encyclopedia-grid > *:nth-child(3n+2) { animation-delay: 70ms; }
+.chapters-grid > *:nth-child(3n), .encyclopedia-grid > *:nth-child(3n) { animation-delay: 140ms; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(26px) scale(0.95); } to { opacity: 1; transform: none; } }
+
+/* 画面遷移：奥から迫る */
+.screen.active { animation: screenIn 440ms cubic-bezier(0.2, 1.15, 0.3, 1) both; }
+@keyframes screenIn {
+  from { opacity: 0; transform: scale(1.035); filter: brightness(1.5) blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* 病魔登場：映画の上下バー＋回る放射光＋シルエットからの顕現 */
+.encounter-overlay::before, .encounter-overlay::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 9vh; background: #000; z-index: 3;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.3, 1);
+}
+.encounter-overlay::before { top: 0; transform: translateY(-100%); }
+.encounter-overlay::after { bottom: 0; transform: translateY(100%); }
+.encounter-overlay.encounter-in::before, .encounter-overlay.encounter-in::after { transform: translateY(0); }
+.encounter-rays {
+  position: absolute; left: 50%; top: 44%; width: 170vmax; height: 170vmax; z-index: 1;
+  transform: translate(-50%, -50%); pointer-events: none; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, rgba(239,68,68,0.16) 0deg 7deg, transparent 7deg 16deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 58%);
+  mask-image: radial-gradient(circle, #000 0%, transparent 58%);
+}
+.encounter-overlay.encounter-in .encounter-rays { animation: raysIn 1900ms ease both, raysSpin 26s linear infinite; }
+@keyframes raysIn { 0%,22% { opacity: 0; } 48% { opacity: 1; } 100% { opacity: 0.75; } }
+@keyframes raysSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.encounter-overlay.encounter-in .encounter-content { animation: encounterReveal 1900ms cubic-bezier(0.16, 0.9, 0.24, 1) both; }
+@keyframes encounterReveal {
+  0% { opacity: 0; transform: scale(0.4) translateY(50px); filter: brightness(0) saturate(0); }
+  26% { opacity: 1; filter: brightness(0.12) saturate(0.2) drop-shadow(0 0 26px rgba(239,68,68,0.9)); }
+  44% { transform: scale(1.14) translateY(-6px); filter: brightness(2.1) saturate(1.5); }
+  58% { transform: scale(0.975); filter: brightness(1); }
+  74% { transform: scale(1.025); }
+  100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 18px 44px rgba(0,0,0,0.65)); }
+}
+.encounter-kicker { animation: kickerIn 1900ms ease both; }
+@keyframes kickerIn {
+  0%,30% { opacity: 0; letter-spacing: 0.7em; transform: translateY(-14px); }
+  52%,100% { opacity: 1; letter-spacing: 0.22em; transform: none; }
+}
+.encounter-name { animation: nameStamp 1900ms cubic-bezier(0.16, 1.6, 0.3, 1) both; text-shadow: 0 0 26px rgba(239,68,68,0.8), 0 4px 0 rgba(0,0,0,0.55); }
+@keyframes nameStamp {
+  0%,46% { opacity: 0; transform: scale(2.4) rotate(-4deg); }
+  62% { opacity: 1; transform: scale(0.93) rotate(0.6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+.encounter-skip { animation: skipBlink 1.4s ease-in-out 900ms infinite; }
+@keyframes skipBlink { 0%,100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+
+/* 奥義カットイン：斜めの光帯と大きな決め台詞 */
+.special-overlay::before {
+  content: ''; position: absolute; inset: -20% -10%; pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,226,140,0.28) 50%, transparent 58%);
+  transform: translateX(-70%);
+}
+.special-overlay.beat-2::before { animation: specialSweep 900ms ease-out both; }
+@keyframes specialSweep { to { transform: translateX(70%); } }
+.special-move-name { text-shadow: 0 0 30px rgba(229,193,88,0.85); }
+.special-overlay.beat-5 .special-move-name { animation: resultStamp 620ms cubic-bezier(0.16, 1.7, 0.3, 1) both; }
+.special-portrait { animation: idleBob 3.2s ease-in-out infinite; }
+
+/* コンボ・モーダル・トースト */
+.combo-badge { animation: comboPop 420ms cubic-bezier(0.18, 1.7, 0.3, 1) both; }
+@keyframes comboPop { from { transform: scale(0.6) rotate(-5deg); } to { transform: scale(1) rotate(0); } }
+.modal-box { animation: boxRise 420ms cubic-bezier(0.2, 1.35, 0.3, 1) both; }
+.toast:not(.hidden) { animation: toastIn 460ms cubic-bezier(0.18, 1.5, 0.32, 1) both; }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 26px) scale(0.92); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-img, .game-title, .title-logo, .char-portrait, .monster-sprite, .ally-mini-portrait,
+  .dialogue-box, .question-box, .choice-list > *, .choice-btn.correct, .choice-btn.wrong,
+  .result-label.ok, .result-label.ng, .explanation-box, .chapters-grid > *, .encyclopedia-grid > *,
+  .screen.active, .encounter-rays, .encounter-kicker, .encounter-name, .encounter-skip,
+  .special-overlay::before, .special-portrait, .combo-badge, .modal-box, .hp-bar-fill::after {
+    animation: apple-fade 160ms ease both !important;
+  }
+  .encounter-overlay::before, .encounter-overlay::after { display: none; }
+  .encounter-overlay.encounter-in .encounter-content { animation: apple-fade 200ms ease both !important; }
+  .dq-btn, .choice-btn, .hp-bar-fill, .story-progress-fill { transition: none !important; }
+}

@@ -1054,6 +1054,7 @@ class PharmaChronicleApp {
           else if (idx === resolvedChoice) { b.classList.add('wrong'); b.textContent = `× ${b.textContent}`; }
         });
         expBox.innerHTML = `<strong class="result-label ${correct ? 'ok' : 'ng'}">${correct ? '○ 正解！' : '× 不正解'}</strong><span></span>`;
+        if (window.FX) { const cb = btns.find(b => b.classList.contains('correct')); correct ? FX.correct(cb) : FX.wrong(btns[resolvedChoice]); }
         expBox.querySelector('span').textContent = act.battle.explanation;
         expBox.classList.remove('hidden');
         nextBtn.classList.remove('hidden');
@@ -1148,6 +1149,7 @@ class PharmaChronicleApp {
 
     const expBox = document.getElementById('story-explanation');
     expBox.innerHTML = `<strong class="result-label ${correct ? 'ok' : 'ng'}">${correct ? '○ 正解！' : '× 不正解'}</strong><span></span>`;
+    if (window.FX) { const cb = btns.find(b => b.classList.contains('correct')); correct ? FX.correct(cb) : FX.wrong(btns[chosenIdx]); }
     expBox.querySelector('span').textContent = battle.explanation;
     expBox.classList.remove('hidden');
     expBox.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
@@ -1168,6 +1170,7 @@ class PharmaChronicleApp {
       this.renderStoryAct();
     } else {
       this.sound.playVictory();
+      if (window.FX) FX.celebrate();
       this.save.cleared[st.meta.id] = Object.assign({}, this.save.cleared[st.meta.id], { study: true });
       this.gainExp(50);
       await this.alertModal('章クリア', `第${st.meta.num}章「${st.meta.title}」の学習モードを制覇しました！`);
@@ -1385,6 +1388,7 @@ class PharmaChronicleApp {
 
     const expEl = document.getElementById('battle-explanation');
     expEl.innerHTML = `<strong class="result-label ${correct ? 'ok' : 'ng'}">${correct ? '○ 正解！' : '× 不正解'}</strong><span></span>`;
+    if (window.FX) { const cb = btns.find(b => b.classList.contains('correct')); correct ? FX.correct(cb) : FX.wrong(btns[chosenIdx]); }
     expEl.querySelector('span').textContent = item.explanation;
     expEl.classList.remove('hidden');
     expEl.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
@@ -1398,6 +1402,7 @@ class PharmaChronicleApp {
       this.renderBattleQuestion();
     } else {
       this.sound.playVictory();
+      if (window.FX) FX.celebrate();
       if (bs.chapterId && (bs.kind === 'practice' || bs.kind === 'drill')) {
         this.save.cleared[bs.chapterId] = Object.assign({}, this.save.cleared[bs.chapterId], { [bs.kind]: true });
         writeSave(this.save);
@@ -1434,6 +1439,7 @@ class PharmaChronicleApp {
     document.getElementById('encounter-monster-name').textContent = monMeta.name;
     attachImageFallback(document.getElementById('encounter-monster-img'), `./assets/${monMeta.id}.webp`, monMeta.name, 'mon');
     this.sound.playDamage();
+    if (window.FX) FX.encounter();
     ov.classList.remove('hidden', 'encounter-in', 'encounter-out');
     void ov.offsetWidth;
     ov.classList.add('encounter-in');
@@ -1450,8 +1456,8 @@ class PharmaChronicleApp {
     };
     ov.addEventListener('pointerdown', finish);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    timers.push(setTimeout(() => ov.classList.add('encounter-out'), reduced ? 900 : 1500));
-    timers.push(setTimeout(finish, reduced ? 1150 : 1850));
+    timers.push(setTimeout(() => ov.classList.add('encounter-out'), reduced ? 900 : 1750));
+    timers.push(setTimeout(finish, reduced ? 1150 : 2100));
   }
 
   /* 5拍子必殺技カットイン */
@@ -1468,6 +1474,7 @@ class PharmaChronicleApp {
       );
 
       this.sound.playSpecial();
+      if (window.FX) FX.special();
       ov.classList.remove('hidden', 'beat-1', 'beat-2', 'beat-3', 'beat-4', 'beat-5');
       ov.classList.add('beat-1');
 
