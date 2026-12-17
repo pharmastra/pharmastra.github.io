@@ -228,7 +228,7 @@ async function home(){
     +'<img src="assets/howto_landscape.webp" alt="このアプリの進み方。1 診断、まず3から5問、易しい順に答えます。2 技能地図、今の力がレベル0から5で見えます。3 問いかけ、相手と話しながら1問ずつ答えます。4 間違えたら、答えは言わず問いを狭めます。5 正解したら、反対側から突いて確かめます。6 抜き打ち復習、忘れたころに予告なく聞き直します。7 卒業試験、全部レベル4以上で受けられます。8 弱点一覧、最後に残った弱点が分かります。" decoding="async">'
     +'</picture>'
     +'<p class="flow-note">レベルは、別の日に思い出して答える確認を含め、2回通って初めて上がります。</p></section>';
-  app.innerHTML='<h1>対話の解像度 ― Socratic Tutor ―</h1><p class="lead">答えは先に読めません。相手の問いかけに答えながら、用語の意味を自分の言葉でつかんでいきます。間違えても答えは出ず、問いが少しずつ狭くなります。正解したときは、反対側からもう一度問われます。</p>'
+  app.innerHTML='<h1>対話の解像度 ― Socratic Tutor ―</h1>'
     +flow
     +'<div class="panel"><div class="chat">'+msgPartner(vline('greet'))+'</div>'
     +'<div class="btnrow"><button class="btn" id="partnerBtn">対話相手を変える</button></div></div>'
