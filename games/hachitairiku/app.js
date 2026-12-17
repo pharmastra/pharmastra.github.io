@@ -566,6 +566,9 @@ class PharmaChronicleApp {
     this.modalConfirm = document.getElementById('modal-confirm');
     this.modalCancel = document.getElementById('modal-cancel');
     this.specialOverlay = document.getElementById('overlay-special');
+    this.encounterOverlay = document.getElementById('overlay-encounter');
+    this._encounterSeen = new Set();
+    this._encounterPlaying = false;
   }
 
   bindEvents() {
@@ -707,12 +710,22 @@ class PharmaChronicleApp {
       (cancel.classList.contains('hidden') ? this.modalConfirm : cancel).click();
     });
 
-    // けんじゃのしょ（学習・バトル共通）
+    // 賢者の書（学習・バトル共通）
     document.querySelectorAll('#story-lifelines .dq-btn-lifeline').forEach(btn => {
       btn.addEventListener('click', () => this.useStoryLifeline(btn.dataset.lifeline));
     });
     document.querySelectorAll('#battle-lifelines .dq-btn-lifeline').forEach(btn => {
       btn.addEventListener('click', () => this.useBattleLifeline(btn.dataset.lifeline));
+    });
+    /* 賢者の書は押したら開く。もう一度押すと閉じる */
+    document.querySelectorAll('.lifeline-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+        const open = menu.classList.toggle('hidden') === false;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.classList.toggle('open', open);
+        this.sound.playTap();
+      });
     });
   }
 
@@ -972,6 +985,7 @@ class PharmaChronicleApp {
       document.getElementById('story-monster-hp-text').textContent = '';
       attachImageFallback(document.getElementById('story-monster-img'), `./assets/${monMeta.id}.webp`, monMeta.name, 'mon');
       nextBtn.classList.remove('hidden');
+      this.playEncounter(monMeta);
     } else if (act.branch && !act._branchTaken) {
       branchArea.classList.remove('hidden');
       nextBtn.classList.add('hidden');
@@ -1013,6 +1027,8 @@ class PharmaChronicleApp {
         monMeta.name,
         'mon'
       );
+      if (!st.answeredCurrent) this.playEncounter(monMeta);
+      this.closeLifelineMenus();
       const storyQEl = document.getElementById('story-text');
       storyQEl.textContent = act.battle.question;
       restartLineIn(storyQEl);
@@ -1073,13 +1089,13 @@ class PharmaChronicleApp {
 
     const panel = document.getElementById('story-lifeline-panel');
     if (type === 'heaven') {
-      panel.textContent = `てんのこえ ${act.battle.hint || '基本の定義に立ち返ろう。'}`;
+      panel.textContent = `天の声 ${act.battle.hint || '基本の定義に立ち返ろう。'}`;
       panel.classList.remove('hidden');
     } else if (type === 'dispel') {
       const btns = Array.from(document.querySelectorAll('#story-choices .choice-btn'));
       const wrongBtns = btns.filter(b => Number(b.dataset.index) !== act.battle.answer);
       if (wrongBtns.length > 0) { wrongBtns[0].disabled = true; wrongBtns[0].classList.add('eliminated'); }
-      panel.textContent = 'まやかし払い 誤答の選択肢を1つ消し去った！';
+      panel.textContent = '幻払い 誤答の選択肢を1つ消し去った！';
       panel.classList.remove('hidden');
     } else if (type === 'record') {
       const rates = act.battle.rates || [75, 15, 10];
@@ -1265,6 +1281,8 @@ class PharmaChronicleApp {
     document.getElementById('battle-player-hp-text').textContent = `HP ${bs.playerHp}`;
 
     bs.answered = false;
+    this.closeLifelineMenus();
+    this.playEncounter(monMeta);
     document.getElementById('battle-lifeline-panel').classList.add('hidden');
     document.getElementById('battle-explanation').classList.add('hidden');
     document.getElementById('btn-battle-next').classList.add('hidden');
@@ -1300,14 +1318,14 @@ class PharmaChronicleApp {
 
     const panel = document.getElementById('battle-lifeline-panel');
     if (type === 'heaven') {
-      panel.textContent = `てんのこえ ${item.hint || '選択肢のキーワードを丁寧に見比べよう。'}`;
+      panel.textContent = `天の声 ${item.hint || '選択肢のキーワードを丁寧に見比べよう。'}`;
       panel.classList.remove('hidden');
     } else if (type === 'dispel') {
       const btns = Array.from(document.querySelectorAll('#battle-options .choice-btn'));
       const wrongBtns = btns.filter(b => Number(b.dataset.index) !== item.answer);
       const cutCount = Math.max(1, Math.floor(wrongBtns.length / 2));
       wrongBtns.slice(0, cutCount).forEach(b => { b.disabled = true; b.classList.add('eliminated'); });
-      panel.textContent = `まやかし払い 誤答の選択肢を ${cutCount} つ消し去った！`;
+      panel.textContent = `幻払い 誤答の選択肢を ${cutCount} つ消し去った！`;
       panel.classList.remove('hidden');
     } else if (type === 'record') {
       const rates = item.rates || item.choices.map((_, i) => (i === item.answer ? 72 : 7));
@@ -1393,6 +1411,47 @@ class PharmaChronicleApp {
         this.openChapterSelect();
       }
     }
+  }
+
+
+  /* 賢者の書を閉じた状態に戻す（新しい問いでは最初から開かない） */
+  closeLifelineMenus() {
+    document.querySelectorAll('.lifeline-menu').forEach(m => m.classList.add('hidden'));
+    document.querySelectorAll('.lifeline-toggle').forEach(t => {
+      t.setAttribute('aria-expanded', 'false');
+      t.classList.remove('open');
+    });
+  }
+
+  /* 病魔登場アニメーション。暗転して病魔が大きく現れる。
+     同じ病魔では一度だけ。タップで飛ばせる。動きを減らす設定では淡いフェードだけ */
+  playEncounter(monMeta) {
+    if (!monMeta || this._encounterPlaying || this._encounterSeen.has(monMeta.id)) return;
+    this._encounterSeen.add(monMeta.id);
+    const ov = this.encounterOverlay;
+    if (!ov) return;
+    this._encounterPlaying = true;
+    document.getElementById('encounter-monster-name').textContent = monMeta.name;
+    attachImageFallback(document.getElementById('encounter-monster-img'), `./assets/${monMeta.id}.webp`, monMeta.name, 'mon');
+    this.sound.playDamage();
+    ov.classList.remove('hidden', 'encounter-in', 'encounter-out');
+    void ov.offsetWidth;
+    ov.classList.add('encounter-in');
+    const timers = [];
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      timers.forEach(clearTimeout);
+      ov.removeEventListener('pointerdown', finish);
+      ov.classList.add('hidden');
+      ov.classList.remove('encounter-in', 'encounter-out');
+      this._encounterPlaying = false;
+    };
+    ov.addEventListener('pointerdown', finish);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    timers.push(setTimeout(() => ov.classList.add('encounter-out'), reduced ? 900 : 1500));
+    timers.push(setTimeout(finish, reduced ? 1150 : 1850));
   }
 
   /* 5拍子必殺技カットイン */

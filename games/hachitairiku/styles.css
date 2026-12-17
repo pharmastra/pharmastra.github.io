@@ -520,7 +520,7 @@ body {
   background: rgba(239, 68, 68, 0.25);
 }
 
-/* けんじゃのしょ */
+/* 賢者の書 */
 .lifeline-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1031,4 +1031,71 @@ button:focus-visible, [role="button"]:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .story-progress-fill, .toast { transition: none; animation: apple-fade 120ms ease both; }
+}
+
+/* 賢者の書: 押したら4つの助け舟が開く */
+.lifeline-bar { flex-direction: column; align-items: stretch; }
+.lifeline-toggle {
+  align-self: flex-start; min-height: 44px; padding: 8px 18px;
+  color: var(--gold-bright); font-weight: 700; letter-spacing: 0.08em;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.lifeline-caret { font-size: 0.72em; transition: transform 200ms cubic-bezier(0.22,0.9,0.24,1); }
+.lifeline-toggle.open .lifeline-caret { transform: rotate(180deg); }
+.lifeline-menu {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%;
+  animation: apple-line-in 200ms cubic-bezier(0.22,0.9,0.24,1) both;
+}
+.lifeline-menu.hidden { display: none; }
+.lifeline-menu .dq-btn-lifeline { width: 100%; min-height: 44px; }
+
+/* 病魔登場アニメーション */
+.encounter-overlay {
+  position: fixed; inset: 0; z-index: 95; overflow: hidden; cursor: pointer;
+  touch-action: manipulation; overscroll-behavior: contain;
+  display: flex; align-items: center; justify-content: center;
+}
+.encounter-overlay.hidden { display: none; }
+.encounter-dark { position: absolute; inset: 0; background: #02040c; opacity: 0; }
+.encounter-flash {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 46%, rgba(239,68,68,0.55) 0%, rgba(2,4,12,0) 62%);
+}
+.encounter-content {
+  position: relative; z-index: 2; text-align: center; padding: 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0;
+}
+.encounter-kicker { margin: 0; color: #fca5a5; font-weight: 700; letter-spacing: 0.22em; }
+.encounter-monster {
+  max-height: 52vh; max-width: calc(100vw - 48px); width: auto; height: auto;
+  object-fit: contain; border-radius: 14px; border: 3px solid rgba(239,68,68,0.8);
+  box-shadow: 0 0 60px rgba(239,68,68,0.55);
+}
+.encounter-name { margin: 0; font-size: clamp(1.5rem, 6vw, 2.3rem); color: #fff; letter-spacing: 0.04em; }
+.encounter-skip { margin: 0; color: rgba(255,255,255,0.66); font-size: 0.85rem; }
+.encounter-overlay.encounter-in .encounter-dark { animation: encounterDark 1500ms ease both; }
+.encounter-overlay.encounter-in .encounter-flash { animation: encounterFlash 1500ms ease both; }
+.encounter-overlay.encounter-in .encounter-content { animation: encounterPop 1500ms cubic-bezier(0.16,0.9,0.24,1) both; }
+.encounter-overlay.encounter-out { opacity: 0; transition: opacity 320ms ease; }
+@keyframes encounterDark { 0%{opacity:0} 18%{opacity:0.96} 82%{opacity:0.96} 100%{opacity:0.96} }
+@keyframes encounterFlash { 0%,30%{opacity:0} 45%{opacity:1} 100%{opacity:0.35} }
+@keyframes encounterPop {
+  0% { opacity: 0; transform: scale(0.55) translateY(26px); filter: brightness(0.2); }
+  34% { opacity: 1; transform: scale(1.07) translateY(0); filter: brightness(1.25); }
+  48% { transform: scale(0.985); filter: brightness(1); }
+  62% { transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lifeline-menu { animation: apple-fade 120ms ease both; }
+  .lifeline-caret { transition: none; }
+  .encounter-overlay.encounter-in .encounter-dark { animation: encounterDarkFade 900ms ease both; }
+  .encounter-overlay.encounter-in .encounter-flash { animation: none; opacity: 0; }
+  .encounter-overlay.encounter-in .encounter-content { animation: apple-fade 200ms ease both; }
+  .encounter-overlay.encounter-out { transition: opacity 200ms ease; }
+}
+@keyframes encounterDarkFade { 0%{opacity:0} 25%{opacity:0.94} 100%{opacity:0.94} }
+@media (max-width: 640px) {
+  .lifeline-bar { display: flex; grid-template-columns: none; }
+  .lifeline-menu { grid-template-columns: 1fr 1fr; }
 }

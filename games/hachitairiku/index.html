@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>八大陸の薬師伝 ファーマ・クロニクル</title>
-  <link rel="stylesheet" href="./styles.css?v=20261217d">
+  <link rel="stylesheet" href="./styles.css?v=20261217e">
   <link rel="icon" href="./assets/kv_main.webp?v=20261217c">
   <meta name="description" content="八大陸と四聖域を巡る、薬剤師国家試験対策の冒険譚。学習モード・演習モード・良問集・一問一答ドリルで知識を定着させる。">
 </head>
@@ -165,11 +165,13 @@
           <!-- 3択バトルエリア -->
           <div id="story-battle-area" class="story-battle-area hidden">
             <div id="story-lifelines" class="lifeline-bar">
-              <span class="lifeline-title">けんじゃのしょ</span>
-              <button class="dq-btn dq-btn-lifeline" data-lifeline="heaven" type="button">てんのこえ</button>
-              <button class="dq-btn dq-btn-lifeline" data-lifeline="dispel" type="button">まやかし払い</button>
-              <button class="dq-btn dq-btn-lifeline" data-lifeline="record" type="button">冒険者の記録</button>
-              <button class="dq-btn dq-btn-lifeline" data-lifeline="secret" type="button">秘伝調剤奥義</button>
+              <button class="dq-btn lifeline-toggle" type="button" aria-expanded="false" aria-controls="story-lifeline-menu">賢者の書<span class="lifeline-caret" aria-hidden="true">▼</span></button>
+              <div id="story-lifeline-menu" class="lifeline-menu hidden">
+                <button class="dq-btn dq-btn-lifeline" data-lifeline="heaven" type="button">天の声</button>
+                <button class="dq-btn dq-btn-lifeline" data-lifeline="dispel" type="button">幻払い</button>
+                <button class="dq-btn dq-btn-lifeline" data-lifeline="record" type="button">冒険者の記録</button>
+                <button class="dq-btn dq-btn-lifeline" data-lifeline="secret" type="button">秘伝調剤奥義</button>
+              </div>
             </div>
             <div id="story-lifeline-panel" class="lifeline-panel hidden"></div>
             <div id="story-choices" class="choice-list"></div>
@@ -230,12 +232,14 @@
           <p id="battle-question-text" class="question-text">問題文</p>
 
           <div id="battle-lifelines" class="lifeline-bar">
-            <span class="lifeline-title">けんじゃのしょ</span>
-            <button class="dq-btn dq-btn-lifeline" data-lifeline="heaven" type="button">てんのこえ</button>
-            <button class="dq-btn dq-btn-lifeline" data-lifeline="dispel" type="button">まやかし払い</button>
-            <button class="dq-btn dq-btn-lifeline" data-lifeline="record" type="button">冒険者の記録</button>
-            <button class="dq-btn dq-btn-lifeline" data-lifeline="secret" type="button">秘伝調剤奥義</button>
-          </div>
+              <button class="dq-btn lifeline-toggle" type="button" aria-expanded="false" aria-controls="battle-lifeline-menu">賢者の書<span class="lifeline-caret" aria-hidden="true">▼</span></button>
+              <div id="battle-lifeline-menu" class="lifeline-menu hidden">
+                <button class="dq-btn dq-btn-lifeline" data-lifeline="heaven" type="button">天の声</button>
+                <button class="dq-btn dq-btn-lifeline" data-lifeline="dispel" type="button">幻払い</button>
+                <button class="dq-btn dq-btn-lifeline" data-lifeline="record" type="button">冒険者の記録</button>
+                <button class="dq-btn dq-btn-lifeline" data-lifeline="secret" type="button">秘伝調剤奥義</button>
+              </div>
+            </div>
           <div id="battle-lifeline-panel" class="lifeline-panel hidden"></div>
 
           <div id="battle-options" class="choice-list"></div>
@@ -282,6 +286,19 @@
       </div>
     </section>
 
+
+    <!-- 病魔登場アニメーション -->
+    <div id="overlay-encounter" class="encounter-overlay hidden" aria-hidden="true">
+      <div class="encounter-dark"></div>
+      <div class="encounter-flash"></div>
+      <div class="encounter-content">
+        <p class="encounter-kicker">病魔が あらわれた！</p>
+        <img id="encounter-monster-img" class="encounter-monster" src="./assets/mon_01.webp?v=20261217c" alt="">
+        <h3 id="encounter-monster-name" class="encounter-name">病魔</h3>
+        <p class="encounter-skip">タップで進む</p>
+      </div>
+    </div>
+
     <!-- 6. 5拍子必殺技カットインオーバーレイ -->
     <div id="overlay-special" class="special-overlay hidden" aria-hidden="true">
       <div class="special-radial"></div>
@@ -311,7 +328,7 @@
   </div>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=20261217d"></script>
+  <script src="./app.js?v=20261217e"></script>
 </body>
 </html>
 
