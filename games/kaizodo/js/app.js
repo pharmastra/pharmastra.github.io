@@ -80,10 +80,10 @@ function takeQuote(session){
   if(session)session.quotes++;
   return e.q;
 }
-function quoteHtml(q){
+/* 名セリフは締めの吹き出しの中だけに置く。挨拶や問いかけの途中に割り込ませない。 */
+function quoteInline(q){
   if(!q)return'';
-  const p=partner();
-  return '<div class="msg partner-msg"><img class="msg-img" src="'+p.img('smile')+'" alt=""><div class="bubble quote-bubble"><p class="msg-name">'+esc(p.name)+'</p><p class="quote-text">「'+esc(q)+'」</p></div></div>';
+  return '<p class="quote-text">「'+esc(q)+'」</p>';
 }
 
 /* ---------- 会話の部品 ---------- */
@@ -254,7 +254,7 @@ async function subjectHome(slug){
   const d=await getSubject(slug);
   const diag=state.diag[slug];
   app.innerHTML='<h1>'+esc(d.subject)+'</h1><p class="lead">用語 '+d.count.toLocaleString()+' 語。'+(diag?'診断は済んでいます。続きから鍛えられます。':'まず診断で5問だけ確かめ、技能地図を作ります。')+'</p>'
-    +'<div class="panel"><div class="chat">'+msgPartner(vline('subject',{subject:d.subject}))+'</div><div class="btnrow">'
+    +'<div class="panel"><div class="btnrow">'
     +(diag?'<button class="btn primary" id="trainBtn">問いかけで鍛える</button><button class="btn" id="diagBtn">診断をやり直す</button>'
           :'<button class="btn primary" id="diagBtn">診断を始める（5問）</button>')
     +'<button class="btn" id="finalBtn">最終試験（10問）</button></div></div>'
@@ -459,8 +459,8 @@ async function resultScreen(title,score,total,results,slug,session){
   await getMei();
   const weak=results.filter(r=>!r.ok);
   app.innerHTML='<h1>'+esc(title)+'</h1><div class="panel">'
-    +'<div class="chat">'+msgPartner(vline('result',{score,total})+' '+vline('close'),'smile')
-    +(total&&score/total>=0.7?quoteHtml(takeQuote(session||{quotes:0})):'')+'</div>'
+    +'<div class="chat">'+msgPartnerHtml('<p>'+esc(vline('result',{score,total})+' '+vline('close'))+'</p>'
+    +(total&&score/total>=0.8?quoteInline(takeQuote(session||{quotes:0})):'') ,'smile')+'</div>'
     +(weak.length?'<h2>弱点</h2>'+weak.map(r=>'<p><b>'+esc(r.term.name)+'</b><span class="small">　'+esc(r.term.subject)+'　'+esc(r.term.chu||'')+'</span><br><span class="small">'+esc(r.term.def)+'</span></p>').join('')
                  :'<p class="center">弱点はありませんでした。</p>')
     +'<div class="btnrow">'+(slug?'<button class="btn primary" id="againBtn">続けて鍛える</button><button class="btn" id="subjBtn">科目の画面へ</button>':'')
