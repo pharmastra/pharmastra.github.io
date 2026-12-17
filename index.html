@@ -5130,7 +5130,25 @@ function _bct2(it) {
       }
 
       function formatYomiText(raw) {
-        return esc(raw).replace(/«([^»]+)»/g, '<span class="yomi-bold" data-reveal-bold="1">$1</span>');
+        // 論点赤シートも答え・結論だけを伏せる。印が多くても後半の最大2か所だけを伏せ、
+        // 主語や条件にかかる印は読めるままにする。
+        const text = String(raw || '');
+        const marks = [];
+        const re = /«([^»]+)»/g;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          const after = text.slice(m.index + m[0].length, m.index + m[0].length + 2);
+          const subjectLike = /^[はがの]/.test(after) && m.index < text.length * 0.55;
+          marks.push({ index: m.index, word: m[1], hide: !subjectLike });
+        }
+        const hideIdx = new Set(marks.filter((x) => x.hide).slice(-2).map((x) => x.index));
+        let n = -1;
+        return esc(text).replace(/«([^»]+)»/g, (full, word) => {
+          n++;
+          return hideIdx.has(marks[n].index)
+            ? '<span class="yomi-bold" data-reveal-bold="1">' + word + '</span>'
+            : '<span class="yomi-bold revealed">' + word + '</span>';
+        });
       }
 
       function parseExamRef(str) {
@@ -7447,40 +7465,71 @@ function _bct2(it) {
     .sei-hide .sei-open-all{display:inline-block}
   </style>
   <script>
-    // ===== 赤シート 重要語だけを伏せる共通処理 =====
+    // ===== 赤シート 答えになる値・結論だけを伏せる共通処理 =====
+    // 条件（濃度・温度・薬物名・主語）は隠さず、何を問われているかが読める状態を保つ。
+    // 1文あたり最大2か所、伏せる割合は文の18%まで。
     window.__kwMaskHtml = function (text, esc) {
       var pats = [
-        [1, /「[^」]{2,24}」|『[^』]{2,24}』/g],
-        [1, /[0-9]+(?:[.,][0-9]+)?(?:\s*×\s*10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹\-]+)?(?:\s*(?:mol\/L|mg\/dL|mmol\/L|μmol\/L|μg\/mL|ng\/mL|mg|μg|kg|g|mL|L|%|℃|atm|kPa|mmHg|μm|nm|mm|cm|時間|週間|か月|倍|滴|類|歳|日|年))?/g],
-        [2, /[A-Za-z][A-Za-z0-9]*(?:[/\-][A-Za-z0-9]+)*/g],
-        [2, /[ァ-ヶ][ァ-ヶー・]{3,}/g],
-        [3, /[一-龥]{3,}/g]
+        /「[^」]{2,24}」|『[^』]{2,24}』/g,
+        /[0-9]+(?:[.,][0-9]+)?(?:\s*[〜~]\s*[0-9]+(?:[.,][0-9]+)?)?(?:\s*×\s*10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹\-]+)?(?:\s*(?:mol\/L|mg\/dL|mmol\/L|μmol\/L|μg\/mL|ng\/mL|mg|μg|kg|g|mL|L|%|℃|atm|kPa|mmHg|μm|nm|mm|cm|時間|週間|か月|パーセント|倍|滴|類|歳|日|年))?/g,
+        /[A-Za-z][A-Za-z0-9]*(?:[/\-][A-Za-z0-9]+)*/g,
+        /[ァ-ヶ][ァ-ヶー・]{3,}/g,
+        /[一-龥]{2,}/g
       ];
+      var CONCLUSION = /^(である|であり|であった|となる|になる|に等しい|と等しい|する|した|できる|できない|ない|やすい|にくい|高い|低い|大きい|小さい|多い|少ない|増加|低下|上昇|減少|抑制|促進|阻害|刺激|遮断|拮抗|競合|結合|分解|排泄|吸収|分布|代謝|生成|合成|分泌|収縮|拡張|亢進|減弱|延長|短縮|改善|悪化|予防|治療|診断|禁忌|適応|有効|無効|必要|不要|可能|不可能)/;
       return String(text || '').split('\n').map(function (line) {
         var cands = [];
-        pats.forEach(function (pp) {
-          var m; pp[1].lastIndex = 0;
-          while ((m = pp[1].exec(line)) !== null) {
-            var a = m.index, b = a + m[0].length;
+        pats.forEach(function (re, pi) {
+          var m; re.lastIndex = 0;
+          while ((m = re.exec(line)) !== null) {
+            var a = m.index, b = a + m[0].length, word = m[0];
             if (a === 0 && /^[0-9]+\./.test(line)) continue;
-            if (pp[0] === 2 && /^[A-Za-z]/.test(m[0]) && m[0].length < 2) continue;
-            cands.push([pp[0], -(b - a), a, b]);
+            if (pi === 2 && word.length < 2) continue;
+            var before = line.slice(Math.max(0, a - 4), a);
+            var after = line.slice(b, b + 10);
+            // 主語・条件は隠さない：直後が「は」「が」「の」で文の前半にある語
+            if (/^[はがの]/.test(after) && a < line.length * 0.55) continue;
+            // 「0.01 mol/Lの〜」のような条件の数値は隠さない
+            if (pi === 1 && /^の/.test(after)) continue;
+            // 複合語の一部だけは伏せない（ビタミンK、受容体PPAR、ヨウ素酸カリウムなど）
+            if (pi !== 1 && /^[A-Za-z一-龥ァ-ヶ]/.test(after)) continue;
+            if (pi >= 2 && /[一-龥ァ-ヶA-Za-z0-9]$/.test(before)) continue;
+            // 文頭付近の語は条件や主語であることが多い
+            if (a < line.length * 0.18 && !/は$/.test(before)) continue;
+            // 区別する・算出するのような一般の動詞は答えではない
+            if (/^(区別|算出|変化|混同|注意|確認|理解|整理|把握|検討|判断|選択|決定|実施|使用|利用|適用|対応|関連|影響|作用|効果|結果|場合|方法|理由|目的|意味|内容|状態|程度|範囲|以上|以下|未満|以内|以外|全体|一部|多く|少なく)$/.test(word)) continue;
+            // 2字の漢字語は、結論の位置にある場合だけ伏せる
+            if (pi === 4 && word.length === 2 && !/は$/.test(before) && !/^(である|であり|となる|になる|に等しい|と等しい)/.test(after)) continue;
+            var score = (a / Math.max(1, line.length)) * 3;
+            if (/は$/.test(before)) score += 4;              // 「pHは2」の答え
+            if (/[をにへと]$/.test(before)) score += 1.5;    // 述語の対象
+            if (CONCLUSION.test(after)) score += 4;          // 結論の直前
+            if (/^[でに]/.test(after) && pi === 1) score += 2;
+            if (pi === 1) score += 1;                        // 数値は答えになりやすい
+            if (word.length >= 8) score -= 0.5;              // 長すぎる語は少し避ける
+            cands.push({ a: a, b: b, score: score });
           }
         });
-        cands.sort(function (x, y) { return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
+        cands.sort(function (x, y) { return y.score - x.score || x.a - y.a; });
         var chosen = [], masked = 0;
+        var cap = Math.max(4, line.length * 0.18);
         cands.forEach(function (c) {
-          if (chosen.length >= 5) return;
-          var a = c[2], b = c[3];
-          if (chosen.some(function (ch) { return a < ch[1] && b > ch[0]; })) return;
-          if (masked + (b - a) > Math.max(6, line.length * 0.38)) return;
-          chosen.push([a, b]); masked += b - a;
+          if (chosen.length >= 2) return;
+          if (c.score < 3.5) return;
+          if (chosen.some(function (ch) { return c.a < ch.b && c.b > ch.a; })) return;
+          // 2か所目は別の節（読点を挟む）で、十分に確かな場合だけ
+          if (chosen.length === 1) {
+            var between = line.slice(Math.min(chosen[0].b, c.b), Math.max(chosen[0].a, c.a));
+            if (between.indexOf('、') < 0 || c.score < 5) return;
+          }
+          if (masked + (c.b - c.a) > cap && chosen.length) return;
+          chosen.push(c); masked += c.b - c.a;
         });
-        chosen.sort(function (x, y) { return x[0] - y[0]; });
+        chosen.sort(function (x, y) { return x.a - y.a; });
         var out = '', last = 0;
         chosen.forEach(function (ch) {
-          out += esc(line.slice(last, ch[0])) + '<span class="kw-mask" title="タップして開く">' + esc(line.slice(ch[0], ch[1])) + '</span>';
-          last = ch[1];
+          out += esc(line.slice(last, ch.a)) + '<span class="kw-mask" title="タップして開く">' + esc(line.slice(ch.a, ch.b)) + '</span>';
+          last = ch.b;
         });
         return out + esc(line.slice(last));
       }).join('\n');
@@ -8351,7 +8400,7 @@ function renderSei(){
   });
   /* 正。 */
   panels.sei.appendChild(heading("正。　選択肢正文集・1問1文"));
-  panels.sei.appendChild(note("選択肢を正しい文に直した正文集です。赤シートでは重要語だけが伏せられ、タップで1つずつ開けます。論点赤シートもこの棚に収めています。"));
+  panels.sei.appendChild(note("選択肢を正しい文に直した正文集です。赤シートでは答えになる値や結論だけが伏せられ、濃度などの条件は読めたままです。タップで1つずつ開けます。論点赤シートもこの棚に収めています。"));
   var tools=el("div","flex flex-wrap items-center justify-center gap-2");
   var toggle=el("button","px-3.5 py-1.5 rounded-full border border-red-400/50 bg-red-950/40 text-xs text-red-200","赤シート暗記 OFF"); toggle.type="button";
   toggle.addEventListener("click",function(){
@@ -8472,7 +8521,7 @@ function decorateKoe(){
   panels.tan.prepend(duo);
   /* 既存884文の見出しにオレンジ強調を効かせる */
   panels.tan.querySelectorAll("h3").forEach(function(h){
-    if(h.textContent.indexOf("重点884文")>=0) h.innerHTML='重点<span class="duo-orange">884文</span>　1問1文で音読する';
+    if(h.textContent.indexOf("重点884文")>=0) h.innerHTML='重点<span style="color:#fb923c;font-weight:600">884文</span>　1問1文で音読する';
   });
   decorateKoe();
   var koeList=document.getElementById("koe-list");
@@ -8555,6 +8604,6 @@ document.addEventListener("click",function(ev){
 })();
 })();
 </script>
-<script src="js/yaku6.js?v=20261217f"></script>
+<script src="js/yaku6.js?v=20261217g"></script>
 </body>
 </html>

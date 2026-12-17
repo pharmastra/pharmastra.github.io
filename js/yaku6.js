@@ -381,7 +381,7 @@ function renderTan(){
   var old=document.getElementById("duo962-wrap");if(old)old.remove();
   var wrap=el("div","space-y-3 text-left");wrap.id="duo962-wrap";
   wrap.appendChild(el("p","text-xs text-[#aba290] leading-relaxed text-center",
-    "出題基準マインドマップDUO例文集の全962文です。重要語を赤シートで伏せ、声に出して覚えます。例文は読みがなで表記しています。"));
+    "出題基準マインドマップDUO例文集の全962文です。答えになる重要語を赤シートで伏せ、声に出して覚えます。例文は読みがなで表記しています。"));
   var tools=el("div","flex flex-wrap justify-center gap-2 items-center");
   var sel=el("select","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6] min-h-[44px]");
   sel.innerHTML='<option value="0">すべての大項目</option>'+DATA.mind.majors.map(function(m){
@@ -416,7 +416,7 @@ function renderTan(){
         body.appendChild(el("p","text-[13px] sm:text-sm text-[#ede6d6] leading-relaxed",esc(it.kana)));
         var kws=el("div","flex flex-wrap gap-1.5 items-center");
         kws.appendChild(el("span","text-[10px] text-[#aba290]","重要語"));
-        it.keywords.forEach(function(k){kws.appendChild(el("span","kw-chip duo-orange",esc(k)));});
+        it.keywords.forEach(function(k,ki){kws.appendChild(el("span","kw-chip"+(ki<2?" duo-orange":""),esc(k)));});
         if(it.related.length)kws.appendChild(el("span","text-[11px] text-[#aba290]","関連　"+esc(it.related.join("・"))));
         kws.appendChild(el("span","text-[11px] text-[#aba290]","　"+esc(it.small)));
         body.appendChild(kws);
