@@ -706,7 +706,7 @@ function renderLifeCovers(){
   panel.appendChild(box);
 }
 
-/* ---------- 遊。③ 型。へ五千語の迷宮を移す ---------- */
+/* ---------- 遊。③ 型。へ五千語の迷宮（ラビリンス）を移す ---------- */
 function arrangeAsobi(){
   var shi=document.getElementById("subpanel-asobi-shi");
   var kata=document.getElementById("subpanel-asobi-kata");

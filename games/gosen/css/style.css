@@ -46,7 +46,7 @@
   .hero::after{content:"";position:absolute;inset:0;background:rgba(8,12,18,.58);}
   .hero-in{position:relative;z-index:1;padding:64px 20px 22px;max-width:1060px;margin:0 auto;width:100%}
   .hero h1{
-    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(28px,5.4vw,44px);
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(25px,5.4vw,44px);
     margin:0 0 6px;letter-spacing:.05em;
   }
   .hero .lead{margin:0 0 14px;font-size:15px;line-height:1.8;color:#e8e0cd;max-width:640px}
