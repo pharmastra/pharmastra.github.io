@@ -1012,8 +1012,8 @@
               <div class="canon-emblem w-11 h-11 rounded-full flex items-center justify-center font-mincho text-lg font-bold text-[#f2d784] shrink-0">遊。</div>
               <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">スプリント・演習</span>
             </div>
-            <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-3 group-hover:text-[#f2d784] transition">学習ゲーム・通し演習</h3>
-            <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">① 試。スプリント・通し演習・異端審問と国試対策ゲーム、② 域。分野別対策ゲーム、③ 型。アプローチ対策ゲームと五千語の迷宮。</p>
+            <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-3 group-hover:text-[#f2d784] transition">学習ゲーム</h3>
+            <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">① 試。スプリント・異端審問と国試対策ゲーム、② 域。分野別対策ゲーム、③ 型。アプローチ対策ゲームと五千語の迷宮。</p>
           </button>
         </div>
         </div>
@@ -1231,13 +1231,12 @@
       <div class="mb-6">
         <p class="font-cinzel text-[11px] tracking-[0.3em] text-amber-400/85">遊。 — ゲーム・演習</p>
         <h2 class="font-mincho text-2xl sm:text-3xl tracking-[0.18em] text-[#f5efe2] mt-1">遊。　学習ゲーム・演習</h2>
-        <p class="text-xs sm:text-sm text-[#aba290] mt-1.5">正誤スプリント・本番形式の通し演習・異端審問クイズをひとつに。</p>
+        <p class="text-xs sm:text-sm text-[#aba290] mt-1.5">正誤スプリント・異端審問クイズをひとつに。</p>
       </div>
 
-      <!-- 遊。4-Tab Bar -->
+      <!-- 遊。タブ -->
       <div class="flex flex-wrap gap-2 mb-6" id="asobi-tabs">
         <button type="button" data-asobi-tab="sprint" class="asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-400/70 bg-amber-500/20 text-[#f2d784]">60秒・正誤スプリント</button>
-        <button type="button" data-asobi-tab="mock" class="asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">本番通し演習</button>
         <button type="button" data-asobi-tab="inquisition" class="asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">異端審問・確認試験</button>
         <button type="button" data-asobi-tab="games" class="asobi-tab-btn px-4 py-2 text-xs sm:text-sm rounded-sm border border-amber-500/25 bg-[#0d1122]/80 text-[#aba290]">学習ゲーム</button>
       </div>
@@ -1292,46 +1291,6 @@
         </div>
       </div>
 
-      <!-- Panel B: 本番通し演習 -->
-      <div id="asobi-panel-mock" class="hidden space-y-4">
-        <div class="orb-frame p-6 space-y-4">
-          <div>
-            <h3 class="font-mincho text-lg text-[#f2d784]">本番形式 通し演習＆足切り判定</h3>
-            <p class="text-xs text-[#aba290] mt-0.5">回数と区分を選び、公式制限時間で解いて合格基準（必須 全体70%以上かつ各科目30%以上 等）を自動判定します。</p>
-          </div>
-          <div id="mock-setup-box" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-            <div>
-              <label for="mock-exam-select" class="block text-xs text-[#aba290] mb-1">実施回</label>
-              <select id="mock-exam-select" class="w-full bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6]">
-                <option value="111">第111回</option><option value="110">第110回</option><option value="109">第109回</option><option value="108">第108回</option><option value="107">第107回</option>
-                <option value="106">第106回</option><option value="105">第105回</option><option value="104">第104回</option><option value="103">第103回</option><option value="102">第102回</option>
-              </select>
-            </div>
-            <div>
-              <label for="mock-area-select" class="block text-xs text-[#aba290] mb-1">区分</label>
-              <select id="mock-area-select" class="w-full bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6]">
-                <option value="必須">必須（90問・90分）</option>
-                <option value="理論">理論（105問・150分）</option>
-                <option value="実践">実践（150問・185分）</option>
-              </select>
-            </div>
-            <button type="button" id="mock-start-btn" class="btn-gold px-5 py-2.5 rounded-sm font-mincho text-xs tracking-[0.14em]">通し演習を開始</button>
-          </div>
-          <div id="mock-play-box" class="hidden space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/20 pb-3 text-xs">
-              <span id="mock-progress-lbl" class="text-[#ede6d6]">問 1 / 90</span>
-              <span class="font-cinzel text-base text-[#f2d784]">残り時間 <strong id="mock-timer-lbl">90:00</strong></span>
-              <button type="button" id="mock-finish-btn" class="px-3 py-1 rounded-sm border border-amber-400/50 text-[#f2d784] text-xs hover:bg-amber-500/20">採点して終了</button>
-            </div>
-            <div id="mock-question-area" class="space-y-3"></div>
-            <div class="flex items-center justify-between pt-2">
-              <button type="button" id="mock-prev-btn" class="btn-ghost px-4 py-2 rounded-sm text-xs">← 前の問題</button>
-              <button type="button" id="mock-next-btn" class="btn-gold px-4 py-2 rounded-sm text-xs">次の問題 →</button>
-            </div>
-          </div>
-          <div id="mock-result-box" class="hidden space-y-4"></div>
-        </div>
-      </div>
 
 
       <!-- Panel D: 学習ゲーム -->
@@ -7840,7 +7799,7 @@ function _bct2(it) {
           { label: '解。① 問。を開く →', view: 'archive', pillar: 'kai', sub: 'toi' },
           { label: '読。① 描。を開く →', view: 'manga', pillar: 'yomu', sub: 'e' }
         ] },
-        library: { text: '図書館・自習室向け　解。③ 書。と計算メモ、遊。① 試。の通し演習が合います。', actions: [
+        library: { text: '図書館・自習室向け　解。③ 書。と計算メモ、遊。① 試。の60秒正誤スプリントが合います。', actions: [
           { label: '解。③ 書。を開く →', view: 'archive', pillar: 'kai', sub: 'sho' },
           { label: '遊。① 試。を開く →', view: 'trial', pillar: 'asobi', sub: 'shi' }
         ] },
@@ -7964,9 +7923,9 @@ function _bct2(it) {
 
       // ---- 4. 解。書いて覚える冊子（重点1日ノートのみ。章チェックは sou_sho_note_v1） ----
 
-      // ---- 5. 遊。 Tabs (Sprint / Mock / Inquisition / Custom Games) ----
+      // ---- 5. 遊。 Tabs (Sprint / Inquisition / Custom Games) ----
       function setAsobiTab(tab) {
-        ['sprint', 'mock', 'inquisition', 'games'].forEach((t) => {
+        ['sprint', 'inquisition', 'games'].forEach((t) => {
           const el = document.getElementById(`asobi-panel-${t}`);
           if (el) el.classList.toggle('hidden', t !== tab);
         });
@@ -8074,95 +8033,6 @@ function _bct2(it) {
         document.getElementById('today-start-due-btn')?.click();
       });
 
-      // Mock Full Exam Engine (通し演習)
-      let mockState = { queue: [], idx: 0, picks: {}, timer: null, sec: 0, area: '必須', exam: 111 };
-      function startMockExam() {
-        const exam = parseInt(document.getElementById('mock-exam-select').value, 10);
-        const area = document.getElementById('mock-area-select').value;
-        const items = (window.__yakuGetItems && window.__yakuGetItems()) || [];
-        const q = items.filter((it) => it.exam === exam && it.area === area).sort((a, b) => a.qnum - b.qnum);
-        if (!q.length) return;
-        mockState = { queue: q, idx: 0, picks: {}, timer: null, sec: area === '必須' ? 5400 : area === '理論' ? 9000 : 11100, area, exam };
-        document.getElementById('mock-setup-box').classList.add('hidden');
-        document.getElementById('mock-result-box').classList.add('hidden');
-        document.getElementById('mock-play-box').classList.remove('hidden');
-        clearInterval(mockState.timer);
-        mockState.timer = setInterval(() => {
-          mockState.sec = Math.max(0, mockState.sec - 1);
-          const m = Math.floor(mockState.sec / 60), s = mockState.sec % 60;
-          document.getElementById('mock-timer-lbl').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-          if (mockState.sec <= 0) finishMockExam();
-        }, 1000);
-        renderMockQuestion();
-      }
-      function renderMockQuestion() {
-        const it = mockState.queue[mockState.idx];
-        const cmap = (window.__yakuGetChoices && window.__yakuGetChoices()) || new Map();
-        const ch = cmap.get(`${it.exam}-${it.qnum}`) || ['1', '2', '3', '4', '5'];
-        document.getElementById('mock-progress-lbl').textContent = `第${it.exam}回 ${it.area} 問${it.qnum}（${mockState.idx + 1} / ${mockState.queue.length}）`;
-        const picked = mockState.picks[it.id] || [];
-        document.getElementById('mock-question-area').innerHTML = `
-          <div class="p-4 rounded-sm bg-[#0b1022] border border-amber-500/20 space-y-2">
-            <div class="text-[11px] text-amber-300">${it.subject}</div>
-            <p class="text-sm text-[#f5efe2] whitespace-pre-line leading-relaxed">${it.qtext || ''}</p>
-          </div>
-          <div class="space-y-2">${ch.map((c, idx) => {
-            const num = idx + 1;
-            const on = picked.includes(num);
-            return `<button type="button" data-mock-pick="${num}" class="w-full text-left p-3 rounded-sm border text-xs sm:text-sm transition ${on ? 'border-amber-400 bg-amber-500/20 text-[#f2d784]' : 'border-amber-500/20 bg-[#080c1a] text-[#ede6d6]'}">${num}. ${c}</button>`;
-          }).join('')}</div>`;
-        document.querySelectorAll('[data-mock-pick]').forEach((b) => {
-          b.addEventListener('click', () => {
-            const n = parseInt(b.dataset.mockPick, 10);
-            const cur = mockState.picks[it.id] || [];
-            const ansLen = String(it.ans || '').split(/[、,\s]+/).filter(Boolean).length || 1;
-            if (ansLen === 1) mockState.picks[it.id] = [n];
-            else mockState.picks[it.id] = cur.includes(n) ? cur.filter((x) => x !== n) : [...cur, n];
-            renderMockQuestion();
-          });
-        });
-      }
-      function finishMockExam() {
-        clearInterval(mockState.timer);
-        document.getElementById('mock-play-box').classList.add('hidden');
-        const resBox = document.getElementById('mock-result-box');
-        resBox.classList.remove('hidden');
-        let ok = 0;
-        const subjStat = {};
-        for (const it of mockState.queue) {
-          const ans = String(it.ans || '').split(/[、,\s]+/).map((s) => parseInt(s, 10)).filter(Boolean).sort().join(',');
-          const pick = (mockState.picks[it.id] || []).slice().sort().join(',');
-          const isOk = ans && ans === pick;
-          if (isOk) ok++;
-          if (!subjStat[it.subject]) subjStat[it.subject] = { ok: 0, tot: 0 };
-          subjStat[it.subject].tot++;
-          if (isOk) subjStat[it.subject].ok++;
-        }
-        const pct = Math.round((ok / mockState.queue.length) * 100);
-        const subjHtml = Object.entries(subjStat).map(([k, v]) => {
-          const sp = Math.round((v.ok / v.tot) * 100);
-          const warn = mockState.area === '必須' && sp < 30 ? ' text-red-300 font-bold' : '';
-          return `<div class="flex justify-between text-xs py-1 border-b border-amber-500/10${warn}"><span>${k}</span><span>${v.ok}/${v.tot}（${sp}%）</span></div>`;
-        }).join('');
-        const passMsg = mockState.area === '必須'
-          ? (pct >= 70 && Object.values(subjStat).every((v) => (v.ok / v.tot) * 100 >= 30) ? '必須基準（70%以上・各科目30%以上）クリア' : '必須基準未達（足切り確認）')
-          : `正答率 ${pct}%`;
-        resBox.innerHTML = `
-          <div class="p-4 rounded-sm bg-[#0b1022] border border-amber-400/40 space-y-3">
-            <div class="font-mincho text-lg text-[#f2d784]">第${mockState.exam}回 ${mockState.area} 結果　${ok} / ${mockState.queue.length}問（${pct}%）</div>
-            <div class="text-xs text-amber-200">${passMsg}</div>
-            <div class="space-y-1">${subjHtml}</div>
-            <button type="button" id="mock-reset-btn" class="btn-gold px-4 py-2 rounded-sm text-xs">設定へ戻る</button>
-          </div>`;
-        document.getElementById('mock-reset-btn')?.addEventListener('click', () => {
-          resBox.classList.add('hidden');
-          document.getElementById('mock-setup-box').classList.remove('hidden');
-        });
-      }
-      document.getElementById('mock-start-btn')?.addEventListener('click', startMockExam);
-      document.getElementById('mock-prev-btn')?.addEventListener('click', () => { if (mockState.idx > 0) { mockState.idx--; renderMockQuestion(); } });
-      document.getElementById('mock-next-btn')?.addEventListener('click', () => { if (mockState.idx < mockState.queue.length - 1) { mockState.idx++; renderMockQuestion(); } });
-      document.getElementById('mock-finish-btn')?.addEventListener('click', finishMockExam);
 
       // ---- 6. 聴。 Media Session API + Sleep Timer + Orgel Overlap + Memory Songs ----
       let sleepTimerId = null;
@@ -8611,7 +8481,7 @@ function decorateKoe(){
   var header=view.children[0];
   var panels=makeTabs("view-trial","asobi",[{id:"shi",label:"① 試。"},{id:"iki",label:"② 域。"},{id:"kata",label:"③ 型。"}],header);
   var tabs=document.getElementById("asobi-tabs"); if(tabs)tabs.classList.add("hidden");
-  ["sprint","mock","inquisition"].forEach(function(t){
+  ["sprint","inquisition"].forEach(function(t){
     var p=document.getElementById("asobi-panel-"+t);
     if(p){p.classList.remove("hidden");move(panels.shi,p);}
   });
