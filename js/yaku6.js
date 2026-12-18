@@ -38,6 +38,15 @@ var style=el("style",null,[
 ".duo-hide .duo-kw:not(.revealed){background:rgba(153,27,27,.92);color:transparent;border-bottom-color:rgba(248,113,113,.6);cursor:pointer;user-select:none}",
 ".duo-hide .duo-kw.revealed{background:rgba(212,175,55,.18);cursor:pointer}",
 ".kw-chip{display:inline-block;padding:.1rem .55rem;border-radius:999px;border:1px solid rgba(251,146,60,.5);background:rgba(124,45,18,.25);font-size:.72rem}",
+".duo-mode-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem}",
+".duo-hook{font-size:.78rem;line-height:1.65;color:#cbd5e1;border-left:2px solid rgba(251,146,60,.45);padding:.15rem 0 .15rem .6rem;background:rgba(15,23,42,.45)}",
+".duo-core-hide{display:inline-block;padding:.2rem .55rem;border-radius:2px;border:1px dashed rgba(248,113,113,.55);background:rgba(153,27,27,.22);color:#fecaca;font-size:.75rem;cursor:pointer}",
+".duo-judge{display:inline-flex;flex-wrap:wrap;gap:.35rem;align-items:center}",
+".duo-judge-btn{min-height:36px;padding:.2rem .65rem;border-radius:999px;border:1px solid rgba(245,158,11,.35);background:rgba(13,17,34,.9);color:#d6d3d1;font-size:.72rem;cursor:pointer}",
+".duo-judge-btn.ok.on{border-color:rgba(52,211,153,.85);background:rgba(6,78,59,.45);color:#a7f3d0}",
+".duo-judge-btn.ng.on{border-color:rgba(248,113,113,.85);background:rgba(127,29,29,.5);color:#fecaca}",
+".duo-days{font-size:.7rem;color:#fca5a5;white-space:nowrap}",
+".duo-mid-hint{font-size:.72rem;color:#f2d784;letter-spacing:.04em}",
 ".stage-card{border:1px solid rgba(245,158,11,.25);background:rgba(11,16,34,.9);border-radius:2px;padding:1rem}",
 ".cover-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}",
 ".zou-thumb{display:block;margin:0 auto .75rem;width:auto;max-width:100%;height:20rem;object-fit:contain;background:#fff}",
@@ -423,26 +432,79 @@ function renderChika(){
 }
 
 /* ---------- 話。① 例。962文 ---------- */
-function duoSentenceHtml(it){
-  var text=it.text||it.kana||"";
-  var kws=(it.keywords||[]).slice().sort(function(a,b){return b.length-a.length;});
-  var spans=[];
+var duoMode = 1; // 1:読む / 2:思い出す / 3:仕上げ
+var duoMidBySmall = null;
+
+function duoMarkKeywords(text, keywords){
+  var src = String(text || "");
+  var kws = (keywords || []).slice().filter(Boolean).sort(function(a,b){return b.length-a.length;});
+  var spans = [];
   kws.forEach(function(k){
-    var i=text.indexOf(k);
-    while(i>=0){
-      var overlap=spans.some(function(sp){return i<sp[1]&&i+k.length>sp[0];});
-      if(!overlap)spans.push([i,i+k.length]);
-      i=text.indexOf(k,i+1);
+    var i = src.indexOf(k);
+    while(i >= 0){
+      var overlap = spans.some(function(sp){return i < sp[1] && i + k.length > sp[0];});
+      if(!overlap) spans.push([i, i + k.length]);
+      i = src.indexOf(k, i + 1);
     }
   });
   spans.sort(function(a,b){return a[0]-b[0];});
-  var out="",last=0;
+  var out = "", last = 0;
   spans.forEach(function(sp){
-    out+=esc(text.slice(last,sp[0]))+'<span class="duo-kw" title="タップして開く">'+esc(text.slice(sp[0],sp[1]))+"</span>";
-    last=sp[1];
+    out += esc(src.slice(last, sp[0])) + '<span class="duo-kw" title="タップして開く">' + esc(src.slice(sp[0], sp[1])) + "</span>";
+    last = sp[1];
   });
-  return out+esc(text.slice(last));
+  return out + esc(src.slice(last));
 }
+
+function duoSentenceHtml(it){
+  return duoMarkKeywords(it.text || it.kana || "", it.keywords);
+}
+
+function duoFirstSentence(text){
+  var s = String(text || "").trim();
+  if(!s) return "";
+  var i = s.indexOf("。");
+  return i >= 0 ? s.slice(0, i + 1) : s;
+}
+
+function duoDaysAgo(ts){
+  if(!ts) return 0;
+  var diff = Date.now() - ts;
+  return Math.max(0, Math.floor(diff / 86400000));
+}
+
+function duoMidTitleOf(majorNo, smallTitle){
+  if(!duoMidBySmall){
+    duoMidBySmall = {};
+    if(DATA.mind && DATA.mind.majors){
+      DATA.mind.majors.forEach(function(mj){
+        mj.middles.forEach(function(md){
+          md.smalls.forEach(function(sm){
+            duoMidBySmall[mj.no + ":" + sm.title] = md.title;
+          });
+        });
+      });
+    }
+  }
+  return duoMidBySmall[majorNo + ":" + smallTitle] || smallTitle || "";
+}
+
+function duoSetResult(no, ok){
+  var rec = duoCheck[no] ? Object.assign({}, duoCheck[no]) : {};
+  if(ok){
+    rec.miss = false;
+    delete rec.missAt;
+    if(!rec.round || rec.round < 2) rec.round = 2;
+  } else {
+    rec.miss = true;
+    rec.missAt = Date.now();
+  }
+  if(!rec.round && !rec.fav && !rec.miss) delete duoCheck[no];
+  else duoCheck[no] = rec;
+  save(K_DUO, duoCheck);
+  updateDuoProgress();
+}
+
 function renderTan(){
   var panel=document.getElementById("subpanel-hanashi-tan");if(!panel||!DATA.duo)return;
   var frame=null;
@@ -454,69 +516,171 @@ function renderTan(){
   var old=document.getElementById("duo962-wrap");if(old)old.remove();
   var wrap=el("div","space-y-3 text-left");wrap.id="duo962-wrap";
   wrap.appendChild(el("p","text-xs text-[#aba290] leading-relaxed text-center",
-    "出題基準の962例示に対応する例文です。答えになる重要語を赤シートで伏せ、声に出して覚えます。"));
+    "出題基準の962例示に対応する例文です。1周目で手がかりと核を読み、2周目で思い出し、3周目で言えなかった文を仕上げます。"));
   var book=el("a","block max-w-2xl mx-auto text-center rounded-sm border border-amber-400/50 bg-amber-500/10 px-5 py-4 hover:border-amber-300 transition");
   book.href="zu/単_Dの意志_DUO例文集.pdf";book.target="_blank";book.rel="noopener";
   book.innerHTML='<span class="font-mincho text-base sm:text-lg text-[#f2d784] tracking-[0.12em]">D（Duo）の意志　本体を開く</span>'+
     '<span class="block text-xs text-[#aba290] mt-1">Duo形式の例文集　全48ページ　全21大項目・全962文を収録しています。</span>';
   wrap.appendChild(book);
+
+  var modeBar=el("div","duo-mode-bar");modeBar.setAttribute("role","tablist");modeBar.setAttribute("aria-label","周回の使い分け");
+  [[1,"1周目　読む"],[2,"2周目　思い出す"],[3,"3周目　仕上げ"]].forEach(function(m){
+    var b=el("button","tag-chip"+(duoMode===m[0]?" on":""),m[1]);b.type="button";b.dataset.duoMode=String(m[0]);
+    b.addEventListener("click",function(){
+      duoMode=m[0];
+      $$("[data-duo-mode]",modeBar).forEach(function(x){x.classList.toggle("on",+x.dataset.duoMode===duoMode);});
+      draw();
+    });
+    modeBar.appendChild(b);
+  });
+  wrap.appendChild(modeBar);
+
   var tools=el("div","flex flex-wrap justify-center gap-2 items-center");
   var sel=el("select","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6] min-h-[44px]");
   sel.innerHTML='<option value="0">すべての大項目</option>'+DATA.mind.majors.map(function(m){
     return '<option value="'+m.no+'">大項目'+m.no+'　'+esc(m.title)+'</option>';}).join("");
   var search=el("input","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-xs text-[#ede6d6] placeholder-[#aba290]/60 min-w-[240px] min-h-[44px] flex-1 max-w-md");
-  search.type="search";search.placeholder="重要語・番号で検索";
+  search.type="search";search.placeholder="重要語・手がかり・番号で検索";
   var prog=el("span","text-xs text-amber-200/90");prog.id="duo-progress";
   tools.appendChild(sel);tools.appendChild(search);tools.appendChild(prog);
   wrap.appendChild(tools);
   var list=el("div","zu-tree space-y-3");list.id="duo962-list";wrap.appendChild(list);
   frame.appendChild(wrap);
+
+  function matchSearch(it,q){
+    if(!q)return true;
+    return it.no.indexOf(q)>=0||it.small.indexOf(q)>=0||(it.text||"").indexOf(q)>=0||(it.kana||"").indexOf(q)>=0||
+      (it.hook||"").indexOf(q)>=0||it.keywords.join(" ").indexOf(q)>=0||it.related.join(" ").indexOf(q)>=0;
+  }
+
+  function makeRow(it){
+    var rec=duoCheck[it.no]||{};
+    var row=el("div","duo-item"+(duoMode===2?" duo-hide":""));row.id="duo-item-"+it.no;
+    row.appendChild(el("span","text-amber-300/90 text-xs min-w-[3.4em]","No."+it.no));
+    var body=el("div","flex-1 min-w-[15rem] space-y-1.5");
+
+    if(duoMode===1){
+      if(it.hook) body.appendChild(el("p","duo-hook",duoMarkKeywords(it.hook,it.keywords)));
+      body.appendChild(el("p","text-[13px] sm:text-sm text-[#ede6d6] leading-relaxed",duoSentenceHtml(it)));
+    } else if(duoMode===2){
+      if(it.hook) body.appendChild(el("p","duo-hook",duoMarkKeywords(it.hook,it.keywords)));
+      var coreBtn=el("button","duo-core-hide","核の文を表示する");coreBtn.type="button";
+      var coreText=el("p","text-[13px] sm:text-sm text-[#ede6d6] leading-relaxed hidden",duoSentenceHtml(it));
+      coreBtn.addEventListener("click",function(){
+        var hidden=coreText.classList.toggle("hidden");
+        coreBtn.textContent=hidden?"核の文を表示する":"核の文を隠す";
+      });
+      body.appendChild(coreBtn);
+      body.appendChild(coreText);
+    } else {
+      var days=duoDaysAgo(rec.missAt);
+      var hintLine=el("div","flex flex-wrap items-center gap-2");
+      hintLine.appendChild(el("span","duo-mid-hint",esc(duoMidTitleOf(it.major,it.small))));
+      hintLine.appendChild(el("span","duo-days","前回から"+days+"日"));
+      body.appendChild(hintLine);
+      if(it.hook) body.appendChild(el("p","duo-hook",esc(duoFirstSentence(it.hook))));
+      var coreBtn3=el("button","duo-core-hide","核の文と全文を確認する");coreBtn3.type="button";
+      var coreText3=el("div","space-y-1.5 hidden");
+      if(it.hook) coreText3.appendChild(el("p","duo-hook",duoMarkKeywords(it.hook,it.keywords)));
+      coreText3.appendChild(el("p","text-[13px] sm:text-sm text-[#ede6d6] leading-relaxed",duoSentenceHtml(it)));
+      coreBtn3.addEventListener("click",function(){
+        var hidden=coreText3.classList.toggle("hidden");
+        coreBtn3.textContent=hidden?"核の文と全文を確認する":"核の文を隠す";
+      });
+      body.appendChild(coreBtn3);
+      body.appendChild(coreText3);
+    }
+
+    var kws=el("div","flex flex-wrap gap-1.5 items-center");
+    kws.appendChild(el("span","text-[10px] text-[#aba290]","重要語"));
+    it.keywords.forEach(function(k,ki){kws.appendChild(el("span","kw-chip"+(ki<2?" duo-orange":""),esc(k)));});
+    if(it.related.length)kws.appendChild(el("span","text-[11px] text-[#aba290]","関連　"+esc(it.related.join("・"))));
+    kws.appendChild(el("span","text-[11px] text-[#aba290]","　"+esc(it.small)));
+    body.appendChild(kws);
+    row.appendChild(body);
+
+    if(duoMode===2||duoMode===3){
+      var judge=el("span","duo-judge");
+      var okBtn=el("button","duo-judge-btn ok"+(rec.miss===false?" on":""),"言えた");okBtn.type="button";
+      var ngBtn=el("button","duo-judge-btn ng"+(rec.miss===true?" on":""),"言えなかった");ngBtn.type="button";
+      okBtn.addEventListener("click",function(){
+        duoSetResult(it.no,true);
+        if(duoMode===3) draw();
+        else {okBtn.classList.add("on");ngBtn.classList.remove("on");}
+      });
+      ngBtn.addEventListener("click",function(){
+        duoSetResult(it.no,false);
+        if(duoMode===3) draw();
+        else {ngBtn.classList.add("on");okBtn.classList.remove("on");}
+      });
+      judge.appendChild(okBtn);judge.appendChild(ngBtn);
+      row.appendChild(judge);
+    }
+
+    row.appendChild(roundBtns(duoCheck,it.no,function(){save(K_DUO,duoCheck);updateDuoProgress();}));
+    row.appendChild(jumpSet(it.no,"tan"));
+    return row;
+  }
+
   function draw(){
     list.innerHTML="";
     var q=search.value.trim(),major=+sel.value;
+
+    if(duoMode===3){
+      var missed=DATA.duo.items.filter(function(it){
+        var rec=duoCheck[it.no];
+        if(!rec||!rec.miss) return false;
+        if(major&&it.major!==major) return false;
+        return matchSearch(it,q);
+      }).sort(function(a,b){
+        var ta=(duoCheck[a.no]&&duoCheck[a.no].missAt)||0;
+        var tb=(duoCheck[b.no]&&duoCheck[b.no].missAt)||0;
+        return ta-tb;
+      });
+      if(!missed.length){
+        list.appendChild(el("p","text-center text-xs text-[#aba290] py-8","言えなかった文はありません。2周目で記録した文がここに古い順で並びます。"));
+        return;
+      }
+      var box=el("div","border border-amber-500/20 bg-[#0b1022]/75 rounded-sm");
+      box.appendChild(el("p","px-3 py-2 text-xs text-amber-200/90","要復習 "+missed.length+"文（古い順）"));
+      missed.forEach(function(it){box.appendChild(makeRow(it));});
+      list.appendChild(box);
+      return;
+    }
+
     DATA.mind.majors.forEach(function(mj){
       if(major&&mj.no!==major)return;
       var items=DATA.duo.items.filter(function(it){
         if(it.major!==mj.no)return false;
-        if(!q)return true;
-        return it.no.indexOf(q)>=0||it.small.indexOf(q)>=0||(it.text||"").indexOf(q)>=0||it.kana.indexOf(q)>=0||
-          it.keywords.join(" ").indexOf(q)>=0||it.related.join(" ").indexOf(q)>=0;
+        return matchSearch(it,q);
       });
       if(!items.length)return;
       var d=el("details","zu-major");
       d.appendChild(el("summary",null,'<span class="text-amber-300/85 text-sm">大項目'+mj.no+'</span><span>'+esc(mj.title)+'</span><span class="text-[11px] text-[#aba290]">'+items.length+'文</span>'));
       var audioBtn=jumpBtn("声。でこの大項目の音声を聴く",function(){gotoKoe(items[0].no);});
       var head=el("div","px-3 pt-2");head.appendChild(audioBtn);d.appendChild(head);
-      items.forEach(function(it){
-        var row=el("div","duo-item");row.id="duo-item-"+it.no;
-        row.appendChild(el("span","text-amber-300/90 text-xs min-w-[3.4em]","No."+it.no));
-        var body=el("div","flex-1 min-w-[15rem] space-y-1.5");
-        body.appendChild(el("p","text-[13px] sm:text-sm text-[#ede6d6] leading-relaxed",duoSentenceHtml(it)));
-        var kws=el("div","flex flex-wrap gap-1.5 items-center");
-        kws.appendChild(el("span","text-[10px] text-[#aba290]","重要語"));
-        it.keywords.forEach(function(k,ki){kws.appendChild(el("span","kw-chip"+(ki<2?" duo-orange":""),esc(k)));});
-        if(it.related.length)kws.appendChild(el("span","text-[11px] text-[#aba290]","関連　"+esc(it.related.join("・"))));
-        kws.appendChild(el("span","text-[11px] text-[#aba290]","　"+esc(it.small)));
-        body.appendChild(kws);
-        row.appendChild(body);
-        row.appendChild(roundBtns(duoCheck,it.no,function(){save(K_DUO,duoCheck);updateDuoProgress();}));
-        row.appendChild(jumpSet(it.no,"tan"));
-        d.appendChild(row);
-      });
+      items.forEach(function(it){d.appendChild(makeRow(it));});
       if(q||major)d.open=true;
       list.appendChild(d);
     });
     if(!list.children.length)list.appendChild(el("p","text-center text-xs text-[#aba290] py-8","該当する例文がありません。"));
   }
+
   list.addEventListener("click",function(ev){var k=ev.target.closest(".duo-kw");if(k&&k.closest(".duo-hide"))k.classList.toggle("revealed");});
   sel.addEventListener("change",draw);
   search.addEventListener("input",draw);
   draw();updateDuoProgress();
 }
+
 function updateDuoProgress(){
-  var done=0;Object.keys(duoCheck).forEach(function(k){if((duoCheck[k].round||0)>=3)done++;});
+  var done=0,review=0;
+  Object.keys(duoCheck).forEach(function(k){
+    var rec=duoCheck[k]||{};
+    if((rec.round||0)>=3)done++;
+    if(rec.miss)review++;
+  });
   var p=document.getElementById("duo-progress");
-  if(p)p.textContent="3周完了 "+done+" ／ 962文";
+  if(p)p.textContent="3周完了 "+done+" ／ 962文　要復習 "+review+"文";
   updateSummary();
 }
 
