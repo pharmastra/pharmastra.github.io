@@ -9,7 +9,7 @@ function load(key){try{return JSON.parse(localStorage.getItem(key)||"{}");}catch
 function save(key,v){try{localStorage.setItem(key,JSON.stringify(v));}catch(e){}}
 var K_ZU="yaku_zu_check_v1",K_DUO="yaku_duo_check_v1",K_KEI="yaku_keisan_check_v1";
 var zuCheck=load(K_ZU),duoCheck=load(K_DUO),keiCheck=load(K_KEI);
-var DATA={mind:null,duo:null,links:{items:{}},keisan:null};
+var DATA={mind:null,duo:null,links:{items:{}},keisan:null,checklist:null};
 var duoByNo={},exByNo={},majorOfNo={};
 
 var style=el("style",null,[
@@ -201,7 +201,7 @@ var zuSubjectFilter="すべて",zuSearch="";
 function renderMiki(){
   var host=zuPanels.miki;host.innerHTML="";
   var head=el("div","text-center space-y-2");
-  head.innerHTML='<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">幹。　出題基準マインドマップ</h3>'+
+  head.innerHTML='<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">幹。　出題基準のマインドマップ</h3>'+
    '<p class="text-xs text-[#aba290] leading-relaxed">例示ごとに3周チェックを付け、図解・例。・声。・説。へ直接移動できます。図解版はこの画面の下部に収めています。</p>'+
    '<p id="zu-progress" class="text-xs text-amber-200/90"></p>';
   host.appendChild(head);
@@ -395,7 +395,7 @@ function openLightbox(src,alt){
 function renderChika(){
   var host=zuPanels.chika;if(!host||host.children.length)return;
   var head=el("div","text-center space-y-2");
-  head.innerHTML='<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">型。　アプローチシリーズ</h3>'+
+  head.innerHTML='<h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]">型。　アプローチシリーズ（本）</h3>'+
    '<p class="text-xs text-[#aba290] leading-relaxed">集中講義、アプローチ、やまかけ、用語の解像度を収めています。冊子名を押すと本体が開きます。</p>';
   host.appendChild(head);
   var groups=[
@@ -508,19 +508,19 @@ function duoSetResult(no, ok){
 function renderTan(){
   var panel=document.getElementById("subpanel-hanashi-tan");if(!panel||!DATA.duo)return;
   var frame=null;
-  $$(".orb-frame",panel).forEach(function(f){if(f.textContent.indexOf("Duo形式の例文集")>=0)frame=f;});
+  $$(".orb-frame",panel).forEach(function(f){if(f.textContent.indexOf("核の文と手がかりの文")>=0)frame=f;});
   if(!frame)return;
   var h=frame.querySelector("h3");
-  if(h)h.textContent="例。― D（Duo）の意志 ―";
+  if(h)h.textContent="例。　核の文と手がかりの文";
   $$("span",frame).forEach(function(s){if(/^大項目\d+$/.test(s.textContent.trim()))s.remove();});
   var old=document.getElementById("duo962-wrap");if(old)old.remove();
   var wrap=el("div","space-y-3 text-left");wrap.id="duo962-wrap";
   wrap.appendChild(el("p","text-xs text-[#aba290] leading-relaxed text-center",
-    "出題基準の962例示に対応する例文です。1周目で手がかりと核を読み、2周目で思い出し、3周目で言えなかった文を仕上げます。"));
+    "出題基準の962例示に対応する核の文と手がかりの文です。1周目で手がかりの文と核の文を読み、2周目で思い出し、3周目で言えなかった文を仕上げます。"));
   var book=el("a","block max-w-2xl mx-auto text-center rounded-sm border border-amber-400/50 bg-amber-500/10 px-5 py-4 hover:border-amber-300 transition");
   book.href="zu/単_Dの意志_DUO例文集.pdf";book.target="_blank";book.rel="noopener";
   book.innerHTML='<span class="font-mincho text-base sm:text-lg text-[#f2d784] tracking-[0.12em]">D（Duo）の意志　本体を開く</span>'+
-    '<span class="block text-xs text-[#aba290] mt-1">Duo形式の例文集　全48ページ　全21大項目・全962文を収録しています。</span>';
+    '<span class="block text-xs text-[#aba290] mt-1">核の文と手がかりの文　全48ページ　全21大項目・全962文を収録しています。</span>';
   wrap.appendChild(book);
 
   var modeBar=el("div","duo-mode-bar");modeBar.setAttribute("role","tablist");modeBar.setAttribute("aria-label","周回の使い分け");
@@ -753,8 +753,8 @@ function renderSetsuBasic(){
   var panel=document.getElementById("subpanel-hanashi-setsu");if(!panel)return;
   if(document.getElementById("setsu-basic"))return;
   var box=el("div","orb-frame p-5 sm:p-6 space-y-4");box.id="setsu-basic";
-  box.innerHTML='<div class="text-center space-y-1.5"><h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">基本書の空・雨・傘　全962例示</h3>'+
-   '<p class="text-xs text-[#aba290] leading-relaxed">出題基準の例示ごとに、事実である空、解釈である雨、行動である傘の順に、自分の言葉で説明します。先に自分で話してから、空から順に開いて確かめてください。</p></div>';
+  box.innerHTML='<div class="text-center space-y-1.5"><h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">説。　スピーカーノート　全962例示</h3>'+
+   '<p class="text-xs text-[#aba290] leading-relaxed">症例の内容を空雨傘のフレームワークで語ります。出題基準の例示ごとに、事実である空、解釈である雨、行動である傘の順に、自分の言葉で説明します。先に自分で話してから、空から順に開いて確かめてください。</p></div>';
   var tools=el("div","flex flex-wrap justify-center gap-2 items-center");
   var input=el("input","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-sm text-[#ede6d6] w-28 min-h-[44px]");
   input.id="setsu-no-input";input.type="number";input.min="1";input.max="962";input.value="1";input.setAttribute("aria-label","例示番号");
@@ -824,7 +824,7 @@ function renderKeisan(){
   if(document.getElementById("keisan-box"))return;
   var box=el("div","space-y-4");box.id="keisan-box";
   box.appendChild(el("div","text-center space-y-1.5",
-    '<h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">手書き演習・計算メモ</h3>'+
+    '<h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">計算・公式・数値・書き分けのメモ</h3>'+
     '<p class="text-xs text-[#aba290]">'+DATA.keisan.categories.map(function(c){return c.title+c.count+'件';}).join('、')+'を、手で書いて3周します。</p>'));
   DATA.keisan.categories.forEach(function(cat){
     var d=el("details","zu-major");
@@ -837,6 +837,47 @@ function renderKeisan(){
       if(it.note)row.appendChild(el("span","text-[11px] text-[#aba290]",esc(it.note)));
       row.appendChild(roundBtns(keiCheck,it.id,function(){save(K_KEI,keiCheck);}));
       d.appendChild(row);
+    });
+    box.appendChild(d);
+  });
+  panel.appendChild(box);
+}
+
+
+/* ---------- 解。③ 書。区分ごとの問題（過去問チェックリスト1,725問） ---------- */
+function renderShoChecklist(){
+  var panel=document.getElementById("subpanel-kai-sho");if(!panel||!DATA.checklist)return;
+  if(document.getElementById("sho-checklist-box"))return;
+  var cats=["計算","構造式","数値","書き分け"];
+  var byCat={};cats.forEach(function(c){byCat[c]=[];});
+  DATA.checklist.items.forEach(function(it){if(byCat[it[9]])byCat[it[9]].push(it);});
+  var total=cats.reduce(function(s,c){return s+byCat[c].length;},0);
+  var box=el("div","space-y-4");box.id="sho-checklist-box";
+  box.appendChild(el("div","text-center space-y-1.5",
+    '<h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">書。区分ごとの問題</h3>'+
+    '<p class="text-xs text-[#aba290]">'+cats.map(function(c){return c+byCat[c].length+'問';}).join('、')+'の全'+total+'問です。対象外の問は含めていません。手で書いて3周します。</p>'));
+  cats.forEach(function(cat){
+    var items=byCat[cat];
+    var d=el("details","zu-major");
+    var done=items.filter(function(it){return (keiCheck["sho-"+it[2]+"-"+it[3]]&&keiCheck["sho-"+it[2]+"-"+it[3]].round||0)>=3;}).length;
+    var sum=el("summary",null,'<span>'+esc(cat)+'</span><span class="text-[11px] text-[#aba290]">全'+items.length+'問　3周完了 <span class="sho-done">'+done+'</span>問</span>');
+    d.appendChild(sum);
+    var rendered=false;
+    d.addEventListener("toggle",function(){
+      if(!d.open||rendered)return;rendered=true;
+      items.forEach(function(it){
+        var row=el("div","zu-ex");
+        row.appendChild(el("span","no","第"+it[2]+"回 問"+it[3]));
+        row.appendChild(el("span","txt",esc(it[4])));
+        row.appendChild(el("span","text-[11px] text-[#aba290]",esc(DATA.checklist.books[it[0]-1].title+" "+it[1]+"番　"+it[5])));
+        if(it[8])row.appendChild(el("span","badge-prep",esc(it[8])));
+        row.appendChild(roundBtns(keiCheck,"sho-"+it[2]+"-"+it[3],function(){
+          save(K_KEI,keiCheck);
+          var dn=items.filter(function(x){return (keiCheck["sho-"+x[2]+"-"+x[3]]&&keiCheck["sho-"+x[2]+"-"+x[3]].round||0)>=3;}).length;
+          var sp=sum.querySelector(".sho-done");if(sp)sp.textContent=dn;
+        }));
+        d.appendChild(row);
+      });
     });
     box.appendChild(d);
   });
@@ -944,9 +985,9 @@ function addZuPillarCard(){
   card.innerHTML='<div class="flex items-start justify-between gap-3">'+
     '<div class="canon-emblem w-12 h-12 rounded-full flex items-center justify-center font-mincho text-xl font-bold text-[#f2d784] shrink-0">基。</div>'+
     '<span class="text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">21大項目・962例示</span></div>'+
-    '<h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">幹。の出題基準と図解・型。のアプローチ</h3>'+
+    '<h3 class="font-mincho text-lg text-[#f5efe2] tracking-[0.14em] mt-4 group-hover:text-[#f2d784] transition">幹。の出題基準のマインドマップ・型。のアプローチシリーズ（本）</h3>'+
     '<p class="text-xs text-amber-200/85 font-mincho mt-1">「幹から、すべての教材へ。」</p>'+
-    '<p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">①幹。 出題基準マインドマップと図解版、②型。 アプローチシリーズ。例示番号から例。・声。・説。へ渡れます。</p>';
+    '<p class="text-[11px] text-[#aba290] mt-2 leading-relaxed">①幹。 出題基準のマインドマップ（図解版を含む）、②型。 アプローチシリーズ（本）。例示番号から例。・声。・説。へ渡れます。</p>';
   grid.insertBefore(card,grid.firstChild);
 }
 
@@ -1031,12 +1072,13 @@ function addSettingsButtons(){
 function init(){
   renderTopSummary();addZuPillarCard();addSettingsButtons();arrangeAsobi();renderLifeCovers();
   Promise.all([
-    fetch("data/mindmap.json?v=20261218k").then(function(r){return r.json();}),
-    fetch("data/duo962.json?v=20261218k").then(function(r){return r.json();}),
-    fetch("data/zu-links.json?v=20261218k").then(function(r){return r.json();}).catch(function(){return{items:{}};}),
-    fetch("data/keisan.json?v=20261218k").then(function(r){return r.json();}).catch(function(){return null;})
+    fetch("data/mindmap.json?v=20261219b").then(function(r){return r.json();}),
+    fetch("data/duo962.json?v=20261219b").then(function(r){return r.json();}),
+    fetch("data/zu-links.json?v=20261219b").then(function(r){return r.json();}).catch(function(){return{items:{}};}),
+    fetch("data/keisan.json?v=20261219b").then(function(r){return r.json();}).catch(function(){return null;}),
+    fetch("data/checklist1725.json?v=20261219b").then(function(r){return r.json();}).catch(function(){return null;})
   ]).then(function(res){
-    DATA.mind=res[0];DATA.duo=res[1];DATA.links=res[2]||{items:{}};DATA.keisan=res[3];
+    DATA.mind=res[0];DATA.duo=res[1];DATA.links=res[2]||{items:{}};DATA.keisan=res[3];DATA.checklist=res[4];
     DATA.mind.majors.forEach(function(mj){
       mj.middles.forEach(function(md){md.smalls.forEach(function(sm){
         sm.examples.forEach(function(ex){
@@ -1046,7 +1088,7 @@ function init(){
       });});
     });
     DATA.duo.items.forEach(function(it){duoByNo[it.no]=it;});
-    renderMiki();renderChika();renderTan();renderKoeShelf();renderSetsuBasic();renderKeisan();
+    renderMiki();renderChika();renderTan();renderKoeShelf();renderSetsuBasic();renderKeisan();renderShoChecklist();
     updateSummary();
   }).catch(function(){
     zuPanels.miki.appendChild(el("p","text-center text-xs text-[#aba290] py-8","出題基準データを読み込めませんでした。通信状態を確認して再読み込みしてください。"));
