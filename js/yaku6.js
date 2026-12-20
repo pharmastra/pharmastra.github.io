@@ -911,19 +911,6 @@ function renderLifeCovers(){
   panel.appendChild(box);
 }
 
-/* ---------- 遊。③ 型。へ五千語の迷宮（ラビリンス）を移す ---------- */
-function arrangeAsobi(){
-  var shi=document.getElementById("subpanel-asobi-shi");
-  var kata=document.getElementById("subpanel-asobi-kata");
-  if(!shi||!kata)return;
-  var link=$('a[href*="gosen"]',shi);
-  if(link){
-    var grid=$(".grid",kata);
-    if(!grid){grid=el("div","grid grid-cols-1 sm:grid-cols-2 gap-4");kata.appendChild(grid);}
-    grid.appendChild(link);
-  }
-}
-
 /* ---------- トップ進捗サマリーと六つの柱 ---------- */
 var summaryEls=null;
 function barRow(label){
@@ -1070,7 +1057,7 @@ function addSettingsButtons(){
 
 /* ---------- 初期化 ---------- */
 function init(){
-  renderTopSummary();addZuPillarCard();addSettingsButtons();arrangeAsobi();renderLifeCovers();
+  renderTopSummary();addZuPillarCard();addSettingsButtons();renderLifeCovers();
   Promise.all([
     fetch("data/mindmap.json?v=20261219b").then(function(r){return r.json();}),
     fetch("data/duo962.json?v=20261220c").then(function(r){return r.json();}),
