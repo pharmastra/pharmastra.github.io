@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>イニシャルP（pharmacy）</title>
-<link rel="stylesheet" href="css/style.css?v=20261220a">
+<link rel="stylesheet" href="css/style.css?v=20261220b">
 </head>
 <body>
 
@@ -15,11 +15,6 @@
     <button class="hdr-btn" id="btn-list" type="button">一覧</button>
   </div>
   <div class="hdr-right">
-    <div class="motion-seg" role="group" aria-label="動き設定">
-      <button type="button" data-motion="auto">端末設定</button>
-      <button type="button" data-motion="low">控えめ</button>
-      <button type="button" data-motion="normal">通常</button>
-    </div>
     <button class="hdr-btn" id="btn-tts" type="button">読み上げオフ</button><button class="hdr-btn" id="btn-audio" type="button">音オフ</button><input id="vol" type="range" min="0" max="100" value="60" aria-label="音量" style="width:64px">
   </div>
 </header>
@@ -28,73 +23,59 @@
   <!-- Title Screen -->
   <section id="screen-title" class="screen active">
     <div class="hero-box">
-      <picture><source media="(max-width:560px)" srcset="assets/kv/kv_main_sp.webp?v=20261220a"><img class="hero-bg" src="assets/kv/kv_01_title_akigiri_night.webp?v=20261220a" alt="夜の秋霧峠"></picture>
-      <div class="hero-overlay">
-        <div>
+      <picture><source media="(max-width:560px)" srcset="assets/kv/kv_main_sp.webp?v=20261220b"><img class="hero-bg" src="assets/kv/kv_01_title_akigiri_night.webp?v=20261220b" alt="夜の秋霧峠を駆ける白黒ツートンのハッチバック"></picture>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="hero-top">
           <div class="tagline">QUIZ RACE</div>
-          <div class="ruby-title">イニシャル ピー</div>
-          <h1 class="main-logo">INITIAL <span>P</span></h1>
-        </div>
-        <div class="catch-wrap">
+          <svg class="logo-svg" viewBox="0 0 640 150" role="img" aria-label="イニシャルP">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#dbeafe"/><stop offset="1" stop-color="#7dd3fc"/>
+              </linearGradient>
+              <linearGradient id="logoRed" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffb199"/><stop offset=".45" stop-color="#ff4b3a"/><stop offset="1" stop-color="#c81e1e"/>
+              </linearGradient>
+            </defs>
+            <g stroke-linecap="round" opacity=".85">
+              <path d="M18 118 H210" stroke="#38bdf8" stroke-width="5"/>
+              <path d="M48 132 H300" stroke="#f5b942" stroke-width="4"/>
+              <path d="M8 104 H150" stroke="#ff4b3a" stroke-width="4"/>
+            </g>
+            <text x="318" y="72" text-anchor="middle" class="logo-sub">イニシャル ピー</text>
+            <text x="322" y="128" text-anchor="middle" class="logo-main" transform="skewX(-7)">INITIAL <tspan fill="url(#logoRed)">P</tspan></text>
+          </svg>
           <p class="catch-copy">知識を制して、夜の峠を駆け抜けろ。</p>
         </div>
+        <div class="hero-actions">
+          <button class="btn-continue" id="btn-continue" type="button" onclick="continueGame()">はじめから</button>
+          <div class="mode-grid">
+            <button class="mode-card" type="button" onclick="openScreen('list')">
+              <span class="badge">学習</span><span class="mode-title">学習モード</span><span class="mode-desc">物語と徹底解説で基礎を固める</span>
+            </button>
+            <button class="mode-card" type="button" onclick="openPractice('past')">
+              <span class="badge cyan">演習</span><span class="mode-title">演習モード</span><span class="mode-desc">助け舟と溝落としで実戦を解く</span>
+            </button>
+            <button class="mode-card" type="button" onclick="openGood('wrong')">
+              <span class="badge gold">良問</span><span class="mode-title">良問モード</span><span class="mode-desc">間違えた問題を復習へつなげる</span>
+            </button>
+          </div>
+          <button class="cast-link" type="button" onclick="openScreen('cast')">登場人物 全18名を見る</button>
+        </div>
       </div>
-    </div>
-
-    <div class="car-stage">
-      <img src="assets/cars/car_01_panda_hatch_rear.webp?v=20261220a" alt="白黒ツートン軽量ハッチバック">
-      <div class="car-caption">第107〜111回 必須問題 全450問</div>
-    </div>
-
-    <div class="mode-grid">
-      <article class="mode-card">
-        <div class="mode-head">
-          <span class="badge">学習</span>
-          <h2 class="mode-title">学習モード</h2>
-        </div>
-        <p class="mode-desc">物語で基礎から学ぶ</p>
-        <button class="btn-primary" type="button" onclick="openScreen('list')">峠を選ぶ</button>
-      </article>
-
-      <article class="mode-card">
-        <div class="mode-head">
-          <span class="badge cyan">演習</span>
-          <h2 class="mode-title">演習モード</h2>
-        </div>
-        <p class="mode-desc">第107〜111回 必須全450問をテンポよく解く</p>
-        <button class="btn-primary" type="button" onclick="openPractice('past')">第107〜111回へ</button>
-      </article>
-
-      <article class="mode-card">
-        <div class="mode-head">
-          <span class="badge gold">良問</span>
-          <h2 class="mode-title">良問モード</h2>
-        </div>
-        <p class="mode-desc">ひっかけ問題で実戦チェック</p>
-        <button class="btn-gold" type="button" onclick="openGood('wrong')">復習タブを開く</button>
-      </article>
-
-      <article class="mode-card">
-        <div class="mode-head">
-          <span class="badge green">名簿</span>
-          <h2 class="mode-title">登場人物</h2>
-        </div>
-        <p class="mode-desc">全18名の相関と担当科目</p>
-        <button class="btn-ghost" type="button" onclick="openScreen('cast')">CAST一覧を見る</button>
-      </article>
     </div>
   </section>
 
   <section id="screen-list" class="screen">
     <div class="card">
       <h2 style="margin:0 0 8px;">全5峠 コース一覧</h2>
-      <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">どの峠からでも始められます。各章は4幕の物語と知識確認5問です。</p>
+      <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">どの峠からでも始められます。各章は物語と、正解を明示する徹底解説で進みます。</p>
       <div class="chapter-grid">
-<button class="chapter-card" type="button" onclick="openNovel(1)"><img src="assets/bg/bg_01.webp?v=20261220a" alt="秋霧峠"><span class="chapter-meta">第1章　秋霧峠</span><span class="chapter-sub">第107回 必須</span></button>
-<button class="chapter-card" type="button" onclick="openNovel(2)"><img src="assets/bg/bg_06.webp?v=20261220a" alt="妙雲峠"><span class="chapter-meta">第2章　妙雲峠</span><span class="chapter-sub">第108回 必須</span></button>
-<button class="chapter-card" type="button" onclick="openNovel(3)"><img src="assets/bg/bg_11.webp?v=20261220a" alt="碓氷谷"><span class="chapter-meta">第3章　碓氷谷</span><span class="chapter-sub">第109回 必須</span></button>
-<button class="chapter-card" type="button" onclick="openNovel(4)"><img src="assets/bg/bg_15.webp?v=20261220a" alt="紅嶺峠"><span class="chapter-meta">第4章　紅嶺峠</span><span class="chapter-sub">第110回 必須</span></button>
-<button class="chapter-card" type="button" onclick="openNovel(5)"><img src="assets/bg/bg_20.webp?v=20261220a" alt="いろは連峰"><span class="chapter-meta">第5章　いろは連峰</span><span class="chapter-sub">第111回 必須</span></button>
+<button class="chapter-card" type="button" onclick="openNovel(1)"><img src="assets/bg/bg_01.webp?v=20261220b" alt="秋霧峠"><span class="chapter-meta">第1章　秋霧峠</span><span class="chapter-sub">第107回 必須</span></button>
+<button class="chapter-card" type="button" onclick="openNovel(2)"><img src="assets/bg/bg_06.webp?v=20261220b" alt="妙雲峠"><span class="chapter-meta">第2章　妙雲峠</span><span class="chapter-sub">第108回 必須</span></button>
+<button class="chapter-card" type="button" onclick="openNovel(3)"><img src="assets/bg/bg_11.webp?v=20261220b" alt="碓氷谷"><span class="chapter-meta">第3章　碓氷谷</span><span class="chapter-sub">第109回 必須</span></button>
+<button class="chapter-card" type="button" onclick="openNovel(4)"><img src="assets/bg/bg_15.webp?v=20261220b" alt="紅嶺峠"><span class="chapter-meta">第4章　紅嶺峠</span><span class="chapter-sub">第110回 必須</span></button>
+<button class="chapter-card" type="button" onclick="openNovel(5)"><img src="assets/bg/bg_20.webp?v=20261220b" alt="いろは連峰"><span class="chapter-meta">第5章　いろは連峰</span><span class="chapter-sub">第111回 必須</span></button>
 </div>
       <div class="footer-nav"><button class="btn-ghost" type="button" onclick="goTitle()">タイトルへ</button></div>
     </div>
@@ -104,7 +85,7 @@
     <div class="progress-wrap">
       <div class="progress-meta">
         <span id="novel-act-meta">第1章 秋霧峠 第1話</span>
-        <span id="novel-score-meta">前回 0/5</span>
+        <span id="novel-score-meta"></span>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="novel-progress"></div></div>
     </div>
@@ -164,9 +145,10 @@
   </div>
 </div>
 
+<div class="fig-overlay" id="fig-overlay" onclick="closeFig()" role="dialog" aria-label="図の拡大表示"><img id="fig-overlay-img" alt="問題の図 拡大"><div class="fig-overlay-hint">タップで閉じる</div></div>
 <div class="toast" id="toast"></div>
 
 
-<script src="js/app.js?v=20261220a"></script>
+<script src="js/app.js?v=20261220b"></script>
 </body>
 </html>

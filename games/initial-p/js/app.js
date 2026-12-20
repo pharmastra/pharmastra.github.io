@@ -1,14 +1,18 @@
 const STORAGE_KEY = "initialPDriverV1";
-const VER = "20261220a";
+const VER = "20261220b";
 let CAST = [], PAST_QUESTIONS = [], SIMILAR_QUESTIONS = [], SOCRATES_TREES = [], NOVEL_CHAPTERS = [];
 const CHAPTERS = [
- {chapter:1,title:"第1章 秋霧峠",round:107,bgs:["bg_01","bg_02","bg_03","bg_04","bg_05"],car:"car_01_panda_hatch_rear"},
+ {chapter:1,title:"第1章 秋霧峠",round:107,bgs:["bg_01","bg_02","bg_03","bg_04","bg_05"],car:"car_hero_86_panda"},
  {chapter:2,title:"第2章 妙雲峠",round:108,bgs:["bg_06","bg_07","bg_08","bg_09","bg_10"],car:"car_rival_r32_black"},
- {chapter:3,title:"第3章 碓氷谷",round:109,bgs:["bg_11","bg_12","bg_13","bg_14"],car:"car_rival_sileighty_blue"},
- {chapter:4,title:"第4章 紅嶺峠",round:110,bgs:["bg_15","bg_16","bg_17","bg_18","bg_19"],car:"car_rival_fc_white"},
- {chapter:5,title:"第5章 いろは連峰",round:111,bgs:["bg_20","bg_21","bg_22","bg_23","bg_24"],car:"car_rival_evo_black"}
+ {chapter:3,title:"第3章 碓氷谷",round:109,bgs:["bg_11","bg_12","bg_13","bg_14"],car:"car_rival_sil80_blue"},
+ {chapter:4,title:"第4章 紅嶺峠",round:110,bgs:["bg_15","bg_16","bg_17","bg_18","bg_19"],car:"car_rival_fd_yellow"},
+ {chapter:5,title:"第5章 いろは連峰",round:111,bgs:["bg_20","bg_21","bg_22","bg_23","bg_24"],car:"car_rival_fc_white"}
 ];
 let currentChapter = 1;
+const CHAPTER_LEAD = {1:"藤井 拓海",2:"柴崎 仁",3:"樋口 瑞希",4:"柴崎 優磨",5:"藤井 拓海"};
+function leadForChapter(ch){ return CHAPTER_LEAD[ch] || "藤井 拓海"; }
+function leadForQuestion(q){ const ch = q && q.round ? Math.min(5, Math.max(1, q.round - 106)) : currentChapter; return leadForChapter(ch); }
+function reliefHTML(who, caption){ return `<figure style="margin:12px 0 0;text-align:center"><img class="relief-img" src="${charImg(who,"relief")}" alt="${who}" loading="lazy" onerror="this.parentElement.remove()"><figcaption style="font-size:12px;color:var(--muted)">${caption}</figcaption></figure>`; }
 function chapterMeta(){ return CHAPTERS[currentChapter-1]; }
 function novelSteps(){ const c = NOVEL_CHAPTERS.find(x=>x.chapter===currentChapter); return c ? c.steps : []; }
 function chState(){ if(!state.chapters) state.chapters={}; if(!state.chapters[currentChapter]) state.chapters[currentChapter]={idx:0,correct:0,last:null,log:[]}; return state.chapters[currentChapter]; }
@@ -24,7 +28,7 @@ function novelVisual(step){
   return `<div class="novel-visual"><img class="novel-bg" src="assets/bg/${bg}.webp?v=${VER}" alt="${meta.title}"><img class="novel-car" src="assets/cars/${meta.car}.webp?v=${VER}" alt="">${img?`<img class="novel-char" src="${img}" alt="${speaker}" onerror="this.src='${charImg(speaker,"normal")}'">`:""}</div>`;
 }
 const DEFAULT_STATE = {
-  motion: "auto",
+  lastChapter: 1,
   audioOn: false,
   ttsOn: false,
   volume: 60,
@@ -147,38 +151,81 @@ function startBgmLoop() {
   bgmAudio.play().catch(() => {});
 }
 function stopBgmLoop() { if (bgmAudio) bgmAudio.pause(); }
-// chibi-tts lazy load (browser-only synthesis, no text leaves the device)
-let ttsSpeaker = null, ttsLoading = null, ttsSource = null;
+// chibi-tts / chibi-yomi via chibi-runtime (browser-only, on-demand load, speechSynthesis fallback)
+let ttsSpeaker = null, ttsLoading = null, ttsSource = null, ttsCtx = null;
+const PRONUNCIATION = [
+  ["CYP3A4","シップサンエーヨン"],["CYP2D6","シップニーでーロク"],["CYP2C9","シップニーシーキュウ"],["CYP1A2","シップイチエーニー"],
+  ["Vmax","ブイマックス"],["t1/2","はんげんき"],["AUC","エーユーシー"],["pOH","ピーオーエイチ"],["pH","ピーエイチ"],
+  ["Km","ケーエム"],["CL","クリアランス"],["NaOH","すいさんかなとりうむ"],["HCl","えんさん"],
+  ["ACE阻害薬","エースそがいやく"],["ARB","エーアールビー"],["NSAIDs","エヌセイズ"],["eGFR","イージーエフアール"],
+  ["HbA1c","ヘモグロビンエーワンシー"],["LDL","エルディーエル"],["HDL","エイチディーエル"],["DNA","ディーエヌエー"],["RNA","アールエヌエー"],["ATP","エーティーピー"]
+];
+function pronounce(text){
+  let t = String(text || "").replace(/[「」『』]/g,"").replace(/\s+/g," ");
+  for (const [from,to] of PRONUNCIATION) t = t.split(from).join(to);
+  return t.trim();
+}
 async function ensureTts(){
   if (ttsSpeaker) return ttsSpeaker;
   if (!ttsLoading) {
-    ttsLoading = import("https://cdn.jsdelivr.net/npm/chibi-runtime/+esm").then(async m => {
+    ttsLoading = import("https://esm.sh/chibi-runtime/tts").then(async m => {
       const load = m.load || (m.default && m.default.load);
+      if (!load) throw new Error("chibi-runtime load not found");
       ttsSpeaker = await load("chibi-tts");
       return ttsSpeaker;
     }).catch(e => { ttsLoading = null; throw e; });
   }
   return ttsLoading;
 }
+function stopSpeech(){
+  if (ttsSource) { try{ttsSource.stop();}catch(e){} ttsSource = null; }
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
+}
+function speakFallback(text, speaker){
+  try {
+    if (!window.speechSynthesis) return false;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ja-JP"; u.rate = 1; u.volume = (state.volume ?? 60) / 100;
+    const voices = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
+    if (voices.length) {
+      const femaleRe = /female|woman|kyoko|haruka|nanami|ayumi|mizuki/i;
+      u.voice = voices.find(v => FEMALE[speaker] ? femaleRe.test(v.name) : !femaleRe.test(v.name)) || voices[0];
+    }
+    speechSynthesis.speak(u);
+    return true;
+  } catch(e){ return false; }
+}
 async function speakLine(text, speaker){
   if (!state.ttsOn || !text) return;
+  const spoken = pronounce(text);
+  if (!spoken) return;
+  stopSpeech();
   try {
     const sp = await ensureTts();
+    if (!state.ttsOn) return;
     const voice = FEMALE[speaker] ? "mio" : "yamato";
-    const out = await sp.speak(text.replace(/[「」]/g,""), { voice });
-    const ctx = ensureAudio() || new (window.AudioContext||window.webkitAudioContext)();
-    if (ttsSource) { try{ttsSource.stop();}catch(e){} }
-    const buf = ctx.createBuffer(1, out.audio.length, out.sampleRate);
-    buf.copyToChannel(out.audio, 0);
-    ttsSource = ctx.createBufferSource(); ttsSource.buffer = buf;
-    const g = ctx.createGain(); g.gain.value = (state.volume ?? 60)/100;
-    ttsSource.connect(g); g.connect(ctx.destination); ttsSource.start();
-  } catch(e) { toast("読み上げを読み込めませんでした"); }
+    const out = await sp.speak(spoken, { voice });
+    const audio = out.audio || out.samples || out.wave;
+    const sampleRate = out.sampleRate || out.sample_rate || 24000;
+    if (!audio || !audio.length) throw new Error("empty audio");
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) throw new Error("no AudioContext");
+    if (!ttsCtx) ttsCtx = new AC();
+    if (ttsCtx.state === "suspended") await ttsCtx.resume();
+    const buf = ttsCtx.createBuffer(1, audio.length, sampleRate);
+    buf.copyToChannel(Float32Array.from(audio), 0);
+    ttsSource = ttsCtx.createBufferSource(); ttsSource.buffer = buf;
+    const g = ttsCtx.createGain(); g.gain.value = (state.volume ?? 60) / 100;
+    ttsSource.connect(g); g.connect(ttsCtx.destination); ttsSource.start();
+  } catch(e) {
+    if (!speakFallback(spoken, speaker)) toast("読み上げを利用できませんでした");
+  }
 }
 function toggleTts(){
   state.ttsOn = !state.ttsOn; saveState(); updateAudioUI();
   if (state.ttsOn) { toast("読み上げをオンにしました。初回だけ音声モデルを読み込みます"); speakLine("読み上げを開始します。", "藤井 拓海"); }
-  else toast("読み上げをオフにしました");
+  else { stopSpeech(); toast("読み上げをオフにしました"); }
 }
 function updateAudioUI() {
   const b = document.getElementById("btn-audio");
@@ -190,15 +237,6 @@ function updateAudioUI() {
   if (v) v.value = state.volume ?? 60;
 }
 
-// Motion toggle
-function applyMotion() {
-  document.body.classList.remove("motion-low", "motion-normal");
-  if (state.motion === "low") document.body.classList.add("motion-low");
-  if (state.motion === "normal") document.body.classList.add("motion-normal");
-  document.querySelectorAll(".motion-seg button").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.motion === state.motion);
-  });
-}
 
 // Navigation
 function openScreen(id, push = true) {
@@ -207,8 +245,21 @@ function openScreen(id, push = true) {
   if (push && navHistory[navHistory.length - 1] !== id) navHistory.push(id);
   window.scrollTo({ top: 0, behavior: "instant" });
 }
+function continueGame(){
+  const ch = Math.min(5, Math.max(1, state.lastChapter || 1));
+  openNovel(ch);
+}
+function updateContinue(){
+  const b = document.getElementById("btn-continue");
+  if (!b) return;
+  const ch = Math.min(5, Math.max(1, state.lastChapter || 1));
+  const cs = state.chapters && state.chapters[ch];
+  const started = cs && (cs.idx > 0 || cs.last !== null && cs.last !== undefined);
+  b.textContent = started ? `続きから　${CHAPTERS[ch-1].title}` : "はじめから　第1章 秋霧峠";
+}
 function goTitle() {
   navHistory = ["title"];
+  updateContinue();
   openScreen("title", false);
 }
 function goBack() {
@@ -221,7 +272,7 @@ function goBack() {
 }
 
 // 5-beat cut-in
-function runCutin(title, line, onDone) {
+function runCutin(title, line, onDone, who) {
   const ov = document.getElementById("cutin-overlay");
   const stepEl = document.getElementById("cutin-step");
   const titleEl = document.getElementById("cutin-title");
@@ -233,11 +284,11 @@ function runCutin(title, line, onDone) {
     { label: "発動", sub: "誤答選択肢を弾き飛ばす！" },
     { label: "余韻", sub: line }
   ];
-  const reduce = state.motion === "low" || (state.motion === "auto" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window._cutinDone = onDone;
   const cimg = document.getElementById("cutin-img");
-  if (cimg) { cimg.src = charImg("藤井 拓海","cutin"); cimg.style.display = "block"; cimg.onerror = () => { cimg.style.display = "none"; }; }
-  speakLine(title + "。行くぞ。", "藤井 拓海");
+  if (cimg) { cimg.src = charImg(who || leadForChapter(currentChapter),"cutin"); cimg.style.display = "block"; cimg.onerror = () => { cimg.style.display = "none"; }; }
+  speakLine(title + "。行くぞ。", who || leadForChapter(currentChapter));
   ov.classList.add("active");
   titleEl.textContent = title;
   if (reduce) {
@@ -294,6 +345,7 @@ function renderNotebookButton(qid) {
 // Novel Mode
 function openNovel(ch) {
   if (ch) currentChapter = ch;
+  state.lastChapter = currentChapter; saveState();
   openScreen("novel");
   renderNovel();
 }
@@ -318,7 +370,7 @@ function renderNovel() {
   const pct = Math.round(((cs.idx + 1) / steps.length) * 100);
   document.getElementById("novel-progress").style.width = pct + "%";
   document.getElementById("novel-act-meta").textContent = `${chapterMeta().title}　${step.act}`;
-  document.getElementById("novel-score-meta").textContent = cs.last !== null && cs.last !== undefined ? `前回 ${cs.last}/5` : `今回 ${cs.correct}/5`;
+  document.getElementById("novel-score-meta").textContent = `${cs.idx + 1} / ${steps.length}`;
   const box = document.getElementById("novel-stage");
   if (step.type === "line" || step.type === "end") {
     box.innerHTML = novelVisual(step) + `
@@ -328,8 +380,10 @@ function renderNovel() {
       </div>
       <div class="dialogue-text">${step.text}</div>
       ${step.type === "end"
-        ? `<div class="choice-list">
-             <button class="btn-primary" type="button" onclick="openGood('wrong')">良問モードで確認する</button>
+        ? `${reliefHTML(leadForChapter(currentChapter), "この峠の解説はここまで。次は演習で自力で決め切ろう。")}
+           <div class="choice-list">
+             <button class="btn-primary" type="button" onclick="openPractice('past')">演習モードで試す</button>
+             <button class="btn-ghost" type="button" onclick="openGood('wrong')">良問モードで確認する</button>
              <button class="btn-ghost" type="button" onclick="resetNovel()">この章をもう一度読む</button>
              <button class="btn-ghost" type="button" onclick="openScreen('list')">峠一覧へ</button>
            </div>`
@@ -339,28 +393,43 @@ function renderNovel() {
     return;
   }
   if (step.type === "branch") {
+    const reply = step.opts && step.opts[0] ? step.opts[0].reply : "";
     box.innerHTML = novelVisual(step) + `
       <div class="speaker-row">
         <div class="avatar-badge">${step.speaker.slice(0,1)}</div>
-        <div><div class="act-label">会話分岐</div><div class="speaker-name">${step.speaker}</div></div>
+        <div><div class="act-label">${step.act}</div><div class="speaker-name">${step.speaker}</div></div>
       </div>
       <div class="dialogue-text">${step.text}</div>
-      <div class="choice-list">
-        ${step.opts.map((o,i)=>`<button class="choice-btn" type="button" onclick="pickBranch(${i})"><span class="choice-num">${i+1}</span><span>${o.label}</span></button>`).join("")}
-      </div>`;
+      ${reply ? `<div class="dialogue-text" style="color:var(--muted)">${reply}</div>` : ""}
+      <button class="btn-primary" type="button" onclick="advanceNovel()">次へ</button>`;
     speakLine(step.text, step.speaker);
     return;
   }
   if (step.type === "quiz") {
-    box.innerHTML = novelVisual(step) + renderQuizHTML(step, "novel", false);
+    box.innerHTML = novelVisual(step) + renderLearnHTML(step);
+    speakLine(step.canon, step.speaker || leadForChapter(currentChapter));
   }
+}
+function renderLearnHTML(q){
+  const wrongs = q.opts.map((o,i)=>({o,i})).filter(x=>x.i!==q.ans);
+  const who = leadForChapter(currentChapter);
+  return `
+    <div class="row-between" style="margin-bottom:8px;"><span class="badge">徹底解説</span><span class="badge cyan">${q.source}</span></div>
+    <p style="margin:6px 0 4px;font-size:16px;font-weight:800;line-height:1.65">${q.q}</p>
+    <div class="learn-answer"><div class="ans-label">正解</div><div class="ans-text">${q.opts[q.ans]}</div></div>
+    <div class="learn-sec"><h4>なぜそれが正解なのか</h4><p>${q.canon}</p><p>${q.exp}</p></div>
+    <div class="learn-sec"><h4>手順と思考アプローチ</h4><p>${q.hint}</p><p>まず問題文の条件と問われている向きを固定し、次に正文の核を一文で言い切ってから、残りの文と照らします。最後に単位、符号、否定の向きがずれていないかを確認します。</p></div>
+    <div class="learn-sec"><h4>ひっかけ選択肢がなぜ誤りなのか</h4><ul class="trap-list">${wrongs.map(x=>`<li>「${x.o}」は、正文「${q.canon}」と食い違うため誤りです。</li>`).join("")}</ul></div>
+    <div class="learn-sec"><h4>本番での判断基準</h4><p><strong>${q.point}</strong></p></div>
+    ${reliefHTML(who, "難所を抜けた。ここまでの判断を体に残そう。")}
+    <button class="btn-primary" style="margin-top:14px" type="button" onclick="advanceNovel()">物語を進める</button>`;
 }
 function advanceNovel() {
   const steps = novelSteps(); const cs = chState();
   const step = steps[cs.idx];
   if (step && step.speaker) cs.log.push({ speaker: step.speaker, text: step.text || step.q || "" });
   if (cs.idx < steps.length - 1) cs.idx++;
-  if (steps[cs.idx] && steps[cs.idx].type === "end") cs.last = cs.correct;
+  if (steps[cs.idx] && steps[cs.idx].type === "end") cs.last = 1;
   saveState();
   playTone(520, 0.08, "sine", 0.04);
   renderNovel();
@@ -401,7 +470,7 @@ function renderQuizHTML(q, mode, allowShuffle) {
       ${renderNotebookButton(q.id)}
     </div>
     <p style="margin:6px 0 10px; font-size:15px; font-weight:700;">${q.q}</p>
-    ${q.hasImageRef ? `<div class="fig-slot" data-fig="${q.round}_${q.num}"><img src="assets/fig/${q.round}_${q.num}.webp?v=${VER}" alt="問題の図" loading="lazy" onerror="var f=this.parentElement.querySelector('.fig-fallback');this.remove();if(f)f.style.display='block'"><div class="fig-fallback" style="display:none">この問題は図を前提にしています。図版は準備中のため、問題文と選択肢の文章だけで読み解いてください。判断の軸は解説の覚えるポイントにまとめています。</div></div>` : ""}
+    ${q.hasImageRef ? `<div class="fig-slot" data-fig="${q.round}_${q.num}"><img src="assets/fig/${q.round}_${q.num}.webp?v=${VER}" alt="問題の図" loading="lazy" onclick="openFig(this.src)" onerror="var f=this.parentElement.querySelector('.fig-fallback');var b=this.parentElement.querySelector('.fig-zoom-btn');this.remove();if(b)b.remove();if(f)f.style.display='block'"><button class="fig-zoom-btn" type="button" onclick="openFig('assets/fig/${q.round}_${q.num}.webp?v=${VER}')">図を拡大する</button><div class="fig-fallback" style="display:none">この問題は図を前提にしています。図版は準備中のため、問題文と選択肢の文章だけで読み解いてください。判断の軸は解説の覚えるポイントにまとめています。</div></div>` : ""}
     <div class="choice-list" id="quiz-opts-${q.id}">
       ${order.map((origIdx, dispIdx) => `
         <button class="choice-btn ${hiddenSet.includes(origIdx) ? "hidden-opt" : ""}" type="button"
@@ -423,6 +492,8 @@ function renderQuizHTML(q, mode, allowShuffle) {
   `;
 }
 
+function openFig(src){ const ov=document.getElementById("fig-overlay"); const img=document.getElementById("fig-overlay-img"); if(!ov||!img) return; img.src=src; ov.classList.add("active"); }
+function closeFig(){ const ov=document.getElementById("fig-overlay"); if(ov) ov.classList.remove("active"); }
 function findQuestionById(qid) {
   return allQuestionsMap()[qid];
 }
@@ -458,7 +529,7 @@ function useLifeline(qid, kind, mode) {
       const wrongs = q.opts.map((_, i) => i).filter(i => i !== q.ans);
       u.hidden = wrongs.slice(0, Math.max(1, wrongs.length - 1));
       rerenderQuizHost(mode);
-    });
+    }, leadForQuestion(q));
   }
 }
 
@@ -487,7 +558,6 @@ function answerQuiz(qid, origIdx, ansIdx, mode) {
     } else {
       toast("正解！");
     }
-    if (mode === "novel") chState().correct++;
   } else {
     playTone(180, 0.2, "sawtooth", 0.06);
     state.wrongIds[qid] = true;
@@ -500,7 +570,7 @@ function answerQuiz(qid, origIdx, ansIdx, mode) {
     ? `<button class="btn-primary" style="margin-top:10px;" type="button" onclick="advanceNovel()">物語を進める</button>`
     : `<button class="btn-primary" style="margin-top:10px;" type="button" onclick="nextPractice('${mode}')">次の問題へ</button>`;
 
-  expBox.innerHTML = `
+  expBox.innerHTML = (isOk ? reliefHTML(leadForQuestion(q), "正解。難所を抜けた感覚を覚えておこう。") : "") + `
     <div class="exp-box">
       <h4>1 正しい文章（正文）</h4>
       <div>${q.canon}</div>
@@ -595,7 +665,7 @@ function renderPractice() {
           </div>
         </div>
         <p style="font-size:15px; font-weight:700; margin:10px 0 14px;">${q.blank}</p>
-        ${q.hasImageRef ? `<div class="fig-slot"><img src="assets/fig/${q.round}_${q.num}.webp?v=${VER}" alt="問題の図" loading="lazy" onerror="var f=this.parentElement.querySelector('.fig-fallback');this.remove();if(f)f.style.display='block'"><div class="fig-fallback" style="display:none">図を前提にした問題です。図版は準備中のため、文章の手がかりで思い出してください。</div></div>` : ""}
+        ${q.hasImageRef ? `<div class="fig-slot"><img src="assets/fig/${q.round}_${q.num}.webp?v=${VER}" alt="問題の図" loading="lazy" onclick="openFig(this.src)" onerror="var f=this.parentElement.querySelector('.fig-fallback');var b=this.parentElement.querySelector('.fig-zoom-btn');this.remove();if(b)b.remove();if(f)f.style.display='block'"><button class="fig-zoom-btn" type="button" onclick="openFig('assets/fig/${q.round}_${q.num}.webp?v=${VER}')">図を拡大する</button><div class="fig-fallback" style="display:none">図を前提にした問題です。図版は準備中のため、文章の手がかりで思い出してください。</div></div>` : ""}
         ${drillRevealed
           ? `<div class="hint-box"><strong>答え</strong>　${q.blankAns}<div style="margin-top:6px; color:var(--muted);">${q.canon}</div></div>
              <div class="choice-list" style="margin-top:12px;">
@@ -706,7 +776,7 @@ function renderGood() {
           <div style="font-size:14px; font-weight:700; margin:6px 0;">${q.q}</div>
           <div style="font-size:12px; color:var(--muted);">要点　${q.point}</div>
         </div>`;
-      }).join("") : `<div style="font-size:13px; color:var(--muted);">まだ記録はありません。学習モードや演習モードで誤答するとここに並びます。</div>`}
+      }).join("") : `<div style="font-size:13px; color:var(--muted);">まだ記録はありません。演習モードで誤答するとここに並びます。</div>`}
     </div>`;
   } else if (currentGoodTab === "assisted") {
     const ids = Object.keys(state.assistedIds).filter(id => map[id]);
@@ -830,15 +900,8 @@ window.addEventListener("DOMContentLoaded", async () => {
     state.volume = Number(e.target.value); saveState();
     if (bgmAudio) bgmAudio.volume = state.volume / 100 * 0.7;
   });
-  document.querySelectorAll(".motion-seg button").forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.motion = btn.dataset.motion;
-      saveState();
-      applyMotion();
-      toast(`動き設定を「${btn.textContent}」にしました`);
-    });
-  });
-  applyMotion();
+  state.ttsOn = false;
+  updateContinue();
   updateAudioUI();
   try { await loadData(); } catch(e) { toast("データを読み込めませんでした"); }
   renderCast();
