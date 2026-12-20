@@ -1,5 +1,5 @@
 const STORAGE_KEY = "initialPDriverV1";
-const VER = "20261221b";
+const VER = "20261221c";
 let CAST = [], PAST_QUESTIONS = [], SIMILAR_QUESTIONS = [], SOCRATES_TREES = [], NOVEL_CHAPTERS = [];
 const CHAPTERS = [
  {chapter:1,title:"第1章 秋霧峠",round:107,thumb:"bg_01",bgs:["bg_01","bg_02","bg_03","bg_04","bg_05"],car:"car_hero_86_panda"},
@@ -172,7 +172,7 @@ function pronounce(text){
 // 読み上げ音声は事前生成した音声ファイルを、音声専用の公開置き場から1件ずつ読み込む。
 // 本体の容量を増やさず、再生するセリフの分だけ取得する。取得できないときだけ端末の読み上げへ切り替える。
 const VOICE_BASE = "https://pharmastra.github.io/initial-p-audio/voice/";
-const VOICE_VER = "20261221b";
+const VOICE_VER = "20261221c";
 const CUTIN_VOICE = {"藤井 拓海":"cutin-takumi","柴崎 仁":"cutin-jin","樋口 瑞希":"cutin-mizuki","柴崎 優磨":"cutin-yuma"};
 let voiceAudio = null, voiceGeneration = 0;
 function voiceUrl(id){
