@@ -1028,7 +1028,7 @@
               <span class="font-cinzel text-[10px] tracking-[0.2em] text-amber-300/85 border border-amber-500/30 px-2 py-0.5 rounded-full">音声・歌</span>
             </div>
             <h3 class="font-mincho text-base text-[#f5efe2] tracking-[0.14em] mt-3 group-hover:text-[#f2d784] transition">音読例文の音声化・関連テーマの音楽</h3>
-            <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">①声。 音読例文の音声化（962文と空・雨・傘40話の読み上げ）、②詩。 関連テーマの音楽を収めています。</p>
+            <p class="text-[11px] text-[#aba290] mt-1.5 leading-relaxed">①声。 音読例文の音声化（962文と空・雨・傘40話の読み上げ）、②詩。 疾患アルバム全18枚・119曲を収めています。</p>
           </button>
 
           <button type="button" data-nav="yomi" class="canon-card text-left rounded-sm p-6 group border-amber-400/45">
@@ -1719,9 +1719,9 @@
     <!-- ==================== VIEW: 聴。 (LISTEN — AOYAMA & METAN AUDIO STUDIO) ==================== -->
     <section id="view-kiku" class="view-section hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <div class="text-center mb-8">
-        <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">聴。 — 音読例文の音声化・関連テーマの音楽</p>
+        <p class="font-cinzel text-xs tracking-[0.38em] text-amber-400/85">聴。 — 音読例文の音声化・疾患アルバム</p>
         <h2 class="font-mincho text-2xl sm:text-4xl tracking-[0.22em] text-[#f5efe2] mt-2">聴。① 声。・② 詩。</h2>
-        <p class="font-mincho text-sm sm:text-base text-[#f2d784] tracking-[0.18em] mt-2">音読例文の音声化と、関連テーマの音楽</p>
+        <p class="font-mincho text-sm sm:text-base text-[#f2d784] tracking-[0.18em] mt-2">音読例文の音声化と、疾患アルバム</p>
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] mb-6">
@@ -1831,25 +1831,9 @@
 
       <div id="kiku-playlist" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
 
-      <!-- 関連テーマの音楽（数値・分類暗記の歌 10曲枠） -->
-      <div class="mt-10 pt-8 border-t border-amber-500/25 space-y-4">
-        <div class="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p class="font-cinzel text-[10px] tracking-[0.3em] text-amber-400/85">MEMORY SONGS — UP TO 10 TRACKS</p>
-            <h3 class="font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2] mt-1">関連テーマの音楽（数値・分類の暗記ソング）</h3>
-            <p class="text-xs text-[#aba290] mt-1">基準値、半減期、ビタミン欠乏、代表薬などを覚えるための曲を最大10曲まで収めます。関連問題のボタンを押すと、該当する問題を解。で開けます。</p>
-          </div>
-        </div>
-        <div id="kiku-songs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        <div class="p-4 rounded-sm border border-amber-500/20 bg-[#0b1022]/85 space-y-2">
-          <div class="text-xs text-[#aba290]">暗記ソングを追加（最大10曲・この端末に保存されます）</div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-            <input id="song-add-title" type="text" placeholder="曲名（腫瘍マーカーの歌など）" class="bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-1.5 text-xs text-[#ede6d6]">
-            <input id="song-add-url" type="url" placeholder="曲のURL" class="bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-1.5 text-xs text-[#ede6d6]">
-            <input id="song-add-ref" type="text" placeholder="関連問題（109-180など）" class="bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-1.5 text-xs text-[#ede6d6]">
-            <button type="button" id="song-add-btn" class="btn-gold px-4 py-1.5 rounded-sm text-xs">曲を追加</button>
-          </div>
-        </div>
+      <!-- 詩。疾患アルバム -->
+      <div class="mt-2 space-y-4">
+        <div id="shi-app"></div>
       </div>
     </section>
 
@@ -7792,40 +7776,6 @@ function _bct2(it) {
         });
       });
 
-      // Memory Songs (max 10)
-      function renderSongs() {
-        const grid = document.getElementById('kiku-songs-grid');
-        if (!grid) return;
-        const songs = loadJson(SONGS_KEY, []);
-        if (!songs.length) {
-          grid.innerHTML = '<div class="md:col-span-2 p-4 rounded-sm border border-amber-500/15 bg-[#0b1022]/70 text-xs text-[#aba290]">暗記ソングはまだ登録されていません（基準値・半減期・分類など最大10曲まで追加できます）。</div>';
-          return;
-        }
-        grid.innerHTML = songs.slice(0, 10).map((s) => `
-          <div class="p-4 rounded-sm border border-amber-500/25 bg-[#0b1022]/90 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mincho text-sm text-[#f2d784]">${s.title}</span>
-              ${s.ref ? `<button type="button" onclick="window.YakuBridge.openByRef('${s.ref}')" class="text-[10px] px-2 py-0.5 rounded border border-amber-400/40 text-amber-200">${s.ref} を解。で開く</button>` : ''}
-            </div>
-            <audio controls class="w-full h-9" src="${s.url}"></audio>
-          </div>`).join('');
-      }
-      document.getElementById('song-add-btn')?.addEventListener('click', () => {
-        const title = document.getElementById('song-add-title')?.value.trim();
-        const url = document.getElementById('song-add-url')?.value.trim();
-        const ref = document.getElementById('song-add-ref')?.value.trim();
-        if (!title || !url) { (window.YakuShowToast || alert)('曲名と曲のURLを入力してください。'); return; }
-        const songs = loadJson(SONGS_KEY, []);
-        if (songs.length >= 10) { (window.YakuShowToast || alert)('曲は10曲までです。先に1曲削除してください。'); return; }
-        songs.push({ title, url, ref });
-        saveJson(SONGS_KEY, songs);
-        document.getElementById('song-add-title').value = '';
-        document.getElementById('song-add-url').value = '';
-        document.getElementById('song-add-ref').value = '';
-        renderSongs();
-      });
-      renderSongs();
-
       // ---- 7. Cross-Canon Bridge ----
       window.YakuBridge = {
         jumpFromQuestion(id, target) {
@@ -8366,6 +8316,7 @@ document.addEventListener("click",function(ev){
 })();
 })();
 </script>
-<script src="js/yaku6.js?v=20261220c"></script>
+<script src="js/yaku6.js?v=20261220d"></script>
+<script src="js/shi.js?v=20261220d"></script>
 </body>
 </html>
