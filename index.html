@@ -543,7 +543,7 @@
         <span>次回から演出を飛ばして「今日の分」を開く</span>
       </label>
 
-      <div id="gate-actions" class="mt-5 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto opacity-0 pointer-events-none transition-opacity duration-500">
+      <div id="gate-actions" class="mt-5 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
         <button type="button" id="gate-enter-sound" class="btn-gold w-full sm:w-auto px-7 py-3 rounded-sm font-mincho text-sm tracking-[0.18em] flex items-center justify-center gap-2">
           <span>♪</span>
           <span class="whitespace-nowrap">BGMありで入る</span>
@@ -566,6 +566,36 @@
       </div>
     </div>
   </div>
+  <script>
+    // 入口ボタンは書庫データの読み込みを待たずに押せるようにする
+    (function () {
+      var gate = document.getElementById('entrance-gate');
+      if (!gate) return;
+      function enter(withSound) {
+        if (gate.dataset.entered) return;
+        gate.dataset.entered = withSound ? 'sound' : 'silent';
+        window.__gateChoice = gate.dataset.entered;
+        if (withSound) {
+          if (window.SouBGM) window.SouBGM.start();
+          else {
+            try {
+              var AC = window.AudioContext || window.webkitAudioContext;
+              if (AC && !window.__gateAudioCtx) window.__gateAudioCtx = new AC();
+              if (window.__gateAudioCtx && window.__gateAudioCtx.state === 'suspended') window.__gateAudioCtx.resume();
+            } catch (e) {}
+          }
+        } else if (window.SouBGM) {
+          window.SouBGM.userPaused = true;
+        }
+        gate.classList.add('gate-closing');
+        setTimeout(function () { gate.classList.add('hidden'); }, 700);
+      }
+      var bs = document.getElementById('gate-enter-sound');
+      var bq = document.getElementById('gate-enter-silent');
+      if (bs) bs.addEventListener('click', function () { enter(true); });
+      if (bq) bq.addEventListener('click', function () { enter(false); });
+    })();
+  </script>
 
   <!-- Fixed Navigation Header -->
   <header class="fixed top-0 inset-x-0 z-40 bg-[#050710]/80 backdrop-blur-md border-b border-amber-500/20">
@@ -3986,7 +4016,8 @@ function _bct2(it) {
           }
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
-          this.ctx = new AudioCtx();
+          this.ctx = window.__gateAudioCtx || new AudioCtx();
+          if (this.ctx.state === 'suspended') this.ctx.resume();
           this.masterGain = this.ctx.createGain();
           this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
           this.masterGain.connect(this.ctx.destination);
@@ -4268,6 +4299,8 @@ function _bct2(it) {
         // Entrance Gate Buttons
         const closeGate = (withSound) => {
           const gate = document.getElementById('entrance-gate');
+          if (gate.dataset.entered) return;
+          gate.dataset.entered = withSound ? 'sound' : 'silent';
           if (withSound) BGM.start();
           else BGM.userPaused = true;
           gate.classList.add('gate-closing');
@@ -4903,6 +4936,8 @@ function _bct2(it) {
           updateTrialPoolInfo();
           window.SouState = state;
           window.SouBGM = BGM;
+          if (window.__gateChoice === 'sound' && !BGM.playing) BGM.start();
+          if (window.__gateChoice === 'silent') BGM.userPaused = true;
       window.__yakuGetItems = () => state.items;
       window.__yakuGetChoices = () => state.choicesMap;
       window.openDetailModal = openDetailModal;
@@ -4923,6 +4958,8 @@ function _bct2(it) {
         } catch (err) {
           const gs = document.getElementById('gate-status');
           if (gs) gs.textContent = '書庫データを読み込めませんでした。通信状態を確認して再読み込みしてください。';
+          const ga = document.getElementById('gate-actions');
+          if (ga) ga.classList.remove('opacity-0', 'pointer-events-none');
         }
       }
 
@@ -8329,6 +8366,6 @@ document.addEventListener("click",function(ev){
 })();
 })();
 </script>
-<script src="js/yaku6.js?v=20261219b"></script>
+<script src="js/yaku6.js?v=20261220a"></script>
 </body>
 </html>
