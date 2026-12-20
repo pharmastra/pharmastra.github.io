@@ -1,5 +1,5 @@
 const STORAGE_KEY = "initialPDriverV1";
-const VER = "20261220c";
+const VER = "20261221a";
 let CAST = [], PAST_QUESTIONS = [], SIMILAR_QUESTIONS = [], SOCRATES_TREES = [], NOVEL_CHAPTERS = [];
 const CHAPTERS = [
  {chapter:1,title:"第1章 秋霧峠",round:107,thumb:"bg_01",bgs:["bg_01","bg_02","bg_03","bg_04","bg_05"],car:"car_hero_86_panda"},
@@ -18,32 +18,6 @@ function novelSteps(){ const c = NOVEL_CHAPTERS.find(x=>x.chapter===currentChapt
 function chState(){ if(!state.chapters) state.chapters={}; if(!state.chapters[currentChapter]) state.chapters[currentChapter]={idx:0,correct:0,last:null,log:[]}; return state.chapters[currentChapter]; }
 const CHAR_IMG = {"藤井 拓海":"char_01_takumi","藤井 裕嗣":"char_02_yuji","柴崎 仁":"char_03_jin","柴崎 優磨":"char_04_yuma","小池 健太":"char_05_kenta","田川 佑":"char_06_tasuku","関川 陸斗":"char_07_rikuto","植田 岳":"char_08_gaku","安西 翔大":"char_09_shota","樋口 瑞希":"char_10_mizuki","渡邉 千尋":"char_11_chihiro","早川 怜依":"char_12_rei","木本 直通":"char_13_naomichi","松村 航太郎":"char_14_kotaro","大崎 諒也":"char_15_ryoya","西川 博":"char_16_hiroshi","千田 恭生":"char_17_yasuki","谷口 湊海":"char_18_minami"};
 const FEMALE = {"樋口 瑞希":1,"渡邉 千尋":1,"早川 怜依":1,"谷口 湊海":1};
-// 全18名の個別声プロフィール。voiceは男女でyamato/mio、rateは話速、pitchは音高。
-// chibi再生時はplaybackRateと簡易EQへ、speechSynthesis時はrate/pitchへそのまま適用する。
-const VOICE_PROFILES = {
- "藤井 拓海":{voice:"yamato",rate:1.00,pitch:1.00},
- "藤井 裕嗣":{voice:"yamato",rate:0.88,pitch:0.82},
- "柴崎 仁":{voice:"yamato",rate:0.96,pitch:0.92},
- "柴崎 優磨":{voice:"yamato",rate:1.08,pitch:1.06},
- "小池 健太":{voice:"yamato",rate:1.02,pitch:0.97},
- "田川 佑":{voice:"yamato",rate:1.12,pitch:1.12},
- "関川 陸斗":{voice:"yamato",rate:1.04,pitch:0.94},
- "植田 岳":{voice:"yamato",rate:0.92,pitch:0.85},
- "安西 翔大":{voice:"yamato",rate:1.06,pitch:1.10},
- "樋口 瑞希":{voice:"mio",rate:1.10,pitch:1.08},
- "渡邉 千尋":{voice:"mio",rate:1.03,pitch:1.02},
- "早川 怜依":{voice:"mio",rate:0.94,pitch:1.14},
- "木本 直通":{voice:"yamato",rate:0.90,pitch:0.80},
- "松村 航太郎":{voice:"yamato",rate:1.14,pitch:1.04},
- "大崎 諒也":{voice:"yamato",rate:0.98,pitch:0.90},
- "西川 博":{voice:"yamato",rate:0.86,pitch:0.88},
- "千田 恭生":{voice:"yamato",rate:1.01,pitch:0.84},
- "谷口 湊海":{voice:"mio",rate:0.97,pitch:1.06},
- "地の文":{voice:"yamato",rate:0.95,pitch:0.95}
-};
-function voiceProfile(speaker){
-  return VOICE_PROFILES[speaker] || {voice:FEMALE[speaker] ? "mio" : "yamato",rate:1,pitch:1};
-}
 function applyChapterThumbs(){
   document.querySelectorAll(".chapter-card").forEach((card,i)=>{
     const meta=CHAPTERS[i]; const img=card.querySelector("img");
@@ -183,8 +157,6 @@ function startBgmLoop() {
   bgmAudio.play().catch(() => {});
 }
 function stopBgmLoop() { if (bgmAudio) bgmAudio.pause(); }
-// chibi-tts / chibi-yomi via chibi-runtime (browser-only, on-demand load, speechSynthesis fallback)
-let ttsSpeaker = null, ttsLoading = null, ttsSource = null, ttsCtx = null, ttsGeneration = 0;
 const PRONUNCIATION = [
   ["CYP3A4","シップサンエーヨン"],["CYP2D6","シップニーでーロク"],["CYP2C9","シップニーシーキュウ"],["CYP1A2","シップイチエーニー"],
   ["Vmax","ブイマックス"],["t1/2","はんげんき"],["AUC","エーユーシー"],["pOH","ピーオーエイチ"],["pH","ピーエイチ"],
@@ -197,74 +169,63 @@ function pronounce(text){
   for (const [from,to] of PRONUNCIATION) t = t.split(from).join(to);
   return t.trim();
 }
-async function ensureTts(){
-  if (ttsSpeaker) return ttsSpeaker;
-  if (!ttsLoading) {
-    ttsLoading = import("https://esm.sh/chibi-runtime@0.2.0/tts").then(async m => {
-      const load = m.load || (m.default && m.default.load);
-      if (!load) throw new Error("chibi-runtime load not found");
-      ttsSpeaker = await load("chibi-tts");
-      return ttsSpeaker;
-    }).catch(e => { ttsLoading = null; throw e; });
-  }
-  return ttsLoading;
+// 読み上げ音声は事前生成した音声ファイルを、音声専用の公開置き場から1件ずつ読み込む。
+// 本体の容量を増やさず、再生するセリフの分だけ取得する。取得できないときだけ端末の読み上げへ切り替える。
+const VOICE_BASE = "https://pharmastra.github.io/initial-p-audio/voice/";
+const VOICE_VER = "20261221a";
+const CUTIN_VOICE = {"藤井 拓海":"cutin-takumi","柴崎 仁":"cutin-jin","樋口 瑞希":"cutin-mizuki","柴崎 優磨":"cutin-yuma"};
+let voiceAudio = null, voiceGeneration = 0;
+function voiceUrl(id){
+  const folder = id.startsWith("ch") ? id.slice(0,3) : "misc";
+  return `${VOICE_BASE}${folder}/${id}.mp3?v=${VOICE_VER}`;
 }
 function stopSpeech(){
-  ttsGeneration++;
-  if (ttsSource) { try{ttsSource.stop();}catch(e){} ttsSource = null; }
+  voiceGeneration++;
+  if (voiceAudio) { try{voiceAudio.pause(); voiceAudio.removeAttribute("src"); voiceAudio.load();}catch(e){} voiceAudio = null; }
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
 }
 function speakFallback(text, speaker){
   try {
     if (!window.speechSynthesis) return false;
     speechSynthesis.cancel();
-    const profile = voiceProfile(speaker);
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ja-JP"; u.rate = profile.rate; u.pitch = profile.pitch; u.volume = (state.volume ?? 60) / 100;
+    const u = new SpeechSynthesisUtterance(pronounce(text));
+    u.lang = "ja-JP"; u.rate = 1; u.pitch = 1; u.volume = (state.volume ?? 60) / 100;
     const voices = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
     if (voices.length) {
       const femaleRe = /female|woman|kyoko|haruka|nanami|ayumi|mizuki/i;
-      u.voice = voices.find(v => profile.voice === "mio" ? femaleRe.test(v.name) : !femaleRe.test(v.name)) || voices[0];
+      u.voice = voices.find(v => FEMALE[speaker] ? femaleRe.test(v.name) : !femaleRe.test(v.name)) || voices[0];
     }
     speechSynthesis.speak(u);
     return true;
   } catch(e){ return false; }
 }
-async function speakLine(text, speaker){
+function speakLine(text, speaker, voiceId){
   if (!state.ttsOn || !text) return;
-  const spoken = pronounce(text);
-  if (!spoken) return;
   stopSpeech();
-  const generation = ttsGeneration;
-  const profile = voiceProfile(speaker);
-  try {
-    const sp = await ensureTts();
-    if (!state.ttsOn || generation !== ttsGeneration) return;
-    const out = await sp.speak(spoken, { voice: profile.voice });
-    if (!state.ttsOn || generation !== ttsGeneration) return;
-    const audio = out.audio || out.samples || out.wave;
-    const sampleRate = out.sampleRate || out.sample_rate || 24000;
-    if (!audio || !audio.length) throw new Error("empty audio");
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) throw new Error("no AudioContext");
-    if (!ttsCtx) ttsCtx = new AC();
-    if (ttsCtx.state === "suspended") await ttsCtx.resume();
-    const buf = ttsCtx.createBuffer(1, audio.length, sampleRate);
-    buf.copyToChannel(Float32Array.from(audio), 0);
-    ttsSource = ttsCtx.createBufferSource(); ttsSource.buffer = buf;
-    // rateで話速、pitchで音高を分けて効かせる。再生速度は両者の合成、音高差はEQでも補強する。
-    ttsSource.playbackRate.value = profile.rate * Math.sqrt(profile.pitch);
-    const eq = ttsCtx.createBiquadFilter(); eq.type = "highshelf"; eq.frequency.value = 3200;
-    eq.gain.value = (profile.pitch - 1) * 10;
-    const g = ttsCtx.createGain(); g.gain.value = (state.volume ?? 60) / 100;
-    ttsSource.connect(eq); eq.connect(g); g.connect(ttsCtx.destination); ttsSource.start();
-  } catch(e) {
-    if (!speakFallback(spoken, speaker)) toast("読み上げを利用できませんでした");
+  const generation = voiceGeneration;
+  if (!voiceId) { if (!speakFallback(text, speaker)) toast("読み上げを利用できませんでした"); return; }
+  const audio = new Audio(voiceUrl(voiceId));
+  audio.preload = "auto";
+  audio.volume = (state.volume ?? 60) / 100;
+  voiceAudio = audio;
+  let fellBack = false;
+  const fallback = () => {
+    if (fellBack || generation !== voiceGeneration || !state.ttsOn) return;
+    fellBack = true;
+    if (!speakFallback(text, speaker)) toast("読み上げを利用できませんでした");
+  };
+  audio.addEventListener("error", fallback, {once:true});
+  audio.play().catch(fallback);
+  // 次のセリフを先読みして、送りの待ちを減らす
+  const steps = novelSteps(); const nextIdx = chState().idx + 1;
+  if (voiceId.startsWith("ch") && nextIdx < steps.length) {
+    const pre = new Audio(voiceUrl(`ch${currentChapter}-${String(nextIdx).padStart(2,"0")}`));
+    pre.preload = "auto";
   }
 }
 function toggleTts(){
   state.ttsOn = !state.ttsOn; saveState(); updateAudioUI();
-  if (state.ttsOn) { toast("読み上げをオンにしました。初回だけ音声モデルを読み込みます"); speakLine("読み上げを開始します。", "藤井 拓海"); }
+  if (state.ttsOn) { toast("読み上げをオンにしました"); speakLine("読み上げを開始します。", "藤井 拓海", "start"); }
   else { stopSpeech(); toast("読み上げをオフにしました"); }
 }
 function updateAudioUI() {
@@ -328,7 +289,7 @@ function runCutin(title, line, onDone, who) {
   window._cutinDone = onDone;
   const cimg = document.getElementById("cutin-img");
   if (cimg) { cimg.src = charImg(who || leadForChapter(currentChapter),"cutin"); cimg.style.display = "block"; cimg.onerror = () => { cimg.style.display = "none"; }; }
-  speakLine(title + "。行くぞ。", who || leadForChapter(currentChapter));
+  speakLine(title + "。行くぞ。", who || leadForChapter(currentChapter), CUTIN_VOICE[who || leadForChapter(currentChapter)]);
   ov.classList.add("active");
   titleEl.textContent = title;
   if (reduce) {
@@ -429,7 +390,7 @@ function renderNovel() {
            </div>`
         : `<button class="btn-primary" type="button" onclick="advanceNovel()">次へ</button>`}
     `;
-    speakLine(step.text, step.speaker);
+    speakLine(step.text, step.speaker, `ch${currentChapter}-${String(cs.idx).padStart(2,"0")}`);
     return;
   }
   if (step.type === "branch") {
@@ -442,12 +403,12 @@ function renderNovel() {
       <div class="dialogue-text">${step.text}</div>
       ${reply ? `<div class="dialogue-text" style="color:var(--muted)">${reply}</div>` : ""}
       <button class="btn-primary" type="button" onclick="advanceNovel()">次へ</button>`;
-    speakLine(step.text, step.speaker);
+    speakLine(step.text, step.speaker, `ch${currentChapter}-${String(cs.idx).padStart(2,"0")}`);
     return;
   }
   if (step.type === "quiz") {
     box.innerHTML = novelVisual(step) + renderLearnHTML(step);
-    speakLine(step.canon, step.speaker || leadForChapter(currentChapter));
+    speakLine(step.canon, step.speaker || leadForChapter(currentChapter), `ch${currentChapter}-${String(cs.idx).padStart(2,"0")}`);
   }
 }
 function renderLearnHTML(q){
