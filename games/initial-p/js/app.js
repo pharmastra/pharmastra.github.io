@@ -1,12 +1,12 @@
 const STORAGE_KEY = "initialPDriverV1";
-const VER = "20261220b";
+const VER = "20261220c";
 let CAST = [], PAST_QUESTIONS = [], SIMILAR_QUESTIONS = [], SOCRATES_TREES = [], NOVEL_CHAPTERS = [];
 const CHAPTERS = [
- {chapter:1,title:"第1章 秋霧峠",round:107,bgs:["bg_01","bg_02","bg_03","bg_04","bg_05"],car:"car_hero_86_panda"},
- {chapter:2,title:"第2章 妙雲峠",round:108,bgs:["bg_06","bg_07","bg_08","bg_09","bg_10"],car:"car_rival_r32_black"},
- {chapter:3,title:"第3章 碓氷谷",round:109,bgs:["bg_11","bg_12","bg_13","bg_14"],car:"car_rival_sil80_blue"},
- {chapter:4,title:"第4章 紅嶺峠",round:110,bgs:["bg_15","bg_16","bg_17","bg_18","bg_19"],car:"car_rival_fd_yellow"},
- {chapter:5,title:"第5章 いろは連峰",round:111,bgs:["bg_20","bg_21","bg_22","bg_23","bg_24"],car:"car_rival_fc_white"}
+ {chapter:1,title:"第1章 秋霧峠",round:107,thumb:"bg_01",bgs:["bg_01","bg_02","bg_03","bg_04","bg_05"],car:"car_hero_86_panda"},
+ {chapter:2,title:"第2章 妙雲峠",round:108,thumb:"bg_11",bgs:["bg_06","bg_07","bg_08","bg_09","bg_10"],car:"car_rival_r32_black"},
+ {chapter:3,title:"第3章 碓氷谷",round:109,thumb:"bg_12",bgs:["bg_11","bg_12","bg_13","bg_14"],car:"car_rival_sil80_blue"},
+ {chapter:4,title:"第4章 紅嶺峠",round:110,thumb:"bg_10",bgs:["bg_15","bg_16","bg_17","bg_18","bg_19"],car:"car_rival_fd_yellow"},
+ {chapter:5,title:"第5章 いろは連峰",round:111,thumb:"bg_04",bgs:["bg_20","bg_21","bg_22","bg_23","bg_24"],car:"car_rival_fc_white"}
 ];
 let currentChapter = 1;
 const CHAPTER_LEAD = {1:"藤井 拓海",2:"柴崎 仁",3:"樋口 瑞希",4:"柴崎 優磨",5:"藤井 拓海"};
@@ -18,6 +18,38 @@ function novelSteps(){ const c = NOVEL_CHAPTERS.find(x=>x.chapter===currentChapt
 function chState(){ if(!state.chapters) state.chapters={}; if(!state.chapters[currentChapter]) state.chapters[currentChapter]={idx:0,correct:0,last:null,log:[]}; return state.chapters[currentChapter]; }
 const CHAR_IMG = {"藤井 拓海":"char_01_takumi","藤井 裕嗣":"char_02_yuji","柴崎 仁":"char_03_jin","柴崎 優磨":"char_04_yuma","小池 健太":"char_05_kenta","田川 佑":"char_06_tasuku","関川 陸斗":"char_07_rikuto","植田 岳":"char_08_gaku","安西 翔大":"char_09_shota","樋口 瑞希":"char_10_mizuki","渡邉 千尋":"char_11_chihiro","早川 怜依":"char_12_rei","木本 直通":"char_13_naomichi","松村 航太郎":"char_14_kotaro","大崎 諒也":"char_15_ryoya","西川 博":"char_16_hiroshi","千田 恭生":"char_17_yasuki","谷口 湊海":"char_18_minami"};
 const FEMALE = {"樋口 瑞希":1,"渡邉 千尋":1,"早川 怜依":1,"谷口 湊海":1};
+// 全18名の個別声プロフィール。voiceは男女でyamato/mio、rateは話速、pitchは音高。
+// chibi再生時はplaybackRateと簡易EQへ、speechSynthesis時はrate/pitchへそのまま適用する。
+const VOICE_PROFILES = {
+ "藤井 拓海":{voice:"yamato",rate:1.00,pitch:1.00},
+ "藤井 裕嗣":{voice:"yamato",rate:0.88,pitch:0.82},
+ "柴崎 仁":{voice:"yamato",rate:0.96,pitch:0.92},
+ "柴崎 優磨":{voice:"yamato",rate:1.08,pitch:1.06},
+ "小池 健太":{voice:"yamato",rate:1.02,pitch:0.97},
+ "田川 佑":{voice:"yamato",rate:1.12,pitch:1.12},
+ "関川 陸斗":{voice:"yamato",rate:1.04,pitch:0.94},
+ "植田 岳":{voice:"yamato",rate:0.92,pitch:0.85},
+ "安西 翔大":{voice:"yamato",rate:1.06,pitch:1.10},
+ "樋口 瑞希":{voice:"mio",rate:1.10,pitch:1.08},
+ "渡邉 千尋":{voice:"mio",rate:1.03,pitch:1.02},
+ "早川 怜依":{voice:"mio",rate:0.94,pitch:1.14},
+ "木本 直通":{voice:"yamato",rate:0.90,pitch:0.80},
+ "松村 航太郎":{voice:"yamato",rate:1.14,pitch:1.04},
+ "大崎 諒也":{voice:"yamato",rate:0.98,pitch:0.90},
+ "西川 博":{voice:"yamato",rate:0.86,pitch:0.88},
+ "千田 恭生":{voice:"yamato",rate:1.01,pitch:0.84},
+ "谷口 湊海":{voice:"mio",rate:0.97,pitch:1.06},
+ "地の文":{voice:"yamato",rate:0.95,pitch:0.95}
+};
+function voiceProfile(speaker){
+  return VOICE_PROFILES[speaker] || {voice:FEMALE[speaker] ? "mio" : "yamato",rate:1,pitch:1};
+}
+function applyChapterThumbs(){
+  document.querySelectorAll(".chapter-card").forEach((card,i)=>{
+    const meta=CHAPTERS[i]; const img=card.querySelector("img");
+    if(meta && img && meta.thumb) img.src=`assets/bg/${meta.thumb}.webp?v=${VER}`;
+  });
+}
 function charImg(speaker, expr){ const s=CHAR_IMG[speaker]; return s ? `assets/chars/${s}_${expr||"normal"}.webp?v=${VER}` : ""; }
 function exprFor(step){ if(step.type==="end") return "smile"; if(step.act==="急転") return "serious"; if(step.act==="決着") return "serious"; if(/！|驚|まさか/.test(step.text||"")) return "surprise"; return "normal"; }
 function novelVisual(step){
@@ -152,7 +184,7 @@ function startBgmLoop() {
 }
 function stopBgmLoop() { if (bgmAudio) bgmAudio.pause(); }
 // chibi-tts / chibi-yomi via chibi-runtime (browser-only, on-demand load, speechSynthesis fallback)
-let ttsSpeaker = null, ttsLoading = null, ttsSource = null, ttsCtx = null;
+let ttsSpeaker = null, ttsLoading = null, ttsSource = null, ttsCtx = null, ttsGeneration = 0;
 const PRONUNCIATION = [
   ["CYP3A4","シップサンエーヨン"],["CYP2D6","シップニーでーロク"],["CYP2C9","シップニーシーキュウ"],["CYP1A2","シップイチエーニー"],
   ["Vmax","ブイマックス"],["t1/2","はんげんき"],["AUC","エーユーシー"],["pOH","ピーオーエイチ"],["pH","ピーエイチ"],
@@ -168,7 +200,7 @@ function pronounce(text){
 async function ensureTts(){
   if (ttsSpeaker) return ttsSpeaker;
   if (!ttsLoading) {
-    ttsLoading = import("https://esm.sh/chibi-runtime/tts").then(async m => {
+    ttsLoading = import("https://esm.sh/chibi-runtime@0.2.0/tts").then(async m => {
       const load = m.load || (m.default && m.default.load);
       if (!load) throw new Error("chibi-runtime load not found");
       ttsSpeaker = await load("chibi-tts");
@@ -178,6 +210,7 @@ async function ensureTts(){
   return ttsLoading;
 }
 function stopSpeech(){
+  ttsGeneration++;
   if (ttsSource) { try{ttsSource.stop();}catch(e){} ttsSource = null; }
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
 }
@@ -185,12 +218,13 @@ function speakFallback(text, speaker){
   try {
     if (!window.speechSynthesis) return false;
     speechSynthesis.cancel();
+    const profile = voiceProfile(speaker);
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ja-JP"; u.rate = 1; u.volume = (state.volume ?? 60) / 100;
+    u.lang = "ja-JP"; u.rate = profile.rate; u.pitch = profile.pitch; u.volume = (state.volume ?? 60) / 100;
     const voices = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
     if (voices.length) {
       const femaleRe = /female|woman|kyoko|haruka|nanami|ayumi|mizuki/i;
-      u.voice = voices.find(v => FEMALE[speaker] ? femaleRe.test(v.name) : !femaleRe.test(v.name)) || voices[0];
+      u.voice = voices.find(v => profile.voice === "mio" ? femaleRe.test(v.name) : !femaleRe.test(v.name)) || voices[0];
     }
     speechSynthesis.speak(u);
     return true;
@@ -201,11 +235,13 @@ async function speakLine(text, speaker){
   const spoken = pronounce(text);
   if (!spoken) return;
   stopSpeech();
+  const generation = ttsGeneration;
+  const profile = voiceProfile(speaker);
   try {
     const sp = await ensureTts();
-    if (!state.ttsOn) return;
-    const voice = FEMALE[speaker] ? "mio" : "yamato";
-    const out = await sp.speak(spoken, { voice });
+    if (!state.ttsOn || generation !== ttsGeneration) return;
+    const out = await sp.speak(spoken, { voice: profile.voice });
+    if (!state.ttsOn || generation !== ttsGeneration) return;
     const audio = out.audio || out.samples || out.wave;
     const sampleRate = out.sampleRate || out.sample_rate || 24000;
     if (!audio || !audio.length) throw new Error("empty audio");
@@ -216,8 +252,12 @@ async function speakLine(text, speaker){
     const buf = ttsCtx.createBuffer(1, audio.length, sampleRate);
     buf.copyToChannel(Float32Array.from(audio), 0);
     ttsSource = ttsCtx.createBufferSource(); ttsSource.buffer = buf;
+    // rateで話速、pitchで音高を分けて効かせる。再生速度は両者の合成、音高差はEQでも補強する。
+    ttsSource.playbackRate.value = profile.rate * Math.sqrt(profile.pitch);
+    const eq = ttsCtx.createBiquadFilter(); eq.type = "highshelf"; eq.frequency.value = 3200;
+    eq.gain.value = (profile.pitch - 1) * 10;
     const g = ttsCtx.createGain(); g.gain.value = (state.volume ?? 60) / 100;
-    ttsSource.connect(g); g.connect(ttsCtx.destination); ttsSource.start();
+    ttsSource.connect(eq); eq.connect(g); g.connect(ttsCtx.destination); ttsSource.start();
   } catch(e) {
     if (!speakFallback(spoken, speaker)) toast("読み上げを利用できませんでした");
   }
@@ -892,6 +932,7 @@ async function loadData(){
   SIMILAR_QUESTIONS = extra.similar; SOCRATES_TREES = extra.socrates;
 }
 window.addEventListener("DOMContentLoaded", async () => {
+  applyChapterThumbs();
   document.getElementById("btn-back").addEventListener("click", goBack);
   document.getElementById("btn-list").addEventListener("click", () => openScreen("list"));
   document.getElementById("btn-audio").addEventListener("click", toggleAudio);
