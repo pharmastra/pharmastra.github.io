@@ -690,7 +690,7 @@ function duoAudioEl(){return document.getElementById("duo-audio");}
 function playDuoTrack(major,autoplay){
   duoTrack=Math.max(1,Math.min(21,major||1));
   var a=duoAudioEl();if(!a)return;
-  var src="audio/duo/"+duoVoice+"/"+String(duoTrack).padStart(2,"0")+".mp3";
+  var src="audio/duo/"+duoVoice+"/"+String(duoTrack).padStart(2,"0")+".mp3?v=20261220c";
   if(a.getAttribute("src")!==src)a.src=src;
   var rate=document.getElementById("duo-rate");a.playbackRate=rate?+rate.value:1;
   $$("#duo-track-list .tag-chip").forEach(function(c,i){c.classList.toggle("on",i+1===duoTrack);});
@@ -705,8 +705,8 @@ function renderKoeShelf(){
   $$(".orb-frame",panel).forEach(function(f){if(f.textContent.indexOf("962文の読み上げ")>=0)shelf=f;});
   if(!shelf){shelf=el("div","orb-frame p-5 space-y-3");panel.appendChild(shelf);}
   shelf.id="duo-audio-shelf";shelf.innerHTML="";panel.prepend(shelf);
-  shelf.appendChild(el("p","font-cinzel text-[10px] tracking-[0.3em] text-amber-400/85","DUO 962 — READ ALOUD"));shelf.appendChild(el("h3","font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]","★ D（Duo）の意志　962文の読み上げ"));
-  shelf.appendChild(el("p","text-[11px] text-[#aba290] leading-relaxed","話。① 例。の962文を大項目1〜21に分けて読み上げた音声です。青山龍星・四国めたん各21トラック。話者と再生速度を選んで、連続再生できます。"));
+  shelf.appendChild(el("p","font-cinzel text-[10px] tracking-[0.3em] text-amber-400/85","DUO 962 — READ ALOUD"));shelf.appendChild(el("h3","font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]","★ 例。　核の文と手がかりの文　962文の読み上げ"));
+  shelf.appendChild(el("p","text-[11px] text-[#aba290] leading-relaxed","話。① 例。の962文を、手がかりの文から核の文の順に、大項目1〜21に分けて読み上げた音声です。青山龍星・四国めたん各21トラック。話者と再生速度を選んで、連続再生できます。"));
   var tools=el("div","flex flex-wrap gap-2 items-center");
   [["ryusei","青山龍星"],["metan","四国めたん"]].forEach(function(v){
     var b=el("button","tag-chip"+(duoVoice===v[0]?" on":""),v[1]);b.type="button";b.dataset.voice=v[0];
@@ -1073,7 +1073,7 @@ function init(){
   renderTopSummary();addZuPillarCard();addSettingsButtons();arrangeAsobi();renderLifeCovers();
   Promise.all([
     fetch("data/mindmap.json?v=20261219b").then(function(r){return r.json();}),
-    fetch("data/duo962.json?v=20261219b").then(function(r){return r.json();}),
+    fetch("data/duo962.json?v=20261220c").then(function(r){return r.json();}),
     fetch("data/zu-links.json?v=20261219b").then(function(r){return r.json();}).catch(function(){return{items:{}};}),
     fetch("data/keisan.json?v=20261219b").then(function(r){return r.json();}).catch(function(){return null;}),
     fetch("data/checklist1725.json?v=20261219b").then(function(r){return r.json();}).catch(function(){return null;})
