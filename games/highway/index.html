@@ -13,7 +13,7 @@ async function __loadParts(key,urls){window.__P=window.__P||{};window.__P[key]=[
  const stream=new Blob([bytes]).stream().pipeThrough(ds);
  return await new Response(stream).text();}
 
-(async()=>{try{const html=await __loadParts("main",["./parts/part-0.js?v=20261217g", "./parts/part-1.js?v=20261217g", "./parts/part-2.js?v=20261217g", "./parts/part-3.js?v=20261217g", "./parts/part-4.js?v=20261217g", "./parts/part-5.js?v=20261217g", "./parts/part-6.js?v=20261217g", "./parts/part-7.js?v=20261217g"]);
+(async()=>{try{const html=await __loadParts("main",["./parts/part-0.js?v=20261220a", "./parts/part-1.js?v=20261220a", "./parts/part-2.js?v=20261220a", "./parts/part-3.js?v=20261220a", "./parts/part-4.js?v=20261220a", "./parts/part-5.js?v=20261220a", "./parts/part-6.js?v=20261220a", "./parts/part-7.js?v=20261220a"]);
  document.open();document.write(html);document.close();
 }catch(e){document.body.innerHTML="<p>読み込みに失敗しました。再読み込みしてください。</p>";console.error(e);}})();
 </script></body></html>
