@@ -706,7 +706,7 @@ function renderKoeShelf(){
   if(!shelf){shelf=el("div","orb-frame p-5 space-y-3");panel.appendChild(shelf);}
   shelf.id="duo-audio-shelf";shelf.innerHTML="";panel.prepend(shelf);
   shelf.appendChild(el("p","font-cinzel text-[10px] tracking-[0.3em] text-amber-400/85","DUO 962 — READ ALOUD"));shelf.appendChild(el("h3","font-mincho text-xl sm:text-2xl tracking-[0.16em] text-[#f5efe2]","★ 例。　核の文と手がかりの文　962文の読み上げ"));
-  shelf.appendChild(el("p","text-[11px] text-[#aba290] leading-relaxed","話。① 例。の962文を、手がかりの文から核の文の順に、大項目1〜21に分けて読み上げた音声です。青山龍星・四国めたん各21トラック。話者と再生速度を選んで、連続再生できます。"));
+  shelf.appendChild(el("p","text-[11px] text-[#aba290] leading-relaxed","話。① 例。の962文を、手がかりの文から核の文の順に、大項目1〜21に分けて読み上げた音声です。青山龍星・四国めたん各21本。話者と再生速度を選んで、連続再生できます。"));
   var tools=el("div","flex flex-wrap gap-2 items-center");
   [["ryusei","青山龍星"],["metan","四国めたん"]].forEach(function(v){
     var b=el("button","tag-chip"+(duoVoice===v[0]?" on":""),v[1]);b.type="button";b.dataset.voice=v[0];
@@ -754,7 +754,7 @@ function renderSetsuBasic(){
   if(document.getElementById("setsu-basic"))return;
   var box=el("div","orb-frame p-5 sm:p-6 space-y-4");box.id="setsu-basic";
   box.innerHTML='<div class="text-center space-y-1.5"><h3 class="font-mincho text-xl tracking-[0.16em] text-[#f5efe2]">説。　スピーカーノート　全962例示</h3>'+
-   '<p class="text-xs text-[#aba290] leading-relaxed">症例の内容を空雨傘のフレームワークで語ります。出題基準の例示ごとに、事実である空、解釈である雨、行動である傘の順に、自分の言葉で説明します。先に自分で話してから、空から順に開いて確かめてください。</p></div>';
+   '<p class="text-xs text-[#aba290] leading-relaxed">症例の内容を空・雨・傘の枠組みで語ります。出題基準の例示ごとに、事実である空、解釈である雨、行動である傘の順に、自分の言葉で説明します。先に自分で話してから、空から順に開いて確かめてください。</p></div>';
   var tools=el("div","flex flex-wrap justify-center gap-2 items-center");
   var input=el("input","bg-[#070b18] border border-amber-500/30 rounded-sm px-3 py-2 text-sm text-[#ede6d6] w-28 min-h-[44px]");
   input.id="setsu-no-input";input.type="number";input.min="1";input.max="962";input.value="1";input.setAttribute("aria-label","例示番号");
