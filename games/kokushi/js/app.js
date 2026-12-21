@@ -256,6 +256,7 @@ function defaultSave() {
   return {
     layout: "auto",
     bgmOn: false,
+    bgmVol: 0.7,
     seOn: true,
     ultMode: "full",
     exStoryOn: true,
@@ -313,8 +314,40 @@ window.addEventListener("resize", applyLayout);
 /* ==========================================================================
    5. SYNTHESIZED WEB AUDIO BGM & SOUND EFFECTS
    ========================================================================== */
-let audioCtx = null, bgmTimer = null, bgmStep = 0, bgmGainMaster = null;
-const BGM_SEQ = [220.0, 261.63, 329.63, 293.66, 196.0, 246.94, 293.66, 246.94];
+let audioCtx = null, bgmGainMaster = null;
+const BGM_TRACKS = {
+  title: "assets/bgm/bgm_title.mp3?v=20261221a",
+  story: "assets/bgm/bgm_story.mp3?v=20261221a",
+  battle: "assets/bgm/bgm_battle.mp3?v=20261221a"
+};
+let bgmAudio = null, bgmScene = null;
+function bgmVolume() {
+  const v = Number(save.bgmVol);
+  return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.7;
+}
+function currentBgmScene() {
+  const cur = (typeof viewStack !== "undefined" && viewStack[viewStack.length - 1]) || { name: "title" };
+  if (cur.name === "drillPlay") return "battle";
+  if (cur.name === "play") {
+    if (typeof state !== "undefined" && state.phase === "scene" && state.mode === "story") return "story";
+    return "battle";
+  }
+  return "title";
+}
+function updateBgmScene() {
+  const scene = currentBgmScene();
+  if (scene === bgmScene && bgmAudio) {
+    if (save.bgmOn && bgmAudio.paused) bgmAudio.play().catch(() => {});
+    return;
+  }
+  bgmScene = scene;
+  if (bgmAudio) { bgmAudio.pause(); }
+  bgmAudio = new Audio(BGM_TRACKS[scene]);
+  bgmAudio.loop = true;
+  bgmAudio.preload = "auto";
+  bgmAudio.volume = bgmVolume();
+  if (save.bgmOn) bgmAudio.play().catch(() => {});
+}
 function ensureAudio() {
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -343,21 +376,12 @@ function playNote(freq, dur, vol, wave) {
   osc.stop(now + dur + 0.04);
 }
 function startBgmLoop() {
-  stopBgmLoop();
   ensureAudio();
-  if (!audioCtx) return;
-  const tick = () => {
-    if (!save.bgmOn) return;
-    const f = BGM_SEQ[bgmStep % BGM_SEQ.length];
-    playNote(f, 1.25, 0.038, "triangle");
-    playNote(f * 0.5, 1.45, 0.022, "sine");
-    bgmStep++;
-  };
-  tick();
-  bgmTimer = setInterval(tick, 1380);
+  bgmScene = null;
+  updateBgmScene();
 }
 function stopBgmLoop() {
-  if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+  if (bgmAudio) bgmAudio.pause();
 }
 function syncBgmBtn() {
   const b = document.getElementById("btnBgm");
@@ -385,7 +409,7 @@ function playSe(kind) {
   }
 }
 document.addEventListener("pointerdown", () => {
-  if (save.bgmOn && !bgmTimer) startBgmLoop();
+  if (save.bgmOn) startBgmLoop();
 }, { once: true });
 
 /* ==========================================================================
@@ -774,9 +798,7 @@ function playFiveBeatUltimate(opts) {
   ov.className = "ult-ov beat-1";
   ov.hidden = false;
 
-  if (bgmGainMaster && audioCtx) {
-    bgmGainMaster.gain.setValueAtTime(0.35, audioCtx.currentTime);
-  }
+  if (bgmAudio) bgmAudio.volume = bgmVolume() * 0.35;
   playSe("charge");
 
   return new Promise(resolve => {
@@ -797,9 +819,7 @@ function playFiveBeatUltimate(opts) {
       ov.hidden = true;
       const cvs = document.getElementById("ultCanvas");
       if (cvs) cvs.getContext("2d").clearRect(0, 0, cvs.width, cvs.height);
-      if (bgmGainMaster && audioCtx) {
-        bgmGainMaster.gain.setValueAtTime(1.0, audioCtx.currentTime);
-      }
+      if (bgmAudio) bgmAudio.volume = bgmVolume();
       ov.onclick = null;
       resolve();
     };
@@ -3799,6 +3819,7 @@ function render() {
   applyLayout();
   syncTopbar();
   syncBgmBtn();
+  if (save.bgmOn) updateBgmScene();
   const cur = viewStack[viewStack.length - 1] || { name: "title" };
   if (cur.name === "title") renderTitle();
   else if (cur.name === "chapters") renderChapters();
@@ -3843,6 +3864,15 @@ document.getElementById("imgLightbox").onclick = (e) => {
   if (e.target.id === "imgLightbox") document.getElementById("imgLightbox").hidden = true;
 };
 
+const bgmVolEl = document.getElementById("bgmVol");
+if (bgmVolEl) {
+  bgmVolEl.value = Math.round(bgmVolume() * 100);
+  bgmVolEl.oninput = () => {
+    save.bgmVol = Number(bgmVolEl.value) / 100;
+    persist();
+    if (bgmAudio) bgmAudio.volume = bgmVolume();
+  };
+}
 document.querySelectorAll("[data-set-layout]").forEach(b => {
   b.onclick = () => { save.layout = b.dataset.setLayout; persist(); applyLayout(); };
 });
