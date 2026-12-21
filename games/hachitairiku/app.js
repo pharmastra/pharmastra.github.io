@@ -116,13 +116,21 @@ function attachImageFallback(imgEl, src, label = '八大陸の薬師伝', kind =
   imgEl.src = src.includes('?') ? src : `${src}?v=${ASSET_VERSION}`;
 }
 
-/* Web Audio API 簡易シンセサイザー */
+/* BGMはACE Music生成音源、効果音はWeb Audio */
 class SoundEngine {
   constructor() {
     this.ctx = null;
     this.enabled = false;
-    this.bgmTimer = null;
     this.bgmMode = null;
+    this.volume = 0.7;
+    try {
+      const v = parseFloat(localStorage.getItem('hachitairikuVolume'));
+      if (!Number.isNaN(v)) this.volume = Math.min(1, Math.max(0, v));
+    } catch {}
+    this.bgmAudio = new Audio();
+    this.bgmAudio.loop = true;
+    this.bgmAudio.preload = 'none';
+    this.bgmAudio.volume = this.volume;
   }
 
   ensureCtx() {
@@ -142,9 +150,15 @@ class SoundEngine {
       this.playTone(660, 0.08, 'triangle', 0.08);
       if (this.bgmMode) this.startBgm(this.bgmMode);
     } else {
-      this.stopBgm();
+      this.bgmAudio.pause();
     }
     return this.enabled;
+  }
+
+  setVolume(v) {
+    this.volume = Math.min(1, Math.max(0, v));
+    this.bgmAudio.volume = this.volume;
+    try { localStorage.setItem('hachitairikuVolume', String(this.volume)); } catch {}
   }
 
   playTone(freq, duration = 0.12, type = 'sine', gainVal = 0.08, delay = 0) {
@@ -156,7 +170,7 @@ class SoundEngine {
     const gain = this.ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(gainVal, now);
+    gain.gain.setValueAtTime(gainVal * this.volume, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
     osc.connect(gain);
     gain.connect(this.ctx.destination);
@@ -186,25 +200,20 @@ class SoundEngine {
   }
 
   startBgm(mode) {
+    const changed = this.bgmMode !== mode;
     this.bgmMode = mode;
-    this.stopBgm();
-    if (!this.enabled) return;
-    const scale = mode === 'battle'
-      ? [293.66, 349.23, 392.0, 440.0, 392.0, 349.23]
-      : [261.63, 329.63, 392.0, 523.25, 392.0, 329.63];
-    let step = 0;
-    this.bgmTimer = setInterval(() => {
-      if (!this.enabled) return;
-      this.playTone(scale[step % scale.length], 0.24, 'sine', 0.03);
-      step += 1;
-    }, mode === 'battle' ? 320 : 460);
+    if (changed) {
+      this.bgmAudio.src = `./assets/bgm_${mode}.mp3?v=20261221a`;
+    }
+    this.bgmAudio.volume = this.volume;
+    if (this.enabled) {
+      const p = this.bgmAudio.play();
+      if (p && p.catch) p.catch(() => {});
+    }
   }
 
   stopBgm() {
-    if (this.bgmTimer) {
-      clearInterval(this.bgmTimer);
-      this.bgmTimer = null;
-    }
+    this.bgmAudio.pause();
   }
 }
 
@@ -579,6 +588,11 @@ class PharmaChronicleApp {
       btnSound.textContent = on ? '音声 ON' : '音声 OFF';
       btnSound.setAttribute('aria-pressed', String(on));
     });
+    const volSlider = document.getElementById('bgm-volume');
+    if (volSlider) {
+      volSlider.value = String(Math.round(this.sound.volume * 100));
+      volSlider.addEventListener('input', () => this.sound.setVolume(Number(volSlider.value) / 100));
+    }
 
     // モード選択ボタン
     document.querySelectorAll('.dq-btn-mode').forEach(btn => {
@@ -1054,7 +1068,7 @@ class PharmaChronicleApp {
           else if (idx === resolvedChoice) { b.classList.add('wrong'); b.textContent = `× ${b.textContent}`; }
         });
         expBox.innerHTML = `<strong class="result-label ${correct ? 'ok' : 'ng'}">${correct ? '○ 正解！' : '× 不正解'}</strong><span></span>`;
-        if (window.FX) { const cb = btns.find(b => b.classList.contains('correct')); correct ? FX.correct(cb) : FX.wrong(btns[resolvedChoice]); }
+        if (window.FX) { const btns = Array.from(choicesEl.querySelectorAll('.choice-btn')); const cb = btns.find(b => b.classList.contains('correct')); correct ? FX.correct(cb) : FX.wrong(btns[resolvedChoice]); }
         expBox.querySelector('span').textContent = act.battle.explanation;
         expBox.classList.remove('hidden');
         nextBtn.classList.remove('hidden');
@@ -1356,7 +1370,8 @@ class PharmaChronicleApp {
     this.recordAttempt(item.id, correct);
     this.renderBattleLifelines();
 
-    document.querySelectorAll('#battle-options .choice-btn').forEach(b => {
+    const btns = Array.from(document.querySelectorAll('#battle-options .choice-btn'));
+    btns.forEach(b => {
       const idx = Number(b.dataset.index);
       b.disabled = true;
       if (idx === item.answer) { b.classList.add('correct'); b.textContent = `○ ${b.textContent}`; }
