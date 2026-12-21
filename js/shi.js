@@ -1,7 +1,7 @@
 /* 薬。聴。② 詩。疾患アルバム全18枚・119曲 */
 (function(){
 "use strict";
-var VERSION="20261221c";
+var VERSION="20261221d";
 var root=document.getElementById("shi-app");
 if(!root)return;
 function esc(s){return String(s==null?"":s).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -212,7 +212,7 @@ function play(alb,i){
   Array.prototype.forEach.call(document.querySelectorAll(".shi-track"),function(row){
     row.classList.toggle("playing",Number(row.dataset.index)===i);
   });
-  audio.src=DATA.audioBase+t.file;
+  audio.src=DATA.audioBase+t.file+"?v="+VERSION;
   if(window.SouCore&&typeof window.SouCore.pauseBgm==="function"){try{window.SouCore.pauseBgm();}catch(e){}}
   audio.play().catch(function(){});
   if("mediaSession" in navigator){
