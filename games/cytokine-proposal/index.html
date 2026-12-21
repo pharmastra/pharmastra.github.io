@@ -613,7 +613,7 @@ var records=loadRecords(); /* key -> {score,total,win}; restored after reload */
 var curChapter=0,lineIdx=0,logLines=[],autoTimer=null,autoOn=false,branchReply=null,branchChoice="",currentYukariExpression="normal";
 var quiz=null,drillIdx=0,drillOk=0,drillFlipped=false;
 function $(id){return document.getElementById(id);}
-function show(id){var s=document.querySelectorAll(".screen");for(var i=0;i<s.length;i++)s[i].classList.remove("on");$(id).classList.add("on");window.scrollTo(0,0);}
+function show(id){var s=document.querySelectorAll(".screen");for(var i=0;i<s.length;i++)s[i].classList.remove("on");$(id).classList.add("on");window.scrollTo(0,0);if(window.setBgmScene)setBgmScene(id);}
 function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function setActor(el,castIdx,expression){
  var img=castImage(castIdx,expression);
@@ -1039,25 +1039,24 @@ function renderDrill(){
 function flipDrill(){drillFlipped=true;renderDrill();}
 function judgeDrill(ok){if(ok)drillOk++;drillIdx++;drillFlipped=false;renderDrill();}
 
-/* ---------- BGM (WebAudio) ---------- */
-var audioCtx=null,bgmTimer=null,bgmOn=false,bgmStep=0;
-var CHORDS=[[261.6,329.6,392.0],[220.0,261.6,329.6],[174.6,220.0,261.6],[196.0,246.9,293.7]];
-function playNote(freq,when,dur){
- var o=audioCtx.createOscillator(),g=audioCtx.createGain();
- o.type="sine";o.frequency.value=freq;
- g.gain.setValueAtTime(0.0001,when);g.gain.exponentialRampToValueAtTime(0.07,when+0.04);
- g.gain.exponentialRampToValueAtTime(0.0001,when+dur);
- o.connect(g);g.connect(audioCtx.destination);o.start(when);o.stop(when+dur+0.05);
+/* ---------- BGM (ACE Music) ---------- */
+var BGM_FILES={title:"assets/bgm/title.mp3?v=20261221a",study:"assets/bgm/study.mp3?v=20261221a",battle:"assets/bgm/battle.mp3?v=20261221a"};
+var bgmOn=false,bgmScene="title",bgmAudio=null,bgmVolume=0.7;
+try{var savedVol=localStorage.getItem("cytokineBgmVolume");if(savedVol!==null){bgmVolume=Math.min(1,Math.max(0,parseFloat(savedVol)));}}catch(e){}
+function bgmSceneFor(id){if(id==="novel")return "study";if(id==="quiz"||id==="drill")return "battle";return "title";}
+function playBgm(){
+ if(!bgmOn)return;
+ if(!bgmAudio){bgmAudio=new Audio();bgmAudio.loop=true;bgmAudio.preload="auto";}
+ var src=BGM_FILES[bgmScene];
+ if(bgmAudio.getAttribute("data-src")!==src){bgmAudio.src=src;bgmAudio.setAttribute("data-src",src);}
+ bgmAudio.volume=bgmVolume;
+ var p=bgmAudio.play();if(p&&p.catch)p.catch(function(){});
 }
+window.setBgmScene=function(id){var next=bgmSceneFor(id);if(next!==bgmScene){bgmScene=next;if(bgmOn)playBgm();}};
+function setBgmVolume(v){bgmVolume=Math.min(1,Math.max(0,v/100));if(bgmAudio)bgmAudio.volume=bgmVolume;try{localStorage.setItem("cytokineBgmVolume",String(bgmVolume));}catch(e){}}
 function toggleBgm(){
- if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
- if(audioCtx.state==="suspended")audioCtx.resume();
  bgmOn=!bgmOn;$("bgmBtn").textContent=bgmOn?"♪ BGM ON":"♪ BGM OFF";
- if(bgmOn){
-   var tick=function(){var ch=CHORDS[Math.floor(bgmStep/4)%4];var note=ch[bgmStep%3]*(bgmStep%8===7?2:1);
-     playNote(note,audioCtx.currentTime+0.02,1.1);bgmStep++;};
-   tick();bgmTimer=setInterval(tick,620);
- }else if(bgmTimer)clearInterval(bgmTimer);
+ if(bgmOn)playBgm();else if(bgmAudio)bgmAudio.pause();
 }
 updateRecordLine();
 
