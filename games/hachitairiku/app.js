@@ -127,6 +127,48 @@ class SoundEngine {
     this.bgmAudio.loop = true;
     this.bgmAudio.preload = 'none';
     this.bgmAudio.volume = this.volume;
+    /* 読み上げは事前生成音声を音声専用置き場から1件ずつ遅延読み込みする */
+    this.ttsEnabled = false;
+    try { this.ttsEnabled = localStorage.getItem('hachitairikuTts') === '1'; } catch {}
+    this.voiceAudio = null;
+    this.voiceGeneration = 0;
+  }
+
+  voiceUrl(id) {
+    const folder = id.startsWith('ch') ? id.slice(0, 4) : 'misc';
+    return `https://pharmastra.github.io/hachitairiku-audio/voice/${folder}/${id}.mp3?v=20261221b`;
+  }
+
+  stopVoice() {
+    this.voiceGeneration++;
+    if (this.voiceAudio) {
+      try { this.voiceAudio.pause(); this.voiceAudio.removeAttribute('src'); this.voiceAudio.load(); } catch {}
+      this.voiceAudio = null;
+    }
+    this.bgmAudio.volume = this.volume;
+  }
+
+  speakVoice(id, nextId) {
+    if (!this.ttsEnabled || !id) return;
+    this.stopVoice();
+    const generation = this.voiceGeneration;
+    const audio = new Audio(this.voiceUrl(id));
+    audio.preload = 'auto';
+    this.voiceAudio = audio;
+    this.bgmAudio.volume = this.volume * 0.35;
+    const restore = () => { if (generation === this.voiceGeneration) this.bgmAudio.volume = this.volume; };
+    audio.addEventListener('ended', restore, { once: true });
+    audio.addEventListener('error', restore, { once: true });
+    audio.play().catch(restore);
+    if (nextId) { const pre = new Audio(this.voiceUrl(nextId)); pre.preload = 'auto'; }
+  }
+
+  toggleTts() {
+    this.ttsEnabled = !this.ttsEnabled;
+    try { localStorage.setItem('hachitairikuTts', this.ttsEnabled ? '1' : '0'); } catch {}
+    if (this.ttsEnabled) this.speakVoice('start');
+    else this.stopVoice();
+    return this.ttsEnabled;
   }
 
   ensureCtx() {
@@ -524,6 +566,12 @@ function normalizeChapterData(raw, meta) {
     }
   });
 
+  steps.forEach((s, i) => {
+    s.voiceId = `ch${String(meta.num).padStart(2, '0')}-${String(i).padStart(3, '0')}`;
+    if (s.branch) s.branch.options.forEach((o, oi) => (o.replySteps || []).forEach((r, ri) => {
+      r.voiceId = `${s.voiceId}b${oi}r${ri}`;
+    }));
+  });
   return {
     id: raw.id, title: raw.title,
     acts: steps,
@@ -572,6 +620,22 @@ class PharmaChronicleApp {
 
   bindEvents() {
     // 音声トグル
+    const btnTts = document.getElementById('btn-tts-toggle');
+    if (btnTts) {
+      const paintTts = () => {
+        btnTts.textContent = this.sound.ttsEnabled ? '読み上げ ON' : '読み上げ OFF';
+        btnTts.setAttribute('aria-pressed', String(this.sound.ttsEnabled));
+      };
+      paintTts();
+      btnTts.addEventListener('click', () => {
+        const on = this.sound.toggleTts();
+        paintTts();
+        if (on && this.currentScreen === 'screen-story' && this.storyState) {
+          const act = this.storyState.data.acts[this.storyState.actIndex];
+          if (act && act.voiceId) setTimeout(() => this.sound.speakVoice(act.voiceId), 900);
+        }
+      });
+    }
     const btnSound = document.getElementById('btn-sound-toggle');
     btnSound.addEventListener('click', () => {
       const on = this.sound.toggle();
@@ -768,6 +832,7 @@ class PharmaChronicleApp {
   }
 
   navigateTo(screenId, pushHistory = true) {
+    if (screenId !== 'screen-story') this.sound.stopVoice();
     if (pushHistory && this.currentScreen !== screenId) {
       this.historyStack.push(screenId);
     }
@@ -1061,6 +1126,8 @@ class PharmaChronicleApp {
     } else {
       nextBtn.classList.remove('hidden');
     }
+    const nextAct = st.data.acts[st.actIndex + 1];
+    this.sound.speakVoice(act.voiceId, nextAct && nextAct.voiceId);
   }
 
   updateStoryHpBars() {
