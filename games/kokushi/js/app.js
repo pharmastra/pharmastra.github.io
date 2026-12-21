@@ -321,10 +321,7 @@ const BGM_TRACKS = {
   battle: "assets/bgm/bgm_battle.mp3?v=20261221a"
 };
 let bgmAudio = null, bgmScene = null;
-function bgmVolume() {
-  const v = Number(save.bgmVol);
-  return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.7;
-}
+function bgmVolume() { return 0.7; }
 function currentBgmScene() {
   const cur = (typeof viewStack !== "undefined" && viewStack[viewStack.length - 1]) || { name: "title" };
   if (cur.name === "drillPlay") return "battle";
@@ -3864,15 +3861,6 @@ document.getElementById("imgLightbox").onclick = (e) => {
   if (e.target.id === "imgLightbox") document.getElementById("imgLightbox").hidden = true;
 };
 
-const bgmVolEl = document.getElementById("bgmVol");
-if (bgmVolEl) {
-  bgmVolEl.value = Math.round(bgmVolume() * 100);
-  bgmVolEl.oninput = () => {
-    save.bgmVol = Number(bgmVolEl.value) / 100;
-    persist();
-    if (bgmAudio) bgmAudio.volume = bgmVolume();
-  };
-}
 document.querySelectorAll("[data-set-layout]").forEach(b => {
   b.onclick = () => { save.layout = b.dataset.setLayout; persist(); applyLayout(); };
 });
