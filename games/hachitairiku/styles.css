@@ -1277,7 +1277,5 @@ button:focus-visible, [role="button"]:focus-visible {
   .dq-btn, .choice-btn, .hp-bar-fill, .story-progress-fill { transition: none !important; }
 }
 
-/* 音量スライダー */
 .hud-actions { display: flex; align-items: center; gap: 8px; }
-.bgm-volume { width: 72px; accent-color: #d4af37; }
-@media (max-width: 480px) { .bgm-volume { width: 44px; } .hud-title { font-size: 15px; } }
+@media (max-width: 480px) { .hud-title { font-size: 15px; } }

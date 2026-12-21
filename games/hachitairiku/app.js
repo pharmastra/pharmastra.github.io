@@ -123,10 +123,6 @@ class SoundEngine {
     this.enabled = false;
     this.bgmMode = null;
     this.volume = 0.7;
-    try {
-      const v = parseFloat(localStorage.getItem('hachitairikuVolume'));
-      if (!Number.isNaN(v)) this.volume = Math.min(1, Math.max(0, v));
-    } catch {}
     this.bgmAudio = new Audio();
     this.bgmAudio.loop = true;
     this.bgmAudio.preload = 'none';
@@ -153,12 +149,6 @@ class SoundEngine {
       this.bgmAudio.pause();
     }
     return this.enabled;
-  }
-
-  setVolume(v) {
-    this.volume = Math.min(1, Math.max(0, v));
-    this.bgmAudio.volume = this.volume;
-    try { localStorage.setItem('hachitairikuVolume', String(this.volume)); } catch {}
   }
 
   playTone(freq, duration = 0.12, type = 'sine', gainVal = 0.08, delay = 0) {
@@ -588,11 +578,6 @@ class PharmaChronicleApp {
       btnSound.textContent = on ? '音声 ON' : '音声 OFF';
       btnSound.setAttribute('aria-pressed', String(on));
     });
-    const volSlider = document.getElementById('bgm-volume');
-    if (volSlider) {
-      volSlider.value = String(Math.round(this.sound.volume * 100));
-      volSlider.addEventListener('input', () => this.sound.setVolume(Number(volSlider.value) / 100));
-    }
 
     // モード選択ボタン
     document.querySelectorAll('.dq-btn-mode').forEach(btn => {
