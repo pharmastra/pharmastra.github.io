@@ -1,1 +1,864 @@
-{"version":1,"audioBase":"https://pharmastra.github.io/shi-audio/","albums":[{"no":1,"name":"高血圧症","count":5,"jacket":"img/shi/01.webp","tracks":[{"n":1,"title":"治療薬の薬理","duration":228,"file":"shi01-01.mp3"},{"n":2,"title":"低血圧治療薬・末梢血管拡張薬","duration":246,"file":"shi01-02.mp3"},{"n":3,"title":"病態と薬物選択（前半）","duration":252,"file":"shi01-03.mp3"},{"n":4,"title":"病態と薬物選択（後半）","duration":254,"file":"shi01-04.mp3"},{"n":5,"title":"合併症と併用","duration":266,"file":"shi01-05.mp3"}]},{"no":2,"name":"糖尿病","count":3,"jacket":"img/shi/02.webp","tracks":[{"n":1,"title":"治療薬の薬理（前半）","duration":245,"file":"shi02-01.mp3"},{"n":2,"title":"治療薬の薬理（後半）","duration":266,"file":"shi02-02.mp3"},{"n":3,"title":"低血糖症","duration":295,"file":"shi02-03.mp3"}]},{"no":3,"name":"感染症 I","count":8,"jacket":"img/shi/03.webp","tracks":[{"n":1,"title":"抗菌薬の薬理","duration":291,"file":"shi03-01.mp3"},{"n":2,"title":"抗真菌薬・ウイルス感染症治療薬の薬理","duration":237,"file":"shi03-02.mp3"},{"n":3,"title":"呼吸器感染症（前半）","duration":283,"file":"shi03-03.mp3"},{"n":4,"title":"呼吸器感染症（後半）","duration":246,"file":"shi03-04.mp3"},{"n":5,"title":"消化器感染症","duration":251,"file":"shi03-05.mp3"},{"n":6,"title":"感覚器感染症","duration":261,"file":"shi03-06.mp3"},{"n":7,"title":"尿路感染症・髄膜炎","duration":270,"file":"shi03-07.mp3"},{"n":8,"title":"皮膚細菌感染症・感染性心内膜炎","duration":245,"file":"shi03-08.mp3"}]},{"no":4,"name":"感染症 II","count":5,"jacket":"img/shi/04.webp","tracks":[{"n":1,"title":"薬剤耐性菌と院内感染","duration":251,"file":"shi04-01.mp3"},{"n":2,"title":"ヘルペス・サイトメガロウイルス","duration":266,"file":"shi04-02.mp3"},{"n":3,"title":"インフルエンザ","duration":264,"file":"shi04-03.mp3"},{"n":4,"title":"ウイルス性肝炎","duration":251,"file":"shi04-04.mp3"},{"n":5,"title":"HIV・その他のウイルス・真菌・白癬","duration":279,"file":"shi04-05.mp3"}]},{"no":5,"name":"精神神経疾患 I","count":10,"jacket":"img/shi/05.webp","tracks":[{"n":1,"title":"睡眠障害治療薬","duration":263,"file":"shi05-01.mp3"},{"n":2,"title":"統合失調症治療薬","duration":258,"file":"shi05-02.mp3"},{"n":3,"title":"うつ病・双極性障害治療薬","duration":250,"file":"shi05-03.mp3"},{"n":4,"title":"神経症治療薬","duration":278,"file":"shi05-04.mp3"},{"n":5,"title":"てんかん治療薬","duration":293,"file":"shi05-05.mp3"},{"n":6,"title":"パーキンソン病治療薬","duration":244,"file":"shi05-06.mp3"},{"n":7,"title":"認知症治療薬","duration":259,"file":"shi05-07.mp3"},{"n":8,"title":"片頭痛治療薬","duration":240,"file":"shi05-08.mp3"},{"n":9,"title":"パーキンソン病の病態","duration":280,"file":"shi05-09.mp3"},{"n":10,"title":"認知症の病態","duration":276,"file":"shi05-10.mp3"}]},{"no":6,"name":"精神神経疾患 II","count":5,"jacket":"img/shi/06.webp","tracks":[{"n":1,"title":"統合失調症の病態","duration":293,"file":"shi06-01.mp3"},{"n":2,"title":"神経症・不眠症","duration":236,"file":"shi06-02.mp3"},{"n":3,"title":"てんかんの病態","duration":265,"file":"shi06-03.mp3"},{"n":4,"title":"片頭痛の病態","duration":281,"file":"shi06-04.mp3"},{"n":5,"title":"脳炎・多発性硬化症・ALS・ナルコレプシー等","duration":282,"file":"shi06-05.mp3"}]},{"no":7,"name":"免疫・アレルギー疾患","count":8,"jacket":"img/shi/07.webp","tracks":[{"n":1,"title":"抗ヒスタミン薬・抗アレルギー薬","duration":270,"file":"shi07-01.mp3"},{"n":2,"title":"免疫抑制薬","duration":252,"file":"shi07-02.mp3"},{"n":3,"title":"関節リウマチ治療薬","duration":276,"file":"shi07-03.mp3"},{"n":4,"title":"アナフィラキシーショック","duration":290,"file":"shi07-04.mp3"},{"n":5,"title":"関節リウマチの病態","duration":277,"file":"shi07-05.mp3"},{"n":6,"title":"全身性自己免疫疾患","duration":276,"file":"shi07-06.mp3"},{"n":7,"title":"耳鼻咽喉疾患","duration":295,"file":"shi07-07.mp3"},{"n":8,"title":"アトピー性皮膚炎と移植医療","duration":259,"file":"shi07-08.mp3"}]},{"no":8,"name":"心疾患","count":8,"jacket":"img/shi/08.webp","tracks":[{"n":1,"title":"不整脈治療薬","duration":260,"file":"shi08-01.mp3"},{"n":2,"title":"心不全治療薬","duration":236,"file":"shi08-02.mp3"},{"n":3,"title":"虚血性心疾患治療薬","duration":249,"file":"shi08-03.mp3"},{"n":4,"title":"不整脈の病態（前半）","duration":245,"file":"shi08-04.mp3"},{"n":5,"title":"不整脈の病態（後半）","duration":263,"file":"shi08-05.mp3"},{"n":6,"title":"心不全の病態","duration":246,"file":"shi08-06.mp3"},{"n":7,"title":"虚血性心疾患の病態","duration":263,"file":"shi08-07.mp3"},{"n":8,"title":"その他の循環器疾患","duration":288,"file":"shi08-08.mp3"}]},{"no":9,"name":"脳血管障害","count":3,"jacket":"img/shi/09.webp","tracks":[{"n":1,"title":"脳梗塞","duration":270,"file":"shi09-01.mp3"},{"n":2,"title":"脳内出血・くも膜下出血","duration":255,"file":"shi09-02.mp3"},{"n":3,"title":"急性期治療と再発予防","duration":293,"file":"shi09-03.mp3"}]},{"no":10,"name":"代謝","count":8,"jacket":"img/shi/10.webp","tracks":[{"n":1,"title":"脂質異常症治療薬","duration":266,"file":"shi10-01.mp3"},{"n":2,"title":"脂質異常症の病態（前半）","duration":271,"file":"shi10-02.mp3"},{"n":3,"title":"脂質異常症の病態（後半）","duration":299,"file":"shi10-03.mp3"},{"n":4,"title":"痛風・高尿酸血症治療薬","duration":236,"file":"shi10-04.mp3"},{"n":5,"title":"痛風・高尿酸血症の病態","duration":268,"file":"shi10-05.mp3"},{"n":6,"title":"骨粗鬆症治療薬","duration":285,"file":"shi10-06.mp3"},{"n":7,"title":"骨粗鬆症の病態","duration":305,"file":"shi10-07.mp3"},{"n":8,"title":"その他の骨・関節疾患","duration":265,"file":"shi10-08.mp3"}]},{"no":11,"name":"内分泌","count":5,"jacket":"img/shi/11.webp","tracks":[{"n":1,"title":"甲状腺ホルモン関連薬","duration":255,"file":"shi11-01.mp3"},{"n":2,"title":"バセドウ病・橋本病","duration":279,"file":"shi11-02.mp3"},{"n":3,"title":"その他のホルモン関連薬","duration":245,"file":"shi11-03.mp3"},{"n":4,"title":"下垂体・副腎の疾患","duration":247,"file":"shi11-04.mp3"},{"n":5,"title":"副甲状腺・尿崩症・褐色細胞腫等","duration":290,"file":"shi11-05.mp3"}]},{"no":12,"name":"呼吸器","count":8,"jacket":"img/shi/12.webp","tracks":[{"n":1,"title":"ぜん息・COPD治療薬","duration":269,"file":"shi12-01.mp3"},{"n":2,"title":"気管支喘息の病態（前半）","duration":256,"file":"shi12-02.mp3"},{"n":3,"title":"気管支喘息の病態（後半）","duration":278,"file":"shi12-03.mp3"},{"n":4,"title":"COPD","duration":296,"file":"shi12-04.mp3"},{"n":5,"title":"間質性肺炎","duration":260,"file":"shi12-05.mp3"},{"n":6,"title":"鎮咳薬・去痰薬・呼吸興奮薬","duration":250,"file":"shi12-06.mp3"},{"n":7,"title":"上気道炎・気管支炎","duration":302,"file":"shi12-07.mp3"},{"n":8,"title":"肺炎・インフルエンザ・肺結核・胸膜炎","duration":276,"file":"shi12-08.mp3"}]},{"no":13,"name":"眼疾患","count":5,"jacket":"img/shi/13.webp","tracks":[{"n":1,"title":"緑内障治療薬","duration":281,"file":"shi13-01.mp3"},{"n":2,"title":"緑内障の病態（前半）","duration":250,"file":"shi13-02.mp3"},{"n":3,"title":"緑内障の病態（後半）","duration":281,"file":"shi13-03.mp3"},{"n":4,"title":"角膜炎・結膜炎","duration":266,"file":"shi13-04.mp3"},{"n":5,"title":"網膜症・網膜色素変性症","duration":291,"file":"shi13-05.mp3"}]},{"no":14,"name":"消化器","count":10,"jacket":"img/shi/14.webp","tracks":[{"n":1,"title":"胃・十二指腸潰瘍治療薬","duration":263,"file":"shi14-01.mp3"},{"n":2,"title":"上部消化器疾患（前半）","duration":266,"file":"shi14-02.mp3"},{"n":3,"title":"上部消化器疾患（後半）","duration":258,"file":"shi14-03.mp3"},{"n":4,"title":"その他の消化器疾患治療薬","duration":252,"file":"shi14-04.mp3"},{"n":5,"title":"肝硬変","duration":291,"file":"shi14-05.mp3"},{"n":6,"title":"炎症性腸疾患（前半）","duration":263,"file":"shi14-06.mp3"},{"n":7,"title":"炎症性腸疾患（後半）","duration":278,"file":"shi14-07.mp3"},{"n":8,"title":"肝・膵・胆道疾患治療薬","duration":276,"file":"shi14-08.mp3"},{"n":9,"title":"胆道疾患","duration":241,"file":"shi14-09.mp3"},{"n":10,"title":"便秘・感染性腸炎・虫垂炎・腹膜炎","duration":271,"file":"shi14-10.mp3"}]},{"no":15,"name":"腎・泌尿器","count":8,"jacket":"img/shi/15.webp","tracks":[{"n":1,"title":"腎不全・CKD（前半）","duration":283,"file":"shi15-01.mp3"},{"n":2,"title":"腎不全・CKD（後半）","duration":262,"file":"shi15-02.mp3"},{"n":3,"title":"ネフローゼ症候群","duration":226,"file":"shi15-03.mp3"},{"n":4,"title":"排尿障害治療薬","duration":268,"file":"shi15-04.mp3"},{"n":5,"title":"過活動膀胱・低活動膀胱","duration":284,"file":"shi15-05.mp3"},{"n":6,"title":"糸球体腎炎・糖尿病性腎症","duration":280,"file":"shi15-06.mp3"},{"n":7,"title":"薬剤性腎症・尿路感染症","duration":289,"file":"shi15-07.mp3"},{"n":8,"title":"尿路結石","duration":295,"file":"shi15-08.mp3"}]},{"no":16,"name":"貧血・皮膚","count":5,"jacket":"img/shi/16.webp","tracks":[{"n":1,"title":"貧血治療薬","duration":276,"file":"shi16-01.mp3"},{"n":2,"title":"貧血の病態（前半）","duration":270,"file":"shi16-02.mp3"},{"n":3,"title":"貧血の病態（後半）","duration":257,"file":"shi16-03.mp3"},{"n":4,"title":"皮膚疾患治療薬","duration":272,"file":"shi16-04.mp3"},{"n":5,"title":"皮膚疾患の病態","duration":284,"file":"shi16-05.mp3"}]},{"no":17,"name":"がん I","count":10,"jacket":"img/shi/17.webp","tracks":[{"n":1,"title":"抗悪性腫瘍薬の薬理","duration":259,"file":"shi17-01.mp3"},{"n":2,"title":"腫瘍の定義と検査・病期分類","duration":228,"file":"shi17-02.mp3"},{"n":3,"title":"副作用と対処","duration":228,"file":"shi17-03.mp3"},{"n":4,"title":"レジメン","duration":237,"file":"shi17-04.mp3"},{"n":5,"title":"白血病","duration":237,"file":"shi17-05.mp3"},{"n":6,"title":"悪性リンパ腫・多発性骨髄腫","duration":241,"file":"shi17-06.mp3"},{"n":7,"title":"大腸癌（前半）","duration":251,"file":"shi17-07.mp3"},{"n":8,"title":"大腸癌（後半）","duration":224,"file":"shi17-08.mp3"},{"n":9,"title":"消化器系がん（胃・食道）","duration":244,"file":"shi17-09.mp3"},{"n":10,"title":"消化器系がん（肝・胆・膵）","duration":266,"file":"shi17-10.mp3"}]},{"no":18,"name":"がん II","count":5,"jacket":"img/shi/18.webp","tracks":[{"n":1,"title":"肺癌","duration":245,"file":"shi18-01.mp3"},{"n":2,"title":"乳癌","duration":274,"file":"shi18-02.mp3"},{"n":3,"title":"泌尿器・生殖器・皮膚のがんと頭頚部","duration":251,"file":"shi18-03.mp3"},{"n":4,"title":"がん終末期","duration":255,"file":"shi18-04.mp3"},{"n":5,"title":"がん性疼痛とWHO三段階除痛ラダー","duration":231,"file":"shi18-05.mp3"}]}]}
+{
+ "version": 1,
+ "audioBase": "https://pharmastra.github.io/shi-audio/",
+ "albums": [
+  {
+   "no": 1,
+   "name": "高血圧症",
+   "count": 5,
+   "jacket": "img/shi/01.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "治療薬の薬理",
+     "duration": 228,
+     "file": "shi01-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "低血圧治療薬・末梢血管拡張薬",
+     "duration": 246,
+     "file": "shi01-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "病態と薬物選択（前半）",
+     "duration": 252,
+     "file": "shi01-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "病態と薬物選択（後半）",
+     "duration": 254,
+     "file": "shi01-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "合併症と併用",
+     "duration": 266,
+     "file": "shi01-05.mp3"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "name": "糖尿病",
+   "count": 3,
+   "jacket": "img/shi/02.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "治療薬の薬理（前半）",
+     "duration": 245,
+     "file": "shi02-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "治療薬の薬理（後半）",
+     "duration": 266,
+     "file": "shi02-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "低血糖症",
+     "duration": 295,
+     "file": "shi02-03.mp3"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "name": "感染症 I",
+   "count": 8,
+   "jacket": "img/shi/03.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "抗菌薬の薬理",
+     "duration": 291,
+     "file": "shi03-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "抗真菌薬・ウイルス感染症治療薬の薬理",
+     "duration": 237,
+     "file": "shi03-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "呼吸器感染症（前半）",
+     "duration": 283,
+     "file": "shi03-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "呼吸器感染症（後半）",
+     "duration": 246,
+     "file": "shi03-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "消化器感染症",
+     "duration": 251,
+     "file": "shi03-05.mp3"
+    },
+    {
+     "n": 6,
+     "title": "感覚器感染症",
+     "duration": 261,
+     "file": "shi03-06.mp3"
+    },
+    {
+     "n": 7,
+     "title": "尿路感染症・髄膜炎",
+     "duration": 270,
+     "file": "shi03-07.mp3"
+    },
+    {
+     "n": 8,
+     "title": "皮膚細菌感染症・感染性心内膜炎",
+     "duration": 245,
+     "file": "shi03-08.mp3"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "name": "感染症 II",
+   "count": 5,
+   "jacket": "img/shi/04.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "薬剤耐性菌と院内感染",
+     "duration": 251,
+     "file": "shi04-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "ヘルペス・サイトメガロウイルス",
+     "duration": 266,
+     "file": "shi04-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "インフルエンザ",
+     "duration": 185,
+     "file": "shi04-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "ウイルス性肝炎",
+     "duration": 251,
+     "file": "shi04-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "HIV・その他のウイルス・真菌・白癬",
+     "duration": 279,
+     "file": "shi04-05.mp3"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "name": "精神神経疾患 I",
+   "count": 10,
+   "jacket": "img/shi/05.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "睡眠障害治療薬",
+     "duration": 263,
+     "file": "shi05-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "統合失調症治療薬",
+     "duration": 206,
+     "file": "shi05-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "うつ病・双極性障害治療薬",
+     "duration": 250,
+     "file": "shi05-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "神経症治療薬",
+     "duration": 278,
+     "file": "shi05-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "てんかん治療薬",
+     "duration": 293,
+     "file": "shi05-05.mp3"
+    },
+    {
+     "n": 6,
+     "title": "パーキンソン病治療薬",
+     "duration": 244,
+     "file": "shi05-06.mp3"
+    },
+    {
+     "n": 7,
+     "title": "認知症治療薬",
+     "duration": 259,
+     "file": "shi05-07.mp3"
+    },
+    {
+     "n": 8,
+     "title": "片頭痛治療薬",
+     "duration": 240,
+     "file": "shi05-08.mp3"
+    },
+    {
+     "n": 9,
+     "title": "パーキンソン病の病態",
+     "duration": 280,
+     "file": "shi05-09.mp3"
+    },
+    {
+     "n": 10,
+     "title": "認知症の病態",
+     "duration": 276,
+     "file": "shi05-10.mp3"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "name": "精神神経疾患 II",
+   "count": 5,
+   "jacket": "img/shi/06.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "統合失調症の病態",
+     "duration": 293,
+     "file": "shi06-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "神経症・不眠症",
+     "duration": 236,
+     "file": "shi06-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "てんかんの病態",
+     "duration": 265,
+     "file": "shi06-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "片頭痛の病態",
+     "duration": 281,
+     "file": "shi06-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "脳炎・多発性硬化症・ALS・ナルコレプシー等",
+     "duration": 282,
+     "file": "shi06-05.mp3"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "name": "免疫・アレルギー疾患",
+   "count": 8,
+   "jacket": "img/shi/07.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "抗ヒスタミン薬・抗アレルギー薬",
+     "duration": 270,
+     "file": "shi07-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "免疫抑制薬",
+     "duration": 252,
+     "file": "shi07-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "関節リウマチ治療薬",
+     "duration": 276,
+     "file": "shi07-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "アナフィラキシーショック",
+     "duration": 290,
+     "file": "shi07-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "関節リウマチの病態",
+     "duration": 277,
+     "file": "shi07-05.mp3"
+    },
+    {
+     "n": 6,
+     "title": "全身性自己免疫疾患",
+     "duration": 276,
+     "file": "shi07-06.mp3"
+    },
+    {
+     "n": 7,
+     "title": "耳鼻咽喉疾患",
+     "duration": 295,
+     "file": "shi07-07.mp3"
+    },
+    {
+     "n": 8,
+     "title": "アトピー性皮膚炎と移植医療",
+     "duration": 259,
+     "file": "shi07-08.mp3"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "name": "心疾患",
+   "count": 8,
+   "jacket": "img/shi/08.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "不整脈治療薬",
+     "duration": 260,
+     "file": "shi08-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "心不全治療薬",
+     "duration": 236,
+     "file": "shi08-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "虚血性心疾患治療薬",
+     "duration": 249,
+     "file": "shi08-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "不整脈の病態（前半）",
+     "duration": 245,
+     "file": "shi08-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "不整脈の病態（後半）",
+     "duration": 263,
+     "file": "shi08-05.mp3"
+    },
+    {
+     "n": 6,
+     "title": "心不全の病態",
+     "duration": 246,
+     "file": "shi08-06.mp3"
+    },
+    {
+     "n": 7,
+     "title": "虚血性心疾患の病態",
+     "duration": 263,
+     "file": "shi08-07.mp3"
+    },
+    {
+     "n": 8,
+     "title": "その他の循環器疾患",
+     "duration": 288,
+     "file": "shi08-08.mp3"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "name": "脳血管障害",
+   "count": 3,
+   "jacket": "img/shi/09.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "脳梗塞",
+     "duration": 270,
+     "file": "shi09-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "脳内出血・くも膜下出血",
+     "duration": 255,
+     "file": "shi09-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "急性期治療と再発予防",
+     "duration": 293,
+     "file": "shi09-03.mp3"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "name": "代謝",
+   "count": 8,
+   "jacket": "img/shi/10.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "脂質異常症治療薬",
+     "duration": 266,
+     "file": "shi10-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "脂質異常症の病態（前半）",
+     "duration": 271,
+     "file": "shi10-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "脂質異常症の病態（後半）",
+     "duration": 299,
+     "file": "shi10-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "痛風・高尿酸血症治療薬",
+     "duration": 236,
+     "file": "shi10-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "痛風・高尿酸血症の病態",
+     "duration": 268,
+     "file": "shi10-05.mp3"
+    },
+    {
+     "n": 6,
+     "title": "骨粗鬆症治療薬",
+     "duration": 285,
+     "file": "shi10-06.mp3"
+    },
+    {
+     "n": 7,
+     "title": "骨粗鬆症の病態",
+     "duration": 305,
+     "file": "shi10-07.mp3"
+    },
+    {
+     "n": 8,
+     "title": "その他の骨・関節疾患",
+     "duration": 209,
+     "file": "shi10-08.mp3"
+    }
+   ]
+  },
+  {
+   "no": 11,
+   "name": "内分泌",
+   "count": 5,
+   "jacket": "img/shi/11.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "甲状腺ホルモン関連薬",
+     "duration": 255,
+     "file": "shi11-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "バセドウ病・橋本病",
+     "duration": 219,
+     "file": "shi11-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "その他のホルモン関連薬",
+     "duration": 245,
+     "file": "shi11-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "下垂体・副腎の疾患",
+     "duration": 247,
+     "file": "shi11-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "副甲状腺・尿崩症・褐色細胞腫等",
+     "duration": 290,
+     "file": "shi11-05.mp3"
+    }
+   ]
+  },
+  {
+   "no": 12,
+   "name": "呼吸器",
+   "count": 8,
+   "jacket": "img/shi/12.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "ぜん息・COPD治療薬",
+     "duration": 210,
+     "file": "shi12-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "気管支喘息の病態（前半）",
+     "duration": 225,
+     "file": "shi12-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "気管支喘息の病態（後半）",
+     "duration": 213,
+     "file": "shi12-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "COPD",
+     "duration": 296,
+     "file": "shi12-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "間質性肺炎",
+     "duration": 260,
+     "file": "shi12-05.mp3"
+    },
+    {
+     "n": 6,
+     "title": "鎮咳薬・去痰薬・呼吸興奮薬",
+     "duration": 208,
+     "file": "shi12-06.mp3"
+    },
+    {
+     "n": 7,
+     "title": "上気道炎・気管支炎",
+     "duration": 302,
+     "file": "shi12-07.mp3"
+    },
+    {
+     "n": 8,
+     "title": "肺炎・インフルエンザ・肺結核・胸膜炎",
+     "duration": 276,
+     "file": "shi12-08.mp3"
+    }
+   ]
+  },
+  {
+   "no": 13,
+   "name": "眼疾患",
+   "count": 5,
+   "jacket": "img/shi/13.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "緑内障治療薬",
+     "duration": 200,
+     "file": "shi13-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "緑内障の病態（前半）",
+     "duration": 249,
+     "file": "shi13-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "緑内障の病態（後半）",
+     "duration": 198,
+     "file": "shi13-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "角膜炎・結膜炎",
+     "duration": 199,
+     "file": "shi13-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "網膜症・網膜色素変性症",
+     "duration": 291,
+     "file": "shi13-05.mp3"
+    }
+   ]
+  },
+  {
+   "no": 14,
+   "name": "消化器",
+   "count": 10,
+   "jacket": "img/shi/14.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "胃・十二指腸潰瘍治療薬",
+     "duration": 263,
+     "file": "shi14-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "上部消化器疾患（前半）",
+     "duration": 266,
+     "file": "shi14-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "上部消化器疾患（後半）",
+     "duration": 258,
+     "file": "shi14-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "その他の消化器疾患治療薬",
+     "duration": 252,
+     "file": "shi14-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "肝硬変",
+     "duration": 291,
+     "file": "shi14-05.mp3"
+    },
+    {
+     "n": 6,
+     "title": "炎症性腸疾患（前半）",
+     "duration": 263,
+     "file": "shi14-06.mp3"
+    },
+    {
+     "n": 7,
+     "title": "炎症性腸疾患（後半）",
+     "duration": 278,
+     "file": "shi14-07.mp3"
+    },
+    {
+     "n": 8,
+     "title": "肝・膵・胆道疾患治療薬",
+     "duration": 276,
+     "file": "shi14-08.mp3"
+    },
+    {
+     "n": 9,
+     "title": "胆道疾患",
+     "duration": 241,
+     "file": "shi14-09.mp3"
+    },
+    {
+     "n": 10,
+     "title": "便秘・感染性腸炎・虫垂炎・腹膜炎",
+     "duration": 271,
+     "file": "shi14-10.mp3"
+    }
+   ]
+  },
+  {
+   "no": 15,
+   "name": "腎・泌尿器",
+   "count": 8,
+   "jacket": "img/shi/15.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "腎不全・CKD（前半）",
+     "duration": 283,
+     "file": "shi15-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "腎不全・CKD（後半）",
+     "duration": 214,
+     "file": "shi15-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "ネフローゼ症候群",
+     "duration": 226,
+     "file": "shi15-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "排尿障害治療薬",
+     "duration": 268,
+     "file": "shi15-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "過活動膀胱・低活動膀胱",
+     "duration": 284,
+     "file": "shi15-05.mp3"
+    },
+    {
+     "n": 6,
+     "title": "糸球体腎炎・糖尿病性腎症",
+     "duration": 280,
+     "file": "shi15-06.mp3"
+    },
+    {
+     "n": 7,
+     "title": "薬剤性腎症・尿路感染症",
+     "duration": 289,
+     "file": "shi15-07.mp3"
+    },
+    {
+     "n": 8,
+     "title": "尿路結石",
+     "duration": 295,
+     "file": "shi15-08.mp3"
+    }
+   ]
+  },
+  {
+   "no": 16,
+   "name": "貧血・皮膚",
+   "count": 5,
+   "jacket": "img/shi/16.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "貧血治療薬",
+     "duration": 276,
+     "file": "shi16-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "貧血の病態（前半）",
+     "duration": 270,
+     "file": "shi16-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "貧血の病態（後半）",
+     "duration": 257,
+     "file": "shi16-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "皮膚疾患治療薬",
+     "duration": 272,
+     "file": "shi16-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "皮膚疾患の病態",
+     "duration": 284,
+     "file": "shi16-05.mp3"
+    }
+   ]
+  },
+  {
+   "no": 17,
+   "name": "がん I",
+   "count": 10,
+   "jacket": "img/shi/17.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "抗悪性腫瘍薬の薬理",
+     "duration": 259,
+     "file": "shi17-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "腫瘍の定義と検査・病期分類",
+     "duration": 235,
+     "file": "shi17-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "副作用と対処",
+     "duration": 228,
+     "file": "shi17-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "レジメン",
+     "duration": 237,
+     "file": "shi17-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "白血病",
+     "duration": 237,
+     "file": "shi17-05.mp3"
+    },
+    {
+     "n": 6,
+     "title": "悪性リンパ腫・多発性骨髄腫",
+     "duration": 241,
+     "file": "shi17-06.mp3"
+    },
+    {
+     "n": 7,
+     "title": "大腸癌（前半）",
+     "duration": 251,
+     "file": "shi17-07.mp3"
+    },
+    {
+     "n": 8,
+     "title": "大腸癌（後半）",
+     "duration": 224,
+     "file": "shi17-08.mp3"
+    },
+    {
+     "n": 9,
+     "title": "消化器系がん（胃・食道）",
+     "duration": 244,
+     "file": "shi17-09.mp3"
+    },
+    {
+     "n": 10,
+     "title": "消化器系がん（肝・胆・膵）",
+     "duration": 266,
+     "file": "shi17-10.mp3"
+    }
+   ]
+  },
+  {
+   "no": 18,
+   "name": "がん II",
+   "count": 5,
+   "jacket": "img/shi/18.webp",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "肺癌",
+     "duration": 245,
+     "file": "shi18-01.mp3"
+    },
+    {
+     "n": 2,
+     "title": "乳癌",
+     "duration": 274,
+     "file": "shi18-02.mp3"
+    },
+    {
+     "n": 3,
+     "title": "泌尿器・生殖器・皮膚のがんと頭頚部",
+     "duration": 251,
+     "file": "shi18-03.mp3"
+    },
+    {
+     "n": 4,
+     "title": "がん終末期",
+     "duration": 255,
+     "file": "shi18-04.mp3"
+    },
+    {
+     "n": 5,
+     "title": "がん性疼痛とWHO三段階除痛ラダー",
+     "duration": 231,
+     "file": "shi18-05.mp3"
+    }
+   ]
+  }
+ ]
+}
