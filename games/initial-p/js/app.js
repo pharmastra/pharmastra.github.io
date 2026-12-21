@@ -1,5 +1,5 @@
 const STORAGE_KEY = "initialPDriverV1";
-const VER = "20261221c";
+const VER = "20261221d";
 let CAST = [], PAST_QUESTIONS = [], SIMILAR_QUESTIONS = [], SOCRATES_TREES = [], NOVEL_CHAPTERS = [];
 const CHAPTERS = [
  {chapter:1,title:"第1章 秋霧峠",round:107,thumb:"bg_01",bgs:["bg_01","bg_02","bg_03","bg_04","bg_05"],car:"car_hero_86_panda"},
@@ -461,6 +461,26 @@ function getShuffledOrder(q, allowShuffle) {
   return activeShuffleMap.order;
 }
 
+function openFigLightbox(src) {
+  const lb = document.getElementById("fig-lightbox");
+  const img = document.getElementById("fig-lightbox-img");
+  if (!lb || !img) return;
+  img.src = src;
+  lb.classList.add("open");
+}
+function closeFigLightbox() {
+  const lb = document.getElementById("fig-lightbox");
+  if (lb) lb.classList.remove("open");
+}
+function renderFiguresHTML(q) {
+  if (!q || !q.images || !q.images.length) return "";
+  return `<div class="q-figures">${q.images.map((src, i) => `
+    <div class="q-fig-card" onclick="openFigLightbox('${src}?v=${VER}')">
+      <img src="${src}?v=${VER}" alt="${q.source} 図版${q.images.length > 1 ? i + 1 : ""}" loading="lazy">
+      <div class="q-fig-cap">タップで拡大（原本図版）</div>
+    </div>`).join("")}</div>`;
+}
+
 function renderQuizHTML(q, mode, allowShuffle) {
   const order = getShuffledOrder(q, allowShuffle);
   const used = lifelinesUsed[q.id] || {};
@@ -471,7 +491,7 @@ function renderQuizHTML(q, mode, allowShuffle) {
       ${renderNotebookButton(q.id)}
     </div>
     <p style="margin:6px 0 10px; font-size:15px; font-weight:700;">${q.q}</p>
-    ${q.hasImageRef ? `<div class="fig-slot" data-fig="${q.round}_${q.num}"><img src="assets/fig/${q.round}_${q.num}.webp?v=${VER}" alt="問題の図" loading="lazy" onclick="openFig(this.src)" onerror="var f=this.parentElement.querySelector('.fig-fallback');var b=this.parentElement.querySelector('.fig-zoom-btn');this.remove();if(b)b.remove();if(f)f.style.display='block'"><button class="fig-zoom-btn" type="button" onclick="openFig('assets/fig/${q.round}_${q.num}.webp?v=${VER}')">図を拡大する</button><div class="fig-fallback" style="display:none">この問題は図を前提にしています。図版は準備中のため、問題文と選択肢の文章だけで読み解いてください。判断の軸は解説の覚えるポイントにまとめています。</div></div>` : ""}
+    ${renderFiguresHTML(q)}
     <div class="choice-list" id="quiz-opts-${q.id}">
       ${order.map((origIdx, dispIdx) => `
         <button class="choice-btn ${hiddenSet.includes(origIdx) ? "hidden-opt" : ""}" type="button"
@@ -666,7 +686,7 @@ function renderPractice() {
           </div>
         </div>
         <p style="font-size:15px; font-weight:700; margin:10px 0 14px;">${q.blank}</p>
-        ${q.hasImageRef ? `<div class="fig-slot"><img src="assets/fig/${q.round}_${q.num}.webp?v=${VER}" alt="問題の図" loading="lazy" onclick="openFig(this.src)" onerror="var f=this.parentElement.querySelector('.fig-fallback');var b=this.parentElement.querySelector('.fig-zoom-btn');this.remove();if(b)b.remove();if(f)f.style.display='block'"><button class="fig-zoom-btn" type="button" onclick="openFig('assets/fig/${q.round}_${q.num}.webp?v=${VER}')">図を拡大する</button><div class="fig-fallback" style="display:none">図を前提にした問題です。図版は準備中のため、文章の手がかりで思い出してください。</div></div>` : ""}
+        ${renderFiguresHTML(q)}
         ${drillRevealed
           ? `<div class="hint-box"><strong>答え</strong>　${q.blankAns}<div style="margin-top:6px; color:var(--muted);">${q.canon}</div></div>
              <div class="choice-list" style="margin-top:12px;">
