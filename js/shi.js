@@ -1,7 +1,7 @@
 /* 薬。聴。② 詩。疾患アルバム全18枚・119曲 */
 (function(){
 "use strict";
-var VERSION="20261221g";
+var VERSION="20261222a";
 var root=document.getElementById("shi-app");
 if(!root)return;
 function esc(s){return String(s==null?"":s).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
